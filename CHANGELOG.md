@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.35.0](https://github.com/Jan-Frederic/Zero/compare/v1.34.0...v1.35.0) (2026-12-24)
+
+### Features
+
+* tubes and loopings – drive up the walls and over the ceiling while the screen turns ([7e89557](https://github.com/Jan-Frederic/Zero/commit/7e8955725491e98b0ef8a3766c26e1b02908eddb))
+
 # [1.34.0](https://github.com/Jan-Frederic/Zero/compare/v1.33.0...v1.34.0) (2026-12-24)
 
 ### Features
