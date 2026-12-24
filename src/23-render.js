@@ -203,7 +203,7 @@
   function drawRoad() {
     const t = tracks[trackIndex], base = Math.floor(position / SEG), percent = position % SEG / SEG;
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
-    const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX + (photo ? photo.x : 0);
+    const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0);
     let x = 0, dx = -segments[base].curve * percent, clipY = H + 500;
     const visible = [];
     for (let n = 0; n < 185; n++) {
@@ -218,7 +218,10 @@
     }
     for (let i = visible.length - 1; i >= 0; i--) {
       const s = visible[i], a = s.p1, b = s.p2;
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
+      ctx.save();
+      if (s.tube) drawTubeSegment(s, a, b, t);
+      else {
+      ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
       const alt = Math.floor(s.index / 3) % 2;
       roadStrip(a, b, -1.12, 1.12, '#070e26');
       roadStrip(a, b, -1.055, 1.055, alt ? t.edge : t.second);
@@ -251,18 +254,20 @@
       }
       if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
       if (s.arch && s.depth > 6) drawArch(s, t);
+      }
       for (const ufo of ufos) {
         const worldPosition = mod(ufo.distance, LENGTH);
         if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);
       }
-      if (s.depth > 90) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
+      if (s.depth > 90 && !s.tube) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
       if (mode !== 'menu') {
         for (const r of rivals) {
           if (!r.alive && !r.dying) continue;
           const rz = mod(r.distance, LENGTH);
           if (Math.floor(rz / SEG) === s.index && s.depth > 5) {
             const f = rz % SEG / SEG, rw = lerp(a.w, b.w, f);
-            const rx = lerp(a.x, b.x, f) + rw * r.x, ry = lerp(a.y, b.y, f) - rw * .035;
+            let rx = lerp(a.x, b.x, f) + rw * r.x, ry = lerp(a.y, b.y, f) - rw * .035, roll = 0;
+            if (s.tube) { const ring = tubeRingAt(a, b, f), phi = r.x * Math.PI / 2; rx = ring.x + Math.sin(phi) * ring.r * .95; ry = ring.y + Math.cos(phi) * ring.r * .95; roll = -phi; }
             r.screen = { x: rx, y: ry, size: rw * .115, at: time };
             if (r.dying) {
               // Spin accelerates and the ship sags as its anti-gravity fails.
@@ -272,7 +277,7 @@
               else drawShip(rx, ry + rw * .02 * t, rw * .115, t > .7 ? flicker : r.color, '#1d1828', 0, false, false, false, r.dying.spin * (t * t * 14 + t * 2));
               drawSmoke(rx, ry, rw * .115, r);
             } else {
-              if (fruitRace) drawFruitRacer(rx, ry, rw * .115, r); else drawShip(rx, ry, rw * .115, r.color, r.dark || '#393156', Math.sin(time + r.seed) * .1, false, r.boosting);
+              if (fruitRace) drawFruitRacer(rx, ry, rw * .115, r, roll); else drawShip(rx, ry, rw * .115, r.color, r.dark || '#393156', Math.sin(time + r.seed) * .1, false, r.boosting, false, roll);
               if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
               if (r.nemesis && rw * .115 > 26) {
                 const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
@@ -312,6 +317,29 @@
         }
       }
       ctx.restore();
+    }
+  }
+  // ---- Tubes: each segment is a ring around the camera axis (the floor of the ring is the road).
+  const TUBE_R = 1030;
+  function tubeRing(p) { const r = p.scale * TUBE_R * H * .5; return { x: p.x, y: p.y - r, r }; }
+  function tubeRingAt(a, b, f) { const A = tubeRing(a), B = tubeRing(b); return { x: lerp(A.x, B.x, f), y: lerp(A.y, B.y, f), r: lerp(A.r, B.r, f) }; }
+  function drawTubeSegment(s, a, b, t) {
+    const A = tubeRing(a), B = tubeRing(b), tube = s.tube, n = s.depth > 70 ? 12 : 24, alt = Math.floor(s.index / 3) % 2;
+    const at = (ring, phi) => [ring.x + Math.sin(phi) * ring.r, ring.y + Math.cos(phi) * ring.r];
+    // In a looping the stripes wind once round the pipe.
+    const twist = tube.loop ? clamp(tube.k / (tube.len - TUBE_EXIT), 0, 1) * TAU : 0;
+    for (let i = 0; i < n; i++) {
+      const p0 = (i - .5) / n * TAU, p1 = (i + .5) / n * TAU, lane = mod(i / n * TAU - twist + Math.PI / 4, Math.PI / 2) < TAU / n;
+      polygon([at(A, p0), at(A, p1), at(B, p1), at(B, p0)], lane ? (alt ? t.edge : t.second) : alt ? (i % 2 ? '#1a1640' : '#141133') : (i % 2 ? '#100e2a' : '#0c0a22'));
+    }
+    if (s.index % 3 === 0) { ctx.strokeStyle = alt ? t.edge + '90' : t.second + '70'; ctx.lineWidth = Math.max(1, B.r * .012); ctx.beginPath(); ctx.arc(B.x, B.y, B.r, 0, TAU); ctx.stroke(); }
+    if (tube.k === 0 || tube.k === tube.len - 1) { ctx.strokeStyle = t.edge; ctx.shadowColor = t.edge; ctx.shadowBlur = 20; ctx.lineWidth = Math.max(3, A.r * .07); ctx.beginPath(); ctx.arc(A.x, A.y, A.r, 0, TAU); ctx.stroke(); ctx.shadowBlur = 0; }
+    if (s.depth > 90) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; ctx.fillStyle = t.fog; ctx.beginPath(); ctx.arc(A.x, A.y, A.r, 0, TAU); ctx.arc(B.x, B.y, B.r, 0, TAU, true); ctx.fill(); ctx.globalAlpha = 1; }
+    // Boost orbs on the walls and ceiling.
+    if (tube.orb !== undefined && s.depth > 3 && mode !== 'menu' && !hitPowerups.has(Math.floor((distance + (s.index * SEG < mod(distance, LENGTH) ? LENGTH : 0)) / LENGTH) * COUNT + s.index)) {
+      const ring = tubeRingAt(a, b, .5), phi = tube.orb * Math.PI / 2, ox = ring.x + Math.sin(phi) * ring.r * .86, oy = ring.y + Math.cos(phi) * ring.r * .86, or = ring.r * .07 * (1 + Math.sin(time * 6) * .1);
+      ctx.save(); ctx.shadowColor = '#ddff46'; ctx.shadowBlur = 25; ctx.fillStyle = '#ddff46'; ctx.beginPath(); ctx.arc(ox, oy, or, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox - or * .3, oy - or * .3, or * .35, 0, TAU); ctx.fill(); ctx.restore();
     }
   }
   function drawScenery(s, t) {
@@ -430,7 +458,11 @@
     ctx.save();
     if (photo && photo.zoom !== 1) { ctx.translate(W / 2, H * .55); ctx.scale(photo.zoom, photo.zoom); ctx.translate(-W / 2, -H * .55); }
     if (shakeAmount() > .03 && (mode === 'racing' || mode === 'wrecked' || mode === 'invasion' || mode === 'respawning')) ctx.translate(Math.sin(time * 121) * shakeAmount() * 8, Math.cos(time * 93) * shakeAmount() * 5);
+    // In a tube the whole picture turns with the ship, so the ship always stays at the bottom.
+    const roll = mode === 'menu' ? 0 : tubeRoll;
+    if (roll) { ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.translate(-W / 2, -H * .45); }
     background(); drawRoad(); drawLaserBeams();
+    if (roll) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
     const shipX = isMenu ? W * .56 : W * .5 + steerVisual * 12 - (photo ? photo.x * W * .42 : 0);
