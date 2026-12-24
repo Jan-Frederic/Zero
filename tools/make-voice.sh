@@ -103,6 +103,15 @@ say chili-mild "Nah, totally mild!" en-us+anikaRobot 75
 say chili-water "WATER!" en-us+UniversalRobot 70
 say photo-cheese "Say cheese!" en-us+anikaRobot 75
 say photo-again "One more! And another!" en-us+anikaRobot 75
+say dance-move "Your move!" en-us+anikaRobot 75
+say dance-faster "Faster? Faster!" en-us+UniversalRobot 60
+say lib-shh "Shhh! Quiet please!" en-us+Mr_Serious 8
+say lib-shh2 "Shhhhhh!" en-us+Mr_Serious 8
+say lib-sorry "Sorry! Sorry!" en-us+UniversalRobot 55
+say bowl-gutter "Gutter ball!" en-us+Mr_Serious 8
+say bowl-myself "Fine. I'll do it myself!" en-us+UniversalRobot 55
+say ice-yum "Mmm, ice cream!" en-us+UniversalRobot 55
+say ice-freeze "Brain... freeze..." en-us+UniversalRobot 30
 say dj-mofi "Yo yo yo! D J Mo Fi in the house! Party!" en-us+Mr_Serious 8
 fi
 
@@ -134,6 +143,10 @@ de sneeze-ah UniversalRobot 55; de sneeze-gone UniversalRobot 55
 de gym-more Mr_Serious 8; de gym-light UniversalRobot 40
 de chili-spicy UniversalRobot 55; de chili-mild anikaRobot 75; de chili-water UniversalRobot 70
 de photo-cheese anikaRobot 75; de photo-again anikaRobot 75
+de dance-move anikaRobot 75; de dance-faster UniversalRobot 60
+de lib-shh Mr_Serious 8; de lib-shh2 Mr_Serious 8; de lib-sorry UniversalRobot 55
+de bowl-gutter Mr_Serious 8; de bowl-myself UniversalRobot 55
+de ice-yum UniversalRobot 55; de ice-freeze UniversalRobot 30
 say_alien congratulations "$(node tools/voice-de.js congratulations)" de+croak
 scream scream-robot "$(node tools/voice-de.js scream-robot)" de+UniversalRobot 25 115 "aeval='val(0)*(0.45+0.55*sin(2*PI*70*t))':c=same,aresample=8000,acrusher=bits=5:mode=lin:mix=0.9,aresample=22050,aecho=0.85:0.5:15|30:0.5|0.3"
 de taunt-vex female3 70; de down-vex female3 70
