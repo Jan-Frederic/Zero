@@ -441,7 +441,7 @@
     'MAZE CLEARED!': 'LABYRINTH GESCHAFFT!', 'TUNING IN THE FIRST SONG…': 'DER ERSTE SONG WIRD EINGESTELLT …', 'SYSTEM READY': 'SYSTEM BEREIT', '▶ PRESS START': '▶ START DRÜCKEN', '🎚 MUSIC & FX': '🎚 MUSIK & FX', '🐱 CHILL WITH DJ MOFI': '🐱 CHILLEN MIT DJ MOFI', 'MORBID FINGERS · SOUND DESK': 'MORBID FINGERS · MISCHPULT', 'MUSIC & FX': 'MUSIK & FX',
     '🎸 MUSIC': '🎸 MUSIK', '✨ EFFECTS': '✨ EFFEKTE', '💥 EXPLOSIONS': '💥 EXPLOSIONEN', '🔥 ENGINES & JETS': '🔥 MOTOREN & DÜSEN', '🤖 ANNOUNCER': '🤖 ANSAGER',
     'LEAVE THE CLUB ✕': 'CLUB VERLASSEN ✕', 'SKIP ▸▸': 'ÜBERSPRINGEN ▸▸', 'Oh hey, you here too?': 'Na, auch hier?', 'Toodle-oo!': 'Tschüsselchen!', 'Brrr! Cold!': 'Brrr! Kalt!', 'Hihi! That tickles!': 'Hihi! Das kitzelt!', 'Turbo wax activated.': 'Turbo-Wachs aktiviert.',
-    'Happy birthday!': 'Alles Gute zum Geburtstag!', 'Make a wish!': 'Wünsch dir was!', 'Trick candles?!': 'Scherzkerzen?!', 'Come on... come on!': 'Na los... na los!', 'Seriously?!': 'Echt jetzt?!', 'Hic! Water... hic!': 'Hicks! Wasser... hicks!', 'BOO!': 'BUH!', 'Ommm... calm... ommm...': 'Ommm... ruhig... ommm...', 'Fill her up, please!': 'Volltanken, bitte!', 'How much?!': 'Wie viel?!', 'Park between the cones, please.': 'Bitte zwischen den Hütchen einparken.', 'Failed!': 'Durchgefallen!', 'HAPPY BIRTHDAY': 'ALLES GUTE', 'HIC!': 'HICKS!', 'Hmmmmph!': 'Hmmmmpf!', '⚡ PLASMA STATION ⚡': '⚡ PLASMA-TANKSTELLE ⚡', 'DRIVING TEST': 'FAHRPRÜFUNG', 'FAILED': 'DURCHGEFALLEN', 'SCENES': 'SZENEN', 'BEFORE EACH RACE': 'VOR JEDEM RENNEN',
+    'Happy birthday!': 'Alles Gute zum Geburtstag!', 'Make a wish!': 'Wünsch dir was!', 'Trick candles?!': 'Scherzkerzen?!', 'Come on... come on!': 'Na los... na los!', 'Seriously?!': 'Echt jetzt?!', 'Hic! Water... hic!': 'Hicks! Wasser... hicks!', 'BOO!': 'BUH!', 'Ommm... calm... ommm...': 'Ommm... ruhig... ommm...', 'Fill her up, please!': 'Volltanken, bitte!', 'How much?!': 'Wie viel?!', 'Park between the cones, please.': 'Bitte zwischen den Hütchen einparken.', 'Failed!': 'Durchgefallen!', 'HAPPY BIRTHDAY': 'ALLES GUTE', 'HIC!': 'HICKS!', 'Hmmmmph!': 'Hmmmmpf!', '⚡ PLASMA STATION ⚡': '⚡ PLASMA-TANKSTELLE ⚡', 'DRIVING TEST': 'FAHRPRÜFUNG', 'FAILED': 'DURCHGEFALLEN', 'SPRING': 'FRÜHLING', 'Ah... ah...': 'Ha... ha...', 'Phew. Gone.': 'Puh. Weg.', 'Ah... ah... AAAH...': 'Ha... ha... HAAA...', 'ACHOO!': 'HATSCHI!', 'NO PAIN NO GAIN': 'OHNE FLEISS KEIN PREIS', 'One more!': 'Noch eine!', 'Light weight...': 'Leichtgewicht...', '🌶 CHILI PALACE 🌶': '🌶 CHILI-PALAST 🌶', 'SPICY': 'SCHARF', 'NUCLEAR': 'ATOMAR', 'Is it spicy?': 'Ist das scharf?', 'Nah, totally mild!': 'Ach was, ganz mild!', 'WATER!': 'WASSER!', 'SAY CHEESE': 'BITTE LÄCHELN', 'Say cheese!': 'Bitte lächeln!', 'One more! And another!': 'Noch eins! Und noch eins!', 'SCENES': 'SZENEN', 'BEFORE EACH RACE': 'VOR JEDEM RENNEN',
     'RINSE': 'SPÜLEN', 'BRUSHES': 'BÜRSTEN', 'FOAM': 'SCHAUM', '⚠ TURBO WAX ⚠': '⚠ TURBO-WACHS ⚠',
     'RADIO / TUNING IN…': 'RADIO / SENDERSUCHE …', 'VOL': 'LAUT', 'THE SINGULARITY AWAKENS…': 'DIE SINGULARITÄT ERWACHT …', '⏳ TIME TUNNEL': '⏳ ZEITTUNNEL', '🍒 FRUIT RACE! 🍋': '🍒 FRUCHT-RENNEN! 🍋', 'BACK ON THE TRACK': 'ZURÜCK AUF DER STRECKE', 'ALL RIVALS ARE FRUIT': 'ALLE GEGNER SIND FRÜCHTE', '🍬 SUPER CANDY! EAT THE CATS!': '🍬 SUPER-BONBON! FRISS DIE KATZEN!', 'CAT CRUNCHED!': 'KATZE VERSPEIST!', 'CAT CRUNCHED': 'KATZE VERSPEIST', '🍬 SUPER CANDY: EAT THE CATS FOR A WHILE': '🍬 SUPER-BONBON: FRISS EINE WEILE DIE KATZEN', 'CAUGHT!': 'ERWISCHT!', 'BLACK HOLE MAZE': 'LABYRINTH IM SCHWARZEN LOCH', 'EAT ALL THE FRUIT!': 'FRISS ALLE FRÜCHTE!',
     'D-PAD TO STEER · FIRE = LASER': 'STEUERKREUZ ZUM LENKEN · FEUER = LASER', 'ARROW KEYS / WASD · SPACE = LASER': 'PFEILTASTEN / WASD · LEERTASTE = LASER', 'FIRE': 'FEUER', 'CAT BLASTED!': 'KATZE GESPRENGT!', 'CAT BLASTED': 'KATZE GESPRENGT',
@@ -775,7 +775,7 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
   const VOICE_DE = {
@@ -788,7 +788,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
     'taunt-null9': 'Null Neun. Ziel erfasst.', 'down-null9': 'Null Neun. Offline.',
@@ -6003,6 +6003,150 @@
     sceneEnd(t, T);
   }
 
+  // ---- 9. Flower meadow: pollen. "Ah... ah..." – gone. A butterfly lands on the nose. "Ah... ah... AAAH..." ACHOO = BOOM.
+  const SNEEZE = { walkIn: .3, pollen: 1.8, ah1: 2.8, gone: 4.6, fly: 5.4, land: 6.6, ah2: 7, tension: 8, boom: 10.6 };
+  function drawSneeze(t) {
+    const T = SNEEZE, size = sceneSize(), floorY = sceneFloor(), big = Math.min(W, H);
+    const bg = ctx.createLinearGradient(0, 0, 0, floorY); bg.addColorStop(0, '#5ec8ff'); bg.addColorStop(1, '#c8f0ff'); ctx.fillStyle = bg; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.fillStyle = '#fff3a0'; ctx.shadowColor = '#ffe14a'; ctx.shadowBlur = 40; ctx.beginPath(); ctx.arc(W * .85, H * .14, big * .07, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#6ccf4a'; ctx.beginPath(); ctx.ellipse(W * .25, floorY + 10, W * .45, H * .12, 0, Math.PI, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(W * .8, floorY + 10, W * .4, H * .09, 0, Math.PI, TAU); ctx.fill();
+    ctx.fillStyle = '#4fb33a'; ctx.fillRect(-20, floorY, W + 40, H);
+    sceneTitle('SPRING', '#ff4eb8', H * .08);
+    // Flowers sway in the breeze.
+    for (let i = 0; i < 16; i++) {
+      const fx = W * (i + .5) / 16 + (random(i + 70) - .5) * 20, fy = floorY + (H - floorY) * (.15 + random(i + 80) * .7), sway = Math.sin(time * 2 + i) * 5, s = big * (.018 + random(i + 90) * .012);
+      line(fx, fy, fx + sway, fy - s * 3, '#2f7a2a', 2);
+      ctx.fillStyle = ['#ff4eb8', '#ffd24a', '#ffffff', '#9d6aff', '#ff7a2e'][i % 5]; for (let k = 0; k < 5; k++) { const a = k * TAU / 5 + time * .3; ctx.beginPath(); ctx.arc(fx + sway + Math.cos(a) * s, fy - s * 3 + Math.sin(a) * s, s * .7, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = '#ffe14a'; ctx.beginPath(); ctx.arc(fx + sway, fy - s * 3, s * .6, 0, TAU); ctx.fill();
+    }
+    const x = walkX(t, T.walkIn, T.walkIn + 1.5, -size, W * .4), y = floorY - size * .58;
+    // Pollen drifts around the racer, thicker and thicker.
+    const pollen = t < T.pollen ? 0 : Math.min(70, Math.floor((t - T.pollen) * 9));
+    for (let i = 0; i < pollen; i++) { const a = time * (.4 + random(i) * .6) + i, r = size * (.5 + random(i + 3) * 1.3); ctx.fillStyle = '#ffe14acc'; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y - size * .2 + Math.sin(a * 1.3) * r * .6, 2 + random(i + 5) * 2, 0, TAU); ctx.fill(); }
+    // "Ah... ah...": the racer leans back and swells up; the second time it does not stop.
+    const ah = t > T.ah1 && t < T.gone ? clamp((t - T.ah1) / 1.4, 0, 1) * (t < T.gone - .3 ? 1 : (T.gone - t) / .3) : t > T.ah2 ? clamp((t - T.ah2) / 1.2, 0, 1) : 0;
+    sceneHero(t, T, x, y, size * (1 + ah * .12), { walking: t > T.walkIn && t < T.walkIn + 1.5, dy: -ah * size * .12, blush: ah * .4, overlay: ah > 0 ? (hx, hy) => {
+      ctx.fillStyle = '#ff8fb0'; ctx.beginPath(); ctx.arc(hx + size * .42, hy - size * .05, size * (.06 + ah * .05 + Math.sin(time * 30) * .01), 0, TAU); ctx.fill();
+    } : null });
+    // A butterfly flutters in and lands right on the nose.
+    if (t > T.fly && t < T.boom) {
+      const k = clamp((t - T.fly) / (T.land - T.fly), 0, 1), bx = lerp(W * 1.05, x + size * .42, k) + (k < 1 ? Math.sin(time * 5) * size * .3 : 0), by = lerp(H * .3, y - size * .18, k) + (k < 1 ? Math.cos(time * 7) * size * .2 : 0);
+      const flap = Math.abs(Math.sin(time * (k < 1 ? 16 : 5))), wing = size * .14;
+      for (const side of [-1, 1]) { ctx.fillStyle = side < 0 ? '#ff7ad9' : '#9d6aff'; ctx.beginPath(); ctx.ellipse(bx + side * wing * .5 * flap, by - wing * .2, wing * .55 * flap + 1, wing * .5, side * .4, 0, TAU); ctx.fill(); }
+      line(bx, by - wing * .5, bx, by + wing * .3, '#1a1020', 3);
+    }
+    if (t > T.ah1 && t < T.ah1 + 1.6) drawBubble(x, y - size * .85, 'Ah... ah...', machines[shipIndex].color);
+    if (t > T.gone && t < T.gone + 1.4) drawBubble(x, y - size * .85, 'Phew. Gone.', machines[shipIndex].color);
+    if (t > T.ah2 && t < T.boom) drawBubble(x, y - size * 1, 'Ah... ah... AAAH...', '#ff2b2b');
+    if (t > T.boom) bigText('ACHOO!', W / 2, H * .3, '#ffe14a', Math.min(W * .16, 130) * (1 + clamp(.2 - (t - T.boom), 0, .2) * 3), -.12);
+    sceneEnd(t, T);
+  }
+
+  // ---- 10. Gym: a terminator cat coach keeps adding plates. "One more!" The bar bends... and so does the racer.
+  const GYM = { walkIn: .3, lift: 2, more1: 3, light: 4.2, more2: 6.2, tension: 8, boom: 10.4, plates: [2, 3.5, 4.8, 5.6, 6.5, 7, 7.4, 7.8] };
+  function drawGym(t) {
+    const T = GYM, size = sceneSize(), floorY = sceneFloor(), big = Math.min(W, H);
+    ctx.fillStyle = '#1d1a24'; ctx.fillRect(-20, -20, W + 40, H + 40);
+    for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#2a2533' : '#24202d'; ctx.fillRect(W * i / 8, 0, W / 8 + 1, floorY); }
+    // A wall mirror and a poster.
+    ctx.fillStyle = '#9fb8d830'; ctx.fillRect(W * .06, H * .2, W * .26, H * .42); ctx.strokeStyle = '#c9d2e3'; ctx.lineWidth = 3; ctx.strokeRect(W * .06, H * .2, W * .26, H * .42);
+    line(W * .1, H * .25, W * .16, H * .35, '#ffffff40', 3);
+    sceneTitle('NO PAIN NO GAIN', '#ff7a2e', H * .08);
+    ctx.fillStyle = '#121016'; ctx.fillRect(-20, floorY, W + 40, H); for (let i = 0; i < 10; i++) line(W * i / 10, floorY, W * i / 10 - 30, H, '#2a2533', 2);
+    // Spare plates on a rack.
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = '#3a3a48'; ctx.beginPath(); ctx.arc(W * .9, floorY - size * (.2 + i * .14), size * .16, 0, TAU); ctx.fill(); }
+    const x = walkX(t, T.walkIn, T.walkIn + 1.4, -size, W * .45), plates = T.plates.filter(p => t >= p).length;
+    const strain = clamp((plates - 2) / 6, 0, 1), y = floorY - size * .58 + strain * size * .08;
+    // Reps: up and down, slower with every plate; at the end the bar barely moves and shakes.
+    const lifted = t > T.lift ? clamp((t - T.lift) / .4, 0, 1) : 0, rep = (Math.sin((t - T.lift) * (3 - strain * 2.4)) * .5 + .5) * (1 - strain * .8);
+    sceneHero(t, T, x, y, size, { walking: t > T.walkIn && t < T.walkIn + 1.4, blush: strain * .8, overlay: lifted > 0 ? (hx, hy) => {
+      const barY = hy - size * (.45 + lifted * (.25 + rep * .2)) + (strain > .6 ? Math.sin(time * 40) * 2 : 0), half = size * .95, sag = strain * size * .22;
+      for (const side of [-1, 1]) line(hx + side * size * .3, hy - size * .05, hx + side * size * .45, barY + sag * .3, '#c9d2e3', size * .06);
+      ctx.strokeStyle = '#d8dde8'; ctx.lineWidth = size * .05; ctx.beginPath(); ctx.moveTo(hx - half, barY + sag); ctx.quadraticCurveTo(hx, barY - sag * .6, hx + half, barY + sag); ctx.stroke();
+      for (const side of [-1, 1]) for (let k = 0; k < plates; k++) {
+        const px = hx + side * (half - size * .06 - k * size * .07), r = size * (.2 + (k % 2) * .04);
+        ctx.fillStyle = ['#ff2b2b', '#2b6bff', '#ffd24a', '#3dff7a'][k % 4]; ctx.fillRect(px - size * .03, barY + sag - r, size * .06, r * 2);
+      }
+    } : null });
+    // The coach with a whistle, hopping in place.
+    const cx = W * .78, cy = floorY - size * .7 - Math.abs(Math.sin(time * 4)) * size * .05;
+    drawTerminatorCat(cx, cy, size * 1.1, false, { kind: 0, d: null, scaredUntil: 0 }, size * .12);
+    ctx.fillStyle = '#ffd24a'; ctx.fillRect(cx - size * .38, cy + size * .12, size * .14, size * .07); line(cx - size * .24, cy + size * .15, cx - size * .05, cy - size * .02, '#ffd24a', 2);
+    if ((t > T.more1 && t < T.more1 + 1.4) || (t > T.more2 && t < T.more2 + 1.6)) drawBubble(cx, cy - size * .65, 'One more!', '#ff2b2b');
+    if (t > T.light && t < T.light + 1.6) drawBubble(x, y - size * 1.25, 'Light weight...', machines[shipIndex].color);
+    sceneEnd(t, T);
+  }
+
+  // ---- 11. Chili palace: "Is it spicy?" – "Nah, totally mild!" The gauge on the wall disagrees.
+  const CHILI = { walkIn: .3, ask: 2, mild: 3.3, eat: 4.8, hot: 6, fire: 7.4, water: 7.8, tension: 8.6, boom: 11 };
+  function drawChili(t) {
+    const T = CHILI, size = sceneSize(), floorY = sceneFloor(), big = Math.min(W, H);
+    ctx.fillStyle = '#3a0f12'; ctx.fillRect(-20, -20, W + 40, H + 40);
+    for (let i = 0; i < 12; i++) { const cx = W * (i + .5) / 12; line(cx, 0, cx, H * .06 + (i % 2) * 8, '#2a0a0c', 2); polygon([[cx - 6, H * .06 + (i % 2) * 8], [cx + 6, H * .06 + (i % 2) * 8], [cx, H * .06 + (i % 2) * 8 + big * .06]], '#e8231f'); }
+    sceneTitle('🌶 CHILI PALACE 🌶', '#ffd24a', H * .17);
+    // The spiciness gauge on the wall.
+    const heat = t < T.eat ? 0 : clamp((t - T.eat) / (T.boom - T.eat), 0, 1), gx = W * .16, gy = H * .45, gr = big * .12;
+    ctx.fillStyle = '#f4e6c8'; ctx.beginPath(); ctx.arc(gx, gy, gr * 1.1, Math.PI, TAU); ctx.fill(); ctx.fillRect(gx - gr * 1.1, gy, gr * 2.2, gr * .5);
+    ['#3dff7a', '#ffd24a', '#ff2b2b'].forEach((c, i) => { ctx.strokeStyle = c; ctx.lineWidth = gr * .2; ctx.beginPath(); ctx.arc(gx, gy, gr * .85, Math.PI * (1 + i / 3), Math.PI * (1 + (i + 1) / 3)); ctx.stroke(); });
+    const na = Math.PI + Math.min(1.05, heat * 1.1) * Math.PI + (heat > .8 ? Math.sin(time * 40) * .08 : 0);
+    line(gx, gy, gx + Math.cos(na) * gr * .9, gy + Math.sin(na) * gr * .9, '#1a0607', 4);
+    ctx.font = `700 ${Math.round(gr * .24)}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#3a0f12';
+    ctx.fillText(heat < .33 ? 'MILD' : heat < .66 ? 'SPICY' : 'NUCLEAR', gx, gy + gr * .3);
+    // Table, bowl and the guests.
+    const tableX = W * .55, tableY = floorY - size * .35;
+    ctx.fillStyle = '#6a2a14'; ctx.fillRect(tableX - size * 1.2, tableY, size * 2.4, size * .1); line(tableX - size, tableY, tableX - size, floorY, '#4a1a0a', 6); line(tableX + size, tableY, tableX + size, floorY, '#4a1a0a', 6);
+    ctx.fillStyle = '#2a0a0c'; ctx.fillRect(-20, floorY, W + 40, H);
+    const x = walkX(t, T.walkIn, T.walkIn + 1.5, -size, tableX - size * .95), y = floorY - size * .58;
+    const bowlX = tableX - size * .05, bowlY = tableY;
+    if (t > T.mild - .6) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(bowlX, bowlY - size * .02, size * .26, 0, Math.PI); ctx.fill(); ctx.fillStyle = '#d0201a'; ctx.beginPath(); ctx.ellipse(bowlX, bowlY - size * .02, size * .24, size * .05, 0, 0, TAU); ctx.fill();
+      for (let i = 0; i < 3; i++) { ctx.globalAlpha = .5; const q = mod(time * .6 + i / 3, 1); ctx.fillStyle = '#ff7a2e'; ctx.beginPath(); ctx.arc(bowlX + Math.sin(time * 2 + i) * size * .1, bowlY - size * .1 - q * size * .5, size * .04 * (1 - q) + 1, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; }
+    // The waitress: the pink racer, very relaxed about it.
+    const wx = walkX(t, T.ask + .4, T.mild, W * 1.1, tableX + size * 1.15);
+    drawPinkRacer(wx, floorY - size * .58, size * .85, t > T.ask + .4 && t < T.mild, t > T.mild && Math.sin(time * 3) > .6);
+    const spoon = t > T.eat && t < T.hot + .5 ? Math.max(0, Math.sin((t - T.eat) * 6)) : 0;
+    sceneHero(t, T, x, y, size, { walking: t > T.walkIn && t < T.walkIn + 1.5, blush: heat * 1.4, overlay: (hx, hy) => {
+      if (spoon > 0) line(hx + size * .3, hy, lerp(bowlX, hx + size * .35, spoon), lerp(bowlY - size * .05, hy - size * .05, spoon), '#d8dde8', 3);
+      if (t > T.hot) for (let i = 0; i < 4; i++) { const q = mod(time * 1.5 + i / 4, 1); ctx.globalAlpha = (1 - q) * .8; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(hx + (i - 1.5) * size * .15, hy - size * .45 - q * size * .7, size * (.06 + q * .1), 0, TAU); ctx.fill(); } ctx.globalAlpha = 1;
+      if (t > T.fire) { const f = size * (.6 + Math.random() * .5 + (t - T.fire) * .2); polygon([[hx + size * .4, hy - size * .1], [hx + size * .4, hy + size * .08], [hx + size * .4 + f, hy - size * .01 + (Math.random() - .5) * size * .2]], Math.random() > .5 ? '#ff7a2e' : '#ffd24a'); }
+    } });
+    if (t > T.ask && t < T.ask + 1.4) drawBubble(x, y - size * .85, 'Is it spicy?', machines[shipIndex].color);
+    if (t > T.mild && t < T.mild + 1.6) drawBubble(wx, floorY - size * 1.15, 'Nah, totally mild!', '#ff4fa8');
+    if (t > T.water && t < T.boom) drawBubble(x, y - size * .95, 'WATER!', '#ff2b2b');
+    sceneEnd(t, T);
+  }
+
+  // ---- 12. Photo studio: "Say cheese!" Flash. "One more!" Flash, flash, flash... the smile does not hold.
+  const PHOTO = { walkIn: .3, cheese: 2, again: 3.6, dizzy: 6.6, tension: 8.2, boom: 10.6, flashes: [2.8, 4.2, 4.6, 5, 5.3, 5.6, 5.9, 6.2, 6.4, 6.6, 6.8, 7, 7.2, 7.4, 7.6, 7.8, 8, 8.2] };
+  function drawPhoto(t) {
+    const T = PHOTO, size = sceneSize(), floorY = sceneFloor(), big = Math.min(W, H);
+    ctx.fillStyle = '#16121f'; ctx.fillRect(-20, -20, W + 40, H + 40);
+    // A paper backdrop curving into the floor.
+    const bg = ctx.createLinearGradient(0, H * .12, 0, floorY); bg.addColorStop(0, '#4df8ff'); bg.addColorStop(1, '#9d6aff'); ctx.fillStyle = bg; ctx.fillRect(W * .18, H * .12, W * .5, floorY - H * .12 + size * .2);
+    line(W * .16, H * .12, W * .7, H * .12, '#8e97a9', 6);
+    ctx.fillStyle = '#0e0b16'; ctx.fillRect(-20, floorY + size * .2, W + 40, H);
+    sceneTitle('SAY CHEESE', '#ffffff', H * .06);
+    // An umbrella light.
+    const ux = W * .1, uy = H * .3; line(ux, uy, ux, floorY + size * .2, '#5d6474', 4); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ux + 10, uy, big * .09, -Math.PI * .5, Math.PI * .5); ctx.fill();
+    const flashes = T.flashes.filter(f => t >= f), sinceFlash = flashes.length ? t - flashes[flashes.length - 1] : 9;
+    // Photos pile up on the floor.
+    for (let i = 0; i < flashes.length; i++) { ctx.save(); ctx.translate(W * (.25 + random(i + 40) * .5), floorY + size * (.3 + random(i + 50) * .3)); ctx.rotate((random(i + 60) - .5) * 1.2); ctx.fillStyle = '#ffffff'; ctx.fillRect(-size * .13, -size * .15, size * .26, size * .3); ctx.fillStyle = ['#ff4eb8', '#4df8ff', '#ffd24a'][i % 3]; ctx.fillRect(-size * .1, -size * .12, size * .2, size * .18); ctx.restore(); }
+    // The pink racer behind a camera on a tripod.
+    const camX = W * .82, camY = floorY - size * .35;
+    drawPinkRacer(camX + size * .35, floorY - size * .45, size * .75, false, t > T.cheese && Math.sin(time * 4) > .5);
+    for (const dx of [-1, 0, 1]) line(camX, camY + size * .1, camX + dx * size * .3, floorY + size * .2, '#5d6474', 3);
+    ctx.fillStyle = '#2b2f3e'; ctx.fillRect(camX - size * .28, camY - size * .2, size * .4, size * .3); ctx.fillStyle = '#0b0a12'; ctx.beginPath(); ctx.arc(camX - size * .3, camY - size * .05, size * .11, 0, TAU); ctx.fill();
+    if (sinceFlash < .12) { ctx.fillStyle = '#ffffff'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 50; ctx.beginPath(); ctx.arc(camX - size * .1, camY - size * .3, size * .12, 0, TAU); ctx.fill(); ctx.shadowBlur = 0; }
+    // Our racer grins wider and wider – and after enough flashes sees stars.
+    const x = walkX(t, T.walkIn, T.walkIn + 1.5, -size, W * .43), y = floorY - size * .45, dizzy = clamp((t - T.dizzy) / 1, 0, 1);
+    sceneHero(t, T, x, y, size, { walking: t > T.walkIn && t < T.walkIn + 1.5, blush: clamp((flashes.length - 4) / 10, 0, .7), overlay: t > T.cheese ? (hx, hy) => {
+      const grin = clamp((t - T.cheese) / 5, .3, 1); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, size * .03); ctx.beginPath(); ctx.arc(hx, hy + size * .02, size * .14 * grin, .15, Math.PI - .15); ctx.stroke();
+      for (let i = 0; i < 5 * dizzy; i++) { const a = time * 4 + i * TAU / 5; bigText('★', hx + Math.cos(a) * size * .45, hy - size * .5 + Math.sin(a) * size * .12, '#ffe14a', size * .2); }
+    } : null });
+    if (t > T.cheese && t < T.cheese + 1.4) drawBubble(camX, floorY - size * 1, 'Say cheese!', '#ff4fa8');
+    if (t > T.again && t < T.again + 2) drawBubble(camX, floorY - size * 1, 'One more! And another!', '#ff4fa8');
+    sceneEnd(t, T);
+  }
+
   CUTSCENES.push(
     { id: 'birthday', t: BDAY, draw: drawBirthday, music: () => startMuzak(PARTY_BARS, 140),
       lines: [[BDAY.sing, 'Happy birthday!', 'bday-sing'], [BDAY.wish, 'Make a wish!', 'bday-wish'], [BDAY.trick, 'Trick candles?!', 'bday-trick']],
@@ -6019,6 +6163,18 @@
     { id: 'drivingtest', t: TEST, draw: drawDrivingTest, music: () => startMuzak(MUZAK_BARS, 100),
       lines: [[TEST.park, 'Park between the cones, please.', 'test-park'], [TEST.failed, 'Failed!', 'test-failed']],
       sounds: [[TEST.bump1, () => playImpactSound(.6)], [TEST.bump2, () => playImpactSound(.6)], [TEST.failed, () => { playNoiseBurst(.15, .3, 800, 100); playToneSweep(120, 60, .3, 'square', .1); }]] },
+    { id: 'sneeze', t: SNEEZE, draw: drawSneeze, music: () => startMuzak(),
+      lines: [[SNEEZE.ah1, 'Ah... ah...', 'sneeze-ah'], [SNEEZE.gone, 'Phew. Gone.', 'sneeze-gone'], [SNEEZE.ah2, 'Ah... ah...', 'sneeze-ah']],
+      sounds: [[SNEEZE.land, () => soundEffect(1760, .1, 'triangle')], [SNEEZE.boom, () => playNoiseBurst(.6, .35, 6000, 600)]] },
+    { id: 'gym', t: GYM, draw: drawGym, music: () => startMuzak(PARTY_BARS, 128),
+      lines: [[GYM.more1, 'One more!', 'gym-more'], [GYM.light, 'Light weight...', 'gym-light'], [GYM.more2, 'One more!', 'gym-more']],
+      sounds: [...GYM.plates.map(at => [at, () => playImpactSound(.35)]), [GYM.more1 - .2, () => playToneSweep(2600, 2500, .35, 'square', .05)], [GYM.more2 - .2, () => playToneSweep(2600, 2500, .35, 'square', .05)]] },
+    { id: 'chili', t: CHILI, draw: drawChili, music: () => startMuzak(WASH_BARS, 132),
+      lines: [[CHILI.ask, 'Is it spicy?', 'chili-spicy'], [CHILI.mild, 'Nah, totally mild!', 'chili-mild'], [CHILI.water, 'WATER!', 'chili-water']],
+      sounds: [[CHILI.hot, () => playToneSweep(400, 1600, .8, 'sine', .06)], [CHILI.fire, () => playNoiseBurst(1.2, .18, 1500, 400)]] },
+    { id: 'photo', t: PHOTO, draw: drawPhoto, music: () => startMuzak(),
+      lines: [[PHOTO.cheese, 'Say cheese!', 'photo-cheese'], [PHOTO.again, 'One more! And another!', 'photo-again']],
+      sounds: PHOTO.flashes.map(at => [at, () => { screenFlash = Math.max(screenFlash, .35); playNoiseBurst(.05, .08, 6000, 3000); soundEffect(2200, .04, 'square'); }]) },
   );
   // ==== Start-up.
   // Lets the update job wait until no race is in progress.

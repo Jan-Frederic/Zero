@@ -94,6 +94,15 @@ say gas-fill "Fill her up, please!" en-us+UniversalRobot 55
 say gas-what "How much?!" en-us+UniversalRobot 55
 say test-park "Park between the cones, please." en-us+Mr_Serious 8
 say test-failed "Failed!" en-us+Mr_Serious 8
+say sneeze-ah "Ah... ah..." en-us+UniversalRobot 55
+say sneeze-gone "Phew. Gone." en-us+UniversalRobot 55
+say gym-more "One more!" en-us+Mr_Serious 8
+say gym-light "Light weight..." en-us+UniversalRobot 40
+say chili-spicy "Is it spicy?" en-us+UniversalRobot 55
+say chili-mild "Nah, totally mild!" en-us+anikaRobot 75
+say chili-water "WATER!" en-us+UniversalRobot 70
+say photo-cheese "Say cheese!" en-us+anikaRobot 75
+say photo-again "One more! And another!" en-us+anikaRobot 75
 say dj-mofi "Yo yo yo! D J Mo Fi in the house! Party!" en-us+Mr_Serious 8
 fi
 
@@ -121,6 +130,10 @@ de gas-what UniversalRobot 55
 de test-park Mr_Serious 8
 de test-failed Mr_Serious 8
 de dj-mofi Mr_Serious 8
+de sneeze-ah UniversalRobot 55; de sneeze-gone UniversalRobot 55
+de gym-more Mr_Serious 8; de gym-light UniversalRobot 40
+de chili-spicy UniversalRobot 55; de chili-mild anikaRobot 75; de chili-water UniversalRobot 70
+de photo-cheese anikaRobot 75; de photo-again anikaRobot 75
 say_alien congratulations "$(node tools/voice-de.js congratulations)" de+croak
 scream scream-robot "$(node tools/voice-de.js scream-robot)" de+UniversalRobot 25 115 "aeval='val(0)*(0.45+0.55*sin(2*PI*70*t))':c=same,aresample=8000,acrusher=bits=5:mode=lin:mix=0.9,aresample=22050,aecho=0.85:0.5:15|30:0.5|0.3"
 de taunt-vex female3 70; de down-vex female3 70

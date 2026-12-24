@@ -1302,14 +1302,16 @@ test('maze: the ship only moves while a direction is held, and the laser blows u
 test('every cutscene plays through to the blast and bursts into the race without errors', () => {
   const { step, inspect, sandbox, element: el } = harness({ intro: true, profile: { unlocked: 8, tutorialDone: true } });
   const n = sandbox.__cutsceneCount();
-  assert.ok(n >= 8, 'eight cutscenes');
+  assert.ok(n >= 12, 'twelve cutscenes');
+  const ids = [];
   for (let i = 0; i < n; i++) {
-    sandbox.__playScene(i); assert.equal(inspect().mode, 'intro');
+    sandbox.__playScene(i); assert.equal(inspect().mode, 'intro'); ids.push(sandbox.__cutscene());
     step(22);
     assert.ok(['countdown', 'racing'].includes(inspect().mode), `scene ${i} ends in the race`);
     el('quit').fire('click');
   }
   assert.equal(sandbox.localStorage.getItem('morbid-errors-v1'), undefined, 'no frame errors in any scene');
+  assert.deepEqual(ids.slice(8, 12), ['sneeze', 'gym', 'chili', 'photo'], 'the newest scenes come after the driving test');
 });
 
 test('after all cutscenes a random one plays, never the same twice in a row', () => {
