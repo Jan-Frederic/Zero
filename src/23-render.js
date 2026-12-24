@@ -204,20 +204,36 @@
     const t = tracks[trackIndex], base = Math.floor(position / SEG), percent = position % SEG / SEG;
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
     const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0);
-    let x = 0, dx = -segments[base].curve * percent, clipY = H + 500;
+    let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
     const visible = [];
-    for (let n = 0; n < 185; n++) {
+    // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
+    // beside the entry (the ring is drawn on its own). pull: how far the later segments move forward.
+    const footAhead = mod(loopArcIndex - base, COUNT) < 185 && !(segments[base].loop && segments[base].loop.k >= 0);
+    let pull = 0;
+    for (let n = 0; n < 185 + (footAhead ? LOOP_ARC : 0); n++) {
       const index = mod(base + n, COUNT), s = segments[index], next = segments[mod(index + 1, COUNT)];
-      const z = (n - percent) * SEG;
+      if (footAhead && s.loop && s.loop.k >= 0 && s.loop.k < LOOP_ARC) {
+        if (s.loop.k === 0) ring = { x: x - camX * ROAD, y: s.y - cameraY, z: (n - percent) * SEG - pull, depth: n - pull / SEG };
+        s.clip = clipY; s.depth = -1; pull += SEG; if (s.loop.k === LOOP_ARC - 1) x += LOOP_SHIFT * ROAD * t.width; continue; }
+      const z = (n - percent) * SEG - pull;
       project(s.p1, x - camX * ROAD, s.y, z, cameraY);
       project(s.p2, x + dx - camX * ROAD, next.y, z + SEG, cameraY);
       x += dx; dx += s.curve;
-      s.clip = clipY; s.depth = n;
+      s.clip = clipY; s.depth = n - pull / SEG;
       if (z <= DEPTH || s.p2.y >= s.p1.y || s.p2.y >= clipY) continue;
       visible.push(s); clipY = s.p2.y;
     }
+    const drawRing = () => {
+      // The looping seen from the road ahead of it: a giant ring of road (hidden below crests like everything else).
+      const f = ring; ring = null;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, segments[loopArcIndex].clip); ctx.clip();
+      if (f.depth > 120) ctx.globalAlpha = Math.max(0, 1 - (f.depth - 120) / 65);
+      drawLoopRing((l, h, fw) => [f.x + l, f.y + h, f.z + fw], t);
+      ctx.restore();
+    };
     for (let i = visible.length - 1; i >= 0; i--) {
       const s = visible[i], a = s.p1, b = s.p2;
+      if (ring && s.depth < ring.depth) drawRing();
       ctx.save();
       if (s.tube) drawTubeSegment(s, a, b, t);
       else {
@@ -264,7 +280,7 @@
         for (const r of rivals) {
           if (!r.alive && !r.dying) continue;
           const rz = mod(r.distance, LENGTH);
-          if (Math.floor(rz / SEG) === s.index && s.depth > 5) {
+          if (Math.floor(rz / SEG) === s.index && s.depth > 5 && !(s.loop && s.loop.k >= 0 && s.loop.k < LOOP_ARC)) {
             const f = rz % SEG / SEG, rw = lerp(a.w, b.w, f);
             let rx = lerp(a.x, b.x, f) + rw * r.x, ry = lerp(a.y, b.y, f) - rw * .035, roll = 0;
             if (s.tube) { const ring = tubeRingAt(a, b, f), phi = r.x * Math.PI / 2; rx = ring.x + Math.sin(phi) * ring.r * .95; ry = ring.y + Math.cos(phi) * ring.r * .95; roll = -phi; }
@@ -318,6 +334,7 @@
       }
       ctx.restore();
     }
+    if (ring && ring.z > 0) drawRing();
   }
   // ---- Tubes: each segment is a ring around the camera axis (the floor of the ring is the road).
   const TUBE_R = 1030;
@@ -341,6 +358,121 @@
       ctx.save(); ctx.shadowColor = '#ddff46'; ctx.shadowBlur = 25; ctx.fillStyle = '#ddff46'; ctx.beginPath(); ctx.arc(ox, oy, or, 0, TAU); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox - or * .3, oy - or * .3, or * .35, 0, TAU); ctx.fill(); ctx.restore();
     }
+  }
+  // ---- The looping: a vertical ring of road standing on a straight, drawn in true 3D. Ring-local coordinates: l lateral,
+  // h height above the ring's ground, f forward from the ring's foot. A camera maps them to camera space [x right, y up, z ahead].
+  const LOOP_NEAR = 40, LOOP_CAM_OUT = LOOP_R * 1.4, LOOP_SHIFT = 2.5; // the ring sidesteps 2.5 road widths, so the exit runs beside the entry
+  function loopU(d) { return mod(d - loopArcIndex * SEG, LENGTH); } // track distance → distance past the ring's foot
+  // While the camera itself is on the ring (and a little beyond, until the ring is behind it) the looping camera draws the picture.
+  function loopCamera() { const u = loopU(position); return u < LOOP_ARC * SEG + LOOP_CAM_OUT ? u : null; }
+  function camPoint(c) { const z = Math.max(LOOP_NEAR, c[2]); return [W * .5 + DEPTH / z * c[0] * W * .5, H * .45 - DEPTH / z * c[1] * H * .5]; }
+  // A flat polygon in camera space, clipped to the near plane.
+  function poly3(pts, fill) {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length], ina = a[2] >= LOOP_NEAR, inb = b[2] >= LOOP_NEAR;
+      if (ina) out.push(a);
+      if (ina !== inb) { const k = (LOOP_NEAR - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, LOOP_NEAR]); }
+    }
+    if (out.length > 2) polygon(out.map(camPoint), fill);
+  }
+  function line3(a, b, color, width) {
+    if (a[2] < LOOP_NEAR && b[2] < LOOP_NEAR) return;
+    if (a[2] < LOOP_NEAR || b[2] < LOOP_NEAR) { const k = (LOOP_NEAR - a[2]) / (b[2] - a[2]), m = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, LOOP_NEAR]; if (a[2] < LOOP_NEAR) a = m; else b = m; }
+    const A = camPoint(a), B = camPoint(b), z = Math.min(a[2], b[2]);
+    line(A[0], A[1], B[0], B[1], color, Math.max(1, width * DEPTH / z * W * .5));
+  }
+  // The ring and the racers on it, sorted back to front. extra: more depth-sorted drawables (racers on the ground).
+  function drawLoopRing(cam, t, extra = []) {
+    const R = LOOP_R, half = ROAD * t.width, n = lowFx() ? 48 : 84, items = extra.slice(), side = LOOP_SHIFT * half / TAU;
+    const at = (th, l, lift = 0) => { const s = Math.sin(th), c = Math.cos(th); return cam(l + side * th, R * (1 - c) + c * lift, R * s - s * lift); };
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n * TAU, t1 = (i + 1) / n * TAU, tm = (t0 + t1) / 2, mid = at(tm, 0), up = at(tm, 0, 100);
+      const inside = -(mid[0] * (up[0] - mid[0]) + mid[1] * (up[1] - mid[1]) + mid[2] * (up[2] - mid[2])) > 0;
+      items.push({ z: mid[2], draw() {
+        const alt = Math.floor(i / 2) % 2, band = (a, b, color) => poly3([at(t0, a * half), at(t0, b * half), at(t1, b * half), at(t1, a * half)], color);
+        if (inside) {
+          // A glass road: the world shows through it (upside down at the top of the ring).
+          band(-1.12, -1, alt ? t.edge : t.second); band(1, 1.12, alt ? t.edge : t.second);
+          ctx.globalAlpha = .5; band(-1, 1, alt ? t.road : '#11102e'); ctx.globalAlpha = 1;
+          band(-.986, -.974, '#ffffff80'); band(.974, .986, '#ffffff80');
+          if (i % 4 < 2) { band(-.34, -.326, '#b6c7ff90'); band(.326, .34, '#b6c7ff90'); }
+          if (i % 3 === 0) line3(at(t0, -half), at(t0, half), t.second + '70', 12);
+        } else {
+          band(-1.12, 1.12, i % 2 ? '#16112f' : '#120c2a'); band(-.06, .06, alt ? t.edge + '90' : t.second + '70');
+        }
+        // Side rails standing up from the road surface, and neon edges that trace the ring from afar.
+        for (const side of [-1, 1]) {
+          poly3([at(t0, side * 1.06 * half), at(t1, side * 1.06 * half), at(t1, side * 1.06 * half, 150), at(t0, side * 1.06 * half, 150)], alt ? t.edge + 'a0' : t.second + '80');
+          line3(at(t0, side * 1.12 * half, 150), at(t1, side * 1.12 * half, 150), side < 0 ? t.edge : t.second, 22);
+        }
+      } });
+    }
+    for (const r of mode === 'menu' ? [] : rivals) {
+      if (!r.alive && !r.dying) continue;
+      const u = loopU(r.distance);
+      if (u >= LOOP_ARC * SEG) continue;
+      const th = u / R, p = at(th, r.x * half, 60), q = at(th, r.x * half, 600);
+      if (p[2] > LOOP_NEAR) items.push({ z: p[2] - 1, draw() { drawLoopRacer(r, p, q, t); } });
+    }
+    items.sort((a, b) => b.z - a.z);
+    for (const item of items) item.draw();
+  }
+  // A racer at camera-space point p, upright along the direction towards q.
+  function drawLoopRacer(r, p, q, t) {
+    const [x, y] = camPoint(p), [qx, qy] = camPoint(q), size = DEPTH / p[2] * ROAD * W * .5 * t.width * .115, roll = Math.atan2(qx - x, y - qy);
+    r.screen = { x, y, size, at: time };
+    const spin = r.dying ? r.dying.spin * clamp((time - r.dying.started) / WRECK_TIME, 0, 1) * 14 : 0;
+    if (fruitRace) drawFruitRacer(x, y, size, r, roll + spin);
+    else drawShip(x, y, size, r.color, r.dark || '#393156', 0, false, r.boosting, false, roll + spin);
+  }
+  // The picture while the camera rides the ring: it pitches with the road, so at the top the sky is below and the ground above.
+  function drawLoopView(u) {
+    const t = tracks[trackIndex], arc = LOOP_ARC * SEG, R = LOOP_R, half = ROAD * t.width, ringY = segments[loopArcIndex].y;
+    let th = 0, cf, ch;
+    if (u < arc) { th = u / R; cf = (R - 1030) * Math.sin(th); ch = R - (R - 1030) * Math.cos(th); }
+    else {
+      const base = Math.floor(position / SEG), percent = position % SEG / SEG, ps = mod(base + 5, COUNT);
+      cf = u - arc; ch = lerp(segments[ps].y, segments[mod(ps + 1, COUNT)].y, percent) + 1030 - ringY;
+    }
+    const shiftX = LOOP_SHIFT * half, cx = playerX * ROAD + (u < arc ? shiftX * th / TAU : shiftX), sn = Math.sin(th), cs = Math.cos(th);
+    const cam = (l, h, f) => { const dy = h - ch, dz = f - cf; return [l - cx, dy * cs - dz * sn, dy * sn + dz * cs]; };
+    // Sky and city: the horizon moves with the pitch; past vertical the picture is upside down.
+    const shift = clamp(DEPTH * H * .5 * Math.tan(th), -50 * H, 50 * H);
+    ctx.save();
+    if (cs >= 0) ctx.translate(0, shift);
+    else { ctx.translate(W / 2, H * .45 + shift); ctx.rotate(Math.PI); ctx.translate(-W / 2, -H * .45); }
+    ctx.fillStyle = t.sky[0]; ctx.fillRect(-W, -60 * H, 3 * W, 60 * H + 1);
+    ctx.fillStyle = '#0e0925'; ctx.fillRect(-W, H - 1, 3 * W, 60 * H);
+    background();
+    ctx.restore();
+    // The road on the ground: the run-up behind the ring and the circuit after it (with its bends, as the normal view shows them).
+    const road = (x0, x1, h0, h1, f0, f1, alt, color = null) => {
+      const q = (a, b, c) => poly3([cam(x0 + a * half, h0, f0), cam(x0 + b * half, h0, f0), cam(x1 + b * half, h1, f1), cam(x1 + a * half, h1, f1)], c);
+      if (color) { q(-1.09, 1.09, color); return; }
+      q(-1.12, 1.12, '#070e26'); q(-1.055, 1.055, alt ? t.edge : t.second); q(-1, 1, alt ? t.road : '#11102e');
+      q(-.986, -.974, '#ffffff80'); q(.974, .986, '#ffffff80');
+      for (const side of [-1, 1]) poly3([cam(x0 + side * 1.06 * half, h0, f0), cam(x1 + side * 1.06 * half, h1, f1), cam(x1 + side * 1.06 * half, h1 + 150, f1), cam(x0 + side * 1.06 * half, h0 + 150, f0)], alt ? t.edge + 'a0' : t.second + '80');
+    };
+    const end = mod(loopArcIndex + LOOP_ARC, COUNT), ahead = [];
+    let x = shiftX, dx = 0;
+    for (let j = 0; j < 150; j++) { const s = segments[mod(end + j, COUNT)], next = segments[mod(end + j + 1, COUNT)]; ahead.push({ s, x0: x, x1: x + dx, h0: s.y - ringY, h1: next.y - ringY, f0: j * SEG }); x += dx; dx += s.curve; }
+    for (let j = ahead.length - 1; j >= 0; j--) {
+      const a = ahead[j]; if (a.f0 + SEG < cf - 2000 && th === 0) continue;
+      road(a.x0, a.x1, a.h0, a.h1, a.f0, a.f0 + SEG, Math.floor(a.s.index / 3) % 2);
+      if (j > 90) { ctx.globalAlpha = (j - 90) / 60 * .6; road(a.x0, a.x1, a.h0, a.h1, a.f0, a.f0 + SEG, 0, t.fog); ctx.globalAlpha = 1; }
+    }
+    for (let j = 50; j >= 1; j--) road(0, 0, 0, 0, -j * SEG, -(j - 1) * SEG, Math.floor(mod(loopArcIndex - j, COUNT) / 3) % 2);
+    // Racers on the ground join the ring's back-to-front order.
+    const extra = [];
+    for (const r of mode === 'menu' ? [] : rivals) {
+      if (!r.alive && !r.dying) continue;
+      const v = loopU(r.distance); let p, q;
+      if (v >= arc && v < arc + 149 * SEG) { const a = ahead[Math.floor((v - arc) / SEG)], f = (v - arc) / SEG % 1, lx = lerp(a.x0, a.x1, f) + r.x * half, h = lerp(a.h0, a.h1, f); p = cam(lx, h + 60, v - arc); q = cam(lx, h + 600, v - arc); }
+      else if (v > LENGTH - 50 * SEG) { p = cam(r.x * half, 60, v - LENGTH); q = cam(r.x * half, 600, v - LENGTH); }
+      if (p && p[2] > LOOP_NEAR) extra.push({ z: p[2], draw() { drawLoopRacer(r, p, q, t); } });
+    }
+    drawLoopRing(cam, t, extra);
   }
   function drawScenery(s, t) {
     const a = s.p1, side = s.index % 18 === 0 ? -1 : 1;
@@ -461,7 +593,8 @@
     // In a tube the whole picture turns with the ship, so the ship always stays at the bottom.
     const roll = mode === 'menu' ? 0 : tubeRoll;
     if (roll) { ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.translate(-W / 2, -H * .45); }
-    background(); drawRoad(); drawLaserBeams();
+    const loopCam = photo ? null : loopCamera();
+    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); }
     if (roll) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];

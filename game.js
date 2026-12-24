@@ -443,7 +443,7 @@
     'MAZE CLEARED!': 'LABYRINTH GESCHAFFT!', 'TUNING IN THE FIRST SONG…': 'DER ERSTE SONG WIRD EINGESTELLT …', 'SYSTEM READY': 'SYSTEM BEREIT', '▶ PRESS START': '▶ START DRÜCKEN', '🎚 MUSIC & FX': '🎚 MUSIK & FX', '🐱 CHILL WITH DJ MOFI': '🐱 CHILLEN MIT DJ MOFI', 'MORBID FINGERS · SOUND DESK': 'MORBID FINGERS · MISCHPULT', 'MUSIC & FX': 'MUSIK & FX',
     '🎸 MUSIC': '🎸 MUSIK', '✨ EFFECTS': '✨ EFFEKTE', '💥 EXPLOSIONS': '💥 EXPLOSIONEN', '🔥 ENGINES & JETS': '🔥 MOTOREN & DÜSEN', '🤖 ANNOUNCER': '🤖 ANSAGER',
     'LEAVE THE CLUB ✕': 'CLUB VERLASSEN ✕', 'SKIP ▸▸': 'ÜBERSPRINGEN ▸▸', 'Oh hey, you here too?': 'Na, auch hier?', 'Toodle-oo!': 'Tschüsselchen!', 'Brrr! Cold!': 'Brrr! Kalt!', 'Hihi! That tickles!': 'Hihi! Das kitzelt!', 'Turbo wax activated.': 'Turbo-Wachs aktiviert.',
-    'Happy birthday!': 'Alles Gute zum Geburtstag!', 'Make a wish!': 'Wünsch dir was!', 'Trick candles?!': 'Scherzkerzen?!', 'Come on... come on!': 'Na los... na los!', 'Seriously?!': 'Echt jetzt?!', 'Hic! Water... hic!': 'Hicks! Wasser... hicks!', 'BOO!': 'BUH!', 'Ommm... calm... ommm...': 'Ommm... ruhig... ommm...', 'Fill her up, please!': 'Volltanken, bitte!', 'How much?!': 'Wie viel?!', 'Park between the cones, please.': 'Bitte zwischen den Hütchen einparken.', 'Failed!': 'Durchgefallen!', 'HAPPY BIRTHDAY': 'ALLES GUTE', 'HIC!': 'HICKS!', 'Hmmmmph!': 'Hmmmmpf!', '⚡ PLASMA STATION ⚡': '⚡ PLASMA-TANKSTELLE ⚡', 'DRIVING TEST': 'FAHRPRÜFUNG', 'FAILED': 'DURCHGEFALLEN', 'SPRING': 'FRÜHLING', 'Ah... ah...': 'Ha... ha...', 'Phew. Gone.': 'Puh. Weg.', 'Ah... ah... AAAH...': 'Ha... ha... HAAA...', 'ACHOO!': 'HATSCHI!', 'NO PAIN NO GAIN': 'OHNE FLEISS KEIN PREIS', 'One more!': 'Noch eine!', 'Light weight...': 'Leichtgewicht...', '🌶 CHILI PALACE 🌶': '🌶 CHILI-PALAST 🌶', 'SPICY': 'SCHARF', 'NUCLEAR': 'ATOMAR', 'Is it spicy?': 'Ist das scharf?', 'Nah, totally mild!': 'Ach was, ganz mild!', 'WATER!': 'WASSER!', 'SAY CHEESE': 'BITTE LÄCHELN', 'Say cheese!': 'Bitte lächeln!', 'One more! And another!': 'Noch eins! Und noch eins!', 'DANCE-OFF': 'TANZDUELL', 'LOOPING!  HOLD ON TIGHT': 'LOOPING!  FESTHALTEN', 'TUBE!  DRIVE UP THE WALLS': 'RÖHRE!  FAHR DIE WÄNDE HOCH', 'CEILING BONUS  +30 BOOST': 'DECKEN-BONUS  +30 BOOST', 'WALL BONUS  +30 BOOST': 'WAND-BONUS  +30 BOOST', 'Your move!': 'Du bist dran!', 'Faster? Faster!': 'Schneller? Schneller!', 'LIBRARY': 'BIBLIOTHEK', 'Shhh! Quiet please!': 'Psst! Ruhe bitte!', 'SHHH!': 'PSSST!', 'Sorry! Sorry!': 'Tschuldigung! Tschuldigung!', 'Gutter ball!': 'Rinne!', "Fine. I'll do it myself!": 'Na gut. Dann mach ich es selbst!', 'GELATO': 'EISDIELE', 'Mmm, ice cream!': 'Mmm, Eis!', 'Brain... freeze...': 'Hirn... friert... ein...', 'SCENES': 'SZENEN', 'BEFORE EACH RACE': 'VOR JEDEM RENNEN',
+    'Happy birthday!': 'Alles Gute zum Geburtstag!', 'Make a wish!': 'Wünsch dir was!', 'Trick candles?!': 'Scherzkerzen?!', 'Come on... come on!': 'Na los... na los!', 'Seriously?!': 'Echt jetzt?!', 'Hic! Water... hic!': 'Hicks! Wasser... hicks!', 'BOO!': 'BUH!', 'Ommm... calm... ommm...': 'Ommm... ruhig... ommm...', 'Fill her up, please!': 'Volltanken, bitte!', 'How much?!': 'Wie viel?!', 'Park between the cones, please.': 'Bitte zwischen den Hütchen einparken.', 'Failed!': 'Durchgefallen!', 'HAPPY BIRTHDAY': 'ALLES GUTE', 'HIC!': 'HICKS!', 'Hmmmmph!': 'Hmmmmpf!', '⚡ PLASMA STATION ⚡': '⚡ PLASMA-TANKSTELLE ⚡', 'DRIVING TEST': 'FAHRPRÜFUNG', 'FAILED': 'DURCHGEFALLEN', 'SPRING': 'FRÜHLING', 'Ah... ah...': 'Ha... ha...', 'Phew. Gone.': 'Puh. Weg.', 'Ah... ah... AAAH...': 'Ha... ha... HAAA...', 'ACHOO!': 'HATSCHI!', 'NO PAIN NO GAIN': 'OHNE FLEISS KEIN PREIS', 'One more!': 'Noch eine!', 'Light weight...': 'Leichtgewicht...', '🌶 CHILI PALACE 🌶': '🌶 CHILI-PALAST 🌶', 'SPICY': 'SCHARF', 'NUCLEAR': 'ATOMAR', 'Is it spicy?': 'Ist das scharf?', 'Nah, totally mild!': 'Ach was, ganz mild!', 'WATER!': 'WASSER!', 'SAY CHEESE': 'BITTE LÄCHELN', 'Say cheese!': 'Bitte lächeln!', 'One more! And another!': 'Noch eins! Und noch eins!', 'DANCE-OFF': 'TANZDUELL', 'LOOPING!  HOLD ON TIGHT': 'LOOPING!  FESTHALTEN', 'CORKSCREW!  HOLD ON TIGHT': 'KORKENZIEHER!  FESTHALTEN', 'TUBE!  DRIVE UP THE WALLS': 'RÖHRE!  FAHR DIE WÄNDE HOCH', 'CEILING BONUS  +30 BOOST': 'DECKEN-BONUS  +30 BOOST', 'WALL BONUS  +30 BOOST': 'WAND-BONUS  +30 BOOST', 'Your move!': 'Du bist dran!', 'Faster? Faster!': 'Schneller? Schneller!', 'LIBRARY': 'BIBLIOTHEK', 'Shhh! Quiet please!': 'Psst! Ruhe bitte!', 'SHHH!': 'PSSST!', 'Sorry! Sorry!': 'Tschuldigung! Tschuldigung!', 'Gutter ball!': 'Rinne!', "Fine. I'll do it myself!": 'Na gut. Dann mach ich es selbst!', 'GELATO': 'EISDIELE', 'Mmm, ice cream!': 'Mmm, Eis!', 'Brain... freeze...': 'Hirn... friert... ein...', 'SCENES': 'SZENEN', 'BEFORE EACH RACE': 'VOR JEDEM RENNEN',
     'RINSE': 'SPÜLEN', 'BRUSHES': 'BÜRSTEN', 'FOAM': 'SCHAUM', '⚠ TURBO WAX ⚠': '⚠ TURBO-WACHS ⚠',
     'RADIO / TUNING IN…': 'RADIO / SENDERSUCHE …', 'VOL': 'LAUT', 'THE SINGULARITY AWAKENS…': 'DIE SINGULARITÄT ERWACHT …', '⏳ TIME TUNNEL': '⏳ ZEITTUNNEL', '🍒 FRUIT RACE! 🍋': '🍒 FRUCHT-RENNEN! 🍋', 'BACK ON THE TRACK': 'ZURÜCK AUF DER STRECKE', 'ALL RIVALS ARE FRUIT': 'ALLE GEGNER SIND FRÜCHTE', '🍬 SUPER CANDY! EAT THE CATS!': '🍬 SUPER-BONBON! FRISS DIE KATZEN!', 'CAT CRUNCHED!': 'KATZE VERSPEIST!', 'CAT CRUNCHED': 'KATZE VERSPEIST', '🍬 SUPER CANDY: EAT THE CATS FOR A WHILE': '🍬 SUPER-BONBON: FRISS EINE WEILE DIE KATZEN', 'CAUGHT!': 'ERWISCHT!', 'BLACK HOLE MAZE': 'LABYRINTH IM SCHWARZEN LOCH', 'EAT ALL THE FRUIT!': 'FRISS ALLE FRÜCHTE!',
     'D-PAD TO STEER · FIRE = LASER': 'STEUERKREUZ ZUM LENKEN · FEUER = LASER', 'ARROW KEYS / WASD · SPACE = LASER': 'PFEILTASTEN / WASD · LEERTASTE = LASER', 'FIRE': 'FEUER', 'CAT BLASTED!': 'KATZE GESPRENGT!', 'CAT BLASTED': 'KATZE GESPRENGT',
@@ -668,7 +668,12 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   // Where the tubes sit on every circuit (fraction of the lap) and how long they are, in segments.
-  const TUBE_ZONES = [{ at: .4, len: 240, loop: false }, { at: .82, len: 130, loop: true }];
+  const TUBE_ZONES = [{ at: .4, len: 240, loop: false }, { at: .82, len: 130, loop: true }]; // loop: the twisted corkscrew tube
+  // The looping: a vertical ring of road standing on a straight. LOOP_IN straight segments lead up to it, the ring itself
+  // is LOOP_ARC segments of track (its circumference), then LOOP_OUT straight segments (the first LOOP_FLAT of them level).
+  const LOOP_AT = .625, LOOP_IN = 30, LOOP_ARC = 126, LOOP_OUT = 45, LOOP_FLAT = 20, LOOP_R = LOOP_ARC * SEG / TAU;
+  let loopArcIndex = 0; // the segment where the ring starts climbing
+  const START_GRID = 30; // an item moved out of the way (tubes, looping, other items) never lands on the start grid
   const TUBE_ORB_LANES = [2, 1.2, -1.2, 2, -2, 1, -1], TUBE_EXIT = 40; // the last segments ease the ship back onto the floor
   function buildTrack() {
     const t = tracks[trackIndex];
@@ -689,14 +694,26 @@
       const start = Math.floor(zone.at * COUNT), y0 = segments[start].y, y1 = segments[mod(start + zone.len, COUNT)].y;
       for (let k = 0; k < zone.len; k++) {
         const s = segments[mod(start + k, COUNT)], orbSlot = !zone.loop && k > 20 && k < zone.len - TUBE_EXIT - 4 && k % 14 === 5;
-        s.y = lerp(y0, y1, k / zone.len); s.pad = false; s.arch = false; s.tower = false;
+        s.y = lerp(y0, y1, k / zone.len); s.pad = false; s.arch = false; s.tower = false; s.clear = true;
         s.tube = { k, len: zone.len, loop: zone.loop, orb: orbSlot ? TUBE_ORB_LANES[Math.floor(k / 14) % TUBE_ORB_LANES.length] : undefined };
+      }
+    }
+    // The looping zone is straight and level, so the ring stands on flat ground.
+    {
+      const start = Math.floor(LOOP_AT * COUNT), len = LOOP_IN + LOOP_ARC + LOOP_OUT, y0 = segments[start].y, y1 = segments[mod(start + len, COUNT)].y;
+      loopArcIndex = mod(start + LOOP_IN, COUNT);
+      for (let k = 0; k < len; k++) {
+        const s = segments[mod(start + k, COUNT)], ramp = k - LOOP_IN - LOOP_ARC - LOOP_FLAT;
+        s.y = ramp > 0 ? lerp(y0, y1, ramp / (LOOP_OUT - LOOP_FLAT)) : y0; s.curve = 0; s.arch = false; s.tower = false;
+        // Only the ring and the stretch the looping camera shows after it stay clear; the run-up keeps its pads and pickups.
+        if (k >= LOOP_IN - 6 && k < LOOP_IN + LOOP_ARC + 30) { s.pad = false; s.clear = true; }
+        s.loop = { k: k - LOOP_IN }; // < 0 on the run-up, 0 … LOOP_ARC - 1 on the ring, beyond on the way out
       }
     }
     const placed = [];
     for (let i = 0; i < (t.hazards || 0); i++) {
       let index = Math.floor((i + 1) * COUNT / (t.hazards + 1));
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || placed.some(other => Math.abs(other - index) < 20)); tries++) index = (index + 29) % COUNT;
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || placed.some(other => Math.abs(other - index) < 20)); tries++) index = (index + 29) % COUNT;
       placed.push(index);
       const lane = [-.59, 0, .59][Math.floor(random(index + trackIndex * 101 + i) * 3)];
       segments[index].hazard = { type: t.hazardTypes[i % t.hazardTypes.length], lane, phase: random(index + 7) * TAU,
@@ -705,7 +722,7 @@
     const catCount = 2 + Math.floor(trackIndex / 2);
     for (let i = 0; i < catCount; i++) {
       let index = Math.floor((i + 1) * COUNT / (catCount + 1));
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || placed.some(other => Math.abs(other - index) < 18)); tries++) index = (index + 29) % COUNT;
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || placed.some(other => Math.abs(other - index) < 18)); tries++) index = (index + 29) % COUNT;
       placed.push(index);
       segments[index].hazard = { type: 'cat', lane: 0, phase: random(index + 500) * TAU, radius: .115, index,
         color: ['#ff9bf2', '#80faff', '#e4ff61'][i % 3] };
@@ -714,7 +731,7 @@
     for (let i = 0; i < trampolineCount; i++) {
       let index = Math.floor((i + 1) * COUNT / (trampolineCount + 1)) + 27;
       index = mod(index, COUNT);
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 22)); tries++) index = mod(index + 31, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 22)); tries++) index = mod(index + 31, COUNT);
       placed.push(index);
       segments[index].trampoline = { index, lane: trampolineLanes[i % trampolineLanes.length] };
     }
@@ -722,35 +739,35 @@
     const gateLanes = [.4, -.4, 0];
     for (let i = 0; i < 2; i++) {
       let index = mod(Math.floor((i + .62) * COUNT / 2), COUNT);
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
       placed.push(index);
       segments[index].stargate = { index, lane: gateLanes[(i + trackIndex) % gateLanes.length] };
     }
     const powerLanes = [-.42, .42, 0, .3, -.3, 0];
     for (let i = 0; i < 6; i++) {
       let index = mod(Math.floor((i + .38) * COUNT / 6), COUNT);
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: powerLanes[i], type: POWERUP_ORDER[(i + trackIndex) % POWERUP_ORDER.length] };
     }
     // Attack boxes: one of each per lap, in the second half of the field.
     for (let i = 0; i < ATTACK_ORDER.length; i++) {
       let index = mod(Math.floor((i + .7) * COUNT / 3), COUNT);
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: [.35, -.35, 0][(i + trackIndex) % 3], type: ATTACK_ORDER[(i + trackIndex) % ATTACK_ORDER.length] };
     }
     // Shortcuts: a narrow tunnel portal at the road edge, announced by chevrons. Hit it dead centre to warp ahead.
     for (let i = 0; i < 2; i++) {
       let index = Math.floor(COUNT * (i ? .74 : .31)) + trackIndex * 7;
-      for (let tries = 0; tries < COUNT && ([...Array(SHORTCUT_LEAD + 1).keys()].some(k => { const s = segments[mod(index - k, COUNT)]; return s.tube || s.pad || s.hazard || s.trampoline || s.stargate || s.powerup; }) || placed.some(other => Math.abs(other - index) < 30)); tries++) index = mod(index + 13, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || [...Array(SHORTCUT_LEAD + 1).keys()].some(k => { const s = segments[mod(index - k, COUNT)]; return s.clear || s.pad || s.hazard || s.trampoline || s.stargate || s.powerup; }) || placed.some(other => Math.abs(other - index) < 30)); tries++) index = mod(index + 13, COUNT);
       placed.push(index);
       const lane = (i + trackIndex) % 2 ? .78 : -.78;
       segments[index].shortcut = { index, lane };
       for (let k = 1; k <= SHORTCUT_LEAD; k++) segments[mod(index - k, COUNT)].shortcutLead = lane;
     }
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
-    for (const s of segments) if (s.tube) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
+    for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
     try { bestLap = Number(localStorage.getItem(`chroma-best-${trackIndex}`)) || 0; } catch { bestLap = 0; }
   }
   function selectTrack(delta) {
@@ -792,7 +809,7 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
   const VOICE_DE = {
@@ -805,7 +822,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
     'taunt-null9': 'Null Neun. Ziel erfasst.', 'down-null9': 'Null Neun. Offline.',
@@ -2025,7 +2042,7 @@
     if (trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; loopInside = false;
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
     const track = tracks[trackIndex];
     const lanes = [-.6, -.3, 0, .3, .6], colors = ['#ff46bc', '#ffda46', '#9d6aff', '#3dffa6', '#ff774b', '#66aaff', '#e3ff6c', '#ff795e', '#a7ff54', '#61baff', '#e874ff', '#ffcb4d', '#73f1ed', '#fc69a7', '#a2ff72', '#d0a3ff', '#ff8756', '#59d8ff', '#f4f067'];
@@ -2058,7 +2075,7 @@
   }
   function garage() {
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; loopInside = false;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
     explosions = []; laserShots = []; enemyShots = []; bombs = []; ufos = []; particles = []; screenFlash = 0;
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; callout = null; hyperTime = 0; boss = null; bossAttacks = []; document.body.classList.remove('hyper', 'boss');
@@ -2543,7 +2560,7 @@
     playerX -= seg.curve * dt * speed / 10700 * .62;
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
-    updateTube(dt, seg, track);
+    updateTube(dt, seg, track); updateLoop(seg, track);
     const edgeLimit = .93 * track.width;
     if (!seg.tube && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
@@ -2754,7 +2771,7 @@
     const tube = seg.tube, w = track.width;
     if (tube && !tubeInside) {
       tubeInside = true;
-      if (tube.loop) { showMessage('LOOPING!  HOLD ON TIGHT', 1.4); robotSay('Looping!', 'looping'); playToneSweep(300, 1400, 1.2, 'sawtooth', .05); }
+      if (tube.loop) { showMessage('CORKSCREW!  HOLD ON TIGHT', 1.4); robotSay('Corkscrew!', 'corkscrew'); playToneSweep(300, 1400, 1.2, 'sawtooth', .05); }
       else { showMessage('TUBE!  DRIVE UP THE WALLS', 1.6); robotSay('Tube ride! Drive on the ceiling!', 'tube-ride'); playToneSweep(200, 900, .8, 'sine', .06); }
     } else if (!tube) tubeInside = false;
     if (tube) {
@@ -2765,6 +2782,17 @@
     }
     tubeBlend = clamp(tubeBlend + (tube ? dt * 3 : -dt * 3), 0, 1);
     tubeRoll = playerX / w * Math.PI / 2 * tubeBlend;
+  }
+  // The looping: on the ring the ship is held on the road (the side rails keep it on, without scraping) and carried round
+  // at a minimum speed, so it never stalls upside down. The picture itself is drawn by the looping camera (render).
+  let loopInside = false;
+  function updateLoop(seg, track) {
+    const onRing = !!seg.loop && seg.loop.k >= 0 && seg.loop.k < LOOP_ARC;
+    if (onRing && !loopInside) { showMessage('LOOPING!  HOLD ON TIGHT', 1.6); robotSay('Looping!', 'looping'); playToneSweep(220, 1600, 1.6, 'sawtooth', .05); buzz([30, 40, 30]); }
+    loopInside = onRing;
+    if (!onRing) return;
+    speed = Math.max(speed, 8600);
+    playerX = clamp(playerX, -.9 * track.width, .9 * track.width);
   }
   // A boost orb on a tube wall or the ceiling: collected when the ship is at the same angle round the pipe.
   function collectTubeOrb(roadSegment, id, track) {
@@ -3842,20 +3870,36 @@
     const t = tracks[trackIndex], base = Math.floor(position / SEG), percent = position % SEG / SEG;
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
     const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0);
-    let x = 0, dx = -segments[base].curve * percent, clipY = H + 500;
+    let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
     const visible = [];
-    for (let n = 0; n < 185; n++) {
+    // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
+    // beside the entry (the ring is drawn on its own). pull: how far the later segments move forward.
+    const footAhead = mod(loopArcIndex - base, COUNT) < 185 && !(segments[base].loop && segments[base].loop.k >= 0);
+    let pull = 0;
+    for (let n = 0; n < 185 + (footAhead ? LOOP_ARC : 0); n++) {
       const index = mod(base + n, COUNT), s = segments[index], next = segments[mod(index + 1, COUNT)];
-      const z = (n - percent) * SEG;
+      if (footAhead && s.loop && s.loop.k >= 0 && s.loop.k < LOOP_ARC) {
+        if (s.loop.k === 0) ring = { x: x - camX * ROAD, y: s.y - cameraY, z: (n - percent) * SEG - pull, depth: n - pull / SEG };
+        s.clip = clipY; s.depth = -1; pull += SEG; if (s.loop.k === LOOP_ARC - 1) x += LOOP_SHIFT * ROAD * t.width; continue; }
+      const z = (n - percent) * SEG - pull;
       project(s.p1, x - camX * ROAD, s.y, z, cameraY);
       project(s.p2, x + dx - camX * ROAD, next.y, z + SEG, cameraY);
       x += dx; dx += s.curve;
-      s.clip = clipY; s.depth = n;
+      s.clip = clipY; s.depth = n - pull / SEG;
       if (z <= DEPTH || s.p2.y >= s.p1.y || s.p2.y >= clipY) continue;
       visible.push(s); clipY = s.p2.y;
     }
+    const drawRing = () => {
+      // The looping seen from the road ahead of it: a giant ring of road (hidden below crests like everything else).
+      const f = ring; ring = null;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, segments[loopArcIndex].clip); ctx.clip();
+      if (f.depth > 120) ctx.globalAlpha = Math.max(0, 1 - (f.depth - 120) / 65);
+      drawLoopRing((l, h, fw) => [f.x + l, f.y + h, f.z + fw], t);
+      ctx.restore();
+    };
     for (let i = visible.length - 1; i >= 0; i--) {
       const s = visible[i], a = s.p1, b = s.p2;
+      if (ring && s.depth < ring.depth) drawRing();
       ctx.save();
       if (s.tube) drawTubeSegment(s, a, b, t);
       else {
@@ -3902,7 +3946,7 @@
         for (const r of rivals) {
           if (!r.alive && !r.dying) continue;
           const rz = mod(r.distance, LENGTH);
-          if (Math.floor(rz / SEG) === s.index && s.depth > 5) {
+          if (Math.floor(rz / SEG) === s.index && s.depth > 5 && !(s.loop && s.loop.k >= 0 && s.loop.k < LOOP_ARC)) {
             const f = rz % SEG / SEG, rw = lerp(a.w, b.w, f);
             let rx = lerp(a.x, b.x, f) + rw * r.x, ry = lerp(a.y, b.y, f) - rw * .035, roll = 0;
             if (s.tube) { const ring = tubeRingAt(a, b, f), phi = r.x * Math.PI / 2; rx = ring.x + Math.sin(phi) * ring.r * .95; ry = ring.y + Math.cos(phi) * ring.r * .95; roll = -phi; }
@@ -3956,6 +4000,7 @@
       }
       ctx.restore();
     }
+    if (ring && ring.z > 0) drawRing();
   }
   // ---- Tubes: each segment is a ring around the camera axis (the floor of the ring is the road).
   const TUBE_R = 1030;
@@ -3979,6 +4024,121 @@
       ctx.save(); ctx.shadowColor = '#ddff46'; ctx.shadowBlur = 25; ctx.fillStyle = '#ddff46'; ctx.beginPath(); ctx.arc(ox, oy, or, 0, TAU); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox - or * .3, oy - or * .3, or * .35, 0, TAU); ctx.fill(); ctx.restore();
     }
+  }
+  // ---- The looping: a vertical ring of road standing on a straight, drawn in true 3D. Ring-local coordinates: l lateral,
+  // h height above the ring's ground, f forward from the ring's foot. A camera maps them to camera space [x right, y up, z ahead].
+  const LOOP_NEAR = 40, LOOP_CAM_OUT = LOOP_R * 1.4, LOOP_SHIFT = 2.5; // the ring sidesteps 2.5 road widths, so the exit runs beside the entry
+  function loopU(d) { return mod(d - loopArcIndex * SEG, LENGTH); } // track distance → distance past the ring's foot
+  // While the camera itself is on the ring (and a little beyond, until the ring is behind it) the looping camera draws the picture.
+  function loopCamera() { const u = loopU(position); return u < LOOP_ARC * SEG + LOOP_CAM_OUT ? u : null; }
+  function camPoint(c) { const z = Math.max(LOOP_NEAR, c[2]); return [W * .5 + DEPTH / z * c[0] * W * .5, H * .45 - DEPTH / z * c[1] * H * .5]; }
+  // A flat polygon in camera space, clipped to the near plane.
+  function poly3(pts, fill) {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length], ina = a[2] >= LOOP_NEAR, inb = b[2] >= LOOP_NEAR;
+      if (ina) out.push(a);
+      if (ina !== inb) { const k = (LOOP_NEAR - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, LOOP_NEAR]); }
+    }
+    if (out.length > 2) polygon(out.map(camPoint), fill);
+  }
+  function line3(a, b, color, width) {
+    if (a[2] < LOOP_NEAR && b[2] < LOOP_NEAR) return;
+    if (a[2] < LOOP_NEAR || b[2] < LOOP_NEAR) { const k = (LOOP_NEAR - a[2]) / (b[2] - a[2]), m = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, LOOP_NEAR]; if (a[2] < LOOP_NEAR) a = m; else b = m; }
+    const A = camPoint(a), B = camPoint(b), z = Math.min(a[2], b[2]);
+    line(A[0], A[1], B[0], B[1], color, Math.max(1, width * DEPTH / z * W * .5));
+  }
+  // The ring and the racers on it, sorted back to front. extra: more depth-sorted drawables (racers on the ground).
+  function drawLoopRing(cam, t, extra = []) {
+    const R = LOOP_R, half = ROAD * t.width, n = lowFx() ? 48 : 84, items = extra.slice(), side = LOOP_SHIFT * half / TAU;
+    const at = (th, l, lift = 0) => { const s = Math.sin(th), c = Math.cos(th); return cam(l + side * th, R * (1 - c) + c * lift, R * s - s * lift); };
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n * TAU, t1 = (i + 1) / n * TAU, tm = (t0 + t1) / 2, mid = at(tm, 0), up = at(tm, 0, 100);
+      const inside = -(mid[0] * (up[0] - mid[0]) + mid[1] * (up[1] - mid[1]) + mid[2] * (up[2] - mid[2])) > 0;
+      items.push({ z: mid[2], draw() {
+        const alt = Math.floor(i / 2) % 2, band = (a, b, color) => poly3([at(t0, a * half), at(t0, b * half), at(t1, b * half), at(t1, a * half)], color);
+        if (inside) {
+          // A glass road: the world shows through it (upside down at the top of the ring).
+          band(-1.12, -1, alt ? t.edge : t.second); band(1, 1.12, alt ? t.edge : t.second);
+          ctx.globalAlpha = .5; band(-1, 1, alt ? t.road : '#11102e'); ctx.globalAlpha = 1;
+          band(-.986, -.974, '#ffffff80'); band(.974, .986, '#ffffff80');
+          if (i % 4 < 2) { band(-.34, -.326, '#b6c7ff90'); band(.326, .34, '#b6c7ff90'); }
+          if (i % 3 === 0) line3(at(t0, -half), at(t0, half), t.second + '70', 12);
+        } else {
+          band(-1.12, 1.12, i % 2 ? '#16112f' : '#120c2a'); band(-.06, .06, alt ? t.edge + '90' : t.second + '70');
+        }
+        // Side rails standing up from the road surface, and neon edges that trace the ring from afar.
+        for (const side of [-1, 1]) {
+          poly3([at(t0, side * 1.06 * half), at(t1, side * 1.06 * half), at(t1, side * 1.06 * half, 150), at(t0, side * 1.06 * half, 150)], alt ? t.edge + 'a0' : t.second + '80');
+          line3(at(t0, side * 1.12 * half, 150), at(t1, side * 1.12 * half, 150), side < 0 ? t.edge : t.second, 22);
+        }
+      } });
+    }
+    for (const r of mode === 'menu' ? [] : rivals) {
+      if (!r.alive && !r.dying) continue;
+      const u = loopU(r.distance);
+      if (u >= LOOP_ARC * SEG) continue;
+      const th = u / R, p = at(th, r.x * half, 60), q = at(th, r.x * half, 600);
+      if (p[2] > LOOP_NEAR) items.push({ z: p[2] - 1, draw() { drawLoopRacer(r, p, q, t); } });
+    }
+    items.sort((a, b) => b.z - a.z);
+    for (const item of items) item.draw();
+  }
+  // A racer at camera-space point p, upright along the direction towards q.
+  function drawLoopRacer(r, p, q, t) {
+    const [x, y] = camPoint(p), [qx, qy] = camPoint(q), size = DEPTH / p[2] * ROAD * W * .5 * t.width * .115, roll = Math.atan2(qx - x, y - qy);
+    r.screen = { x, y, size, at: time };
+    const spin = r.dying ? r.dying.spin * clamp((time - r.dying.started) / WRECK_TIME, 0, 1) * 14 : 0;
+    if (fruitRace) drawFruitRacer(x, y, size, r, roll + spin);
+    else drawShip(x, y, size, r.color, r.dark || '#393156', 0, false, r.boosting, false, roll + spin);
+  }
+  // The picture while the camera rides the ring: it pitches with the road, so at the top the sky is below and the ground above.
+  function drawLoopView(u) {
+    const t = tracks[trackIndex], arc = LOOP_ARC * SEG, R = LOOP_R, half = ROAD * t.width, ringY = segments[loopArcIndex].y;
+    let th = 0, cf, ch;
+    if (u < arc) { th = u / R; cf = (R - 1030) * Math.sin(th); ch = R - (R - 1030) * Math.cos(th); }
+    else {
+      const base = Math.floor(position / SEG), percent = position % SEG / SEG, ps = mod(base + 5, COUNT);
+      cf = u - arc; ch = lerp(segments[ps].y, segments[mod(ps + 1, COUNT)].y, percent) + 1030 - ringY;
+    }
+    const shiftX = LOOP_SHIFT * half, cx = playerX * ROAD + (u < arc ? shiftX * th / TAU : shiftX), sn = Math.sin(th), cs = Math.cos(th);
+    const cam = (l, h, f) => { const dy = h - ch, dz = f - cf; return [l - cx, dy * cs - dz * sn, dy * sn + dz * cs]; };
+    // Sky and city: the horizon moves with the pitch; past vertical the picture is upside down.
+    const shift = clamp(DEPTH * H * .5 * Math.tan(th), -50 * H, 50 * H);
+    ctx.save();
+    if (cs >= 0) ctx.translate(0, shift);
+    else { ctx.translate(W / 2, H * .45 + shift); ctx.rotate(Math.PI); ctx.translate(-W / 2, -H * .45); }
+    ctx.fillStyle = t.sky[0]; ctx.fillRect(-W, -60 * H, 3 * W, 60 * H + 1);
+    ctx.fillStyle = '#0e0925'; ctx.fillRect(-W, H - 1, 3 * W, 60 * H);
+    background();
+    ctx.restore();
+    // The road on the ground: the run-up behind the ring and the circuit after it (with its bends, as the normal view shows them).
+    const road = (x0, x1, h0, h1, f0, f1, alt, color = null) => {
+      const q = (a, b, c) => poly3([cam(x0 + a * half, h0, f0), cam(x0 + b * half, h0, f0), cam(x1 + b * half, h1, f1), cam(x1 + a * half, h1, f1)], c);
+      if (color) { q(-1.09, 1.09, color); return; }
+      q(-1.12, 1.12, '#070e26'); q(-1.055, 1.055, alt ? t.edge : t.second); q(-1, 1, alt ? t.road : '#11102e');
+      q(-.986, -.974, '#ffffff80'); q(.974, .986, '#ffffff80');
+      for (const side of [-1, 1]) poly3([cam(x0 + side * 1.06 * half, h0, f0), cam(x1 + side * 1.06 * half, h1, f1), cam(x1 + side * 1.06 * half, h1 + 150, f1), cam(x0 + side * 1.06 * half, h0 + 150, f0)], alt ? t.edge + 'a0' : t.second + '80');
+    };
+    const end = mod(loopArcIndex + LOOP_ARC, COUNT), ahead = [];
+    let x = shiftX, dx = 0;
+    for (let j = 0; j < 150; j++) { const s = segments[mod(end + j, COUNT)], next = segments[mod(end + j + 1, COUNT)]; ahead.push({ s, x0: x, x1: x + dx, h0: s.y - ringY, h1: next.y - ringY, f0: j * SEG }); x += dx; dx += s.curve; }
+    for (let j = ahead.length - 1; j >= 0; j--) {
+      const a = ahead[j]; if (a.f0 + SEG < cf - 2000 && th === 0) continue;
+      road(a.x0, a.x1, a.h0, a.h1, a.f0, a.f0 + SEG, Math.floor(a.s.index / 3) % 2);
+      if (j > 90) { ctx.globalAlpha = (j - 90) / 60 * .6; road(a.x0, a.x1, a.h0, a.h1, a.f0, a.f0 + SEG, 0, t.fog); ctx.globalAlpha = 1; }
+    }
+    for (let j = 50; j >= 1; j--) road(0, 0, 0, 0, -j * SEG, -(j - 1) * SEG, Math.floor(mod(loopArcIndex - j, COUNT) / 3) % 2);
+    // Racers on the ground join the ring's back-to-front order.
+    const extra = [];
+    for (const r of mode === 'menu' ? [] : rivals) {
+      if (!r.alive && !r.dying) continue;
+      const v = loopU(r.distance); let p, q;
+      if (v >= arc && v < arc + 149 * SEG) { const a = ahead[Math.floor((v - arc) / SEG)], f = (v - arc) / SEG % 1, lx = lerp(a.x0, a.x1, f) + r.x * half, h = lerp(a.h0, a.h1, f); p = cam(lx, h + 60, v - arc); q = cam(lx, h + 600, v - arc); }
+      else if (v > LENGTH - 50 * SEG) { p = cam(r.x * half, 60, v - LENGTH); q = cam(r.x * half, 600, v - LENGTH); }
+      if (p && p[2] > LOOP_NEAR) extra.push({ z: p[2], draw() { drawLoopRacer(r, p, q, t); } });
+    }
+    drawLoopRing(cam, t, extra);
   }
   function drawScenery(s, t) {
     const a = s.p1, side = s.index % 18 === 0 ? -1 : 1;
@@ -4099,7 +4259,8 @@
     // In a tube the whole picture turns with the ship, so the ship always stays at the bottom.
     const roll = mode === 'menu' ? 0 : tubeRoll;
     if (roll) { ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.translate(-W / 2, -H * .45); }
-    background(); drawRoad(); drawLaserBeams();
+    const loopCam = photo ? null : loopCamera();
+    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); }
     if (roll) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
