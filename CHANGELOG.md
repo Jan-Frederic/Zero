@@ -1,5 +1,12 @@
 # Changelog
 
+# [1.33.0](https://github.com/Jan-Frederic/Zero/compare/v1.32.0...v1.33.0) (2026-12-24)
+
+
+### Features
+
+* four new cutscenes that end with a bang – sneeze, gym, chili, photo shoot ([7d5f6fb](https://github.com/Jan-Frederic/Zero/commit/7d5f6fb75bb454088f574640616d76aab9ca24e8))
+
 # [1.32.0](https://github.com/Jan-Frederic/Zero/compare/v1.31.0...v1.32.0) (2026-11-23)
 
 
