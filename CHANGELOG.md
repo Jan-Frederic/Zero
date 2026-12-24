@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.36.0](https://github.com/Jan-Frederic/Zero/compare/v1.35.0...v1.36.0) (2026-12-24)
+
+### Features
+
+* real loopings – a vertical ring of road; the camera rides round it and the world turns upside down ([e8a0df3](https://github.com/Jan-Frederic/Zero/commit/e8a0df392af586936b2b219a7a01dc0e0a4b13b5))
+
 # [1.35.0](https://github.com/Jan-Frederic/Zero/compare/v1.34.0...v1.35.0) (2026-12-24)
 
 ### Features
