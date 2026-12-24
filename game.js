@@ -441,7 +441,7 @@
     'MAZE CLEARED!': 'LABYRINTH GESCHAFFT!', 'TUNING IN THE FIRST SONG…': 'DER ERSTE SONG WIRD EINGESTELLT …', 'SYSTEM READY': 'SYSTEM BEREIT', '▶ PRESS START': '▶ START DRÜCKEN', '🎚 MUSIC & FX': '🎚 MUSIK & FX', '🐱 CHILL WITH DJ MOFI': '🐱 CHILLEN MIT DJ MOFI', 'MORBID FINGERS · SOUND DESK': 'MORBID FINGERS · MISCHPULT', 'MUSIC & FX': 'MUSIK & FX',
     '🎸 MUSIC': '🎸 MUSIK', '✨ EFFECTS': '✨ EFFEKTE', '💥 EXPLOSIONS': '💥 EXPLOSIONEN', '🔥 ENGINES & JETS': '🔥 MOTOREN & DÜSEN', '🤖 ANNOUNCER': '🤖 ANSAGER',
     'LEAVE THE CLUB ✕': 'CLUB VERLASSEN ✕', 'SKIP ▸▸': 'ÜBERSPRINGEN ▸▸', 'Oh hey, you here too?': 'Na, auch hier?', 'Toodle-oo!': 'Tschüsselchen!', 'Brrr! Cold!': 'Brrr! Kalt!', 'Hihi! That tickles!': 'Hihi! Das kitzelt!', 'Turbo wax activated.': 'Turbo-Wachs aktiviert.',
-    'Happy birthday!': 'Alles Gute zum Geburtstag!', 'Make a wish!': 'Wünsch dir was!', 'Trick candles?!': 'Scherzkerzen?!', 'Come on... come on!': 'Na los... na los!', 'Seriously?!': 'Echt jetzt?!', 'Hic! Water... hic!': 'Hicks! Wasser... hicks!', 'BOO!': 'BUH!', 'Ommm... calm... ommm...': 'Ommm... ruhig... ommm...', 'Fill her up, please!': 'Volltanken, bitte!', 'How much?!': 'Wie viel?!', 'Park between the cones, please.': 'Bitte zwischen den Hütchen einparken.', 'Failed!': 'Durchgefallen!', 'HAPPY BIRTHDAY': 'ALLES GUTE', 'HIC!': 'HICKS!', 'Hmmmmph!': 'Hmmmmpf!', '⚡ PLASMA STATION ⚡': '⚡ PLASMA-TANKSTELLE ⚡', 'DRIVING TEST': 'FAHRPRÜFUNG', 'FAILED': 'DURCHGEFALLEN', 'SPRING': 'FRÜHLING', 'Ah... ah...': 'Ha... ha...', 'Phew. Gone.': 'Puh. Weg.', 'Ah... ah... AAAH...': 'Ha... ha... HAAA...', 'ACHOO!': 'HATSCHI!', 'NO PAIN NO GAIN': 'OHNE FLEISS KEIN PREIS', 'One more!': 'Noch eine!', 'Light weight...': 'Leichtgewicht...', '🌶 CHILI PALACE 🌶': '🌶 CHILI-PALAST 🌶', 'SPICY': 'SCHARF', 'NUCLEAR': 'ATOMAR', 'Is it spicy?': 'Ist das scharf?', 'Nah, totally mild!': 'Ach was, ganz mild!', 'WATER!': 'WASSER!', 'SAY CHEESE': 'BITTE LÄCHELN', 'Say cheese!': 'Bitte lächeln!', 'One more! And another!': 'Noch eins! Und noch eins!', 'SCENES': 'SZENEN', 'BEFORE EACH RACE': 'VOR JEDEM RENNEN',
+    'Happy birthday!': 'Alles Gute zum Geburtstag!', 'Make a wish!': 'Wünsch dir was!', 'Trick candles?!': 'Scherzkerzen?!', 'Come on... come on!': 'Na los... na los!', 'Seriously?!': 'Echt jetzt?!', 'Hic! Water... hic!': 'Hicks! Wasser... hicks!', 'BOO!': 'BUH!', 'Ommm... calm... ommm...': 'Ommm... ruhig... ommm...', 'Fill her up, please!': 'Volltanken, bitte!', 'How much?!': 'Wie viel?!', 'Park between the cones, please.': 'Bitte zwischen den Hütchen einparken.', 'Failed!': 'Durchgefallen!', 'HAPPY BIRTHDAY': 'ALLES GUTE', 'HIC!': 'HICKS!', 'Hmmmmph!': 'Hmmmmpf!', '⚡ PLASMA STATION ⚡': '⚡ PLASMA-TANKSTELLE ⚡', 'DRIVING TEST': 'FAHRPRÜFUNG', 'FAILED': 'DURCHGEFALLEN', 'SPRING': 'FRÜHLING', 'Ah... ah...': 'Ha... ha...', 'Phew. Gone.': 'Puh. Weg.', 'Ah... ah... AAAH...': 'Ha... ha... HAAA...', 'ACHOO!': 'HATSCHI!', 'NO PAIN NO GAIN': 'OHNE FLEISS KEIN PREIS', 'One more!': 'Noch eine!', 'Light weight...': 'Leichtgewicht...', '🌶 CHILI PALACE 🌶': '🌶 CHILI-PALAST 🌶', 'SPICY': 'SCHARF', 'NUCLEAR': 'ATOMAR', 'Is it spicy?': 'Ist das scharf?', 'Nah, totally mild!': 'Ach was, ganz mild!', 'WATER!': 'WASSER!', 'SAY CHEESE': 'BITTE LÄCHELN', 'Say cheese!': 'Bitte lächeln!', 'One more! And another!': 'Noch eins! Und noch eins!', 'DANCE-OFF': 'TANZDUELL', 'Your move!': 'Du bist dran!', 'Faster? Faster!': 'Schneller? Schneller!', 'LIBRARY': 'BIBLIOTHEK', 'Shhh! Quiet please!': 'Psst! Ruhe bitte!', 'SHHH!': 'PSSST!', 'Sorry! Sorry!': 'Tschuldigung! Tschuldigung!', 'Gutter ball!': 'Rinne!', "Fine. I'll do it myself!": 'Na gut. Dann mach ich es selbst!', 'GELATO': 'EISDIELE', 'Mmm, ice cream!': 'Mmm, Eis!', 'Brain... freeze...': 'Hirn... friert... ein...', 'SCENES': 'SZENEN', 'BEFORE EACH RACE': 'VOR JEDEM RENNEN',
     'RINSE': 'SPÜLEN', 'BRUSHES': 'BÜRSTEN', 'FOAM': 'SCHAUM', '⚠ TURBO WAX ⚠': '⚠ TURBO-WACHS ⚠',
     'RADIO / TUNING IN…': 'RADIO / SENDERSUCHE …', 'VOL': 'LAUT', 'THE SINGULARITY AWAKENS…': 'DIE SINGULARITÄT ERWACHT …', '⏳ TIME TUNNEL': '⏳ ZEITTUNNEL', '🍒 FRUIT RACE! 🍋': '🍒 FRUCHT-RENNEN! 🍋', 'BACK ON THE TRACK': 'ZURÜCK AUF DER STRECKE', 'ALL RIVALS ARE FRUIT': 'ALLE GEGNER SIND FRÜCHTE', '🍬 SUPER CANDY! EAT THE CATS!': '🍬 SUPER-BONBON! FRISS DIE KATZEN!', 'CAT CRUNCHED!': 'KATZE VERSPEIST!', 'CAT CRUNCHED': 'KATZE VERSPEIST', '🍬 SUPER CANDY: EAT THE CATS FOR A WHILE': '🍬 SUPER-BONBON: FRISS EINE WEILE DIE KATZEN', 'CAUGHT!': 'ERWISCHT!', 'BLACK HOLE MAZE': 'LABYRINTH IM SCHWARZEN LOCH', 'EAT ALL THE FRUIT!': 'FRISS ALLE FRÜCHTE!',
     'D-PAD TO STEER · FIRE = LASER': 'STEUERKREUZ ZUM LENKEN · FEUER = LASER', 'ARROW KEYS / WASD · SPACE = LASER': 'PFEILTASTEN / WASD · LEERTASTE = LASER', 'FIRE': 'FEUER', 'CAT BLASTED!': 'KATZE GESPRENGT!', 'CAT BLASTED': 'KATZE GESPRENGT',
@@ -775,7 +775,7 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
   const VOICE_DE = {
@@ -788,7 +788,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
     'taunt-null9': 'Null Neun. Ziel erfasst.', 'down-null9': 'Null Neun. Offline.',
@@ -6147,6 +6147,160 @@
     sceneEnd(t, T);
   }
 
+  // ---- 13. Dance-off: the pink racer shows a move, "Your move!" – our racer spins faster and faster until it overheats.
+  const DANCE = { walkIn: .3, show: 1.8, yourMove: 3.6, dance: 4.2, pinkSpin: 6, faster: 7.2, spin: 7.6, tension: 8.4, boom: 10.8 };
+  function drawDance(t) {
+    const T = DANCE, size = sceneSize(), floorY = sceneFloor(), big = Math.min(W, H), beat = Math.floor(time * 4);
+    ctx.fillStyle = '#0c0618'; ctx.fillRect(-20, -20, W + 40, H + 40);
+    // Light beams from the mirror ball.
+    const bx = W / 2, by = H * .12;
+    for (let i = 0; i < 8; i++) { const a = time * .8 + i * TAU / 8; ctx.globalAlpha = .12; polygon([[bx, by], [bx + Math.cos(a) * W, by + Math.abs(Math.sin(a)) * H], [bx + Math.cos(a + .12) * W, by + Math.abs(Math.sin(a + .12)) * H]], ['#ff4eb8', '#4df8ff', '#ffd24a', '#7dff3a'][i % 4]); } ctx.globalAlpha = 1;
+    line(bx, 0, bx, by - big * .05, '#8e97a9', 2);
+    ctx.fillStyle = '#c9d2e3'; ctx.beginPath(); ctx.arc(bx, by, big * .05, 0, TAU); ctx.fill();
+    for (let i = 0; i < 12; i++) { ctx.fillStyle = (i + beat) % 3 ? '#ffffff' : '#7a8396'; ctx.fillRect(bx - big * .04 + (i % 4) * big * .02, by - big * .03 + Math.floor(i / 4) * big * .02, big * .016, big * .016); }
+    sceneTitle('DANCE-OFF', '#ff4eb8', H * .24);
+    // A light-up floor.
+    const rows = 3, cols = 10;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { ctx.fillStyle = (r + c + beat) % 3 === 0 ? ['#ff4eb8', '#4df8ff', '#ffd24a'][(r + c) % 3] : '#1b1230'; ctx.fillRect(W * c / cols + 1, floorY + (H - floorY) * r / rows + 1, W / cols - 2, (H - floorY) / rows - 2); }
+    // The pink racer: a little bounce, then a pirouette.
+    const px = W * .7, py = floorY - size * .58 - (t > T.show ? Math.abs(Math.sin(time * 8)) * size * .1 : 0);
+    ctx.save(); ctx.translate(px, py); if (t > T.pinkSpin && t < T.pinkSpin + 1) ctx.rotate((t - T.pinkSpin) * TAU); else if (t > T.show) ctx.rotate(Math.sin(time * 8) * .2);
+    drawPinkRacer(0, 0, size * .85, t > T.show, false); ctx.restore();
+    // Our racer: waddles in, copies the bounce, then spins – faster and faster.
+    const x = walkX(t, T.walkIn, T.walkIn + 1.4, -size, W * .32), spinning = t > T.spin;
+    const spin = spinning ? Math.pow(t - T.spin, 2) * 9 : 0;
+    sceneHero(t, T, x, floorY - size * .58 - (t > T.dance && !spinning ? Math.abs(Math.sin(time * 8)) * size * .1 : 0), size, { walking: (t > T.walkIn && t < T.walkIn + 1.4) || (t > T.dance && !spinning), legs: !spinning, spin, blush: spinning ? clamp((t - T.spin) / 2, 0, 1) : 0,
+      overlay: spinning ? (hx, hy) => { for (let i = 0; i < 3; i++) { ctx.strokeStyle = '#ffffff55'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hx, hy, size * (.55 + i * .08), spin + i, spin + i + 1.2); ctx.stroke(); } } : null });
+    if (t > T.yourMove && t < T.yourMove + 1.6) drawBubble(px, py - size * .7, 'Your move!', '#ff4fa8');
+    if (t > T.faster && t < T.faster + 1.6) drawBubble(x, floorY - size * 1.4, 'Faster? Faster!', machines[shipIndex].color);
+    sceneEnd(t, T);
+  }
+
+  // ---- 14. Library: a phone rings. "Shhh!" It rings again. Louder. It does not stop.
+  const LIB = { walkIn: .3, ring1: 2.4, shh1: 3.3, sorry: 4, ring2: 5, shh2: 6.2, ring3: 7, tension: 8.2, boom: 10.6 };
+  const libRinging = t => (t > LIB.ring1 && t < LIB.ring1 + .8) || (t > LIB.ring2 && t < LIB.ring2 + 1.1) || (t > LIB.ring3 && t < LIB.boom);
+  function drawLibrary(t) {
+    const T = LIB, size = sceneSize(), floorY = sceneFloor(), big = Math.min(W, H);
+    ctx.fillStyle = '#2a1a12'; ctx.fillRect(-20, -20, W + 40, H + 40);
+    // Bookshelves full of books.
+    for (let sh = 0; sh < 4; sh++) {
+      const sy = H * .14 + sh * (floorY - H * .14) / 4, sh2 = (floorY - H * .14) / 4;
+      ctx.fillStyle = '#4a2c1a'; ctx.fillRect(0, sy + sh2 - 8, W, 8);
+      for (let bx = 4, i = 0; bx < W; i++) { const bw = 8 + random(sh * 97 + i) * 14, bh = sh2 * (.6 + random(sh * 31 + i) * .3); ctx.fillStyle = ['#8a2a2a', '#2a4a8a', '#2a7a4a', '#8a7a2a', '#5a2a7a'][Math.floor(random(i + sh * 13) * 5)]; ctx.fillRect(bx, sy + sh2 - 8 - bh, bw - 2, bh); bx += bw; }
+    }
+    ctx.fillStyle = '#1a0f0a'; ctx.fillRect(-20, floorY, W + 40, H);
+    sceneTitle('LIBRARY', '#ffd27a', H * .07);
+    // Reading table with a lamp and the phone.
+    const tx = W * .4, ty = floorY - size * .3;
+    ctx.fillStyle = '#6a3a1a'; ctx.fillRect(tx - size * 1.1, ty, size * 2.2, size * .1); line(tx - size, ty, tx - size, floorY, '#4a2a10', 6); line(tx + size, ty, tx + size, floorY, '#4a2a10', 6);
+    line(tx + size * .8, ty, tx + size * .8, ty - size * .5, '#2a5a2a', 3); ctx.fillStyle = '#2f8a3a'; polygon([[tx + size * .6, ty - size * .45], [tx + size, ty - size * .45], [tx + size * .9, ty - size * .6], [tx + size * .7, ty - size * .6]], '#2f8a3a');
+    const ringing = libRinging(t), loud = t > T.ring3 ? 1 + (t - T.ring3) * .6 : t > T.ring2 ? 1.3 : 1;
+    const phx = tx + size * .45 + (ringing ? (Math.random() - .5) * 6 * loud : 0), phy = ty - size * .06;
+    ctx.fillStyle = '#111'; ctx.fillRect(phx - size * .08, phy - size * .04, size * .16, size * .06); if (ringing) { ctx.fillStyle = '#4df8ff'; ctx.fillRect(phx - size * .06, phy - size * .03, size * .12, size * .03); }
+    if (ringing) for (let i = 0; i < 3 + loud * 3; i++) { const q = mod(time * 1.2 + i / 6, 1); ctx.globalAlpha = 1 - q; bigText('♪', phx + Math.sin(i * 2 + time) * size * .5 * q, phy - q * size * 1.2, '#4df8ff', size * .16 * loud); } ctx.globalAlpha = 1;
+    // The librarian: a terminator cat with glasses behind the desk.
+    const cx = W * .82, cy = floorY - size * .75;
+    drawTerminatorCat(cx, cy, size * 1.1, false, { kind: 0, d: null, scaredUntil: 0 }, size * .1);
+    ctx.strokeStyle = '#0b0712'; ctx.lineWidth = 3; for (const side of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + side * size * .17, cy - size * .08, size * .1, 0, TAU); ctx.stroke(); }
+    ctx.fillStyle = '#4a2c1a'; ctx.fillRect(cx - size * .8, floorY - size * .45, size * 1.6, size * .45);
+    // Our racer with a book, getting redder with every ring.
+    const x = walkX(t, T.walkIn, T.walkIn + 1.6, -size, tx - size * .45), y = floorY - size * .58;
+    sceneHero(t, T, x, y, size, { walking: t > T.walkIn && t < T.walkIn + 1.6, blush: t > T.sorry ? .5 + clamp((t - T.ring3) / 2, 0, .5) : 0, overlay: (hx, hy) => {
+      ctx.fillStyle = '#8a2a2a'; ctx.fillRect(hx - size * .2, hy + size * .02, size * .4, size * .26); ctx.fillStyle = '#f4e6c8'; ctx.fillRect(hx - size * .18, hy + size * .04, size * .36, size * .22); line(hx, hy + size * .04, hx, hy + size * .26, '#8a2a2a', 2);
+    } });
+    if ((t > T.shh1 && t < T.shh1 + 1.4)) drawBubble(cx, cy - size * .65, 'Shhh! Quiet please!', '#ff2b2b');
+    if (t > T.shh2 && t < T.shh2 + 1.6) bigText('SHHH!', cx, cy - size * .9, '#ff2b2b', Math.min(W * .1, 80), .1);
+    if (t > T.sorry && t < T.sorry + 1.4) drawBubble(x, y - size * .8, 'Sorry! Sorry!', machines[shipIndex].color);
+    sceneEnd(t, T);
+  }
+  function libUpdate(t, dt, state) {
+    if (!libRinging(t) || time < (state.next || 0)) return;
+    const loud = t > LIB.ring3 ? 1 + (t - LIB.ring3) * .6 : 1; state.k = (state.k || 0) + 1; state.next = time + .1;
+    soundEffect(state.k % 2 ? 1320 : 1760, .08 * Math.min(2, loud), 'square');
+  }
+
+  // ---- 15. Bowling: gutter ball. Gutter ball again. "Fine. I'll do it myself!" – STRIKE.
+  const BOWL = { walkIn: .3, throw1: 1.9, gutter1: 3.1, throw2: 3.8, gutter2: 5, myself: 5.8, roll: 7.2, strike: 8.6, tension: 8.6, boom: 10.6 };
+  function drawBowling(t) {
+    const T = BOWL, size = sceneSize(), floorY = sceneFloor(), big = Math.min(W, H);
+    ctx.fillStyle = '#10142a'; ctx.fillRect(-20, -20, W + 40, H + 40);
+    // The scoreboard above the lane.
+    const sbW = big * .5, sbX = W / 2 - sbW / 2, sbY = H * .13;
+    ctx.fillStyle = '#05060c'; ctx.fillRect(sbX, sbY, sbW, big * .12); ctx.strokeStyle = '#4df8ff'; ctx.lineWidth = 2; ctx.strokeRect(sbX, sbY, sbW, big * .12);
+    const marks = [t > T.gutter1 ? '0' : '', t > T.gutter2 ? '0' : '', t > T.strike ? 'X' : ''];
+    ctx.font = `700 ${Math.round(big * .07)}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    marks.forEach((m, i) => { ctx.fillStyle = m === 'X' ? '#ffd24a' : '#ff2b2b'; ctx.fillText(m, sbX + sbW * (i + .5) / 3, sbY + big * .06); if (i) line(sbX + sbW * i / 3, sbY, sbX + sbW * i / 3, sbY + big * .12, '#4df8ff55', 2); });
+    sceneTitle('BOWLING', '#4df8ff', H * .06);
+    // The lane: wooden boards with a gutter on each side.
+    const laneTop = floorY - size * .15, laneBot = H * .97;
+    ctx.fillStyle = '#c99a5a'; ctx.fillRect(-20, laneTop, W + 40, laneBot - laneTop);
+    for (let y = laneTop; y < laneBot; y += 10) line(0, y, W, y, '#b0864a', 1);
+    ctx.fillStyle = '#2b2f3e'; ctx.fillRect(-20, laneTop - 12, W + 40, 12); ctx.fillRect(-20, laneBot, W + 40, H);
+    const laneMid = (laneTop + laneBot) / 2;
+    for (let i = 0; i < 5; i++) polygon([[W * (.35 + i * .04), laneMid - 6 + (i % 2) * 12], [W * (.35 + i * .04) + 12, laneMid + (i % 2) * 12], [W * (.35 + i * .04), laneMid + 6 + (i % 2) * 12]], '#7a4a1a');
+    // Ten pins in a triangle; at the strike they fly.
+    const pinX = W * .86, pinS = size * .1;
+    for (let row = 0, k = 0; row < 4; row++) for (let i = 0; i <= row; i++, k++) {
+      let x = pinX + row * pinS * 1.6, y = laneMid + (i - row / 2) * pinS * 1.6, rot = 0;
+      if (t > T.strike) { const q = t - T.strike; x += (random(k + 3) - .3) * q * W * .5; y -= Math.sin(Math.min(q * 3, Math.PI)) * size * (1 + random(k) * 2) + (random(k + 9) - .5) * q * H * .4; rot = q * (5 + random(k) * 10); }
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(0, -pinS * .6, pinS * .35, pinS * .8, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#ff2b2b'; ctx.fillRect(-pinS * .3, -pinS * .9, pinS * .6, pinS * .12); ctx.restore();
+    }
+    // The ball heads for the pins... and drifts into the gutter, twice.
+    const startX = W * .26;
+    for (const [t0, t1, side] of [[T.throw1, T.gutter1, -1], [T.throw2, T.gutter2, 1]]) {
+      if (t < t0 || t > t1 + .4) continue;
+      const k = clamp((t - t0) / (t1 - t0), 0, 1), bx = lerp(startX, pinX - size * .2, k), by = laneMid + side * Math.pow(k, 2) * (laneBot - laneTop) * .55;
+      ctx.fillStyle = '#3a2a7a'; ctx.beginPath(); ctx.arc(bx, by, size * .14, 0, TAU); ctx.fill(); ctx.fillStyle = '#0b0712'; for (let h = 0; h < 3; h++) { const a = -k * 20 + h * .5; ctx.beginPath(); ctx.arc(bx + Math.cos(a) * size * .06, by + Math.sin(a) * size * .06, size * .025, 0, TAU); ctx.fill(); }
+    }
+    // Our racer: stands at the line, then rolls itself down the lane.
+    const rolling = t > T.roll, standX = walkX(t, T.walkIn, T.walkIn + 1.4, -size, W * .16);
+    const x = rolling ? lerp(standX, pinX - size * .3, Math.pow(clamp((t - T.roll) / (T.strike - T.roll), 0, 1), 1.6)) : standX, y = rolling ? laneMid - size * .1 : floorY - size * .58;
+    sceneHero(t, T, x, y, rolling ? size * .8 : size, { walking: t > T.walkIn && t < T.walkIn + 1.4, legs: !rolling, spin: rolling ? (t - T.roll) * 14 : 0, blush: t > T.gutter2 ? .6 : 0 });
+    if (t > T.gutter1 && t < T.gutter1 + 1.2) drawBubble(W * .5, laneTop - size * .3, 'Gutter ball!', '#ff2b2b');
+    if (t > T.gutter2 && t < T.gutter2 + .8) drawBubble(W * .5, laneTop - size * .3, 'Gutter ball!', '#ff2b2b');
+    if (t > T.myself && t < T.myself + 1.6) drawBubble(standX, floorY - size * 1.3, "Fine. I'll do it myself!", machines[shipIndex].color);
+    if (t > T.strike && t < T.boom) bigText('STRIKE!', W / 2, H * .45, '#ffd24a', Math.min(W * .15, 120) * (1 + clamp(.15 - (t - T.strike), 0, .15) * 4), -.1);
+    sceneEnd(t, T);
+  }
+
+  // ---- 16. Ice cream: way too fast. Brain freeze. Frozen solid. Cracks...
+  const ICE = { walkIn: .3, yum: 2, gulp: 3, freeze: 5.2, frozen: 6.6, tension: 8, boom: 10.4 };
+  function drawIceCream(t) {
+    const T = ICE, size = sceneSize(), floorY = sceneFloor(), big = Math.min(W, H);
+    const bg = ctx.createLinearGradient(0, 0, 0, floorY); bg.addColorStop(0, '#ffb14a'); bg.addColorStop(1, '#ffe2a8'); ctx.fillStyle = bg; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.fillStyle = '#fff6c8'; ctx.shadowColor = '#ffd24a'; ctx.shadowBlur = 50; ctx.beginPath(); ctx.arc(W * .15, H * .16, big * .08, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#4ac8ff'; ctx.fillRect(-20, floorY - H * .08, W + 40, H * .08);
+    ctx.fillStyle = '#f2d59a'; ctx.fillRect(-20, floorY, W + 40, H);
+    sceneTitle('GELATO', '#ff4eb8', H * .08);
+    // The ice cream stand with a striped awning; the pink racer serves.
+    const sx = W * .76, sw = big * .34, sy = floorY - big * .3;
+    for (let i = 0; i < 6; i++) { ctx.fillStyle = i % 2 ? '#ffffff' : '#ff7ad9'; ctx.fillRect(sx - sw / 2 + i * sw / 6, sy - big * .12, sw / 6, big * .06); }
+    line(sx - sw / 2, sy - big * .06, sx - sw / 2, floorY, '#c9b8d8', 5); line(sx + sw / 2, sy - big * .06, sx + sw / 2, floorY, '#c9b8d8', 5);
+    drawPinkRacer(sx, sy + big * .02, size * .7, false, Math.sin(time * 3) > .6);
+    ctx.fillStyle = '#4df8ff'; ctx.fillRect(sx - sw / 2, sy + big * .12, sw, floorY - sy - big * .12);
+    const x = walkX(t, T.walkIn, T.walkIn + 1.5, -size, W * .4), y = floorY - size * .58;
+    const eaten = clamp((t - T.gulp) / 1.8, 0, 1), cold = clamp((t - T.freeze) / 1.4, 0, 1), ice = clamp((t - T.frozen) / .6, 0, 1);
+    sceneHero(t, T, x, y, size, { walking: t > T.walkIn && t < T.walkIn + 1.5, dy: t > T.gulp && t < T.freeze ? Math.sin(time * 18) * size * .02 : 0, overlay: (hx, hy) => {
+      // A huge three-scoop cone, gone in a few gulps.
+      if (t > T.walkIn + 1.5 && eaten < 1) {
+        const cx = hx + size * .55, cy = hy - size * .05;
+        polygon([[cx - size * .12, cy], [cx + size * .12, cy], [cx, cy + size * .35]], '#d8a050');
+        for (let k = 0; k < 3; k++) if (eaten < 1 - k / 3) { ctx.fillStyle = ['#ff9bd2', '#fff0c8', '#8a5a3a'][k]; ctx.beginPath(); ctx.arc(cx, cy - size * (.06 + k * .14), size * .13, 0, TAU); ctx.fill(); }
+      }
+      if (cold > 0) { ctx.globalAlpha = cold * .45; ctx.fillStyle = '#4ac8ff'; ctx.beginPath(); ctx.arc(hx, hy - size * .05, size * .55, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
+      if (cold > 0) { ctx.font = `700 ${Math.round(size * .16)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffffff'; for (let i = 0; i < 6 * cold; i++) ctx.fillText('❄', hx + Math.cos(i + time) * size * .6, hy - size * .5 + Math.sin(i * 2 + time) * size * .2); }
+      if (ice > 0) {
+        ctx.globalAlpha = ice * .6; ctx.fillStyle = '#bff0ff'; ctx.fillRect(hx - size * .7, hy - size * .65, size * 1.4, size * 1.3); ctx.globalAlpha = ice; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.strokeRect(hx - size * .7, hy - size * .65, size * 1.4, size * 1.3);
+        line(hx - size * .55, hy - size * .5, hx - size * .3, hy - size * .55, '#ffffffcc', 4); ctx.globalAlpha = 1;
+        const cracks = clamp((t - T.tension) / (T.boom - T.tension), 0, 1);
+        for (let i = 0; i < cracks * 8; i++) { let px = hx + (random(i + 1) - .5) * size * 1.2, py = hy + (random(i + 2) - .5) * size * 1.1; for (let k = 0; k < 3; k++) { const nx = px + (random(i * 3 + k + 5) - .5) * size * .4, ny = py + (random(i * 3 + k + 7) - .5) * size * .4; line(px, py, nx, ny, '#ffffff', 2); px = nx; py = ny; } }
+      }
+    } });
+    if (t > T.yum && t < T.yum + 1.2) drawBubble(x, y - size * .8, 'Mmm, ice cream!', machines[shipIndex].color);
+    if (t > T.freeze && t < T.freeze + 1.8) drawBubble(x, y - size * .85, 'Brain... freeze...', '#4ac8ff');
+    sceneEnd(t, T);
+  }
+
   CUTSCENES.push(
     { id: 'birthday', t: BDAY, draw: drawBirthday, music: () => startMuzak(PARTY_BARS, 140),
       lines: [[BDAY.sing, 'Happy birthday!', 'bday-sing'], [BDAY.wish, 'Make a wish!', 'bday-wish'], [BDAY.trick, 'Trick candles?!', 'bday-trick']],
@@ -6175,6 +6329,18 @@
     { id: 'photo', t: PHOTO, draw: drawPhoto, music: () => startMuzak(),
       lines: [[PHOTO.cheese, 'Say cheese!', 'photo-cheese'], [PHOTO.again, 'One more! And another!', 'photo-again']],
       sounds: PHOTO.flashes.map(at => [at, () => { screenFlash = Math.max(screenFlash, .35); playNoiseBurst(.05, .08, 6000, 3000); soundEffect(2200, .04, 'square'); }]) },
+    { id: 'dance', t: DANCE, draw: drawDance, music: () => startMuzak(PARTY_BARS, 150),
+      lines: [[DANCE.yourMove, 'Your move!', 'dance-move'], [DANCE.faster, 'Faster? Faster!', 'dance-faster']],
+      sounds: [[DANCE.pinkSpin, () => playToneSweep(400, 1200, .8, 'triangle', .06)], [DANCE.spin, () => playToneSweep(200, 2400, 3, 'sawtooth', .05)]] },
+    { id: 'library', t: LIB, draw: drawLibrary, update: libUpdate, music: () => startMuzak(MUZAK_BARS, 90),
+      lines: [[LIB.shh1, 'Shhh! Quiet please!', 'lib-shh'], [LIB.sorry, 'Sorry! Sorry!', 'lib-sorry'], [LIB.shh2, 'Shhh!', 'lib-shh2']] },
+    { id: 'bowling', t: BOWL, draw: drawBowling, music: () => startMuzak(WASH_BARS, 124),
+      lines: [[BOWL.gutter1, 'Gutter ball!', 'bowl-gutter'], [BOWL.gutter2, 'Gutter ball!', 'bowl-gutter'], [BOWL.myself, "Fine. I'll do it myself!", 'bowl-myself']],
+      sounds: [[BOWL.throw1, () => playNoiseBurst(1.2, .06, 400, 200)], [BOWL.throw2, () => playNoiseBurst(1.2, .06, 400, 200)], [BOWL.gutter1, () => playImpactSound(.3)], [BOWL.gutter2, () => playImpactSound(.3)],
+        [BOWL.roll, () => playNoiseBurst(1.4, .1, 500, 200)], [BOWL.strike, () => { playImpactSound(1); playNoiseBurst(.4, .25, 5000, 1500); playFanfare(); }]] },
+    { id: 'icecream', t: ICE, draw: drawIceCream, music: () => startMuzak(PARTY_BARS, 120),
+      lines: [[ICE.yum, 'Mmm, ice cream!', 'ice-yum'], [ICE.freeze, 'Brain... freeze...', 'ice-freeze']],
+      sounds: [...[0, .5, 1, 1.4].map(d => [ICE.gulp + d, () => playToneSweep(300, 150, .12, 'sine', .08)]), [ICE.frozen, () => { playToneSweep(3000, 800, .6, 'triangle', .06); playNoiseBurst(.4, .1, 8000, 4000); }]] },
   );
   // ==== Start-up.
   // Lets the update job wait until no race is in progress.
