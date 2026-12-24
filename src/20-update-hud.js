@@ -111,8 +111,9 @@
     playerX -= seg.curve * dt * speed / 10700 * .62;
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
+    updateTube(dt, seg, track);
     const edgeLimit = .93 * track.width;
-    if (Math.abs(playerX) > edgeLimit) {
+    if (!seg.tube && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
       for (let i = 0; i < 3; i++) particles.push({ x: W * .5 + side * 65, y: H * .81, vx: (random(time * 200 + i) - .5) * 600, vy: -random(time * 300 + i) * 260, life: .4, color: '#ffbd45' });
       if (wallCooldown <= 0) {
@@ -181,6 +182,7 @@
       }
       const gate = roadSegment.stargate;
       if (gate && !hitGates.has(id) && Math.abs(playerX - gate.lane * track.width) < .3 * track.width * magnetReach()) { hitGates.add(id); activateHyper(); }
+      collectTubeOrb(roadSegment, id, track);
       const pickup = roadSegment.powerup;
       if (pickup && !hitPowerups.has(id) && Math.abs(playerX - pickup.lane * track.width) < .26 * track.width * magnetReach()) { hitPowerups.add(id); collectPowerup(pickup.type); }
       const trampoline = roadSegment.trampoline;
@@ -313,4 +315,29 @@
     $('boost-label').textContent = jumpHeight > 80 ? 'AIRBORNE  /  TRAMPOLINE BOOST' : missileIncoming ? 'WARNING  /  MISSILE ON YOUR TAIL' : laserIncoming ? 'WARNING  /  RIVAL LASER LOCK' : bombIncoming ? 'UFO BOMB RUN  /  DODGE!' : boosting ? 'ϟ OVERDRIVE ENGAGED ϟ' : slip > .5 ? 'SLIPSTREAM  /  BOOST CHARGING' : drift > .5 ? `DRIFT  ${driftTime.toFixed(1)} S` : energy < 20 ? 'LOW ENERGY / RECHARGING' : 'ANTI-GRAVITY DRIVE ONLINE';
     document.body.classList.toggle('air-raid', laserIncoming || bombIncoming || missileIncoming);
     drawMap();
+  }
+  // Inside a tube the walls are no barrier: steer on up them and over the ceiling (the screen turns so the ship stays at the
+  // bottom). A looping carries the ship round once on its own. Near the exit the tube eases the ship back onto the floor.
+  function updateTube(dt, seg, track) {
+    const tube = seg.tube, w = track.width;
+    if (tube && !tubeInside) {
+      tubeInside = true;
+      if (tube.loop) { showMessage('LOOPING!  HOLD ON TIGHT', 1.4); robotSay('Looping!', 'looping'); playToneSweep(300, 1400, 1.2, 'sawtooth', .05); }
+      else { showMessage('TUBE!  DRIVE UP THE WALLS', 1.6); robotSay('Tube ride! Drive on the ceiling!', 'tube-ride'); playToneSweep(200, 900, .8, 'sine', .06); }
+    } else if (!tube) tubeInside = false;
+    if (tube) {
+      const exitZone = tube.len - TUBE_EXIT;
+      if (tube.loop && tube.k < exitZone) playerX += 4 * w * speed * dt / (exitZone * SEG);
+      if (tube.k >= exitZone && Math.abs(playerX) > .8 * w) playerX -= Math.sign(playerX) * Math.min(Math.abs(playerX) - .8 * w, dt * 4.5 * w);
+      if (Math.abs(playerX) > 2 * w) playerX -= Math.sign(playerX) * 4 * w;
+    }
+    tubeBlend = clamp(tubeBlend + (tube ? dt * 3 : -dt * 3), 0, 1);
+    tubeRoll = playerX / w * Math.PI / 2 * tubeBlend;
+  }
+  // A boost orb on a tube wall or the ceiling: collected when the ship is at the same angle round the pipe.
+  function collectTubeOrb(roadSegment, id, track) {
+    const orb = roadSegment.tube && roadSegment.tube.orb;
+    if (orb === undefined || hitPowerups.has(id) || jumpHeight >= 105 || Math.abs(mod(playerX / track.width - orb + 2, 4) - 2) >= .34) return;
+    hitPowerups.add(id); energy = Math.min(100, energy + 30); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
+    showMessage(Math.abs(orb) > 1.5 ? 'CEILING BONUS  +30 BOOST' : 'WALL BONUS  +30 BOOST', .9); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
   }
