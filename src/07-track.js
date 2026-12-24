@@ -47,7 +47,12 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   // Where the tubes sit on every circuit (fraction of the lap) and how long they are, in segments.
-  const TUBE_ZONES = [{ at: .4, len: 240, loop: false }, { at: .82, len: 130, loop: true }];
+  const TUBE_ZONES = [{ at: .4, len: 240, loop: false }, { at: .82, len: 130, loop: true }]; // loop: the twisted corkscrew tube
+  // The looping: a vertical ring of road standing on a straight. LOOP_IN straight segments lead up to it, the ring itself
+  // is LOOP_ARC segments of track (its circumference), then LOOP_OUT straight segments (the first LOOP_FLAT of them level).
+  const LOOP_AT = .625, LOOP_IN = 30, LOOP_ARC = 126, LOOP_OUT = 45, LOOP_FLAT = 20, LOOP_R = LOOP_ARC * SEG / TAU;
+  let loopArcIndex = 0; // the segment where the ring starts climbing
+  const START_GRID = 30; // an item moved out of the way (tubes, looping, other items) never lands on the start grid
   const TUBE_ORB_LANES = [2, 1.2, -1.2, 2, -2, 1, -1], TUBE_EXIT = 40; // the last segments ease the ship back onto the floor
   function buildTrack() {
     const t = tracks[trackIndex];
@@ -68,14 +73,26 @@
       const start = Math.floor(zone.at * COUNT), y0 = segments[start].y, y1 = segments[mod(start + zone.len, COUNT)].y;
       for (let k = 0; k < zone.len; k++) {
         const s = segments[mod(start + k, COUNT)], orbSlot = !zone.loop && k > 20 && k < zone.len - TUBE_EXIT - 4 && k % 14 === 5;
-        s.y = lerp(y0, y1, k / zone.len); s.pad = false; s.arch = false; s.tower = false;
+        s.y = lerp(y0, y1, k / zone.len); s.pad = false; s.arch = false; s.tower = false; s.clear = true;
         s.tube = { k, len: zone.len, loop: zone.loop, orb: orbSlot ? TUBE_ORB_LANES[Math.floor(k / 14) % TUBE_ORB_LANES.length] : undefined };
+      }
+    }
+    // The looping zone is straight and level, so the ring stands on flat ground.
+    {
+      const start = Math.floor(LOOP_AT * COUNT), len = LOOP_IN + LOOP_ARC + LOOP_OUT, y0 = segments[start].y, y1 = segments[mod(start + len, COUNT)].y;
+      loopArcIndex = mod(start + LOOP_IN, COUNT);
+      for (let k = 0; k < len; k++) {
+        const s = segments[mod(start + k, COUNT)], ramp = k - LOOP_IN - LOOP_ARC - LOOP_FLAT;
+        s.y = ramp > 0 ? lerp(y0, y1, ramp / (LOOP_OUT - LOOP_FLAT)) : y0; s.curve = 0; s.arch = false; s.tower = false;
+        // Only the ring and the stretch the looping camera shows after it stay clear; the run-up keeps its pads and pickups.
+        if (k >= LOOP_IN - 6 && k < LOOP_IN + LOOP_ARC + 30) { s.pad = false; s.clear = true; }
+        s.loop = { k: k - LOOP_IN }; // < 0 on the run-up, 0 … LOOP_ARC - 1 on the ring, beyond on the way out
       }
     }
     const placed = [];
     for (let i = 0; i < (t.hazards || 0); i++) {
       let index = Math.floor((i + 1) * COUNT / (t.hazards + 1));
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || placed.some(other => Math.abs(other - index) < 20)); tries++) index = (index + 29) % COUNT;
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || placed.some(other => Math.abs(other - index) < 20)); tries++) index = (index + 29) % COUNT;
       placed.push(index);
       const lane = [-.59, 0, .59][Math.floor(random(index + trackIndex * 101 + i) * 3)];
       segments[index].hazard = { type: t.hazardTypes[i % t.hazardTypes.length], lane, phase: random(index + 7) * TAU,
@@ -84,7 +101,7 @@
     const catCount = 2 + Math.floor(trackIndex / 2);
     for (let i = 0; i < catCount; i++) {
       let index = Math.floor((i + 1) * COUNT / (catCount + 1));
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || placed.some(other => Math.abs(other - index) < 18)); tries++) index = (index + 29) % COUNT;
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || placed.some(other => Math.abs(other - index) < 18)); tries++) index = (index + 29) % COUNT;
       placed.push(index);
       segments[index].hazard = { type: 'cat', lane: 0, phase: random(index + 500) * TAU, radius: .115, index,
         color: ['#ff9bf2', '#80faff', '#e4ff61'][i % 3] };
@@ -93,7 +110,7 @@
     for (let i = 0; i < trampolineCount; i++) {
       let index = Math.floor((i + 1) * COUNT / (trampolineCount + 1)) + 27;
       index = mod(index, COUNT);
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 22)); tries++) index = mod(index + 31, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 22)); tries++) index = mod(index + 31, COUNT);
       placed.push(index);
       segments[index].trampoline = { index, lane: trampolineLanes[i % trampolineLanes.length] };
     }
@@ -101,35 +118,35 @@
     const gateLanes = [.4, -.4, 0];
     for (let i = 0; i < 2; i++) {
       let index = mod(Math.floor((i + .62) * COUNT / 2), COUNT);
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
       placed.push(index);
       segments[index].stargate = { index, lane: gateLanes[(i + trackIndex) % gateLanes.length] };
     }
     const powerLanes = [-.42, .42, 0, .3, -.3, 0];
     for (let i = 0; i < 6; i++) {
       let index = mod(Math.floor((i + .38) * COUNT / 6), COUNT);
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: powerLanes[i], type: POWERUP_ORDER[(i + trackIndex) % POWERUP_ORDER.length] };
     }
     // Attack boxes: one of each per lap, in the second half of the field.
     for (let i = 0; i < ATTACK_ORDER.length; i++) {
       let index = mod(Math.floor((i + .7) * COUNT / 3), COUNT);
-      for (let tries = 0; tries < COUNT && (segments[index].pad || segments[index].tube || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: [.35, -.35, 0][(i + trackIndex) % 3], type: ATTACK_ORDER[(i + trackIndex) % ATTACK_ORDER.length] };
     }
     // Shortcuts: a narrow tunnel portal at the road edge, announced by chevrons. Hit it dead centre to warp ahead.
     for (let i = 0; i < 2; i++) {
       let index = Math.floor(COUNT * (i ? .74 : .31)) + trackIndex * 7;
-      for (let tries = 0; tries < COUNT && ([...Array(SHORTCUT_LEAD + 1).keys()].some(k => { const s = segments[mod(index - k, COUNT)]; return s.tube || s.pad || s.hazard || s.trampoline || s.stargate || s.powerup; }) || placed.some(other => Math.abs(other - index) < 30)); tries++) index = mod(index + 13, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || [...Array(SHORTCUT_LEAD + 1).keys()].some(k => { const s = segments[mod(index - k, COUNT)]; return s.clear || s.pad || s.hazard || s.trampoline || s.stargate || s.powerup; }) || placed.some(other => Math.abs(other - index) < 30)); tries++) index = mod(index + 13, COUNT);
       placed.push(index);
       const lane = (i + trackIndex) % 2 ? .78 : -.78;
       segments[index].shortcut = { index, lane };
       for (let k = 1; k <= SHORTCUT_LEAD; k++) segments[mod(index - k, COUNT)].shortcutLead = lane;
     }
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
-    for (const s of segments) if (s.tube) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
+    for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
     try { bestLap = Number(localStorage.getItem(`chroma-best-${trackIndex}`)) || 0; } catch { bestLap = 0; }
   }
   function selectTrack(delta) {

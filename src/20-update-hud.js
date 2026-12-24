@@ -111,7 +111,7 @@
     playerX -= seg.curve * dt * speed / 10700 * .62;
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
-    updateTube(dt, seg, track);
+    updateTube(dt, seg, track); updateLoop(seg, track);
     const edgeLimit = .93 * track.width;
     if (!seg.tube && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
@@ -322,7 +322,7 @@
     const tube = seg.tube, w = track.width;
     if (tube && !tubeInside) {
       tubeInside = true;
-      if (tube.loop) { showMessage('LOOPING!  HOLD ON TIGHT', 1.4); robotSay('Looping!', 'looping'); playToneSweep(300, 1400, 1.2, 'sawtooth', .05); }
+      if (tube.loop) { showMessage('CORKSCREW!  HOLD ON TIGHT', 1.4); robotSay('Corkscrew!', 'corkscrew'); playToneSweep(300, 1400, 1.2, 'sawtooth', .05); }
       else { showMessage('TUBE!  DRIVE UP THE WALLS', 1.6); robotSay('Tube ride! Drive on the ceiling!', 'tube-ride'); playToneSweep(200, 900, .8, 'sine', .06); }
     } else if (!tube) tubeInside = false;
     if (tube) {
@@ -333,6 +333,17 @@
     }
     tubeBlend = clamp(tubeBlend + (tube ? dt * 3 : -dt * 3), 0, 1);
     tubeRoll = playerX / w * Math.PI / 2 * tubeBlend;
+  }
+  // The looping: on the ring the ship is held on the road (the side rails keep it on, without scraping) and carried round
+  // at a minimum speed, so it never stalls upside down. The picture itself is drawn by the looping camera (render).
+  let loopInside = false;
+  function updateLoop(seg, track) {
+    const onRing = !!seg.loop && seg.loop.k >= 0 && seg.loop.k < LOOP_ARC;
+    if (onRing && !loopInside) { showMessage('LOOPING!  HOLD ON TIGHT', 1.6); robotSay('Looping!', 'looping'); playToneSweep(220, 1600, 1.6, 'sawtooth', .05); buzz([30, 40, 30]); }
+    loopInside = onRing;
+    if (!onRing) return;
+    speed = Math.max(speed, 8600);
+    playerX = clamp(playerX, -.9 * track.width, .9 * track.width);
   }
   // A boost orb on a tube wall or the ceiling: collected when the ship is at the same angle round the pipe.
   function collectTubeOrb(roadSegment, id, track) {
