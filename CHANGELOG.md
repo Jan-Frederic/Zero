@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.34.0](https://github.com/Jan-Frederic/Zero/compare/v1.33.0...v1.34.0) (2026-12-24)
+
+### Features
+
+* four more cutscenes with a bang – dance-off, library, bowling, ice cream ([5ea5b25](https://github.com/Jan-Frederic/Zero/commit/5ea5b25907dd4d2a2f924b6b110880b85cd3ee95))
+
 # [1.33.0](https://github.com/Jan-Frederic/Zero/compare/v1.32.0...v1.33.0) (2026-12-24)
 
 
