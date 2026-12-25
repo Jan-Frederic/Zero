@@ -1,5 +1,16 @@
 # Changelog
 
+# [1.43.0](https://github.com/Jan-Frederic/Zero/compare/v1.42.0...v1.43.0) (2026-12-25)
+
+### Features
+
+* rival radio and neon storm ([ed01cf7](https://github.com/Jan-Frederic/Zero/commit/ed01cf749b52046f3842c191faea4fd6b73fb127))
+
+### Performance Improvements
+
+* load radio and track-event voice clips after sound is on ([ee60808](https://github.com/Jan-Frederic/Zero/commit/ee60808de998c211830b4f645c7b93e9669e51e5))
+* preload the title and body fonts to stop the menu jumping ([aee640f](https://github.com/Jan-Frederic/Zero/commit/aee640f37ff181939798c27f588ce3c55a8d9271))
+
 # [1.42.0](https://github.com/Jan-Frederic/Zero/compare/v1.41.0...v1.42.0) (2026-12-25)
 
 ### Features
