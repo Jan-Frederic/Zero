@@ -322,7 +322,7 @@
         }
       }
       if (part & 2) {
-        if (mode !== 'menu') drawMechParts(s, a, b, t);
+        if (mode !== 'menu') { drawMechParts(s, a, b, t); if (strikes.length) drawStrikes(s, a, b); }
         for (const ufo of ufos) {
           const worldPosition = mod(ufo.distance, LENGTH);
           if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);
@@ -458,6 +458,22 @@
       ctx.restore();
     });
   }
+  // The bolt itself is drawn over the picture: it hits right where the ship is, so its road segment is soon behind the camera.
+  function drawBolts() {
+    for (const st of strikes) {
+      const after = time - st.at;
+      if (after < 0 || after >= .25 || st.sx === undefined) continue;
+      const x = st.sx, y = Math.min(st.sy, H), b = { w: st.sw };
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = '#ffffff'; ctx.shadowColor = '#d47dff'; ctx.shadowBlur = lowFx() ? 0 : 30; ctx.globalAlpha = 1 - after / .25;
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.lineWidth = pass ? clamp(b.w * .018, 2, 7) : clamp(b.w * .05, 4, 18); ctx.strokeStyle = pass ? '#ffffff' : '#d47dff'; ctx.beginPath(); ctx.moveTo(x + (random(st.seed) - .5) * W * .3, 0);
+        for (let i = 1; i <= 8; i++) ctx.lineTo(x + (i < 8 ? (random(st.seed + i) - .5) * Math.min(b.w, W * .4) * .5 * (1 - i / 8) : 0), y * i / 8);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
   function drawWarpFx() {
     if (!warpFx) return;
     const k = (time - warpFx.at) / .7;
@@ -467,6 +483,25 @@
     for (let i = 0; i < 4; i++) { const r = (k * 1.4 + i * .18) * Math.max(W, H) * .5; ctx.beginPath(); ctx.ellipse(W / 2, H * .45, r, r * .6, 0, 0, TAU); ctx.stroke(); }
     for (let i = 0; i < 24; i++) { const ang = random(i * 3) * TAU, r0 = (.1 + k) * W * .3, r1 = r0 + W * .25; line(W / 2 + Math.cos(ang) * r0, H * .45 + Math.sin(ang) * r0 * .6, W / 2 + Math.cos(ang) * r1, H * .45 + Math.sin(ang) * r1 * .6, color, 2); }
     ctx.restore();
+  }
+  // ---- Neon storm: the warning glow grows on the road, then the bolt comes down from the sky and leaves a scorch mark.
+  function drawStrikes(s, a, b) {
+    for (const st of strikes) {
+      if (Math.floor(mod(st.distance, LENGTH) / SEG) !== s.index || s.depth < 1.5) continue;
+      const x = b.x + b.w * st.lane, y = b.y, warn = clamp(1 - (st.at - time) / STRIKE_WARN, 0, 1), after = time - st.at;
+      st.sx = x; st.sy = y; st.sw = b.w; // where the bolt comes down (kept once the spot slips under the camera)
+      ctx.save();
+      if (after < 0) {
+        ctx.globalCompositeOperation = 'lighter';
+        const g = ctx.createRadialGradient(x, y, 0, x, y, b.w * STRIKE_RING); g.addColorStop(0, `rgba(255,255,255,${.5 * warn})`); g.addColorStop(STRIKE_CORE / STRIKE_RING, `rgba(255,90,220,${.6 * warn})`); g.addColorStop(1, 'rgba(160,80,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, b.w * STRIKE_RING, b.w * STRIKE_RING * .28, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = '#d47dff'; ctx.lineWidth = Math.max(1, b.w * .012); ctx.globalAlpha = .4 + .6 * warn * (.6 + .4 * Math.sin(time * 30));
+        ctx.beginPath(); ctx.ellipse(x, y, b.w * STRIKE_RING, b.w * STRIKE_RING * .28, 0, 0, TAU); ctx.stroke();
+      } else {
+        ctx.globalAlpha = Math.max(0, 1 - after / 1.2); ctx.fillStyle = '#1a0a24'; ctx.beginPath(); ctx.ellipse(x, y, b.w * STRIKE_CORE * 1.4, b.w * STRIKE_CORE * .4, 0, 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+    }
   }
   // ---- The giant mech: body beside the road at its segment; the fist (raised over your lane or slamming) at its
   // target segment, so it is drawn over the road in between; craters where it struck.
@@ -895,7 +930,7 @@
       ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H * .45);
     }
     const loopCam = photo ? null : loopCamera();
-    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); drawCollapseChasm(); drawWarpFx(); }
+    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); drawCollapseChasm(); drawWarpFx(); if (strikes.length) drawBolts(); }
     if (roll || flip) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
