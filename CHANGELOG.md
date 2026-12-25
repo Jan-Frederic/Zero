@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.39.0](https://github.com/Jan-Frederic/Zero/compare/v1.38.0...v1.39.0) (2026-12-25)
+
+### Features
+
+* fork before the corkscrew with a sky jump and ring flight ([2f0a568](https://github.com/Jan-Frederic/Zero/commit/2f0a5687d23636ea4392abffaaa4fec325e25c7f))
+
 # [1.38.0](https://github.com/Jan-Frederic/Zero/compare/v1.37.0...v1.38.0) (2026-12-25)
 
 ### Features
