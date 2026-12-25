@@ -29,7 +29,7 @@
     renderRivalTrophies(); renderDataLog();
     $('profile-code').value = ''; $('profile-note').textContent = ''; renderErrorLog();
   }
-  const exportCode = () => 'MR1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ profile, settings, best: Object.fromEntries(tracks.map((_, i) => { try { return [i, localStorage.getItem(trackBestKey(i))]; } catch { return [i, null]; } })) }))));
+  const exportCode = () => 'MR1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ profile, settings, best: Object.fromEntries(tracks.map((_, i) => { try { return [i, localStorage.getItem(trackBestKey(i))]; } catch { return [i, null]; } })), mirrorBest: Object.fromEntries(tracks.map((_, i) => [i, mirrorBest(i) || null])) }))));
   function importCode(code) {
     try {
       const data = JSON.parse(decodeURIComponent(escape(atob(String(code).trim().replace(/^MR1-/, '')))));
@@ -37,6 +37,7 @@
       localStorage.setItem(PROFILE_KEY, JSON.stringify(data.profile));
       if (data.settings) localStorage.setItem(SETTINGS_KEY, JSON.stringify(data.settings));
       for (const [i, v] of Object.entries(data.best || {})) if (v) { if (tracks[Number(i)]) localStorage.setItem(trackBestKey(Number(i)), v); }
+      for (const [i, v] of Object.entries(data.mirrorBest || {})) if (v && tracks[Number(i)]) localStorage.setItem(trackBestKey(Number(i)) + '-mirror', String(v));
       return true;
     } catch { return false; }
   }

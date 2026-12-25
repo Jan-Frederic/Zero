@@ -298,6 +298,11 @@
     "+1 TALENT POINT": "+1 TALENTPUNKT",
     "MASTER OF ONE": "MEISTER EINES FACHS",
     "Learn every talent of one branch.": "Lerne alle Talente eines Astes.",
+    "⇋ MIRROR CIRCUIT": "⇋ SPIEGEL-STRECKE",
+    "⇋ MIRROR CIRCUIT ON": "⇋ SPIEGEL-STRECKE AN",
+    "NO MEDAL YET": "NOCH KEINE MEDAILLE",
+    "LOOKING GLASS": "SPIEGELKABINETT",
+    "Win gold mirror medals on three circuits.": "Hol auf drei Strecken Gold-Spiegelmedaillen.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -501,6 +506,8 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^(🥇|🥈|🥉) (GOLD|SILVER|BRONZE)$/, (m, e, n) => `${e} ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[n]}`],
+    [/^⇋ (NEW )?MIRROR MEDAL: (🥇|🥈|🥉) (GOLD|SILVER|BRONZE)$/, (m, nw, e, n) => `⇋ ${nw ? 'NEUE ' : ''}SPIEGELMEDAILLE: ${e} ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[n]}`],
     [/^🌳 TALENTS · (\d+) PTS$/, '🌳 TALENTE · $1 PKT'],
     [/^(\d+) TALENT POINTS$/, '$1 TALENTPUNKTE'],
     [/^FINISH AHEAD OF (\S+)$/, 'VOR $1 INS ZIEL'],
