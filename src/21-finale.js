@@ -9,6 +9,7 @@
   // After a win the main button leads on to the next circuit: first the invasion, then (from its results) the next race.
   let advanceTrack = false;
   function raceAgain() {
+    if (tourRun) { garage(); openTour(); return; }
     if (invasionArmed) startInvasion();
     else if (advanceTrack) { advanceTrack = false; selectTrack(1); startRace(); }
     else startRace();

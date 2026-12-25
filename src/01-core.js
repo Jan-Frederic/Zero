@@ -32,6 +32,7 @@
   let mode = 'menu', position = 0, playerX = 0, speed = 0, energy = 100, shield = 100, elapsed = 0, lap = 1, lapStart = 0;
   let laps = [], rivals = [], ufos = [], bombs = [], segments = [], countdown = 3.6, messageTime = 0, collisionCooldown = 0, wallCooldown = 0, boosting = false;
   let jumpHeight = 0, jumpVelocity = 0, jumpBoostTimer = 0;
+  let tourRun = false; // racing a node of the galaxy tour (19-galaxy-tour.js)
   // Shot-down UFOs fly wild screen-space crash paths; new UFOs warp in to replace them.
   let musicHold = 0, lostLifeThisRace = false;
   let frameClock = 0;

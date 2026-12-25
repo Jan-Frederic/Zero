@@ -11,6 +11,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'tour', icon: '🌌', name: 'STAR SAILOR', info: 'Win a galaxy tour.' },
     { id: 'combo5', icon: '🔥', name: 'ON FIRE', info: 'Push a stunt combo to ×5.' },
     { id: 'stylish', icon: '🕶', name: 'STYLE ICON', info: 'Finish a race with style grade S.' },
     { id: 'tamer', icon: '🐉', name: 'BEAST TAMER', info: 'Defeat the boss of each of the four long circuits.' },

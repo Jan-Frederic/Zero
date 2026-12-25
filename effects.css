@@ -671,3 +671,26 @@ body.cp-low #timer{color:#ff456d;animation:ko-pulse .35s ease-in-out infinite al
 .combo.combo-max{border-color:#ffd35a;border-left-color:#ffd35a}.combo.combo-max b{color:#ffd35a;text-shadow:0 0 14px #ffd35a}.combo.combo-max em{background:#ffd35a}
 @media (max-width:600px){.combo{top:34%;min-width:112px;padding:4px 8px 6px}.combo b{font-size:22px}.combo span{font-size:13px}}
 .result-style{font:12px var(--mono)!important;letter-spacing:1px;color:#ff9bf2!important;margin:6px 0 0!important}
+/* Galaxy tour: home button, star map (sectors as columns, as rows on phones), events, perks */
+.tour-open{color:#8fd8ff;border-color:#8fd8ff88;background:linear-gradient(90deg,#4dd2ff14,#9d6aff14)}
+.dialog-card.tour-card{width:min(900px,94vw)}
+.tour-status{letter-spacing:1px}
+.tour-map{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0;padding:12px;background:radial-gradient(circle at 20% 30%,#9d6aff22,transparent 45%),radial-gradient(circle at 80% 70%,#4dd2ff1c,transparent 45%),#07071299;border:1px solid #ffffff1a}
+.tour-col{display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative}
+.tour-col>small{font:10px var(--mono);color:#8d86a3;text-align:center;letter-spacing:2px}
+.tour-node{display:grid;justify-items:center;gap:3px;padding:8px 4px;min-height:64px;background:#121226;border:1px solid #ffffff22;color:#d9cfee;font:10px/1.2 var(--mono);letter-spacing:1px;cursor:pointer;border-radius:2px}
+.tour-node b{font-size:20px;line-height:1}
+.tour-node span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tour-node:disabled{cursor:default;opacity:.42}
+.tour-node.open{opacity:1;border-color:#8fd8ff;box-shadow:0 0 14px #4dd2ff55;animation:tour-pulse 1.4s ease-in-out infinite}
+.tour-node.current{opacity:1;border-color:#ddff46;background:#ddff4618;color:#fff}
+.tour-node.past{opacity:.6;border-style:dashed}
+.tour-node.tour-elite b{color:#ff456d}.tour-node.tour-final{border-color:#ff9bf2aa}.tour-node.tour-final b{color:#ff9bf2}
+@keyframes tour-pulse{50%{box-shadow:0 0 4px #4dd2ff22}}
+.tour-note{font:13px/1.5 var(--mono);color:#ddff46;min-height:20px;margin:6px 0}
+.tour-choice{display:flex;flex-wrap:wrap;gap:8px}.tour-choice:empty{display:none}
+.tour-perks{font:12px var(--mono);color:#8fd8ff;margin:6px 0}.tour-perks:empty{display:none}
+.tour-legend{font:10px/1.5 var(--mono);color:#8d86a3;margin:8px 0}
+.tour-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.tour-actions .hidden{display:none}
+.result-tour{font:12px var(--mono)!important;letter-spacing:1px;color:#8fd8ff!important;margin:6px 0 0!important}
+@media (max-width:600px){.tour-map{grid-template-columns:1fr;gap:6px;padding:8px}.tour-col{flex-direction:row;align-items:stretch}.tour-col>small{align-self:center;width:14px}.tour-node{flex:1;min-height:52px;padding:6px 2px;font-size:9px}.tour-node b{font-size:17px}}
