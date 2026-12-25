@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.54.0](https://github.com/Jan-Frederic/Zero/compare/v1.53.0...v1.54.0) (2026-12-25)
+
+### Features
+
+* wingman NOVA ([1b7fef5](https://github.com/Jan-Frederic/Zero/commit/1b7fef520e3ca8141da4c6c94b6138447790d401))
+
 # [1.53.0](https://github.com/Jan-Frederic/Zero/compare/v1.52.0...v1.53.0) (2026-12-25)
 
 ### Features
