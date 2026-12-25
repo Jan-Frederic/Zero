@@ -104,19 +104,20 @@
   // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
   function trackZones() {
     if (!(customRun && customTrack)) {
-      const z = { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * BASE_COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * BASE_COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * BASE_COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG], mechs: [] };
-      // A longer circuit: the first 1200 segments are the classic plan, every extra block of 300 brings one more set piece.
+      const z = { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * BASE_COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * BASE_COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * BASE_COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG], mechs: [], pits: COUNT > BASE_COUNT ? [{ start: PIT_START, len: PIT_LEN }] : [] };
+      // A longer circuit: the first 1200 segments are the classic plan, every extra block of 300 brings one more set piece
+      // (each one starts 90 segments into its block: the first block opens with the pit lane).
       for (let b = 0; BASE_COUNT + (b + 1) * EXTRA_BLOCK <= COUNT; b++) {
         const at = BASE_COUNT + b * EXTRA_BLOCK, kind = EXTRA_PIECES[(b + trackIndex) % EXTRA_PIECES.length];
-        if (kind === 'tube') z.tubes.push({ start: at + 50, len: 200, loop: false });
-        if (kind === 'twist') z.tubes.push({ start: at + 60, len: 150, loop: true });
-        if (kind === 'bridge') z.collapses.push({ start: at + 100, len: COLLAPSE_LEN });
-        if (kind === 'zerog') z.zerog.push({ start: at + 100, len: ZEROG_LEN });
-        if (kind === 'portal') z.teleports.push(at + 150);
+        if (kind === 'tube') z.tubes.push({ start: at + 90, len: 200, loop: false });
+        if (kind === 'twist') z.tubes.push({ start: at + 100, len: 150, loop: true });
+        if (kind === 'bridge') z.collapses.push({ start: at + 140, len: COLLAPSE_LEN - 10 });
+        if (kind === 'zerog') z.zerog.push({ start: at + 140, len: ZEROG_LEN });
+        if (kind === 'portal') z.teleports.push(at + 190);
       }
       return z;
     }
-    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [], mechs: [] };
+    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [], mechs: [], pits: [] };
     [...customTrack.slots].forEach((id, i) => {
       const at = i * SLOT_LEN;
       if (id === '7' || id === '8') z.tubes.push({ start: at, len: SLOT_LEN, loop: id === '8' });
@@ -207,6 +208,8 @@
       if (k >= 0 && k < zone.len) { s.tower = false; s.arch = false; }
       if (k >= -4) { s.pad = false; s.clear = true; }
     }
+    // Pit lane: a warning stretch, then the lane itself (kept clear of items and banking).
+    for (const zone of zones.pits) for (let k = -PIT_WARN; k < zone.len; k++) { const s = segments[mod(zone.start + k, COUNT)]; s.pit = { k, len: zone.len }; if (k >= -6) { s.pad = false; s.clear = true; s.arch = false; } }
     // Teleporters: two portals side by side; one warps you ahead, the other one is a trap.
     for (const index of zones.mechs) for (let k = 0; k < 4; k++) segments[mod(index + k, COUNT)].mechCall = true; // a few segments, so a fast ship cannot skip it
     for (const index of zones.teleports) for (let k = -4; k <= 4; k++) { const s = segments[mod(index + k, COUNT)]; s.teleport = { k, index }; s.pad = false; s.clear = true; }
@@ -263,6 +266,12 @@
       for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: [.35, -.35, 0][(i + trackIndex) % 3], type: ATTACK_ORDER[(i + trackIndex) % ATTACK_ORDER.length] };
+    }
+    // Repair drones: on a long circuit one in every second extra block, just before its set piece.
+    for (let b = 1; BASE_COUNT + (b + 1) * EXTRA_BLOCK <= COUNT && !(customRun && customTrack); b += 2) {
+      let index = BASE_COUNT + b * EXTRA_BLOCK + 40;
+      for (let tries = 0; tries < 40 && (segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup); tries++) index = mod(index + 3, COUNT);
+      segments[index].powerup = { index, lane: 0, type: 'drone' };
     }
     // Shortcuts: a narrow tunnel portal at the road edge, announced by chevrons. Hit it dead centre to warp ahead.
     for (let i = 0; i < 2; i++) {
