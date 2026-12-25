@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.55.0](https://github.com/Jan-Frederic/Zero/compare/v1.54.0...v1.55.0) (2026-12-25)
+
+### Features
+
+* modular workshop ([0b99b64](https://github.com/Jan-Frederic/Zero/commit/0b99b64853a54d80463988747527e7d996fc8845))
+
 # [1.54.0](https://github.com/Jan-Frederic/Zero/compare/v1.53.0...v1.54.0) (2026-12-25)
 
 ### Features
