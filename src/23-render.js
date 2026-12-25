@@ -324,7 +324,7 @@
         }
       }
       if (part & 2) {
-        if (mode !== 'menu') { drawMechParts(s, a, b, t); if (strikes.length) drawStrikes(s, a, b); }
+        if (mode !== 'menu') { drawMechParts(s, a, b, t); drawTrackBossParts(s, a, b, t); if (strikes.length) drawStrikes(s, a, b); }
         for (const ufo of ufos) {
           const worldPosition = mod(ufo.distance, LENGTH);
           if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);

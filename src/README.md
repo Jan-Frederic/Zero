@@ -33,6 +33,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `19-mech-bridge.js` | collapsing bridge and the giant mech |
 | `19-zerog-teleport.js` | zero-g zone and teleporters |
 | `19-pit-drone.js` | pit lane, repair drone and visible ship damage |
+| `19-track-bosses.js` | the bosses of the four long circuits (sand worm, ice kraken, lava golem, comet swarm) |
 | `19-tutorial.js` | first-run tutorial |
 | `20-update-hud.js` | per-frame update loop and HUD |
 | `21-finale.js` | invasion, boss chain, final fight flow and disco |

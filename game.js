@@ -159,6 +159,7 @@
     { id: 'podium', icon: '🥉', name: 'PODIUM PILOT', info: 'Finish in the top 3.' },
     { id: 'win', icon: '🏆', name: 'PURE OVERDRIVE', info: 'Win a race.' },
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
+    { id: 'tamer', icon: '🐉', name: 'BEAST TAMER', info: 'Defeat the boss of each of the four long circuits.' },
     { id: 'pit', icon: '🔧', name: 'PIT CREW', info: 'Get 50% shield back in one pit stop.' },
     { id: 'weekly', icon: '📅', name: 'TRACK OF THE WEEK', info: 'Win the weekly track.' },
     { id: 'storm', icon: '⚡', name: 'LIGHTNING ROD', info: 'Get charged by lightning three times in one race.' },
@@ -372,6 +373,12 @@
     'THE LONGEST LAP IN THE SYSTEM': 'DIE LÄNGSTE RUNDE IM SYSTEM', 'CROSSWIND ≫': 'SEITENWIND ≫', '≪ CROSSWIND': '≪ SEITENWIND',
     'PIT LANE AHEAD  /  KEEP RIGHT FOR REPAIRS': 'BOXENGASSE VORAUS  /  RECHTS HALTEN ZUM REPARIEREN', 'REPAIR DRONE': 'REPARATURDROHNE', 'FLIES ALONGSIDE AND PATCHES YOUR HULL': 'FLIEGT NEBEN DIR UND FLICKT DEINE HÜLLE',
     'PIT CREW': 'BOXENCREW', 'Get 50% shield back in one pit stop.': 'Hol dir bei einem Boxenstopp 50% Schild zurück.', 'PIT ▸ REPAIRS': 'BOX ▸ REPARATUR', 'PIT': 'BOX',
+    'SAND WORM!  DODGE THE MARKED LANE  /  SHOOT ITS MOUTH': 'SANDWURM!  WEICH DER MARKIERTEN SPUR AUS  /  SCHIESS IHM INS MAUL',
+    'ICE KRAKEN!  AVOID THE ICE  /  SHOOT THE EYE IN THE CENTRE': 'EIS-KRAKE!  MEIDE DAS EIS  /  SCHIESS AUF DAS AUGE IN DER MITTE',
+    'LAVA GOLEM!  DODGE THE BOULDERS  /  SHOOT ITS CORE': 'LAVA-GOLEM!  WEICH DEN BROCKEN AUS  /  SCHIESS AUF SEINEN KERN',
+    'COMET SWARM!  DODGE THE IMPACTS  /  SHOOT THE CORE COMET': 'KOMETENSCHWARM!  WEICH DEN EINSCHLÄGEN AUS  /  SCHIESS AUF DEN KERNKOMETEN',
+    'SAND WORM': 'SANDWURM', 'ICE KRAKEN': 'EIS-KRAKE', 'LAVA GOLEM': 'LAVA-GOLEM', 'COMET SWARM': 'KOMETENSCHWARM',
+    'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
     'Sandstorms blow across the track. Lean into the wind or it throws you off the line.': 'Sandstürme fegen über die Strecke. Lehn dich in den Wind, sonst wirft er dich von der Linie.',
@@ -591,7 +598,11 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^THE BRIDGE COLLAPSED!  (.+)$/, (m, a) => `DIE BRÜCKE IST EINGESTÜRZT!  ${tr(a)}`], [/^LIGHTNING STRIKE!  (.+)$/, (m, a) => `BLITZEINSCHLAG!  ${tr(a)}`], [/^☠ (.+)  ·  (.+)$/, (m, a, b) => `☠ ${a}  ·  ${tr(b)}`], [/^📅 WEEKLY TRACK · WEEK (\d+)(.*)$/, '📅 WOCHENSTRECKE · KW $1$2'], [/^WEEKLY · WEEK (\d+) · (.+)$/, (m, w, t) => `WOCHE · KW ${w} · ${tr(t)}`], [/^PIT STOP  ·  REPAIRING (\d+)%$/, 'BOXENSTOPP  ·  REPARATUR $1%'], [/^PIT STOP DONE  \+(\d+)% SHIELD$/, 'BOXENSTOPP FERTIG  +$1% SCHILD'], [/^ASTEROID!  (.+)$/, (m, a) => `ASTEROID!  ${tr(a)}`], [/^CRATER!  (.+)$/, (m, a) => `KRATER!  ${tr(a)}`], [/^MECH ARM HIT  (▮*)$/, 'MECH-ARM GETROFFEN  $1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^THE BRIDGE COLLAPSED!  (.+)$/, (m, a) => `DIE BRÜCKE IST EINGESTÜRZT!  ${tr(a)}`], [/^LIGHTNING STRIKE!  (.+)$/, (m, a) => `BLITZEINSCHLAG!  ${tr(a)}`], [/^☠ (.+)  ·  (.+)$/, (m, a, b) => `☠ ${a}  ·  ${tr(b)}`], [/^📅 WEEKLY TRACK · WEEK (\d+)(.*)$/, '📅 WOCHENSTRECKE · KW $1$2'], [/^WEEKLY · WEEK (\d+) · (.+)$/, (m, w, t) => `WOCHE · KW ${w} · ${tr(t)}`], [/^BLACK ICE!  (.+)$/, (m, r) => `BLITZEIS!  ${tr(r)}`], [/^(SAND PIT|LAVA POOL|COMET IMPACT)!  (.+)$/, (m, k, r) => `${{ 'SAND PIT': 'SANDGRUBE', 'LAVA POOL': 'LAVAPFÜTZE', 'COMET IMPACT': 'KOMETENEINSCHLAG' }[k]}!  ${tr(r)}`],
+    [/^⚠ (SAND WORM|ICE KRAKEN|LAVA GOLEM|COMET SWARM)$/, (m, n) => `⚠ ${tr(n)}`], [/^(SAND WORM|ICE KRAKEN|LAVA GOLEM|COMET SWARM) HIT  (▮*)$/, (m, n, b) => `${tr(n)} GETROFFEN  ${b}`],
+    [/^(SAND WORM|ICE KRAKEN|LAVA GOLEM|COMET SWARM) DEFEATED!$/, (m, n) => `${tr(n)} BESIEGT!`], [/^(SAND WORM|ICE KRAKEN|LAVA GOLEM|COMET SWARM) DOWN$/, (m, n) => `${tr(n)} ERLEDIGT`],
+    [/^THE (SAND WORM|ICE KRAKEN|LAVA GOLEM|COMET SWARM) RETREATS$/, (m, n) => `${tr(n)} ZIEHT SICH ZURÜCK`],
+    [/^PIT STOP  ·  REPAIRING (\d+)%$/, 'BOXENSTOPP  ·  REPARATUR $1%'], [/^PIT STOP DONE  \+(\d+)% SHIELD$/, 'BOXENSTOPP FERTIG  +$1% SCHILD'], [/^ASTEROID!  (.+)$/, (m, a) => `ASTEROID!  ${tr(a)}`], [/^CRATER!  (.+)$/, (m, a) => `KRATER!  ${tr(a)}`], [/^MECH ARM HIT  (▮*)$/, 'MECH-ARM GETROFFEN  $1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],
@@ -675,10 +686,10 @@
     { name: 'SINGULARITY RUN', segs: 2400, type: 'THE FINAL IMPOSSIBLE LINE', feed: 'SINGULARITY // 2097', sector: 'SECTOR 99 / POINT OF NO RETURN', class: 'OMEGA', difficulty: 8, sky: ['#030611', '#121a42', '#43227d'], fog: '#311d69', road: '#0e1028', edge: '#f03bff', second: '#54fbff', sun: '#e1ff57', curve: 2.75, hill: 2.8, width: .74, grip: .73, bends: [[2, .47], [5, .3], [9, .19], [14, .1]], padEvery: 480, padStart: 316, padLength: 8, recharge: 43, hazards: 15, hazardTypes: ['gate', 'mine', 'drone'], rivalPace: 1.16, hazardPenalty: .38 },
     { name: 'ABYSS TUNNEL', segs: 2400, type: 'CURRENTS / JELLYFISH / NO SKY', feed: 'DEEP SEA // 2097', sector: 'SECTOR 00 / THE DEEP', class: 'ABYSS', difficulty: 8, sky: ['#010c1c', '#04304f', '#0b6f8a'], fog: '#0a4a66', road: '#061a2c', edge: '#2ef2ff', second: '#7dffb0', sun: '#bff8ff', curve: 2.2, hill: 2, width: .8, grip: .82, bends: [[2, .5], [6, .32], [11, .14]], padEvery: 420, padStart: 280, padLength: 10, recharge: 52, hazards: 13, hazardTypes: ['jelly', 'jelly', 'mine'], rivalPace: 1.12, hazardPenalty: .3, current: .55, underwater: true },
     // The long circuits after the deep: every one brings its own sky and its own trouble.
-    { name: 'CHROME DUNES', segs: 2400, type: 'SANDSTORM / CROSSWIND / MIRAGES', feed: 'GLASS DESERT // 2097', sector: 'SECTOR 51 / MIRAGE', class: 'DUNE', difficulty: 8, sky: ['#1a0a1f', '#7a3426', '#ffae57'], fog: '#a35a37', road: '#2a170f', edge: '#ffc94a', second: '#ff7a3d', sun: '#fff1a8', curve: 2.1, hill: 2.6, width: .8, grip: .84, bends: [[2, .52], [5, .3], [11, .13]], padEvery: 430, padStart: 280, padLength: 10, recharge: 50, hazards: 13, hazardTypes: ['mine', 'drone'], rivalPace: 1.14, hazardPenalty: .3, current: .45, fx: 'sand' },
-    { name: 'AURORA DRIFT', segs: 2700, type: 'NORTHERN LIGHTS / BLACK ICE', feed: 'POLAR NIGHT // 2097', sector: 'SECTOR 66 / AURORA', class: 'POLAR', difficulty: 8, sky: ['#020a1a', '#0b2f4a', '#1c6f6a'], fog: '#164a5e', road: '#0b1d30', edge: '#5dffb0', second: '#b58cff', sun: '#d9fff2', curve: 2.4, hill: 2.2, width: .79, grip: .64, bends: [[2, .5], [6, .32], [13, .12]], padEvery: 440, padStart: 290, padLength: 10, recharge: 48, hazards: 13, hazardTypes: ['drone', 'mine'], rivalPace: 1.15, hazardPenalty: .32, fx: 'aurora' },
-    { name: 'MAGMA FOUNDRY', segs: 2700, type: 'MOLTEN STEEL / EMBER RAIN', feed: 'IRON CORE // 2097', sector: 'SECTOR 77 / THE FORGE', class: 'FORGE', difficulty: 8, sky: ['#170405', '#5e1208', '#ff5a1f'], fog: '#8a2a12', road: '#1f0b08', edge: '#ff6a1a', second: '#ffd23f', sun: '#ffe08a', curve: 2.6, hill: 2.4, width: .76, grip: .8, bends: [[3, .45], [7, .3], [12, .18], [17, .08]], padEvery: 460, padStart: 300, padLength: 9, recharge: 46, hazards: 15, hazardTypes: ['gate', 'mine', 'gate'], rivalPace: 1.17, hazardPenalty: .36, fx: 'embers' },
-    { name: 'STARLINE ORBIT', segs: 3000, type: 'THE LONGEST LAP IN THE SYSTEM', feed: 'HIGH ORBIT // 2097', sector: 'SECTOR ∞ / STARLINE', class: 'ORBIT', difficulty: 8, sky: ['#01020a', '#0a0f33', '#2a1d6b'], fog: '#231a55', road: '#0a0c24', edge: '#7ee8ff', second: '#ff7ad9', sun: '#fff6d6', curve: 2.8, hill: 2.9, width: .72, grip: .74, bends: [[2, .46], [5, .3], [9, .2], [14, .1]], padEvery: 500, padStart: 330, padLength: 8, recharge: 42, hazards: 16, hazardTypes: ['gate', 'drone', 'mine'], rivalPace: 1.2, hazardPenalty: .4, fx: 'planet' }
+    { name: 'CHROME DUNES', boss: 'worm', segs: 2400, type: 'SANDSTORM / CROSSWIND / MIRAGES', feed: 'GLASS DESERT // 2097', sector: 'SECTOR 51 / MIRAGE', class: 'DUNE', difficulty: 8, sky: ['#1a0a1f', '#7a3426', '#ffae57'], fog: '#a35a37', road: '#2a170f', edge: '#ffc94a', second: '#ff7a3d', sun: '#fff1a8', curve: 2.1, hill: 2.6, width: .8, grip: .84, bends: [[2, .52], [5, .3], [11, .13]], padEvery: 430, padStart: 280, padLength: 10, recharge: 50, hazards: 13, hazardTypes: ['mine', 'drone'], rivalPace: 1.14, hazardPenalty: .3, current: .45, fx: 'sand' },
+    { name: 'AURORA DRIFT', boss: 'kraken', segs: 2700, type: 'NORTHERN LIGHTS / BLACK ICE', feed: 'POLAR NIGHT // 2097', sector: 'SECTOR 66 / AURORA', class: 'POLAR', difficulty: 8, sky: ['#020a1a', '#0b2f4a', '#1c6f6a'], fog: '#164a5e', road: '#0b1d30', edge: '#5dffb0', second: '#b58cff', sun: '#d9fff2', curve: 2.4, hill: 2.2, width: .79, grip: .64, bends: [[2, .5], [6, .32], [13, .12]], padEvery: 440, padStart: 290, padLength: 10, recharge: 48, hazards: 13, hazardTypes: ['drone', 'mine'], rivalPace: 1.15, hazardPenalty: .32, fx: 'aurora' },
+    { name: 'MAGMA FOUNDRY', boss: 'golem', segs: 2700, type: 'MOLTEN STEEL / EMBER RAIN', feed: 'IRON CORE // 2097', sector: 'SECTOR 77 / THE FORGE', class: 'FORGE', difficulty: 8, sky: ['#170405', '#5e1208', '#ff5a1f'], fog: '#8a2a12', road: '#1f0b08', edge: '#ff6a1a', second: '#ffd23f', sun: '#ffe08a', curve: 2.6, hill: 2.4, width: .76, grip: .8, bends: [[3, .45], [7, .3], [12, .18], [17, .08]], padEvery: 460, padStart: 300, padLength: 9, recharge: 46, hazards: 15, hazardTypes: ['gate', 'mine', 'gate'], rivalPace: 1.17, hazardPenalty: .36, fx: 'embers' },
+    { name: 'STARLINE ORBIT', boss: 'comet', segs: 3000, type: 'THE LONGEST LAP IN THE SYSTEM', feed: 'HIGH ORBIT // 2097', sector: 'SECTOR ∞ / STARLINE', class: 'ORBIT', difficulty: 8, sky: ['#01020a', '#0a0f33', '#2a1d6b'], fog: '#231a55', road: '#0a0c24', edge: '#7ee8ff', second: '#ff7ad9', sun: '#fff6d6', curve: 2.8, hill: 2.9, width: .72, grip: .74, bends: [[2, .46], [5, .3], [9, .2], [14, .1]], padEvery: 500, padStart: 330, padLength: 8, recharge: 42, hazards: 16, hazardTypes: ['gate', 'drone', 'mine'], rivalPace: 1.2, hazardPenalty: .4, fx: 'planet' }
   ];
   const machines = [
     { color: '#44f7ff', dark: '#09627d', name: 'PHANTOM', info: 'BALANCED / PRECISION HANDLING', handling: 1, top: 1, drain: 22 },
@@ -1025,9 +1036,9 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // Clips for rarer moments (nemesis radio, track events) are not part of the first download: they load once sound is on.
-  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone']);
+  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down']);
   const VOICE_BOOT = VOICE_CLIPS.filter(clip => !VOICE_LATE.has(clip));
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
@@ -1041,7 +1052,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
     'radio-start-vex': 'Hier ist Vex. Versuch mitzuhalten, Anfänger.', 'radio-pass-vex': 'Zu langsam! Wir sehen uns im Ziel.', 'radio-passed-vex': 'Genieß die Führung, solange sie hält!', 'radio-last-vex': 'Letzte Runde. Verabschiede dich von deinem Schild.', 'radio-start-kronos': 'Kronos steht am Start. Zittere.', 'radio-pass-kronos': 'Aus dem Weg, Insekt!', 'radio-passed-kronos': 'Kronos lässt dich vorbei. Vorerst.', 'radio-last-kronos': 'Letzte Runde. Kronos verliert nie zweimal.', 'radio-start-null9': 'Null Neun online. Berechne deine Niederlage.', 'radio-pass-null9': 'Überholen abgeschlossen. Effizienz hundert Prozent.', 'radio-passed-null9': 'Fehler. Neuberechnung.', 'radio-last-null9': 'Letzte Runde. Wahrscheinlichkeit deines Sieges: null.', 'radio-start-blaze': 'Kameras auf mich, Baby!', 'radio-pass-blaze': 'Juhu! Hast du den Move gesehen?', 'radio-passed-blaze': 'Hey! Das war mein Scheinwerferlicht!', 'radio-last-blaze': 'Letzte Runde! Zeit für das große Finale!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
@@ -2263,7 +2274,7 @@
     if (!customRun && trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; resetTrackBoss(); mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
     const track = tracks[trackIndex];
     const lanes = [-.6, -.3, 0, .3, .6], colors = ['#ff46bc', '#ffda46', '#9d6aff', '#3dffa6', '#ff774b', '#66aaff', '#e3ff6c', '#ff795e', '#a7ff54', '#61baff', '#e874ff', '#ffcb4d', '#73f1ed', '#fc69a7', '#a2ff72', '#d0a3ff', '#ff8756', '#59d8ff', '#f4f067'];
@@ -2298,7 +2309,7 @@
     renderWeekly();
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; resetTrackBoss(); mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
     explosions = []; laserShots = []; enemyShots = []; bombs = []; ufos = []; particles = []; screenFlash = 0;
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; callout = null; hyperTime = 0; boss = null; bossAttacks = []; document.body.classList.remove('hyper', 'boss');
@@ -2308,7 +2319,7 @@
   function fireLaser() {
     if (tutorial) tutorial.fired = true;
     if (laserAmmo <= 0 && !hyper()) { laserCooldown = .5; showMessage('LASER CELLS RECHARGING', .7); return; }
-    if (hitMechArm() || hitAsteroid()) return;
+    if (hitMechArm() || hitTrackBoss() || hitAsteroid()) return;
     const track = tracks[trackIndex];
     const reach = hyper() ? .6 : .32;
     const target = rivals.filter(r => r.alive && r.distance > distance + 1350 && r.distance < distance + (hyper() ? 26000 : 19000) && Math.abs(r.x * track.width - playerX) < track.width * reach)
@@ -2730,7 +2741,7 @@
     mech = { side: Math.random() < .5 ? -1 : 1, started: time, phase: 'arrive', t: 0, gap: 18000, arms: [MECH_ARM_HP, MECH_ARM_HP], arm: 0, lane: 0, dying: 0, leaving: 0 };
     showMessage('GIANT MECH!  DODGE ITS FIST  /  SHOOT THE RAISED ARM', 2); robotSay('Giant mech incoming!', 'giant-mech'); playToneSweep(90, 40, 1.4, 'sawtooth', .1); shake = Math.max(shake, .8);
   }
-  function mechBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || seg.zerog || boss); }
+  function mechBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || seg.zerog || boss || tboss); }
   function updateMech(dt, seg, track) {
     const w = track.width, p = distance + 1050;
     // Craters: driving through one hurts and brakes.
@@ -2898,6 +2909,200 @@
       ctx.save(); ctx.fillStyle = '#1a1630'; ctx.font = `bold ${Math.max(6, h * .2)}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('PIT ▸ REPAIRS', (l + r) / 2, a.y - h * .875); ctx.restore();
     }
+  }
+  // ==== Track bosses: each of the four long circuits has its own beast. It shows up ahead from the second lap on, marks
+  // a lane (a warning on the road), then strikes it and leaves something nasty there: a sand pit, black ice, a lava pool
+  // or a comet crater. Every second attack it opens up (mouth, eye, core) — that is the moment to shoot it.
+  const TRACK_BOSSES = {
+    worm: { name: 'SAND WORM', color: '#ffc94a', hp: 6, scar: 'sand', clip: 'sand-worm', intro: 'SAND WORM!  DODGE THE MARKED LANE  /  SHOOT ITS MOUTH' },
+    kraken: { name: 'ICE KRAKEN', color: '#7dfcff', hp: 6, scar: 'ice', clip: 'ice-kraken', intro: 'ICE KRAKEN!  AVOID THE ICE  /  SHOOT THE EYE IN THE CENTRE' },
+    golem: { name: 'LAVA GOLEM', color: '#ff6a1a', hp: 8, scar: 'lava', clip: 'lava-golem', intro: 'LAVA GOLEM!  DODGE THE BOULDERS  /  SHOOT ITS CORE' },
+    comet: { name: 'COMET SWARM', color: '#ff7ad9', hp: 6, scar: 'crater', clip: 'comet-swarm', intro: 'COMET SWARM!  DODGE THE IMPACTS  /  SHOOT THE CORE COMET' },
+  };
+  const TB_AHEAD = 7200, TB_REACH = 2200, TB_STAY = 42, TB_WARN = .95, TB_OPEN = 1.9;
+  let tboss = null, scars = [], tbossVisits = 0, tbossNextAt = 0, tbossReturnLap = 0; // a boss that retreats comes back once, a lap later
+  function tbossBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || seg.zerog || seg.pit || seg.teleport || boss || mech); }
+  function startTrackBoss(kind) {
+    const def = TRACK_BOSSES[kind];
+    tboss = { kind, hp: def.hp, phase: 'arrive', t: 0, gap: 20000, lane: 0, attacks: 0, started: time, dying: 0, leaving: 0, hitFlash: 0 };
+    tbossVisits++;
+    showMessage(def.intro, 2.2); showCallout(`⚠ ${def.name}`, def.color); robotSay(`${def.name.toLowerCase()} incoming!`, def.clip);
+    playToneSweep(70, 35, 1.6, 'sawtooth', .1); shake = Math.max(shake, .9);
+  }
+  // Where the weak spot is: the worm's mouth over the lane it struck, the kraken's eye and the golem's core in the centre,
+  // the core comet weaving from side to side.
+  function tbossWeakLane(b) { return b.kind === 'worm' ? b.lane : b.kind === 'comet' ? Math.sin((time - b.started) * 1.3) * .55 : 0; }
+  function updateTrackBoss(dt, seg, track) {
+    const w = track.width, p = distance + 1050;
+    for (const c of scars) {
+      if (c.passed || p < c.distance) continue;
+      c.passed = true;
+      if (Math.abs(playerX - c.lane * w) > .3 * w || jumpHeight > 90) continue;
+      if (c.type === 'ice') { speed *= .85; playerX += (Math.random() < .5 ? -1 : 1) * .35 * w; showMessage('BLACK ICE!  ' + shieldText(6), 1); playToneSweep(1200, 300, .4, 'sine', .05); if (damageShield(6)) return true; continue; }
+      const dmg = c.type === 'lava' ? 18 : 14;
+      speed *= c.type === 'lava' ? .7 : .6; createExplosion(c.distance + 200, c.lane * w, TRACK_BOSSES[tboss ? tboss.kind : 'worm'].color, .6); playImpactSound(1);
+      showMessage(`${c.type === 'sand' ? 'SAND PIT!' : c.type === 'lava' ? 'LAVA POOL!' : 'COMET IMPACT!'}  ${shieldText(dmg)}`, 1);
+      if (damageShield(dmg)) return true;
+    }
+    scars = scars.filter(c => p - c.distance < 3000);
+    const kind = track.boss;
+    if (!tboss) {
+      if (!kind || customRun || survival || laps.length < 1 || tbossVisits >= 2) return false;
+      if (tbossReturnLap && laps.length >= tbossReturnLap) { tbossReturnLap = 0; tbossNextAt = time + 4; }
+      if (!tbossNextAt) tbossNextAt = time + 6;
+      if (time > tbossNextAt && !tbossBlocked(seg)) startTrackBoss(kind);
+      return false;
+    }
+    const b = tboss, def = TRACK_BOSSES[b.kind]; b.t += dt;
+    b.gap += clamp((b.leaving ? 32000 : TB_AHEAD) - b.gap, -dt * 9000, dt * 9000);
+    b.distance = p + b.gap;
+    if (b.dying) {
+      if (Math.random() < dt * 10) createExplosion(b.distance + (Math.random() - .5) * 800, (Math.random() - .5) * 1.6 * w, [def.color, '#ffffff', '#ffd23f'][Math.floor(Math.random() * 3)], .9);
+      if (Math.random() < dt * 5) playExplosionSound(1.3);
+      if (time - b.dying > 2.4) { screenFlash = 1; shake = 2.2; playExplosionSound(3); tboss = null; }
+      return false;
+    }
+    if (b.leaving) { if (b.gap > 28000) tboss = null; return false; }
+    if (time - b.started > TB_STAY || tbossBlocked(seg) && b.phase !== 'arrive') {
+      b.leaving = time; b.phase = 'idle'; showMessage(`THE ${def.name} RETREATS`, 1.3);
+      tbossNextAt = Infinity; tbossReturnLap = laps.length + 1;
+      return false;
+    }
+    if (b.phase === 'arrive' && b.gap < TB_AHEAD + 300) { b.phase = 'idle'; b.t = 0; }
+    else if (b.phase === 'idle' && b.t > .9) {
+      b.attacks++;
+      if (b.attacks % 3 === 0) { b.phase = 'open'; b.t = 0; playToneSweep(400, 900, .5, 'triangle', .05); }
+      else { b.phase = 'warn'; b.t = 0; b.lane = clamp(playerX / w, -.7, .7); playToneSweep(220, 620, .8, 'square', .04); }
+    } else if (b.phase === 'warn' && b.t > TB_WARN) {
+      b.phase = 'strike'; b.t = 0;
+      const at = b.distance - TB_REACH;
+      scars.push({ distance: at, lane: b.lane, at: time, type: def.scar });
+      createExplosion(at, b.lane * w, def.color, 1.1); playExplosionSound(1.6); playNoiseBurst(.7, .3, 180, 30); shake = Math.max(shake, 1.2); buzz(50);
+    } else if (b.phase === 'strike' && b.t > .35) { b.phase = 'idle'; b.t = 0; }
+    else if (b.phase === 'open' && b.t > TB_OPEN) { b.phase = 'idle'; b.t = 0; }
+    return false;
+  }
+  // Laser: the open weak spot can be hit from its lane.
+  function hitTrackBoss() {
+    const b = tboss, track = tracks[trackIndex];
+    if (!b || b.dying || b.leaving || b.phase !== 'open' || Math.abs(tbossWeakLane(b) * track.width - playerX) > .4 * track.width) return false;
+    const def = TRACK_BOSSES[b.kind];
+    if (!hyper()) laserAmmo--; laserCooldown = hyper() ? .1 : .24;
+    laserShots.push({ distance: b.distance - 600, lane: tbossWeakLane(b) * track.width, air: true, color: def.color, mega: hyper(), started: time, duration: .2, x: W * .5, y: H * .79 });
+    playLaserSound(); b.hp = Math.max(0, b.hp - (hyper() ? 3 : 1)); b.hitFlash = time;
+    if (b.hp > 0) { showMessage(`${def.name} HIT  ${'▮'.repeat(b.hp)}`, .6); playImpactSound(.6); return true; }
+    b.dying = time; b.phase = 'idle';
+    showMessage(`${def.name} DEFEATED!`, 1.8); showCallout(`${def.name} DOWN`, def.color); addCredits(200, def.name);
+    const beaten = profile.stats.trackBosses = profile.stats.trackBosses || {};
+    beaten[b.kind] = (beaten[b.kind] || 0) + 1; saveProfile(); tbossVisits = 99; // beaten: it stays away for the rest of the race
+    if (Object.keys(TRACK_BOSSES).every(k => beaten[k])) unlockAchievement('tamer');
+    robotSay('Beast defeated!', 'beast-down');
+    return true;
+  }
+  function resetTrackBoss() { tboss = null; scars = []; tbossVisits = 0; tbossNextAt = 0; tbossReturnLap = 0; }
+  // ---- Drawing (called per road segment, like the mech): scars on the road, the warning, the beast itself.
+  function drawTrackBossParts(s, a, b, t) {
+    for (const c of scars) {
+      if (Math.floor(mod(c.distance, LENGTH) / SEG) !== s.index || s.depth < 2) continue;
+      const x = b.x + b.w * c.lane, r = b.w * .3, age = time - c.at;
+      ctx.save();
+      if (c.type === 'ice') {
+        ctx.fillStyle = 'rgba(190,250,255,.75)'; ctx.beginPath(); ctx.ellipse(x, b.y, r, r * .28, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1, r * .03);
+        for (let i = 0; i < 5; i++) { const an = i * 1.3; line(x, b.y, x + Math.cos(an) * r * .8, b.y + Math.sin(an) * r * .2, '#ffffffb0', Math.max(1, r * .03)); }
+      } else {
+        const rim = c.type === 'lava' ? '#ff6a1a' : c.type === 'sand' ? '#ffc94a' : '#ff7ad9';
+        ctx.fillStyle = c.type === 'lava' ? `rgba(255,${90 + 40 * Math.sin(time * 6)},20,.9)` : '#120a14';
+        ctx.beginPath(); ctx.ellipse(x, b.y, r, r * .28, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = rim; ctx.globalAlpha = .55 + .45 * Math.max(0, 1 - age / 5); ctx.lineWidth = Math.max(1.5, r * .1); ctx.stroke();
+        if (c.type === 'lava' && !lowFx()) { ctx.fillStyle = '#ffd23f'; for (let i = 0; i < 3; i++) { const k = mod(time * 1.5 + i / 3, 1); ctx.globalAlpha = 1 - k; ctx.beginPath(); ctx.arc(x + (i - 1) * r * .4, b.y - k * r * .3, r * .06, 0, TAU); ctx.fill(); } }
+      }
+      ctx.restore();
+    }
+    const m = tboss; if (!m) return;
+    const def = TRACK_BOSSES[m.kind], bodySeg = Math.floor(mod(m.distance, LENGTH) / SEG), hitSeg = Math.floor(mod(m.distance - TB_REACH, LENGTH) / SEG);
+    if (s.index === hitSeg && s.depth > 3 && m.phase === 'warn' && !m.dying && !m.leaving) {
+      const tx = b.x + b.w * m.lane, pulse = .5 + .4 * Math.sin(time * 16);
+      ctx.save(); ctx.strokeStyle = def.color; ctx.globalAlpha = pulse; ctx.lineWidth = Math.max(2, b.w * .02);
+      for (const k of [1, .55]) { ctx.beginPath(); ctx.ellipse(tx, b.y, b.w * .3 * k, b.w * .085 * k, 0, 0, TAU); ctx.stroke(); }
+      // What is coming: sand ripples, a tentacle's shadow, a falling boulder or comet.
+      const f = Math.min(1, m.t / TB_WARN);
+      if (m.kind === 'golem' || m.kind === 'comet') {
+        const sy = b.y - b.w * 2.2 * (1 - f), sx = tx + (m.kind === 'comet' ? b.w * 1.4 * (1 - f) : 0), r = b.w * (.08 + f * .1);
+        ctx.globalAlpha = 1; ctx.fillStyle = m.kind === 'golem' ? '#3a1a10' : '#fff0fb'; ctx.shadowColor = def.color; ctx.shadowBlur = lowFx() ? 0 : 20;
+        if (m.kind === 'comet') line(sx, sy, sx + b.w * .8, sy - b.w * .7, def.color, Math.max(2, r * .8));
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, TAU); ctx.fill(); ctx.strokeStyle = def.color; ctx.lineWidth = Math.max(1, r * .2); ctx.stroke();
+      } else if (m.kind === 'worm') {
+        ctx.globalAlpha = .7; ctx.strokeStyle = '#ffe2a0';
+        for (let i = 0; i < 3; i++) { const k = mod(time * 2 + i / 3, 1); ctx.lineWidth = Math.max(1, b.w * .01); ctx.beginPath(); ctx.ellipse(tx, b.y, b.w * .32 * k, b.w * .09 * k, 0, 0, TAU); ctx.stroke(); }
+      } else {
+        ctx.globalAlpha = .35 * f; ctx.fillStyle = '#04121c'; ctx.beginPath(); ctx.ellipse(tx, b.y, b.w * .22, b.w * .06, 0, 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (s.index === bodySeg && s.depth > 3) drawTrackBossBody(m, def, a, b, t);
+  }
+  function drawTrackBossBody(m, def, a, b, t) {
+    const u = b.w * (m.kind === 'kraken' ? 1.15 : .95), sink = m.dying ? Math.min(1, (time - m.dying) / 2.4) : 0, flash = m.hitFlash && time - m.hitFlash < .12;
+    const open = m.phase === 'open' && !m.dying && !m.leaving, wx = b.x + b.w * tbossWeakLane(m), glowR = u * (.22 + .05 * Math.sin(time * 10));
+    ctx.save(); ctx.translate(0, sink * u * 2);
+    const weakSpot = (x, y, r) => {
+      ctx.save(); ctx.shadowColor = def.color; ctx.shadowBlur = lowFx() ? 0 : 30; ctx.fillStyle = flash ? '#ffffff' : open ? def.color : def.color + '50';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore();
+      if (open) { ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.globalAlpha = .5 + .5 * Math.sin(time * 14); ctx.lineWidth = Math.max(1.5, r * .12); ctx.beginPath(); ctx.arc(x, y, r * 1.6, 0, TAU); ctx.stroke(); ctx.restore(); }
+      if (open) { ctx.fillStyle = '#ffd23f'; for (let i = 0; i < m.hp; i++) ctx.fillRect(x - m.hp * r * .14 + i * r * .28, y - r * 2.1, r * .2, r * .14); }
+    };
+    if (m.kind === 'worm') {
+      // A segmented worm arching out of the sand; when open, its head rears up over the lane with the mouth wide.
+      const body = flash ? '#ffffff' : '#b98444', hx = open ? wx : b.x + b.w * .55, hy = b.y - (open ? u * 2.2 : u * .9 + Math.sin(time * 2) * u * .1);
+      const bx = b.x + b.w * 1.35, by = b.y, cx = (bx + hx) / 2 + b.w * .35, cy = Math.min(by, hy) - u * 1.1;
+      const at = k => [(1 - k) ** 2 * bx + 2 * (1 - k) * k * cx + k * k * hx, (1 - k) ** 2 * by + 2 * (1 - k) * k * cy + k * k * hy];
+      ctx.lineCap = 'round'; ctx.strokeStyle = '#6e4620'; ctx.lineWidth = u * .62; ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(cx, cy, hx, hy); ctx.stroke();
+      ctx.strokeStyle = body; ctx.lineWidth = u * .5; ctx.stroke();
+      for (let i = 1; i < 10; i++) { const [x, y] = at(i / 10); ctx.fillStyle = '#7a4e22'; ctx.beginPath(); ctx.ellipse(x, y, u * .26, u * .07, Math.sin(i) * .3, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = '#e8c98a'; ctx.beginPath(); ctx.ellipse(bx, by, u * .7, u * .16, 0, 0, TAU); ctx.fill(); // the sand it bursts from
+      if (!lowFx()) for (let i = 0; i < 8; i++) { const k = mod(time * 1.6 + i / 8, 1); ctx.fillStyle = `rgba(232,201,138,${1 - k})`; ctx.beginPath(); ctx.arc(bx + (random(i) - .5) * u * 1.4, by - k * u * .9, u * .05, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = '#5a3412'; ctx.beginPath(); ctx.arc(hx, hy, u * .34, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#f4e6c8'; for (let i = 0; i < 10; i++) { const an = i / 10 * TAU; polygon([[hx + Math.cos(an) * u * .3, hy + Math.sin(an) * u * .3], [hx + Math.cos(an + .15) * u * .18, hy + Math.sin(an + .15) * u * .18], [hx + Math.cos(an - .15) * u * .18, hy + Math.sin(an - .15) * u * .18]], '#f4e6c8'); }
+      weakSpot(hx, hy, glowR * (open ? 1 : .6));
+    } else if (m.kind === 'kraken') {
+      // A frozen kraken behind the road: a dome of a head, tentacles curling on both sides, one huge eye.
+      const hx = b.x, hy = b.y - u * 1.6, skin = flash ? '#ffffff' : '#2c5a78';
+      for (const side of [-1, 1]) for (let i = 0; i < 3; i++) {
+        ctx.strokeStyle = skin; ctx.lineCap = 'round'; ctx.lineWidth = u * (.18 - i * .04); ctx.beginPath(); ctx.moveTo(hx + side * u * (.4 + i * .2), hy + u * .5);
+        for (let k = 1; k <= 6; k++) ctx.lineTo(hx + side * u * (.5 + i * .35 + k * .28), hy + u * .5 + k * u * .2 - Math.sin(time * 2.5 + k + i) * u * .25);
+        ctx.stroke();
+      }
+      ctx.fillStyle = skin; ctx.beginPath(); ctx.ellipse(hx, hy, u * .9, u * 1.05, 0, Math.PI, TAU); ctx.ellipse(hx, hy, u * .9, u * .45, 0, 0, Math.PI); ctx.fill();
+      ctx.fillStyle = '#bff6ff60'; for (let i = 0; i < 6; i++) ctx.fillRect(hx - u * .6 + i * u * .22, hy - u * .7 + (i % 2) * u * .2, u * .06, u * .2);
+      if (open) weakSpot(hx, hy - u * .1, glowR * 1.3);
+      else { ctx.fillStyle = '#0a1a26'; ctx.beginPath(); ctx.ellipse(hx, hy - u * .1, u * .3, u * .03, 0, 0, TAU); ctx.fill(); }
+    } else if (m.kind === 'golem') {
+      // A golem of black rock on the road, glowing cracks; when open its chest splits to show the molten core.
+      const gx = b.x, gy = b.y, rock = flash ? '#ffffff' : '#4a2a22', glow = '#ff6a1a';
+      const raise = m.phase === 'warn' ? Math.min(1, m.t / .4) : 0;
+      for (const l of [-1, 1]) polygon([[gx + l * u * .2, gy], [gx + l * u * .55, gy], [gx + l * u * .45, gy - u * 1.1], [gx + l * u * .15, gy - u * 1.1]], rock, glow + '80', 1);
+      polygon([[gx - u * .7, gy - u * 1.05], [gx + u * .7, gy - u * 1.05], [gx + u * .85, gy - u * 2.4], [gx - u * .85, gy - u * 2.4]], rock, glow, 1.5);
+      for (const l of [-1, 1]) polygon([[gx + l * u * .85, gy - u * 2.3], [gx + l * u * 1.25, gy - u * (2.1 + raise * 1.2)], [gx + l * u * 1.1, gy - u * (1.3 + raise * 1.8)], [gx + l * u * .8, gy - u * 1.6]], rock, glow + '80', 1);
+      polygon([[gx - u * .3, gy - u * 2.4], [gx + u * .3, gy - u * 2.4], [gx + u * .25, gy - u * 2.85], [gx - u * .25, gy - u * 2.85]], rock);
+      line(gx - u * .15, gy - u * 2.62, gx + u * .15, gy - u * 2.62, glow, Math.max(2, u * .06));
+      for (let i = 0; i < 4; i++) line(gx - u * .5 + i * u * .3, gy - u * 1.2, gx - u * .35 + i * u * .25, gy - u * 2.2, glow + 'a0', Math.max(1, u * .02));
+      if (raise > 0) { ctx.fillStyle = '#3a1a10'; ctx.beginPath(); ctx.arc(gx, gy - u * 3.2 * raise - u * .3, u * .35, 0, TAU); ctx.fill(); ctx.strokeStyle = glow; ctx.lineWidth = Math.max(1, u * .04); ctx.stroke(); }
+      weakSpot(gx, gy - u * 1.75, glowR * (open ? 1.2 : .5));
+    } else {
+      // The comet swarm: small comets streaking around one big core comet that weaves from side to side.
+      for (let i = 0; i < 6; i++) {
+        const an = time * (1 + i * .2) + i, x = b.x + Math.cos(an) * b.w * (.6 + i * .12), y = b.y - u * (1.8 + Math.sin(an * 1.3) * .6);
+        line(x, y, x + u * .5, y - u * .4, def.color + '80', Math.max(1, u * .05)); ctx.fillStyle = '#fff0fb'; ctx.beginPath(); ctx.arc(x, y, u * .08, 0, TAU); ctx.fill();
+      }
+      const cy = b.y - u * 1.9;
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createLinearGradient(wx, cy, wx + u * 2, cy - u * 1.6); g.addColorStop(0, def.color + 'c0'); g.addColorStop(1, def.color + '00');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(wx - u * .3, cy); ctx.lineTo(wx + u * 2, cy - u * 1.6); ctx.lineTo(wx + u * .3, cy); ctx.fill(); ctx.restore();
+      ctx.fillStyle = flash ? '#ffffff' : '#4a2a5a'; ctx.beginPath(); ctx.arc(wx, cy, u * .42, 0, TAU); ctx.fill();
+      weakSpot(wx, cy, glowR * (open ? 1.1 : .55));
+    }
+    ctx.restore();
   }
   // ==== First-run tutorial.
   // ---- First-run tutorial: short prompts during the first race that advance when you do the thing.
@@ -3139,7 +3344,7 @@
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
     updatePit(dt, seg, track); updateRepairDrone(dt);
-    if (updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
+    if (updateTrackBoss(dt, seg, track) || updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
     else if (!fseg.tube && !floatingAt(seg) && Math.abs(playerX) > edgeLimit) {
@@ -4677,7 +4882,7 @@
         }
       }
       if (part & 2) {
-        if (mode !== 'menu') { drawMechParts(s, a, b, t); if (strikes.length) drawStrikes(s, a, b); }
+        if (mode !== 'menu') { drawMechParts(s, a, b, t); drawTrackBossParts(s, a, b, t); if (strikes.length) drawStrikes(s, a, b); }
         for (const ufo of ufos) {
           const worldPosition = mod(ufo.distance, LENGTH);
           if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);
