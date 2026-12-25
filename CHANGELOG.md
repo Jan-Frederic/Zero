@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.49.0](https://github.com/Jan-Frederic/Zero/compare/v1.48.0...v1.49.0) (2026-12-25)
+
+### Features
+
+* knock-out and checkpoint rush modes ([a69fad6](https://github.com/Jan-Frederic/Zero/commit/a69fad64d9b83eed390f790dcd3cb86fa98b6a9a))
+
 # [1.48.0](https://github.com/Jan-Frederic/Zero/compare/v1.47.0...v1.48.0) (2026-12-25)
 
 ### Features
