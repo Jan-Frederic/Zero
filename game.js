@@ -165,6 +165,8 @@
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
     { id: 'archivist', icon: '💾', name: 'DATA HOARDER', info: 'Find all 39 data chips.' },
     { id: 'vendetta', icon: '⚔', name: 'VENDETTA', info: 'Settle a feud with each of the four nemeses.' },
+    { id: 'knockout', icon: '⛔', name: 'LAST ONE STANDING', info: 'Win a knock-out race.' },
+    { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'tamer', icon: '🐉', name: 'BEAST TAMER', info: 'Defeat the boss of each of the four long circuits.' },
     { id: 'pit', icon: '🔧', name: 'PIT CREW', info: 'Get 50% shield back in one pit stop.' },
     { id: 'weekly', icon: '📅', name: 'TRACK OF THE WEEK', info: 'Win the weekly track.' },
@@ -446,6 +448,16 @@
     "KRONOS REMEMBERS. KRONOS REPAYS.": "KRONOS VERGISST NICHT. KRONOS ZAHLT HEIM.",
     "GRUDGE PROTOCOL LOADED. TARGET: YOU.": "GROLLPROTOKOLL GELADEN. ZIEL: DU.",
     "REMATCH! THE CAMERAS WANT A REMATCH!": "REVANCHE! DIE KAMERAS WOLLEN EINE REVANCHE!",
+    "⛔ KNOCK-OUT": "⛔ AUSSCHEIDUNG",
+    "⏳ CHECKPOINT": "⏳ CHECKPOINT-JAGD",
+    "KNOCK-OUT": "AUSSCHEIDUNG",
+    "CHECKPOINT RUSH": "CHECKPOINT-JAGD",
+    "KNOCKED OUT.": "AUSGESCHIEDEN.",
+    "TIME UP.": "ZEIT ABGELAUFEN.",
+    "LAST ONE STANDING": "LETZTER IM RENNEN",
+    "Win a knock-out race.": "Gewinne ein Ausscheidungsrennen.",
+    "BEAT THE CLOCK": "GEGEN DIE UHR",
+    "Pass 30 checkpoints in one checkpoint rush.": "Fahre in einer Checkpoint-Jagd durch 30 Checkpoints.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -649,6 +661,11 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^(\d+) LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS (\d+)$/, '$1 RUNDEN · NACH JEDER RUNDE FLIEGT DAS HINTERE FELD RAUS · SIEGE $2'], [/^BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD (\d+) CHECKPOINTS$/, 'GEGEN DIE UHR · JEDES TOR BRINGT ZEIT · REKORD $1 CHECKPOINTS'],
+    [/^⛔ (\d+) KNOCKED OUT$/, '⛔ $1 AUSGESCHIEDEN'], [/^(\d+) PILOTS LEFT  ·  NEXT CUT: TOP (\d+)$/, 'NOCH $1 PILOTEN  ·  NÄCHSTER SCHNITT: TOP $2'], [/^FINAL (\d+)  ·  WIN IT!$/, 'DIE LETZTEN $1  ·  HOL DIR DEN SIEG!'],
+    [/^⛔ KNOCK-OUT ZONE  ·  P(\d+)  ·  TOP (\d+) GO THROUGH$/, '⛔ AUSSCHEIDUNGSZONE  ·  PLATZ $1  ·  TOP $2 KOMMEN WEITER'], [/^KNOCK-OUT \/ (.+)$/, 'AUSSCHEIDUNG / $1'], [/^SURVIVED (\d+) LAPS?$/, '$1 RUNDEN ÜBERSTANDEN'],
+    [/^OUT AFTER LAP (\d+)  ·  ONLY THE TOP (\d+) WENT THROUGH$/, 'RAUS NACH RUNDE $1  ·  NUR DIE TOP $2 KAMEN WEITER'], [/^\+([\d.]+) S$/, '+$1 S'], [/^CHECKPOINT (\d+)$/, 'CHECKPOINT $1'], [/^CHECKPOINT  \+([\d.]+) S$/, 'CHECKPOINT  +$1 S'],
+    [/^(\d+) CHECKPOINTS$/, '$1 CHECKPOINTS'], [/^CHECKPOINT RUSH \/ (.+)$/, 'CHECKPOINT-JAGD / $1'], [/^✦ (\d+) CHECKPOINTS — NEW RECORD$/, '✦ $1 CHECKPOINTS — NEUER REKORD'], [/^(\d+) CHECKPOINTS  ·  RECORD (\d+)$/, '$1 CHECKPOINTS  ·  REKORD $2'],
     [/^(\d+)\/(\d+) CHIPS FOUND$/, '$1/$2 CHIPS GEFUNDEN'], [/^WON ×(\d+)$/, 'GEWONNEN ×$1'], [/^💾 DATA CHIP (\d)\/3  ·  (.+)$/, (m, n, t) => `💾 DATENCHIP ${n}/3  ·  ${tr(t)}`],
     [/^🎨 NEW PAINT: (.+)$/, (m, p) => `🎨 NEUE LACKIERUNG: ${tr(p)}`], [/^💾 (\d+) DATA CHIPS$/, '💾 $1 DATENCHIPS'], [/^⚔ FEUD: BEAT (.+)$/, '⚔ FEHDE: SCHLAG $1'], [/^⚔ FEUD  ·  (.+)$/, '⚔ FEHDE  ·  $1'],
     [/^⚔ (.+) STILL HAS THE UPPER HAND$/, '⚔ $1 BEHÄLT DIE OBERHAND'], [/^🏆 FEUD WITH (.+) SETTLED  ·  \+(\d+) CR$/, '🏆 FEHDE MIT $1 BEIGELEGT  ·  +$2 CR'], [/^⚔ (.+) WANTS A REMATCH$/, '⚔ $1 WILL EINE REVANCHE'],
@@ -1108,9 +1125,9 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // Clips for rarer moments (nemesis radio, track events) are not part of the first download: they load once sound is on.
-  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won']);
+  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up']);
   const VOICE_BOOT = VOICE_CLIPS.filter(clip => !VOICE_LATE.has(clip));
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
@@ -1124,7 +1141,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'feud-won': 'Fehde beigelegt!', 'radio-feud-vex': 'Du schon wieder? Diesmal ist es persönlich.', 'radio-feud-kronos': 'Kronos vergisst nicht. Kronos zahlt heim.', 'radio-feud-null9': 'Grollprotokoll geladen. Ziel: du.', 'radio-feud-blaze': 'Revanche! Die Kameras wollen eine Revanche!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'feud-won': 'Fehde beigelegt!', 'knocked-out': 'Ausgeschieden!', 'time-up': 'Zeit abgelaufen!', 'radio-feud-vex': 'Du schon wieder? Diesmal ist es persönlich.', 'radio-feud-kronos': 'Kronos vergisst nicht. Kronos zahlt heim.', 'radio-feud-null9': 'Grollprotokoll geladen. Ziel: du.', 'radio-feud-blaze': 'Revanche! Die Kameras wollen eine Revanche!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
     'radio-start-vex': 'Hier ist Vex. Versuch mitzuhalten, Anfänger.', 'radio-pass-vex': 'Zu langsam! Wir sehen uns im Ziel.', 'radio-passed-vex': 'Genieß die Führung, solange sie hält!', 'radio-last-vex': 'Letzte Runde. Verabschiede dich von deinem Schild.', 'radio-start-kronos': 'Kronos steht am Start. Zittere.', 'radio-pass-kronos': 'Aus dem Weg, Insekt!', 'radio-passed-kronos': 'Kronos lässt dich vorbei. Vorerst.', 'radio-last-kronos': 'Letzte Runde. Kronos verliert nie zweimal.', 'radio-start-null9': 'Null Neun online. Berechne deine Niederlage.', 'radio-pass-null9': 'Überholen abgeschlossen. Effizienz hundert Prozent.', 'radio-passed-null9': 'Fehler. Neuberechnung.', 'radio-last-null9': 'Letzte Runde. Wahrscheinlichkeit deines Sieges: null.', 'radio-start-blaze': 'Kameras auf mich, Baby!', 'radio-pass-blaze': 'Juhu! Hast du den Move gesehen?', 'radio-passed-blaze': 'Hey! Das war mein Scheinwerferlicht!', 'radio-last-blaze': 'Letzte Runde! Zeit für das große Finale!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
@@ -2160,12 +2177,12 @@
     if (finished && !trialRun) { if (rank === 1) st.wins = (st.wins || 0) + 1; if (rank <= 3) st.podiums = (st.podiums || 0) + 1; }
     saveProfile();
   }
-  const GAME_MODES = { race: 'GRAND PRIX', cup: 'CHAMPIONSHIP', trial: 'TIME TRIAL', survival: 'SURVIVAL', endless: 'ENDLESS BOSSES' };
+  const GAME_MODES = { race: 'GRAND PRIX', cup: 'CHAMPIONSHIP', trial: 'TIME TRIAL', survival: 'SURVIVAL', endless: 'ENDLESS BOSSES', knockout: 'KNOCK-OUT', checkpoint: 'CHECKPOINT RUSH' };
   const gameMode = () => GAME_MODES[settings.gameMode] ? settings.gameMode : 'race';
   function renderGameMode() {
     document.body.classList.toggle('mode-cup', gameMode() === 'cup'); document.body.classList.toggle('mode-trial', gameMode() === 'trial'); document.body.classList.toggle('mode-endless', gameMode() === 'endless');
     const best = profile.stats.trial && profile.stats.trial[trackIndex];
-    if ($('mode-info')) $('mode-info').textContent = gameMode() === 'trial' ? `NO RIVALS, NO UFOS · BEST ${best ? formatTime(best) : '— —:—'}` : gameMode() === 'endless' ? `BOSS AFTER BOSS UNTIL YOU FALL · RECORD ${profile.stats.endlessBest || 0} WAVES` : gameMode() === 'survival' ? `ENDLESS TRACK, FASTER EVERY 30 S · RECORD ${(profile.stats.survivalBest || 0).toFixed(1)} KM` : gameMode() === 'cup' ? `4 RACES · F1 POINTS · ${cupTracks().map(i => tracks[i].name).join(' → ')}` : `${PILOT_COUNT} PILOTS · ${LAP_COUNT} LAPS · WIN TO FACE THE INVASION`;
+    if ($('mode-info')) $('mode-info').textContent = gameMode() === 'trial' ? `NO RIVALS, NO UFOS · BEST ${best ? formatTime(best) : '— —:—'}` : gameMode() === 'endless' ? `BOSS AFTER BOSS UNTIL YOU FALL · RECORD ${profile.stats.endlessBest || 0} WAVES` : gameMode() === 'survival' ? `ENDLESS TRACK, FASTER EVERY 30 S · RECORD ${(profile.stats.survivalBest || 0).toFixed(1)} KM` : gameMode() === 'knockout' ? `${LAP_COUNT} LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS ${profile.stats.koWins || 0}` : gameMode() === 'checkpoint' ? `BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD ${(profile.stats.cpBest || {})[trackIndex] || 0} CHECKPOINTS` : gameMode() === 'cup' ? `4 RACES · F1 POINTS · ${cupTracks().map(i => tracks[i].name).join(' → ')}` : `${PILOT_COUNT} PILOTS · ${LAP_COUNT} LAPS · WIN TO FACE THE INVASION`;
     renderLock();
   }
   // ---- Championship: four circuits in a row, F1 points for every pilot, standings after each race, a ceremony at the end.
@@ -2358,12 +2375,13 @@
     if (gameMode() === 'trial') { rivals = []; ufos = []; rank = 1; }
     armFeud();
     endlessRun = false; trialRun = gameMode() === 'trial'; survival = gameMode() === 'survival' ? { level: 1 } : null;
-    $('lap-total').textContent = survival ? '∞' : String(LAP_COUNT).padStart(2, '0');
+    knockout = gameMode() === 'knockout' && !customRun ? { out: 0 } : null; cpRun = gameMode() === 'checkpoint' && !customRun ? { left: CP_START, count: 0 } : null; document.body.classList.remove('ko-danger', 'cp-low');
+    $('lap-total').textContent = survival || cpRun ? '∞' : String(LAP_COUNT).padStart(2, '0');
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('hud-track').textContent = customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
+    $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
     startRaceMusic(); primeSpeech(); calibrateTilt(); applyScreenSetting(true); updateHUD();
@@ -2554,6 +2572,7 @@
     hideRadio();
     recordRaceStats(false);
     if (survival) { finishSurvival(); return; }
+    if (cpRun) { finishCheckpoint(); return; }
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished';
     $('result-eyebrow').textContent = 'CATASTROPHIC FAILURE / SHIELDS OFFLINE';
@@ -2583,7 +2602,7 @@
     recordRaceStats(true);
     if (trialRun) { finishTrial(); return; }
     addCredits(Math.max(0, (PILOT_COUNT + 1 - rank) * 10) + (rank <= 3 ? 100 : 0) + (rank === 1 ? 150 : 0), `P${rank} FINISH`);
-    weeklyFinished(rank); unlockAchievement('first-race'); if (rank <= 3) { unlockAchievement('podium'); mission('podium'); } if (rank === 1) { unlockAchievement('win'); if (!lostLifeThisRace) unlockAchievement('flawless'); }
+    weeklyFinished(rank); knockoutWon(); unlockAchievement('first-race'); if (rank <= 3) { unlockAchievement('podium'); mission('podium'); } if (rank === 1) { unlockAchievement('win'); if (!lostLifeThisRace) unlockAchievement('flawless'); }
     let unlockedNow = '';
     if (!customRun && rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
     if ((profile.unlocked || 1) >= tracks.length) unlockAchievement('unlock-all');
@@ -2881,6 +2900,97 @@
       const f = feudOf(n.id), state = f.won ? `WON ×${f.won}` : f.open ? 'FEUD OPEN' : 'NO FEUD YET';
       return `<div class="rival-trophy ${f.won ? 'won' : ''}" style="--rival:${n.color}"><i>${f.won ? '🏆' : f.open ? '⚔' : '☠'}</i><b>${n.name}</b><small>${state}</small></div>`;
     }).join('');
+  }
+  // ==== Two race modes: knock-out and checkpoint rush.
+  // ---- Knock-out: six laps; each time the player crosses the line the back of the field is out, until four are left.
+  const KO_KEEP = [24, 18, 12, 8, 4];
+  /** @type {any} */
+  let knockout = null;
+  // Called when the player completes a lap (not the last one). Returns true when the player is the one knocked out.
+  function knockoutLap() {
+    const keep = KO_KEEP[laps.length - 1];
+    if (!knockout || !keep) return false;
+    if (rank > keep) { knockout.out = laps.length; showKnockoutResults(); return true; }
+    const out = rivals.filter(r => r.alive).sort((a, b) => b.distance - a.distance).slice(keep - 1);
+    for (const r of out) { r.alive = false; r.boosting = false; r.dying = null; r.knockedOut = true; }
+    const next = KO_KEEP[laps.length];
+    showCallout(`⛔ ${out.length} KNOCKED OUT`, '#ff456d');
+    showMessage(next ? `${keep} PILOTS LEFT  ·  NEXT CUT: TOP ${next}` : `FINAL ${keep}  ·  WIN IT!`, 2.2);
+    playToneSweep(1200, 300, .5, 'sawtooth', .05); buzz([20, 30, 20]);
+    return false;
+  }
+  // In the second half of a lap a pilot outside the cut gets a warning (and a red pulse round the screen).
+  function updateKnockout() {
+    if (!knockout || mode !== 'racing') return;
+    const keep = KO_KEEP[laps.length], danger = !!keep && rank > keep && mod(distance, LENGTH) > LENGTH * .5;
+    document.body.classList.toggle('ko-danger', danger);
+    if (danger && time - (knockout.warnAt || -9) > 3) { knockout.warnAt = time; showMessage(`⛔ KNOCK-OUT ZONE  ·  P${rank}  ·  TOP ${keep} GO THROUGH`, 1.4); }
+  }
+  function showKnockoutResults() {
+    hideRadio(); recordRaceStats(false);
+    addCredits(knockout.out * 30, `SURVIVED ${knockout.out} LAPS`);
+    mode = 'finished'; boosting = false; invasionArmed = false; advanceTrack = false;
+    document.body.classList.remove('boosting', 'ko-danger'); document.body.classList.add('paused');
+    $('result-eyebrow').textContent = `KNOCK-OUT / ${tracks[trackIndex].name}`; $('result-title').textContent = 'KNOCKED OUT.';
+    $('result-position').textContent = String(rank).padStart(2, '0'); $('result-time').textContent = formatTime(elapsed);
+    $('result-lap').textContent = formatTime(Math.min(...laps));
+    $('result-record').textContent = `OUT AFTER LAP ${knockout.out}  ·  ONLY THE TOP ${KO_KEEP[knockout.out - 1]} WENT THROUGH`;
+    $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
+    $('results').classList.remove('hidden');
+    playToneSweep(600, 120, .8, 'sawtooth', .05); robotSay('Knocked out!', 'knocked-out');
+  }
+  function knockoutWon() {
+    if (!knockout || rank !== 1) return;
+    profile.stats.koWins = (profile.stats.koWins || 0) + 1; saveProfile(); unlockAchievement('knockout');
+  }
+  // ---- Checkpoint rush: the clock counts down and every checkpoint gate adds time, a little less each time. No finish line.
+  const CP_SPACING = 200, CP_START = 20, CP_BONUS = 6, CP_BONUS_MIN = 3.5, CP_COLOR = '#ffd35a';
+  /** @type {any} */
+  let cpRun = null;
+  const cpBonus = () => Math.max(CP_BONUS_MIN, CP_BONUS - cpRun.count * .1);
+  const isCheckpoint = index => index % CP_SPACING === CP_SPACING / 2;
+  function updateCheckpoints(dt, prevDistance) {
+    if (!cpRun || mode !== 'racing') return;
+    cpRun.left -= dt;
+    for (let w = Math.floor((prevDistance + 1050) / SEG) + 1; w <= Math.floor((distance + 1050) / SEG); w++) if (isCheckpoint(mod(w, COUNT))) passCheckpoint();
+    document.body.classList.toggle('cp-low', cpRun.left < 5);
+    if (cpRun.left <= 0) { cpRun.left = 0; finishCheckpoint(); }
+  }
+  function passCheckpoint() {
+    const bonus = cpBonus(); cpRun.left += bonus; cpRun.count++;
+    showCallout(`+${bonus.toFixed(1)} S`, CP_COLOR); showMessage(`CHECKPOINT ${cpRun.count}`, 1);
+    soundEffect(1320, .12, 'triangle'); soundEffect(1760, .16, 'triangle'); screenFlash = Math.max(screenFlash, .12);
+    if (cpRun.count >= 30) unlockAchievement('clock');
+  }
+  function finishCheckpoint() {
+    hideRadio(); recordRaceStats(false);
+    const bests = profile.stats.cpBest = profile.stats.cpBest || {}, best = bests[trackIndex] || 0, record = cpRun.count > best;
+    if (record) bests[trackIndex] = cpRun.count;
+    saveProfile(); addCredits(cpRun.count * 12, `${cpRun.count} CHECKPOINTS`);
+    mode = 'finished'; boosting = false; invasionArmed = false; advanceTrack = false;
+    document.body.classList.remove('boosting', 'cp-low'); document.body.classList.add('paused');
+    const km = distance / BASE_LENGTH * KM_PER_LAP;
+    $('result-eyebrow').textContent = `CHECKPOINT RUSH / ${tracks[trackIndex].name}`; $('result-title').textContent = record ? 'NEW RECORD!' : 'TIME UP.';
+    $('result-position').textContent = String(cpRun.count).padStart(2, '0'); $('result-time').textContent = formatTime(elapsed);
+    $('result-lap').textContent = `${km.toFixed(1)} KM`;
+    $('result-record').textContent = record ? `✦ ${cpRun.count} CHECKPOINTS — NEW RECORD` : `${cpRun.count} CHECKPOINTS  ·  RECORD ${best}`;
+    $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
+    $('results').classList.remove('hidden');
+    soundEffect(440, .6); if (record) playFanfare(); else robotSay('Time up!', 'time-up');
+  }
+  // A gold gate across the road with a chequered banner.
+  function drawCheckpointGate(s, b) {
+    const h = b.w * .95, x0 = b.x - b.w * 1.1, x1 = b.x + b.w * 1.1, top = b.y - h, pw = Math.max(2, b.w * .045), bh = h * .17;
+    if (b.w < 6) return;
+    ctx.save(); ctx.shadowColor = CP_COLOR; ctx.shadowBlur = 18; ctx.fillStyle = CP_COLOR;
+    ctx.fillRect(x0 - pw, top, pw, h); ctx.fillRect(x1, top, pw, h); ctx.shadowBlur = 0;
+    for (let i = 0; i < 20; i++) for (let j = 0; j < 2; j++) { ctx.fillStyle = (i + j) % 2 ? CP_COLOR : '#1a1030'; ctx.fillRect(x0 + (x1 - x0) * i / 20, top + bh * j / 2, (x1 - x0) / 20 + 1, bh / 2 + 1); }
+    if (bh > 9) {
+      ctx.fillStyle = '#09091ae0'; ctx.fillRect(b.x - b.w * .42, top + bh, b.w * .84, bh * 1.1);
+      ctx.fillStyle = CP_COLOR; ctx.font = `900 ${bh * .78}px "Barlow Condensed", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(`CHECKPOINT  +${cpBonus().toFixed(1)} S`, b.x, top + bh * 1.55);
+    }
+    ctx.restore();
   }
   // ==== Collapsing bridge and the giant mech.
   // ---- The collapsing bridge: a stretch of road on pillars. As you drive onto it, it starts breaking away right behind
@@ -3698,11 +3808,12 @@
     if ((keys.has('KeyX') || keys.has('KeyF') || gesture.fire || gesture.fireQueued) && laserCooldown <= 0) { gesture.fireQueued = false; fireLaser(); }
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
-    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio();
+    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance);
     checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
-      if (laps.length === LAP_COUNT && !survival) { if (photoFinish) takeFinishPhoto(); else finishRace(); } else { lap = laps.length + 1; if (lap === LAP_COUNT && !survival) rivalRadio(closestNemesis(), 'last', true); if (!survival) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
+      const endlessLaps = survival || cpRun;
+      if (laps.length === LAP_COUNT && !endlessLaps) { if (photoFinish) takeFinishPhoto(); else finishRace(); } else if (!knockoutLap()) { lap = laps.length + 1; if (lap === LAP_COUNT && !endlessLaps) rivalRadio(closestNemesis(), 'last', true); if (!endlessLaps && !(knockout && KO_KEEP[laps.length - 1])) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
     }
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 450 * dt; p.life -= dt; }
     particles = particles.filter(p => p.life > 0).slice(lowFx() ? -30 : -100);
@@ -3729,8 +3840,8 @@
     $('laser-count').textContent = String(laserAmmo).padStart(2, '0');
     $('laser-fill').style.width = Math.min(100, (laserAmmo + laserCharge) / laserCap() * 100) + '%';
     document.body.classList.toggle('lasers-empty', laserAmmo === 0);
-    $('lap').textContent = String(lap).padStart(2, '0'); $('timer').textContent = formatTime(elapsed);
-    $('progress').style.width = (survival ? mod(elapsed, SURVIVAL_LEVEL_TIME) / SURVIVAL_LEVEL_TIME * 100 : Math.min(100, distance / (LENGTH * LAP_COUNT) * 100)) + '%';
+    $('lap').textContent = String(lap).padStart(2, '0'); $('timer').textContent = formatTime(cpRun ? cpRun.left : elapsed);
+    $('progress').style.width = (cpRun ? Math.min(100, cpRun.left / CP_START * 100) : survival ? mod(elapsed, SURVIVAL_LEVEL_TIME) / SURVIVAL_LEVEL_TIME * 100 : Math.min(100, distance / (LENGTH * LAP_COUNT) * 100)) + '%';
     const laserIncoming = enemyShots.some(shot => !shot.resolved && shot.impactAt - time < .55);
     const missileIncoming = rivalMissiles.length > 0;
     const bombIncoming = bombs.some(bomb => !bomb.exploded && bomb.distance - (distance + 1050) < 4200);
@@ -3828,7 +3939,7 @@
   // the camera swings aside; on the line a photo is taken and shows the gap, then the results come up.
   const PHOTO_HOLD = 1.8;
   function checkPhotoFinish() {
-    if (photoFinish || survival || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
+    if (photoFinish || survival || cpRun || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
     if ((laps.length + 1) * LENGTH - distance > Math.max(2500, speed * .45)) return;
     if (!rivals.some(r => r.alive && Math.abs(r.distance - (distance + 1050)) < 900)) return;
     photoFinish = { started: frameClock, crossed: 0, gap: 0, won: false };
@@ -5031,6 +5142,7 @@
           line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
         }
         if (s.pit && mode !== 'menu') drawPitLane(s, a, b, t);
+        if (cpRun && mode !== 'menu' && isCheckpoint(s.index) && s.depth > 2) drawCheckpointGate(s, b);
         if (s.collapse && s.collapse.k >= 0) drawBridge(s, a, b, t);
         if (s.zerog && s.zerog.k < 0 && s.zerog.k >= -3) roadStrip(a, b, -1, 1, s.index % 2 ? '#ffd23f' : '#1a1530');
         if (s.teleport && s.teleport.k === 0 && s.depth > 2) drawPortals(s, a, b);
