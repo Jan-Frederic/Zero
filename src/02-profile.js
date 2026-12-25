@@ -27,6 +27,9 @@
     { id: 'circuit', name: 'CIRCUIT BOARD', chips: 6, color: '#13804a', dark: '#032612', accent: '#ffd35a', pattern: 'stripes' },
     { id: 'hologram', name: 'HOLOGRAM', chips: 18, color: '#9fe8ff', dark: '#3a2a6a', accent: '#ff9bf2', pattern: 'spots' },
     { id: 'datastream', name: 'DATA STREAM', chips: 39, color: '#11ff9a', dark: '#021a10', accent: '#e8fff4', pattern: 'flames' },
+    { id: 'trainee', name: 'L-PLATES', trophy: 'lic-b', color: '#f4f4f4', dark: '#3a3a44', accent: '#ff3b3b', pattern: 'stripes' },
+    { id: 'ace', name: 'FLIGHT ACE', trophy: 'lic-a', color: '#3d5a2a', dark: '#11200a', accent: '#ffd35a', pattern: 'spots' },
+    { id: 'superstar', name: 'SUPERSTAR', trophy: 'lic-s', color: '#ff2fa8', dark: '#2a0a40', accent: '#ffd35a', pattern: 'flames' },
     { id: 'pumpkin', name: 'PUMPKIN PATCH', season: 'halloween', color: '#ff7a1a', dark: '#2a0e00', accent: '#7dff3a', pattern: 'spots' },
     { id: 'frost', name: 'FROSTBITE', season: 'xmas', color: '#e8f6ff', dark: '#1b4a7a', accent: '#ff3b55', pattern: 'stripes' },
   ];

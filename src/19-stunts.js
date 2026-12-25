@@ -15,6 +15,7 @@
     combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME; combo.last = name;
     if (combo.mult > comboBest) { comboBest = combo.mult; if (comboBest >= COMBO_MAX) unlockAchievement('combo5'); }
     renderCombo(); soundEffect(520 + Math.min(combo.chain, 15) * 45, .07, 'triangle');
+    licenseStunt(name, combo.mult);
   }
   function updateStunts(dt) {
     if (!combo || mode !== 'racing') return;

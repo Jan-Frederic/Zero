@@ -38,6 +38,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `19-feuds.js` | Rival feuds: a nemesis who beats you calls a rematch; beat them to settle it and win their trophy |
 | `19-galaxy-tour.js` | Galaxy tour: a roguelike star-map run of six sectors (races, elite races, repair, black-market perks, events) where hull and lives carry over |
 | `19-knockout-checkpoint.js` | Knock-out mode (the back of the field is out after every lap) and checkpoint rush (a countdown; every gate adds time) |
+| `19-licenses.js` | Pilot licenses B, A and S: stunt tests against the clock with bronze/silver/gold medals, rewards per license |
 | `19-grand-finale.js` | Grand finale (after all 13 circuits are won: all four nemeses, a boss per lap) and New Game+ with gold ranks |
 | `19-stunts.js` | Stunt combos: chained stunts raise a multiplier up to ×5, a hit breaks the combo, style grade C–S at the finish |
 | `19-tutorial.js` | first-run tutorial |

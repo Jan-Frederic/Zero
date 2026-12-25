@@ -694,3 +694,20 @@ body.cp-low #timer{color:#ff456d;animation:ko-pulse .35s ease-in-out infinite al
 .tour-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.tour-actions .hidden{display:none}
 .result-tour{font:12px var(--mono)!important;letter-spacing:1px;color:#8fd8ff!important;margin:6px 0 0!important}
 @media (max-width:600px){.tour-map{grid-template-columns:1fr;gap:6px;padding:8px}.tour-col{flex-direction:row;align-items:stretch}.tour-col>small{align-self:center;width:14px}.tour-node{flex:1;min-height:52px;padding:6px 2px;font-size:9px}.tour-node b{font-size:17px}}
+/* Pilot licenses: home button, license screen and the goal pill in the race HUD */
+.license-open{color:#ffd35a;border-color:#ffd35a66}
+.license-info{font:12px/1.5 var(--mono);color:#d9cfee;margin:6px 0 10px}
+.license-list{display:grid;gap:12px}
+.license{padding:10px 12px;border:1px solid #ffffff22;background:#0d0d1e}
+.license h3{margin:0 0 8px;font:700 18px var(--display, "Barlow Condensed"),sans-serif;letter-spacing:2px;color:#fff;font-style:italic}
+.license h3 small{font:10px var(--mono);letter-spacing:1px;color:#8d86a3;font-style:normal;margin-left:6px}
+.license.done{border-color:#ddff4677}.license.done h3 small{color:#ddff46}
+.license.locked{opacity:.55}.license p{font:11px var(--mono);color:#ff9bf2;margin:0 0 6px}
+.license-tests{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.license-test{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:6px;padding:8px;background:#151530;border:1px solid #ffffff1f;color:#e4dcf6;font:11px var(--mono);letter-spacing:1px;text-align:left;cursor:pointer}
+.license-test b{font-size:18px;text-align:center}.license-test small{color:#8d86a3}
+.license-test:not(:disabled):hover{border-color:#ffd35a}.license-test:disabled{cursor:default}
+.lic-goal{position:absolute;left:50%;top:clamp(160px,25%,210px);transform:translateX(-50%);padding:5px 12px;background:#09091ad8;border:1px solid #ffd35a88;color:#ffd35a;font:12px var(--mono);letter-spacing:1px;white-space:nowrap;pointer-events:none;z-index:4}
+.lic-goal.hidden{display:none}
+@media (max-width:600px){.license-tests{grid-template-columns:1fr}.lic-goal{top:88px;font-size:11px}}
+body.license-result #result-position+span{visibility:hidden}
