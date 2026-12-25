@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.66.0](https://github.com/Jan-Frederic/Zero/compare/v1.65.0...v1.66.0) (2026-12-25)
+
+### Features
+
+* black hole escape mode ([7677bda](https://github.com/Jan-Frederic/Zero/commit/7677bda367e255785041260e99aee25dba903772))
+
 # [1.65.0](https://github.com/Jan-Frederic/Zero/compare/v1.64.0...v1.65.0) (2026-12-25)
 
 ### Features
