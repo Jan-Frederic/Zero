@@ -167,6 +167,8 @@
     { id: 'vendetta', icon: '⚔', name: 'VENDETTA', info: 'Settle a feud with each of the four nemeses.' },
     { id: 'knockout', icon: '⛔', name: 'LAST ONE STANDING', info: 'Win a knock-out race.' },
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
+    { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
+    { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
     { id: 'tamer', icon: '🐉', name: 'BEAST TAMER', info: 'Defeat the boss of each of the four long circuits.' },
     { id: 'pit', icon: '🔧', name: 'PIT CREW', info: 'Get 50% shield back in one pit stop.' },
     { id: 'weekly', icon: '📅', name: 'TRACK OF THE WEEK', info: 'Win the weekly track.' },
@@ -233,20 +235,21 @@
   };
   const diff = () => DIFFICULTY[settings.difficulty] || DIFFICULTY.normal;
   // Mutators: optional twists for a race, each one pays 15 % more credits.
-  const MUTATORS = { mirror: '⇋ MIRROR', night: '☾ NIGHT', lowgrav: '⇡ LOW GRAVITY', reverse: '⟲ REVERSE' };
-  const mutator = id => Array.isArray(settings.mutators) && settings.mutators.includes(id);
-  const mutatorBonus = () => 1 + .15 * Object.keys(MUTATORS).filter(mutator).length;
+  const MUTATORS = { mirror: '⇋ MIRROR', night: '☾ NIGHT', lowgrav: '⇡ LOW GRAVITY', reverse: '⟲ REVERSE', ngplus: '👑 NEW GAME+' };
+  // New Game+ (unlocked by the grand finale) is a mutator too: mirrored circuits, faster and tougher rivals, +50 % credits.
+  const mutator = id => (id !== 'ngplus' || !!profile.ngPlus) && Array.isArray(settings.mutators) && settings.mutators.includes(id);
+  const mutatorBonus = () => 1 + .15 * Object.keys(MUTATORS).filter(mutator).length + (mutator('ngplus') ? .35 : 0);
   function toggleMutator(id) {
-    if (!MUTATORS[id]) return;
+    if (!MUTATORS[id] || (id === 'ngplus' && !profile.ngPlus)) return;
     const list = new Set(Array.isArray(settings.mutators) ? settings.mutators : []);
     if (list.has(id)) list.delete(id); else list.add(id);
     settings.mutators = [...list]; saveSettings(); renderMutators();
-    if ((id === 'mirror' || id === 'reverse') && mode === 'menu') buildTrack();
+    if ((id === 'mirror' || id === 'reverse' || id === 'ngplus') && mode === 'menu') buildTrack();
   }
   function renderMutators() {
     document.querySelectorAll('[data-mutator]').forEach(b => b.classList.toggle('selected', mutator(b.dataset.mutator)));
     const n = Object.keys(MUTATORS).filter(mutator).length;
-    if ($('mutator-info')) $('mutator-info').textContent = n ? `${Object.keys(MUTATORS).filter(mutator).map(id => MUTATORS[id]).join(' · ')}  ·  +${n * 15}% CREDITS` : 'OPTIONAL TWISTS · EACH ONE +15% CREDITS';
+    if ($('mutator-info')) $('mutator-info').textContent = n ? `${Object.keys(MUTATORS).filter(mutator).map(id => MUTATORS[id]).join(' · ')}  ·  +${Math.round((mutatorBonus() - 1) * 100)}% CREDITS` : 'OPTIONAL TWISTS · EACH ONE +15% CREDITS';
   }
   // Generic option buttons: <button data-setting="key" data-value="value">. Hooks run after a change.
   const settingHooks = {};
@@ -458,6 +461,22 @@
     "Win a knock-out race.": "Gewinne ein Ausscheidungsrennen.",
     "BEAT THE CLOCK": "GEGEN DIE UHR",
     "Pass 30 checkpoints in one checkpoint rush.": "Fahre in einer Checkpoint-Jagd durch 30 Checkpoints.",
+    "👑 GRAND FINALE": "👑 GROSSES FINALE",
+    "👑 NEW GAME+": "👑 NEW GAME+",
+    "SECTOR ∞ / ZERO POINT": "SEKTOR ∞ / NULLPUNKT",
+    "THE REAL RACE IS WON": "DAS WAHRE RENNEN IST GEWONNEN",
+    "Thirteen circuits fell. Four nemeses, four beasts and one long orbit later, the signal behind the aurora finally makes sense: it was never an invasion. It was an invitation.": "Dreizehn Strecken sind gefallen. Vier Erzrivalen, vier Bestien und einen langen Orbit später ergibt das Signal hinter den Polarlichtern endlich Sinn: Es war nie eine Invasion. Es war eine Einladung.",
+    "The fleet has watched every lap since 2091. Now they want a rematch — on mirrored roads, at a faster pace.": "Die Flotte hat seit 2091 jede Runde beobachtet. Jetzt will sie eine Revanche – auf gespiegelten Strecken, in höherem Tempo.",
+    "👑 NEW GAME+ UNLOCKED": "👑 NEW GAME+ FREIGESCHALTET",
+    "Switch it on under MUTATORS: mirrored circuits, faster and tougher rivals, +50% credits. Win a circuit with it on to earn its gold rank.": "Schalte es unter MUTATOREN ein: gespiegelte Strecken, schnellere und härtere Rivalen, +50 % Credits. Gewinne eine Strecke damit, um ihren Gold-Rang zu holen.",
+    "CONTINUE": "WEITER",
+    "ZERO POINT REACHED.": "NULLPUNKT ERREICHT.",
+    "GRAND FINALE / ZERO POINT": "GROSSES FINALE / NULLPUNKT",
+    "ZERO POINT": "NULLPUNKT",
+    "Win the grand finale.": "Gewinne das große Finale.",
+    "GOLD RANK": "GOLD-RANG",
+    "Win every circuit in New Game+.": "Gewinne jede Strecke in New Game+.",
+    "GRAND FINALE": "GROSSES FINALE",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -661,6 +680,7 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^👑 GRAND FINALE  ·  (\d+)\/(\d+) WINS$/, '👑 GROSSES FINALE  ·  $1/$2 SIEGE'], [/^👑 GRAND FINALE  ·  🏆$/, '👑 GROSSES FINALE  ·  🏆'], [/^👑 GRAND FINALE · (.+)$/, '👑 GROSSES FINALE · $1'],
     [/^(\d+) LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS (\d+)$/, '$1 RUNDEN · NACH JEDER RUNDE FLIEGT DAS HINTERE FELD RAUS · SIEGE $2'], [/^BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD (\d+) CHECKPOINTS$/, 'GEGEN DIE UHR · JEDES TOR BRINGT ZEIT · REKORD $1 CHECKPOINTS'],
     [/^⛔ (\d+) KNOCKED OUT$/, '⛔ $1 AUSGESCHIEDEN'], [/^(\d+) PILOTS LEFT  ·  NEXT CUT: TOP (\d+)$/, 'NOCH $1 PILOTEN  ·  NÄCHSTER SCHNITT: TOP $2'], [/^FINAL (\d+)  ·  WIN IT!$/, 'DIE LETZTEN $1  ·  HOL DIR DEN SIEG!'],
     [/^⛔ KNOCK-OUT ZONE  ·  P(\d+)  ·  TOP (\d+) GO THROUGH$/, '⛔ AUSSCHEIDUNGSZONE  ·  PLATZ $1  ·  TOP $2 KOMMEN WEITER'], [/^KNOCK-OUT \/ (.+)$/, 'AUSSCHEIDUNG / $1'], [/^SURVIVED (\d+) LAPS?$/, '$1 RUNDEN ÜBERSTANDEN'],
@@ -916,7 +936,7 @@
     COUNT = customRun && customTrack ? BASE_COUNT : t.segs || BASE_COUNT; LENGTH = SEG * COUNT;
     const m = COUNT / BASE_COUNT, f = k => Math.max(1, Math.round(k * m)); // longer laps keep the same density of bends and hills
     segments = Array.from({ length: COUNT }, (_, i) => {
-      const flip = mutator('reverse'), angle = (flip ? mod(COUNT - i, COUNT) : i) / COUNT * TAU, sign = (flip ? -1 : 1) * (mutator('mirror') ? -1 : 1);
+      const flip = mutator('reverse'), angle = (flip ? mod(COUNT - i, COUNT) : i) / COUNT * TAU, sign = (flip ? -1 : 1) * (mutator('mirror') || mutator('ngplus') ? -1 : 1);
       const intro = Math.min(1, i / 90);
       const curve = t.bends.reduce((sum, [frequency, amplitude], bend) => sum + Math.sin(angle * f(frequency) + bend * .7) * amplitude, 0);
       const padPosition = i % t.padEvery;
@@ -1052,13 +1072,15 @@
     placeDataChips();
     try { bestLap = Number(localStorage.getItem(bestKey())) || 0; } catch { bestLap = 0; }
   }
+  // The circuit counter in the garage, with the gold rank once the circuit is won in New Game+.
+  function renderTrackPill() { document.querySelector('.pill').textContent = `${String(trackIndex + 1).padStart(2, '0')} — ${String(tracks.length).padStart(2, '0')}${hasGold(trackIndex) ? '  🥇' : ''}`; }
   function selectTrack(delta) {
     trackIndex = mod(trackIndex + delta, tracks.length); buildTrack();
     const t = tracks[trackIndex];
     $('track-name').textContent = t.name; $('track-type').textContent = t.type;
     $('track-class').textContent = t.class; $('track-km').textContent = (KM_PER_LAP * (t.segs || BASE_COUNT) / BASE_COUNT).toFixed(1); $('feed-label').textContent = t.feed;
     document.querySelector('.map-caption').textContent = t.sector;
-    document.querySelector('.pill').textContent = `${String(trackIndex + 1).padStart(2, '0')} — ${String(tracks.length).padStart(2, '0')}`;
+    renderTrackPill();
     renderGameMode();
     $('difficulty').innerHTML = '▰'.repeat(t.difficulty) + '<em>' + '▰'.repeat(8 - t.difficulty) + '</em>';
     const points = Array.from({ length: 96 }, (_, i) => {
@@ -1125,9 +1147,9 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up', 'new-game-plus', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // Clips for rarer moments (nemesis radio, track events) are not part of the first download: they load once sound is on.
-  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up']);
+  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up', 'new-game-plus']);
   const VOICE_BOOT = VOICE_CLIPS.filter(clip => !VOICE_LATE.has(clip));
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
@@ -1141,7 +1163,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'feud-won': 'Fehde beigelegt!', 'knocked-out': 'Ausgeschieden!', 'time-up': 'Zeit abgelaufen!', 'radio-feud-vex': 'Du schon wieder? Diesmal ist es persönlich.', 'radio-feud-kronos': 'Kronos vergisst nicht. Kronos zahlt heim.', 'radio-feud-null9': 'Grollprotokoll geladen. Ziel: du.', 'radio-feud-blaze': 'Revanche! Die Kameras wollen eine Revanche!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'feud-won': 'Fehde beigelegt!', 'knocked-out': 'Ausgeschieden!', 'time-up': 'Zeit abgelaufen!', 'new-game-plus': 'New Game Plus freigeschaltet!', 'radio-feud-vex': 'Du schon wieder? Diesmal ist es persönlich.', 'radio-feud-kronos': 'Kronos vergisst nicht. Kronos zahlt heim.', 'radio-feud-null9': 'Grollprotokoll geladen. Ziel: du.', 'radio-feud-blaze': 'Revanche! Die Kameras wollen eine Revanche!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
     'radio-start-vex': 'Hier ist Vex. Versuch mitzuhalten, Anfänger.', 'radio-pass-vex': 'Zu langsam! Wir sehen uns im Ziel.', 'radio-passed-vex': 'Genieß die Führung, solange sie hält!', 'radio-last-vex': 'Letzte Runde. Verabschiede dich von deinem Schild.', 'radio-start-kronos': 'Kronos steht am Start. Zittere.', 'radio-pass-kronos': 'Aus dem Weg, Insekt!', 'radio-passed-kronos': 'Kronos lässt dich vorbei. Vorerst.', 'radio-last-kronos': 'Letzte Runde. Kronos verliert nie zweimal.', 'radio-start-null9': 'Null Neun online. Berechne deine Niederlage.', 'radio-pass-null9': 'Überholen abgeschlossen. Effizienz hundert Prozent.', 'radio-passed-null9': 'Fehler. Neuberechnung.', 'radio-last-null9': 'Letzte Runde. Wahrscheinlichkeit deines Sieges: null.', 'radio-start-blaze': 'Kameras auf mich, Baby!', 'radio-pass-blaze': 'Juhu! Hast du den Move gesehen?', 'radio-passed-blaze': 'Hey! Das war mein Scheinwerferlicht!', 'radio-last-blaze': 'Letzte Runde! Zeit für das große Finale!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
@@ -2367,10 +2389,10 @@
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
     const track = tracks[trackIndex];
     const lanes = [-.6, -.3, 0, .3, .6], colors = ['#ff46bc', '#ffda46', '#9d6aff', '#3dffa6', '#ff774b', '#66aaff', '#e3ff6c', '#ff795e', '#a7ff54', '#61baff', '#e874ff', '#ffcb4d', '#73f1ed', '#fc69a7', '#a2ff72', '#d0a3ff', '#ff8756', '#59d8ff', '#f4f067'];
-    rivals = Array.from({ length: PILOT_COUNT - 1 }, (_, i) => ({ distance: 1400 + i * 760, x: lanes[i % lanes.length], lane: lanes[i % lanes.length], speed: (7800 + i * 92) * track.rivalPace * diff().pace, color: colors[i % colors.length], seed: i, alive: true, hull: RIVAL_HULL, boosting: false, boostRemaining: 0, boostCooldown: .4 + random(i + 42) * 1.7, laserCooldown: .55 + random(i + 182) * 4.2 }));
+    rivals = Array.from({ length: PILOT_COUNT - 1 }, (_, i) => ({ distance: 1400 + i * 760, x: lanes[i % lanes.length], lane: lanes[i % lanes.length], speed: (7800 + i * 92) * track.rivalPace * diff().pace * (mutator('ngplus') ? 1.08 : 1), color: colors[i % colors.length], seed: i, alive: true, hull: RIVAL_HULL, boosting: false, boostRemaining: 0, boostCooldown: .4 + random(i + 42) * 1.7, laserCooldown: .55 + random(i + 182) * 4.2 }));
     ufos = Array.from({ length: 2 + Math.floor(trackIndex / 3) }, (_, i) => makeUfo(i, i, -10));
     // Three named nemeses race at the front of the grid: tougher hulls, they hunt the player and talk trash.
-    const nemesisPick = [0, 1, 2, 3].filter(i => i !== trackIndex % 4).slice(0, 3);
+    const nemesisPick = grandFinale ? [0, 1, 2, 3] : [0, 1, 2, 3].filter(i => i !== trackIndex % 4).slice(0, 3);
     nemesisPick.forEach((n, k) => { const r = rivals[rivals.length - 1 - k], def = NEMESES[n]; Object.assign(r, { nemesis: def, color: def.color, dark: def.dark, hull: NEMESIS_HULL, speed: r.speed * 1.04, tauntAt: -99 }); });
     if (gameMode() === 'trial') { rivals = []; ufos = []; rank = 1; }
     armFeud();
@@ -2380,7 +2402,7 @@
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
-    $('hud-track').textContent = customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
+    $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2398,6 +2420,7 @@
   }
   function garage() {
     renderWeekly();
+    grandFinale = false;
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; resetTrackBoss(); mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
@@ -2563,7 +2586,7 @@
       if (!bubbleHits) power.bubble = 0;
       showMessage(bubbleHits ? `BUBBLE ABSORBED IT  /  ${bubbleHits} LEFT` : 'BUBBLE POPPED!', .9); return false;
     }
-    shield = Math.max(0, shield - amount * diff().dmg / hullStrength());
+    shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
     if (shield === 0) { destroyPlayer(); return true; }
     return false;
@@ -2606,6 +2629,7 @@
     let unlockedNow = '';
     if (!customRun && rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
     if ((profile.unlocked || 1) >= tracks.length) unlockAchievement('unlock-all');
+    const grandWin = recordTrackWin();
     const feudNote = settleFeuds(); $('result-feud').textContent = feudNote; $('result-feud').classList.toggle('hidden', !feudNote);
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished'; boosting = false; document.body.classList.remove('boosting'); document.body.classList.add('paused');
@@ -2624,6 +2648,7 @@
     if (advanceTrack && $('again').firstElementChild) $('again').firstElementChild.textContent = `NEXT TRACK: ${tracks[trackIndex + 1].name}`;
     if (cup) showCupResults();
     else if (rank === 1) { launchConfetti(); playFanfare(); robotSay('First place. Flawless victory', 'first-place'); }
+    if (grandWin !== undefined) showEnding(grandWin);
     checkDaily();
   }
   // ---- Rival AI: dodge hazards ahead, block the player (aggressive pilots), and use power-ups of their own.
@@ -2901,6 +2926,55 @@
       return `<div class="rival-trophy ${f.won ? 'won' : ''}" style="--rival:${n.color}"><i>${f.won ? '🏆' : f.open ? '⚔' : '☠'}</i><b>${n.name}</b><small>${state}</small></div>`;
     }).join('');
   }
+  // ==== Grand finale and New Game+.
+  // Win every story circuit (P1) to open the grand finale: STARLINE ORBIT with all four nemeses on the grid and the four
+  // track bosses one after another (laps 2 to 5). Winning it unlocks New Game+, a mutator: mirrored circuits, faster and
+  // tougher rivals, +50 % credits, and a gold rank for every circuit won with it on.
+  const STORY_TRACKS = 13, GRAND_TRACK = 12, GRAND_BOSSES = ['worm', 'kraken', 'golem', 'comet'], GRAND_REWARD = 1000;
+  let grandFinale = false;
+  const bitCount = n => { let c = 0; for (let i = 0; i < STORY_TRACKS; i++) c += n >> i & 1; return c; };
+  const trackWinCount = () => bitCount(profile.trackWins || 0);
+  const goldCount = () => bitCount(profile.gold || 0);
+  const grandOpen = () => trackWinCount() >= STORY_TRACKS;
+  const hasGold = i => ((profile.gold || 0) >> i & 1) === 1;
+  function renderGrand() {
+    const b = $('open-grand'); if (!b) return;
+    b.disabled = !grandOpen();
+    b.textContent = grandOpen() ? `👑 GRAND FINALE${profile.grandWon ? '  ·  🏆' : ''}` : `👑 GRAND FINALE  ·  ${trackWinCount()}/${STORY_TRACKS} WINS`;
+    document.querySelectorAll('[data-mutator="ngplus"]').forEach(x => x.classList.toggle('hidden', !profile.ngPlus));
+    renderTrackPill();
+  }
+  function raceGrandFinale() {
+    if (!grandOpen()) return false;
+    closeDialogs(); if (gameMode() !== 'race') setSetting('gameMode', 'race');
+    customRun = false; grandFinale = true; selectTrack(GRAND_TRACK - trackIndex); startRace();
+    return true;
+  }
+  // The boss for this lap of the grand finale (none on the first and the last lap).
+  const grandBoss = () => GRAND_BOSSES[laps.length - 1];
+  // Called by finishRace for a P1: records the circuit win, the gold rank in New Game+, or the grand finale itself
+  // (then it returns whether this was the first grand finale win, for the ending screen).
+  function recordTrackWin() {
+    if (rank !== 1 || customRun) return undefined;
+    if (grandFinale) {
+      const first = !profile.grandWon; profile.grandWon = true; profile.ngPlus = true; saveProfile();
+      if (first) addCredits(GRAND_REWARD, 'GRAND FINALE');
+      unlockAchievement('grand'); renderGrand();
+      return first;
+    }
+    profile.trackWins = (profile.trackWins || 0) | 1 << trackIndex;
+    if (mutator('ngplus')) { profile.gold = (profile.gold || 0) | 1 << trackIndex; if (goldCount() >= STORY_TRACKS) unlockAchievement('gold'); }
+    saveProfile(); renderGrand();
+    return undefined;
+  }
+  function showEnding(first) {
+    $('result-eyebrow').textContent = 'GRAND FINALE / ZERO POINT'; $('result-title').textContent = 'ZERO POINT REACHED.';
+    $('ending-ngplus').classList.toggle('hidden', !first);
+    openDialog('ending-screen'); if (first) robotSay('New game plus unlocked', 'new-game-plus');
+  }
+  $('open-grand').addEventListener('click', raceGrandFinale);
+  renderGrand();
+  $('ending-close').addEventListener('click', () => { $('ending-screen').classList.add('hidden'); document.body.classList.remove('dialog-open'); });
   // ==== Two race modes: knock-out and checkpoint rush.
   // ---- Knock-out: six laps; each time the player crosses the line the back of the field is out, until four are left.
   const KO_KEEP = [24, 18, 12, 8, 4];
@@ -3217,7 +3291,7 @@
     comet: { name: 'COMET SWARM', color: '#ff7ad9', hp: 6, scar: 'crater', clip: 'comet-swarm', intro: 'COMET SWARM!  DODGE THE IMPACTS  /  SHOOT THE CORE COMET' },
   };
   const TB_AHEAD = 7200, TB_REACH = 2200, TB_STAY = 42, TB_WARN = .95, TB_OPEN = 1.9;
-  let tboss = null, scars = [], tbossVisits = 0, tbossNextAt = 0, tbossReturnLap = 0; // a boss that retreats comes back once, a lap later
+  let tboss = null, scars = [], tbossVisits = 0, tbossNextAt = 0, tbossReturnLap = 0, tbossLap = 0, tbossWaitLap = 0; // a boss that retreats comes back once, a lap later
   function tbossBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || seg.zerog || seg.pit || seg.teleport || boss || mech); }
   function startTrackBoss(kind) {
     const def = TRACK_BOSSES[kind];
@@ -3242,8 +3316,15 @@
       if (damageShield(dmg)) return true;
     }
     scars = scars.filter(c => p - c.distance < 3000);
-    const kind = track.boss;
+    const kind = grandFinale ? grandBoss() : track.boss;
     if (!tboss) {
+      // Grand finale: a different beast on each of laps 2 to 5, one visit each.
+      if (grandFinale) {
+        if (!kind || tbossLap === laps.length) return false;
+        if (tbossWaitLap !== laps.length) { tbossWaitLap = laps.length; tbossNextAt = time + 5; }
+        if (time > tbossNextAt && !tbossBlocked(seg)) { tbossLap = laps.length; startTrackBoss(kind); }
+        return false;
+      }
       if (!kind || customRun || survival || laps.length < 1 || tbossVisits >= 2) return false;
       if (tbossReturnLap && laps.length >= tbossReturnLap) { tbossReturnLap = 0; tbossNextAt = time + 4; }
       if (!tbossNextAt) tbossNextAt = time + 6;
@@ -3296,7 +3377,7 @@
     robotSay('Beast defeated!', 'beast-down');
     return true;
   }
-  function resetTrackBoss() { tboss = null; scars = []; tbossVisits = 0; tbossNextAt = 0; tbossReturnLap = 0; }
+  function resetTrackBoss() { tboss = null; scars = []; tbossVisits = 0; tbossNextAt = 0; tbossReturnLap = 0; tbossLap = 0; tbossWaitLap = 0; }
   // ---- Drawing (called per road segment, like the mech): scars on the road, the warning, the beast itself.
   function drawTrackBossParts(s, a, b, t) {
     for (const c of scars) {
@@ -6114,7 +6195,7 @@
   renderLock();
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
-  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
   function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).

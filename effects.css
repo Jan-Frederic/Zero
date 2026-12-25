@@ -653,3 +653,11 @@ body.photo .radio{visibility:hidden!important}
 body.ko-danger .ko-vignette{display:block;animation:ko-pulse .7s ease-in-out infinite alternate}
 @keyframes ko-pulse{from{opacity:.45}to{opacity:1}}
 body.cp-low #timer{color:#ff456d;animation:ko-pulse .35s ease-in-out infinite alternate}
+/* Grand finale button, the ending screen and the New Game+ mutator */
+.grand-open{color:#ffd35a;border-color:#ffd35a99;background:linear-gradient(90deg,#ffd35a14,#ff9bf214)}
+.grand-open:disabled{color:#8d86a3;border-color:#ffffff22;background:none;cursor:default}
+.ending-card p{font:13px/1.55 var(--mono);color:#e4dcf6;margin:8px 0}
+.ending-ngplus{display:grid;gap:4px;margin:12px 0;padding:10px 12px;border:1px solid #ffd35a;background:#ffd35a12;box-shadow:0 0 18px #ffd35a33}
+.ending-ngplus b{color:#ffd35a;font:15px var(--mono);letter-spacing:2px}.ending-ngplus small{color:#d9cfee;font:12px/1.45 var(--mono)}
+.ending-ngplus.hidden{display:none}
+.ngplus-option{color:#ffd35a}.ngplus-option.hidden{display:none}
