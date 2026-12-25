@@ -5,6 +5,7 @@
     { id: 'podium', icon: '🥉', name: 'PODIUM PILOT', info: 'Finish in the top 3.' },
     { id: 'win', icon: '🏆', name: 'PURE OVERDRIVE', info: 'Win a race.' },
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
+    { id: 'mech', icon: '🦾', name: 'SCRAP METAL', info: 'Bring down the giant mech.' },
     { id: 'rings', icon: '⭕', name: 'RING MASTER', info: 'Fly through every ring of the sky jump.' },
     { id: 'cats10', icon: '🐱', name: 'CRAZY CAT PILOT', info: 'Pixel-poof 10 cats.' },
     { id: 'maze', icon: '🕳', name: 'EVENT HORIZON', info: 'Escape the maze inside the black hole.' },

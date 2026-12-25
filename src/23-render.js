@@ -244,6 +244,8 @@
     const drawSeg = (s, a, b, side, part) => {
       const skyGap = side > 0 && s.fork.k >= 3 && s.fork.k < s.fork.len - 30;
       ctx.save();
+      const fall = part & 1 && mode !== 'menu' ? collapseFall(s) : -1;
+      if (fall >= 0) { drawFallingSegment(s, a, b, t, fall); ctx.restore(); return; }
       if (part & 1) {
         if (s.tube) drawTubeSegment(s, a, b, t);
         else if (skyGap) { if (s.fork.ring !== undefined) drawSkyRing(s, a, b); }
@@ -280,6 +282,7 @@
           polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
           line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
         }
+        if (s.collapse && s.collapse.k >= 0) drawBridge(s, a, b, t);
         if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
         if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
         if (s.arch && s.depth > 6) drawArch(s, t);
@@ -316,6 +319,7 @@
         }
       }
       if (part & 2) {
+        if (mode !== 'menu') drawMechParts(s, a, b, t);
         for (const ufo of ufos) {
           const worldPosition = mod(ufo.distance, LENGTH);
           if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);
@@ -367,6 +371,109 @@
       if (s.fork && s.fork.on) drawForkCopies(s); else drawSeg(s, s.p1, s.p2, 0, 3);
     }
     if (ring && ring.z > 0) drawRing();
+  }
+  // ---- Collapsing bridge: pillars and cracks while it stands; broken pieces tumbling into the depth once it goes.
+  function drawBridge(s, a, b, t) {
+    if (s.index % 10 === 0 && s.depth > 2) for (const side of [-1, 1]) {
+      const x = b.x + side * b.w * .9, pw = Math.max(2, b.w * .07);
+      ctx.fillStyle = '#0c0a1c'; ctx.fillRect(x - pw, b.y, pw * 2, b.w * 2.4); ctx.fillStyle = t.second + '55'; ctx.fillRect(x - pw, b.y, pw * .5, b.w * 2.4);
+    }
+    if (s.index % 3 === 0) {
+      const hot = collapse && collapse.active && collapse.lapBase + s.index * SEG - collapse.front < 4000, cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, w = (a.w + b.w) / 2, j = random(s.index) - .5;
+      line(cx - w * (.6 + j * .3), cy, cx - w * .1, cy + (a.y - b.y) * .3, hot ? '#ff7a2a' : '#00000088', Math.max(1, w * .012));
+      line(cx - w * .1, cy + (a.y - b.y) * .3, cx + w * (.4 - j * .4), cy - (a.y - b.y) * .2, hot ? '#ff7a2a' : '#00000088', Math.max(1, w * .012));
+    }
+  }
+  // The break chasing the ship: a jagged abyss eats up the screen from the bottom edge, with chunks tumbling into it.
+  function drawCollapseChasm() {
+    if (!collapse || !collapse.active || mode === 'menu') return;
+    const gap = distance + 1050 - collapse.front, k = clamp(1 - (gap - 200) / 1700, 0, 1);
+    if (k <= 0) return;
+    const top = H - k * H * .3, n = 18;
+    ctx.save();
+    const g = ctx.createLinearGradient(0, top - H * .08, 0, H); g.addColorStop(0, '#ff7a2a00'); g.addColorStop(.35, '#ff7a2a55'); g.addColorStop(1, '#05030c');
+    ctx.fillStyle = g; ctx.fillRect(0, top - H * .08, W, H);
+    const pts = [[0, H]];
+    for (let i = 0; i <= n; i++) pts.push([i / n * W, top + (random(i * 13 + Math.floor(time * 6)) - .5) * H * .05 * (1 + k)]);
+    pts.push([W, H]); polygon(pts, '#05030c');
+    ctx.strokeStyle = '#ff7a2a'; ctx.lineWidth = 2; ctx.beginPath(); pts.slice(1, -1).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+    for (let i = 0; i < 10; i++) {
+      const f = (time * (.8 + random(i) * .6) + random(i * 7)) % 1, x = random(i * 3) * W, y = top + f * (H - top), sz = H * .025 * (1 - f) * (.6 + random(i * 5));
+      ctx.globalAlpha = 1 - f; ctx.fillStyle = i % 2 ? '#2a2540' : '#11102e'; ctx.fillRect(x - sz, y - sz * .6, sz * 2, sz * 1.2);
+    }
+    ctx.restore();
+  }
+  function drawFallingSegment(s, a, b, t, fall) {
+    if (fall > 1.4) return;
+    ctx.globalAlpha = Math.max(0, 1 - fall / 1.4);
+    for (let c = 0; c < 3; c++) {
+      const l = -1 + c * 2 / 3, r = l + 2 / 3, k = .8 + random(s.index * 3 + c) * .5, drop = .5 * 9000 * fall * fall * k;
+      const da = drop * a.scale * H * .5, db = drop * b.scale * H * .5, tw = (random(s.index * 7 + c) - .5) * fall * a.w * .3;
+      polygon([[a.x + a.w * l + tw, a.y + da], [a.x + a.w * r + tw, a.y + da + tw * .3], [b.x + b.w * r + tw, b.y + db], [b.x + b.w * l + tw, b.y + db - tw * .3]], c === 1 ? t.road : '#11102e');
+      line(a.x + a.w * l + tw, a.y + da, a.x + a.w * r + tw, a.y + da + tw * .3, '#ff7a2a', Math.max(1, a.w * .01));
+    }
+    ctx.globalAlpha = 1;
+  }
+  // ---- The giant mech: body beside the road at its segment; the fist (raised over your lane or slamming) at its
+  // target segment, so it is drawn over the road in between; craters where it struck.
+  function drawMechParts(s, a, b, t) {
+    for (const c of craters) {
+      if (Math.floor(mod(c.distance, LENGTH) / SEG) !== s.index || s.depth < 2) continue;
+      const x = b.x + b.w * c.lane, r = b.w * .3, glow = Math.max(0, 1 - (time - c.at) / 6);
+      ctx.save(); ctx.fillStyle = '#120a14'; ctx.beginPath(); ctx.ellipse(x, b.y, r, r * .28, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#ff7a2a'; ctx.globalAlpha = .5 + glow * .5; ctx.lineWidth = Math.max(1.5, r * .1); ctx.stroke(); ctx.restore();
+    }
+    const m = mech; if (!m) return;
+    const bodySeg = Math.floor(mod(m.distance, LENGTH) / SEG), fistSeg = Math.floor(mod(m.distance - MECH_REACH, LENGTH) / SEG);
+    if (s.index === bodySeg && s.depth > 3) drawMechBody(m, a, b, t);
+    if (s.index === fistSeg && s.depth > 3 && !m.dying && !m.leaving) drawMechFist(m, a, b);
+  }
+  function drawMechBody(m, a, b, t) {
+    const u = b.w * .62, by = b.y + (m.dying ? Math.min(1, (time - m.dying) / 2.6) * u * 1.6 : 0), bx = b.x + m.side * b.w * 2.5, step = Math.sin(time * 3.2) * u * .12;
+    const tilt = m.dying ? m.side * Math.min(1, (time - m.dying) / 2.6) * .5 : 0, flash = m.hitFlash && time - m.hitFlash < .12;
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(tilt); ctx.translate(-bx, -by);
+    const metal = flash ? '#ffffff' : '#2a2540', edge = t.second;
+    // Legs.
+    for (const l of [-1, 1]) {
+      const fx = bx + l * u * .35 + l * step, kx = bx + l * u * .3 - l * step * .5;
+      polygon([[fx - u * .16, by], [fx + u * .16, by], [kx + u * .13, by - u * .85], [kx - u * .13, by - u * .85]], metal);
+      polygon([[kx - u * .13, by - u * .85], [kx + u * .13, by - u * .85], [bx + l * u * .2 + u * .14, by - u * 1.6], [bx + l * u * .2 - u * .14, by - u * 1.6]], '#211c35');
+      polygon([[fx - u * .24, by], [fx + u * .24, by], [fx + u * .2, by - u * .1], [fx - u * .2, by - u * .1]], edge);
+    }
+    // Torso, core and head.
+    const torso = [[bx - u * .55, by - u * 1.55], [bx + u * .55, by - u * 1.55], [bx + u * .72, by - u * 2.95], [bx - u * .72, by - u * 2.95]];
+    polygon(torso, metal);
+    ctx.save(); ctx.strokeStyle = edge; ctx.shadowColor = edge; ctx.shadowBlur = lowFx() ? 0 : 10; ctx.lineWidth = Math.max(1.5, u * .03); ctx.beginPath(); torso.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.stroke(); ctx.restore();
+    for (let i = 0; i < 3; i++) line(bx - u * .45, by - u * (1.75 + i * .14), bx + u * .45, by - u * (1.75 + i * .14), edge + '66', Math.max(1, u * .015));
+    ctx.save(); ctx.shadowColor = '#ff2a6d'; ctx.shadowBlur = lowFx() ? 0 : 24; ctx.fillStyle = '#ff2a6d'; ctx.beginPath(); ctx.arc(bx, by - u * 2.25, u * (.16 + .03 * Math.sin(time * 6)), 0, TAU); ctx.fill(); ctx.restore();
+    polygon([[bx - u * .26, by - u * 2.95], [bx + u * .26, by - u * 2.95], [bx + u * .22, by - u * 3.4], [bx - u * .22, by - u * 3.4]], metal);
+    line(bx - u * .17, by - u * 3.17, bx + u * .17, by - u * 3.17, '#ff2a6d', Math.max(2, u * .06));
+    // Arms: the outer one hangs down; the inner one too unless it is reaching over the road (drawn with the fist).
+    const shoulder = side => [bx + side * u * .8, by - u * 2.8];
+    for (const [i, side] of [[0, m.side], [1, -m.side]]) {
+      const [sx, sy] = shoulder(side), alive = m.arms[i] > 0, reaching = alive && i === m.arm && (m.phase === 'raise' || m.phase === 'slam') && !m.dying && !m.leaving;
+      if (reaching) { m.shoulder = [sx, sy]; continue; }
+      if (!alive) { polygon([[sx - u * .14, sy], [sx + u * .14, sy], [sx + u * .1, sy + u * .3], [sx - u * .1, sy + u * .3]], '#16131f'); if (Math.random() < .3) particles.push({ x: sx, y: sy + u * .3, vx: (Math.random() - .5) * 200, vy: -Math.random() * 200, life: .3, color: '#ffd23f' }); continue; }
+      polygon([[sx - u * .13, sy], [sx + u * .13, sy], [sx + side * u * .1 + u * .11, sy + u * 1.2], [sx + side * u * .1 - u * .11, sy + u * 1.2]], metal);
+      ctx.fillStyle = edge; ctx.fillRect(sx + side * u * .1 - u * .18, sy + u * 1.2, u * .36, u * .3);
+    }
+    ctx.restore();
+  }
+  function drawMechFist(m, a, b) {
+    if (!(m.phase === 'raise' || m.phase === 'slam') || !m.shoulder) return;
+    const fu = b.w, tx = b.x + fu * m.lane, ty = b.y;
+    // The target on the road below the fist.
+    ctx.save(); ctx.strokeStyle = '#ff2a6d'; ctx.globalAlpha = .5 + .4 * Math.sin(time * 16); ctx.lineWidth = Math.max(2, fu * .02);
+    ctx.beginPath(); ctx.ellipse(tx, ty, fu * .3, fu * .085, 0, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.ellipse(tx, ty, fu * .15, fu * .04, 0, 0, TAU); ctx.stroke(); ctx.restore();
+    const lift = m.phase === 'raise' ? Math.min(1, m.t / .5) * (1 + .05 * Math.sin(time * 9)) : 1 - Math.min(1, m.t / .16), fy = ty - fu * .7 * lift - fu * .18, [sx, sy] = m.shoulder;
+    const flash = m.hitFlash && time - m.hitFlash < .12, mid = [(sx + tx) / 2, Math.min(sy, fy) - fu * .4];
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = flash ? '#ffffff' : '#2a2540'; ctx.lineWidth = Math.max(4, fu * .2);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(mid[0], mid[1]); ctx.lineTo(tx, fy); ctx.stroke();
+    ctx.strokeStyle = tracks[trackIndex].second; ctx.lineWidth = Math.max(1, fu * .03); ctx.stroke();
+    ctx.fillStyle = flash ? '#ffffff' : '#3a3358'; ctx.fillRect(tx - fu * .26, fy - fu * .1, fu * .52, fu * .4);
+    ctx.fillStyle = '#ff2a6d'; for (let i = 0; i < 4; i++) ctx.fillRect(tx - fu * .22 + i * fu * .12, fy + fu * .22, fu * .07, fu * .06);
+    const hp = m.arms[m.arm]; ctx.fillStyle = '#ffd23f'; for (let i = 0; i < hp; i++) ctx.fillRect(tx - fu * .15 + i * fu * .11, fy - fu * .2, fu * .08, fu * .05);
+    ctx.restore();
   }
   // ---- The fork: the sign gantry, the split pillar, the ramp and the rings of the sky jump.
   function drawForkMarks(s, t) {
@@ -734,7 +841,7 @@
       ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H * .45);
     }
     const loopCam = photo ? null : loopCamera();
-    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); }
+    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); drawCollapseChasm(); }
     if (roll || flip) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
