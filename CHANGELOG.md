@@ -1,5 +1,12 @@
 # Changelog
 
+# [1.38.0](https://github.com/Jan-Frederic/Zero/compare/v1.37.0...v1.38.0) (2026-12-25)
+
+### Features
+
+* after a win the main button leads on to the next track ([6c1c576](https://github.com/Jan-Frederic/Zero/commit/6c1c576f64124603355a401a3a1ff1367f22643e))
+* tube worm and slow-motion photo finish ([e3882c4](https://github.com/Jan-Frederic/Zero/commit/e3882c4cf15c62eddc939526f3b5f8e3d51df529))
+
 # [1.37.0](https://github.com/Jan-Frederic/Zero/compare/v1.36.0...v1.37.0) (2026-12-25)
 
 ### Features
