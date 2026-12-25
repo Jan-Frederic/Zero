@@ -103,7 +103,7 @@
   // ---- Slipstream: tuck in right behind a rival to charge boost and pick up a little speed.
   let slip = 0, slipShown = false;
   function updateSlipstream(dt, track) {
-    const ahead = rivals.some(r => { const gap = r.distance - (distance + 1050); return r.alive && !r.dying && gap > 380 && gap < 2600 && Math.abs(r.x * track.width - playerX) < .2 * track.width; });
+    const ahead = wingSlip(track) || rivals.some(r => { const gap = r.distance - (distance + 1050); return r.alive && !r.dying && gap > 380 && gap < 2600 && Math.abs(r.x * track.width - playerX) < .2 * track.width; });
     slip = ahead ? Math.min(1, slip + dt * 2.5) : Math.max(0, slip - dt * 3);
     if (slip > .5) {
       energy = Math.min(100, energy + dt * 16);

@@ -711,3 +711,9 @@ body.cp-low #timer{color:#ff456d;animation:ko-pulse .35s ease-in-out infinite al
 .lic-goal.hidden{display:none}
 @media (max-width:600px){.license-tests{grid-template-columns:1fr}.lic-goal{top:88px;font-size:11px}}
 body.license-result #result-position+span{visibility:hidden}
+/* Wingman NOVA: garage toggle, the order button in the race HUD */
+.wing-toggle{color:#8d86a3}.wing-toggle.selected{color:#3dffa6;border-color:#3dffa699;background:#3dffa612}
+.wing-order{position:absolute;right:clamp(12px,4vw,52px);top:clamp(150px,22%,190px);padding:7px 12px;background:#09091ad8;border:1px solid #3dffa6aa;color:#3dffa6;font:12px var(--mono);letter-spacing:1px;cursor:pointer;z-index:5;pointer-events:auto}
+.wing-order.hidden{display:none}
+.result-wing{color:#3dffa6!important}
+@media (max-width:600px){.wing-order{top:auto;bottom:calc(var(--touch-h, 330px) + 20px);right:8px;font-size:11px;padding:6px 9px}}
