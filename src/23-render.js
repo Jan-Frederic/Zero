@@ -203,7 +203,7 @@
   function drawRoad() {
     const t = tracks[trackIndex], base = Math.floor(position / SEG), percent = position % SEG / SEG;
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
-    const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0);
+    const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0) + finishPan;
     let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
@@ -341,6 +341,33 @@
   const TUBE_R = 1030;
   function tubeRing(p) { const r = p.scale * TUBE_R * H * .5; return { x: p.x, y: p.y - r, r }; }
   function tubeRingAt(a, b, f) { const A = tubeRing(a), B = tubeRing(b); return { x: lerp(A.x, B.x, f), y: lerp(A.y, B.y, f), r: lerp(A.r, B.r, f) }; }
+  // The tube worm: its body runs along the pipe wall ahead, the head turns to where it will bite; a red wedge on the near
+  // walls shows the spot while it takes aim.
+  function drawWorm(s, a, b) {
+    if (!worm || mode === 'menu') return;
+    const ahead = worm.phase === 'snap' ? lerp(2600, 450, Math.min(1, worm.t / WORM_SNAP)) : 2600 + Math.sin(time * 3) * 150;
+    const head = Math.floor(mod(distance + 1050 + ahead, LENGTH) / SEG), off = mod(s.index - head, COUNT), phi0 = worm.phase === 'rest' ? worm.look : worm.angle;
+    if (worm.phase === 'aim' && s.depth < 16) {
+      const A = tubeRing(a), B = tubeRing(b), at = (ring, phi, k) => [ring.x + Math.sin(phi) * ring.r * k, ring.y + Math.cos(phi) * ring.r * k], pts = [];
+      for (let i = 0; i <= 6; i++) pts.push(at(A, phi0 - WORM_REACH + i / 6 * WORM_REACH * 2, .99));
+      for (let i = 6; i >= 0; i--) pts.push(at(B, phi0 - WORM_REACH + i / 6 * WORM_REACH * 2, .99));
+      ctx.globalAlpha = .25 + .2 * Math.sin(time * 18); polygon(pts, '#ff2a6d'); ctx.globalAlpha = 1;
+    }
+    if (off > 36 || off % 2) return;
+    const ring = tubeRingAt(a, b, .5), phi = phi0 + Math.sin(time * 4 - off * .4) * .18 * (off / 36), rr = ring.r * (off ? .62 : .5);
+    const x = ring.x + Math.sin(phi) * rr, y = ring.y + Math.cos(phi) * rr, size = ring.r * (off ? .26 * (1 - off / 60) : .4);
+    ctx.save(); ctx.shadowColor = '#7dff4a'; ctx.shadowBlur = lowFx() ? 0 : 18;
+    ctx.fillStyle = off % 4 ? '#2fd06a' : '#1a9c4c'; ctx.beginPath(); ctx.arc(x, y, size, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
+    if (!off) {
+      // The head: wide jaws (open while aiming, snapping shut in the lunge) and two glowing eyes.
+      const open = worm.phase === 'aim' ? .5 + .15 * Math.sin(time * 20) : worm.phase === 'snap' ? .55 * (1 - Math.min(1, worm.t / WORM_SNAP)) : .2;
+      ctx.fillStyle = '#16051c'; ctx.beginPath(); ctx.ellipse(x, y + size * .1, size * .75, size * open, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#f4ffe9'; for (let i = -3; i <= 3; i++) { const tx = x + i * size * .2; polygon([[tx - size * .07, y + size * .1 - size * open], [tx + size * .07, y + size * .1 - size * open], [tx, y + size * .1 - size * open * .4]], '#f4ffe9'); polygon([[tx - size * .07, y + size * .1 + size * open], [tx + size * .07, y + size * .1 + size * open], [tx, y + size * .1 + size * open * .4]], '#f4ffe9'); }
+      ctx.fillStyle = worm.phase === 'aim' ? '#ff2a6d' : '#ddff46';
+      for (const e of [-1, 1]) { ctx.beginPath(); ctx.arc(x + e * size * .45, y - size * .55, size * .14, 0, TAU); ctx.fill(); }
+    }
+    ctx.restore();
+  }
   function drawTubeSegment(s, a, b, t) {
     const A = tubeRing(a), B = tubeRing(b), tube = s.tube, n = s.depth > 70 ? 12 : 24, alt = Math.floor(s.index / 3) % 2;
     const at = (ring, phi) => [ring.x + Math.sin(phi) * ring.r, ring.y + Math.cos(phi) * ring.r];
@@ -359,6 +386,23 @@
       ctx.save(); ctx.shadowColor = '#ddff46'; ctx.shadowBlur = 25; ctx.fillStyle = '#ddff46'; ctx.beginPath(); ctx.arc(ox, oy, or, 0, TAU); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox - or * .3, oy - or * .3, or * .35, 0, TAU); ctx.fill(); ctx.restore();
     }
+    drawWorm(s, a, b);
+  }
+  // Photo finish: cinema bars during the slow motion, then a photo frame with the gap.
+  function drawPhotoFinish() {
+    if (!photoFinish || mode !== 'racing') return;
+    const bar = H * .09 * Math.min(1, (frameClock - photoFinish.started) * 3);
+    ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, bar); ctx.fillRect(0, H - bar, W, bar);
+    if (!photoFinish.crossed) return;
+    const k = Math.min(1, (frameClock - photoFinish.crossed) * 4), m = Math.min(W, H) * .05 * k, foot = Math.min(W, H) * .16 * k;
+    ctx.fillStyle = '#f7f3ea'; ctx.fillRect(0, 0, W, m); ctx.fillRect(0, 0, m, H); ctx.fillRect(W - m, 0, m, H); ctx.fillRect(0, H - foot, W, foot);
+    if (k < 1) return;
+    const fs = Math.max(16, Math.min(34, W * .035));
+    ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#16131f'; ctx.font = `bold ${fs}px 'Share Tech Mono', monospace`;
+    ctx.fillText('PHOTO FINISH', W / 2, H - foot * .58);
+    ctx.font = `${fs * .7}px 'Share Tech Mono', monospace`; ctx.fillStyle = photoFinish.won ? '#0b8f4d' : '#c2185b';
+    ctx.fillText(`${photoFinish.won ? 'WON BY' : 'BEHIND BY'} ${photoFinish.gap.toFixed(3)} S`, W / 2, H - foot * .24);
+    ctx.restore();
   }
   // ---- The looping: a vertical ring of road standing on a straight, drawn in true 3D. Ring-local coordinates: l lateral,
   // h height above the ring's ground, f forward from the ring's foot. A camera maps them to camera space [x right, y up, z ahead].
@@ -621,7 +665,7 @@
     if (roll || flip) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
-    const shipX = isMenu ? W * .56 : W * .5 + steerVisual * 12 - (photo ? photo.x * W * .42 : 0);
+    const shipX = isMenu ? W * .56 : W * .5 + steerVisual * 12 - (photo ? photo.x * W * .42 : 0) - finishPan * W * .42;
     const groundShipY = isMenu ? H * .73 : H * .79 + (photo ? photo.h * H * .12 : 0), shipY = groundShipY - jumpHeight;
     const shipSize = Math.min(W * (isMenu ? .085 : .074), isMenu ? 130 : 110);
     if (mutator('night') && !isMenu) drawNight(shipX, shipY);
@@ -655,6 +699,7 @@
       flash.addColorStop(.24, `rgba(255,55,153,${flashAmount(screenFlash) * .2})`); flash.addColorStop(1, '#ff3b9a00');
       ctx.fillStyle = flash; ctx.fillRect(0, 0, W, H);
     }
+    drawPhotoFinish();
     if (gesture.id !== null && (mode === 'racing' || mode === 'countdown')) drawStick();
     if (mode === 'invasion' && finale) drawAlarm();
     if (blackHole && mode === 'blackhole') drawBlackHole(shipX, shipY, shipSize);

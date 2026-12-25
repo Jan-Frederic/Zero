@@ -50,7 +50,7 @@
   let laserAmmo = BASE_LASER_CAPACITY, laserCharge = 0, laserCooldown = 0, screenFlash = 0, wreckedAt = 0, wreckRank = PILOT_COUNT, wreckBurst = null;
   const mod = (a, n) => ((a % n) + n) % n;
   // Tubes and loopings: whether the ship is in one, how far the view has blended into it (0-1) and the screen roll.
-  let tubeInside = false, tubeBlend = 0, tubeRoll = 0, bankRoll = 0, flipRoll = 0;
+  let tubeInside = false, tubeBlend = 0, tubeRoll = 0, bankRoll = 0, flipRoll = 0, worm = null, photoFinish = null, finishPan = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const random = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -457,7 +457,8 @@
     'MOTHERSHIP DOWN': 'MUTTERSCHIFF ERLEDIGT', 'NEMESIS DOWN': 'ERZFEIND ERLEDIGT', 'DAILY STREAK BONUS': 'TAGESSERIEN-BONUS',
     'WATCH THE IMPACT MARKERS!': 'ACHTE AUF DIE EINSCHLAGMARKER!', 'VISIBILITY DROPPING': 'SICHT SINKT', 'THE TRACK PULLS YOU SIDEWAYS': 'DIE STRECKE ZIEHT DICH ZUR SEITE',
     '☄ METEOR SHOWER': '☄ METEORSCHAUER', '🌪 SANDSTORM': '🌪 SANDSTURM', '〰 GRAVITY WAVES': '〰 SCHWERKRAFTWELLEN', '⇅ GRAVITY FLIP': '⇅ SCHWERKRAFT-UMKEHR', 'UPSIDE DOWN!  STEERING STAYS ON SCREEN': 'KOPFÜBER!  LENKEN WIE AUF DEM BILDSCHIRM',
-    'GAP IN THE LOOPING  /  FULL THROTTLE!': 'LÜCKE IM LOOPING  /  VOLLGAS!', 'GAP CLEARED!  +15 BOOST': 'LÜCKE GESCHAFFT!  +15 BOOST',
+    'GAP IN THE LOOPING  /  FULL THROTTLE!': 'LÜCKE IM LOOPING  /  VOLLGAS!', 'GAP CLEARED!  +15 BOOST': 'LÜCKE GESCHAFFT!  +15 BOOST', 'TUBE WORM!  KEEP MOVING ROUND THE PIPE': 'RÖHRENWURM!  BLEIB IN BEWEGUNG', 'WORM DODGED!': 'WURM AUSGEWICHEN!',
+    'PHOTO FINISH!': 'FOTOFINISH!', 'PHOTO FINISH': 'FOTOFINISH',
     'MAGNET': 'MAGNET', 'SHIELD BUBBLE': 'SCHUTZBLASE', 'TIME WARP': 'ZEITLUPE', 'MULTI-LASER': 'MULTI-LASER',
     'PULLS IN PADS, CATS, GATES AND POWER-UPS': 'ZIEHT PADS, KATZEN, TORE UND POWER-UPS AN', 'ABSORBS THE NEXT 3 HITS': 'FÄNGT DIE NÄCHSTEN 3 TREFFER AB',
     'EVERYONE ELSE MOVES IN SLOW MOTION': 'ALLE ANDEREN FAHREN IN ZEITLUPE', 'EVERY SHOT HITS UP TO 3 TARGETS': 'JEDER SCHUSS TRIFFT BIS ZU 3 ZIELE',
@@ -548,7 +549,7 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],
@@ -816,7 +817,7 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
   const VOICE_DE = {
@@ -829,7 +830,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
     'taunt-null9': 'Null Neun. Ziel erfasst.', 'down-null9': 'Null Neun. Offline.',
@@ -2049,7 +2050,7 @@
     if (trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0;
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
     const track = tracks[trackIndex];
     const lanes = [-.6, -.3, 0, .3, .6], colors = ['#ff46bc', '#ffda46', '#9d6aff', '#3dffa6', '#ff774b', '#66aaff', '#e3ff6c', '#ff795e', '#a7ff54', '#61baff', '#e874ff', '#ffcb4d', '#73f1ed', '#fc69a7', '#a2ff72', '#d0a3ff', '#ff8756', '#59d8ff', '#f4f067'];
@@ -2065,7 +2066,7 @@
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('hud-track').textContent = tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
+    $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
     startRaceMusic(); primeSpeech(); calibrateTilt(); applyScreenSetting(true); updateHUD();
@@ -2082,7 +2083,7 @@
   }
   function garage() {
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
     explosions = []; laserShots = []; enemyShots = []; bombs = []; ufos = []; particles = []; screenFlash = 0;
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; callout = null; hyperTime = 0; boss = null; bossAttacks = []; document.body.classList.remove('hyper', 'boss');
@@ -2297,6 +2298,8 @@
     if (record) { bestLap = fastest; try { localStorage.setItem(`chroma-best-${trackIndex}`, String(bestLap)); } catch {} }
     soundEffect(880, .6);
     invasionArmed = rank === 1;
+    advanceTrack = rank === 1 && !cup && trackIndex + 1 < tracks.length && !trackLocked(trackIndex + 1);
+    if (advanceTrack && $('again').firstElementChild) $('again').firstElementChild.textContent = `NEXT TRACK: ${tracks[trackIndex + 1].name}`;
     if (cup) showCupResults();
     else if (rank === 1) { launchConfetti(); playFanfare(); robotSay('First place. Flawless victory', 'first-place'); }
     checkDaily();
@@ -2462,6 +2465,12 @@
   let playClock = 0;
   function update(dt) {
     if (photo) return;
+    // Photo finish: slow motion up to the line, then (almost) frozen while the photo is taken.
+    const realDt = dt; finishPan = lerp(finishPan, photoFinish ? .8 : 0, Math.min(1, realDt * 2.5));
+    if (photoFinish && mode === 'racing') {
+      if (photoFinish.crossed && frameClock - photoFinish.crossed > PHOTO_HOLD) { photoFinish = null; finishRace(); return; }
+      dt *= photoFinish.crossed ? .02 : .22;
+    }
     time += dt; screenFlash = Math.max(0, screenFlash - dt * 2.4);
     updateBoot(); tickAchievement(); updateClip(); if (catLeaps.length) catLeaps = catLeaps.filter(l => time - l.at < CAT_LEAP_TIME);
     if (frameClock - subtitleAt > 2.8 && $('subtitle')) $('subtitle').classList.remove('visible');
@@ -2572,7 +2581,7 @@
     playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
-    updateTube(dt, seg, track);
+    if (updateTube(dt, seg, track)) { updateHUD(); return; }
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
     const edgeLimit = .93 * track.width;
@@ -2741,9 +2750,10 @@
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
     rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length;
+    checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
-      if (laps.length === LAP_COUNT && !survival) { finishRace(); } else { lap = laps.length + 1; if (!survival) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
+      if (laps.length === LAP_COUNT && !survival) { if (photoFinish) takeFinishPhoto(); else finishRace(); } else { lap = laps.length + 1; if (!survival) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
     }
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 450 * dt; p.life -= dt; }
     particles = particles.filter(p => p.life > 0).slice(lowFx() ? -30 : -100);
@@ -2796,6 +2806,43 @@
     }
     tubeBlend = clamp(tubeBlend + (tube ? dt * 3 : -dt * 3), 0, 1);
     tubeRoll = playerX / w * Math.PI / 2 * tubeBlend;
+    return updateWorm(dt, tube, w);
+  }
+  // ---- The tube worm: in the long tube a neon worm lurks ahead. It locks on to where the ship is round the pipe (a red
+  // wedge on the walls), then lunges: whoever is still in that spot gets bitten. Keep moving round the walls.
+  const WORM_REST = .5, WORM_AIM = .85, WORM_SNAP = .35, WORM_REACH = .55;
+  function updateWorm(dt, tube, w) {
+    if (!tube || tube.loop || tube.k < 25 || tube.k > tube.len - TUBE_EXIT - 6) { worm = null; return false; }
+    const angle = playerX / w * Math.PI / 2;
+    if (!worm) {
+      worm = { phase: 'rest', t: 0, angle, look: angle };
+      showMessage('TUBE WORM!  KEEP MOVING ROUND THE PIPE', 1.6); robotSay('Tube worm!', 'tube-worm'); playToneSweep(140, 50, .9, 'sawtooth', .08);
+    }
+    worm.t += dt; worm.look += (angle - worm.look) * Math.min(1, dt * 3);
+    if (worm.phase === 'rest' && worm.t > WORM_REST) { worm.phase = 'aim'; worm.t = 0; worm.angle = angle; playToneSweep(300, 520, .3, 'square', .03); }
+    else if (worm.phase === 'aim' && worm.t > WORM_AIM) {
+      worm.phase = 'snap'; worm.t = 0; playToneSweep(900, 140, .25, 'sawtooth', .07);
+      if (Math.abs(mod(angle - worm.angle + Math.PI, TAU) - Math.PI) < WORM_REACH && jumpHeight < 90) {
+        shake = .9; screenFlash = Math.max(screenFlash, .35); buzz([50, 30, 80]); playImpactSound(1); showMessage('WORM BITE!  ' + shieldText(12), 1);
+        if (damageShield(12)) return true;
+      } else showMessage('WORM DODGED!', .7);
+    } else if (worm.phase === 'snap' && worm.t > WORM_SNAP) { worm.phase = 'rest'; worm.t = 0; worm.look = worm.angle; }
+    return false;
+  }
+  // ---- Photo finish: when a rival is right alongside on the last few hundred metres of the final lap, time slows down and
+  // the camera swings aside; on the line a photo is taken and shows the gap, then the results come up.
+  const PHOTO_HOLD = 1.8;
+  function checkPhotoFinish() {
+    if (photoFinish || survival || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
+    if ((laps.length + 1) * LENGTH - distance > Math.max(2500, speed * .45)) return;
+    if (!rivals.some(r => r.alive && Math.abs(r.distance - (distance + 1050)) < 900)) return;
+    photoFinish = { started: frameClock, crossed: 0, gap: 0, won: false };
+    showMessage('PHOTO FINISH!', 1.4); playToneSweep(400, 1200, .5, 'triangle', .05);
+  }
+  function takeFinishPhoto() {
+    const gaps = rivals.filter(r => r.alive).map(r => r.distance - (distance + 1050)), g = gaps.reduce((a, b) => Math.abs(b) < Math.abs(a) ? b : a, 1e9);
+    photoFinish.crossed = frameClock; photoFinish.won = g < 0; photoFinish.gap = Math.abs(g) / Math.max(speed, 1000);
+    screenFlash = 1; playToneSweep(2400, 1200, .12, 'square', .05); soundEffect(180, .08, 'square');
   }
   // The looping: on the ring the ship is held on the road (the side rails keep it on, without scraping) and carried round
   // at a minimum speed, so it never stalls upside down. The picture itself is drawn by the looping camera (render).
@@ -2840,7 +2887,13 @@
   let endlessRun = false;
   const FINALE_COLS = 11, FINALE_ROWS = 4, FINAL_BOSS_HP = 10, COUNTDOWN_START = 1.2, COUNTDOWN_LEN = 10;
   const CRITTER_COLORS = ['#7dff3a', '#ff4eb8', '#4df8ff', '#ffb347'];
-  function raceAgain() { if (invasionArmed) startInvasion(); else startRace(); }
+  // After a win the main button leads on to the next circuit: first the invasion, then (from its results) the next race.
+  let advanceTrack = false;
+  function raceAgain() {
+    if (invasionArmed) startInvasion();
+    else if (advanceTrack) { advanceTrack = false; selectTrack(1); startRace(); }
+    else startRace();
+  }
   function clearFinale() {
     stopAlarm(); finale = null; invasionArmed = false;
     $('again').classList.remove('alarm'); document.body.classList.remove('final', 'alarm', 'disco');
@@ -3900,7 +3953,7 @@
   function drawRoad() {
     const t = tracks[trackIndex], base = Math.floor(position / SEG), percent = position % SEG / SEG;
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
-    const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0);
+    const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0) + finishPan;
     let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
@@ -4038,6 +4091,33 @@
   const TUBE_R = 1030;
   function tubeRing(p) { const r = p.scale * TUBE_R * H * .5; return { x: p.x, y: p.y - r, r }; }
   function tubeRingAt(a, b, f) { const A = tubeRing(a), B = tubeRing(b); return { x: lerp(A.x, B.x, f), y: lerp(A.y, B.y, f), r: lerp(A.r, B.r, f) }; }
+  // The tube worm: its body runs along the pipe wall ahead, the head turns to where it will bite; a red wedge on the near
+  // walls shows the spot while it takes aim.
+  function drawWorm(s, a, b) {
+    if (!worm || mode === 'menu') return;
+    const ahead = worm.phase === 'snap' ? lerp(2600, 450, Math.min(1, worm.t / WORM_SNAP)) : 2600 + Math.sin(time * 3) * 150;
+    const head = Math.floor(mod(distance + 1050 + ahead, LENGTH) / SEG), off = mod(s.index - head, COUNT), phi0 = worm.phase === 'rest' ? worm.look : worm.angle;
+    if (worm.phase === 'aim' && s.depth < 16) {
+      const A = tubeRing(a), B = tubeRing(b), at = (ring, phi, k) => [ring.x + Math.sin(phi) * ring.r * k, ring.y + Math.cos(phi) * ring.r * k], pts = [];
+      for (let i = 0; i <= 6; i++) pts.push(at(A, phi0 - WORM_REACH + i / 6 * WORM_REACH * 2, .99));
+      for (let i = 6; i >= 0; i--) pts.push(at(B, phi0 - WORM_REACH + i / 6 * WORM_REACH * 2, .99));
+      ctx.globalAlpha = .25 + .2 * Math.sin(time * 18); polygon(pts, '#ff2a6d'); ctx.globalAlpha = 1;
+    }
+    if (off > 36 || off % 2) return;
+    const ring = tubeRingAt(a, b, .5), phi = phi0 + Math.sin(time * 4 - off * .4) * .18 * (off / 36), rr = ring.r * (off ? .62 : .5);
+    const x = ring.x + Math.sin(phi) * rr, y = ring.y + Math.cos(phi) * rr, size = ring.r * (off ? .26 * (1 - off / 60) : .4);
+    ctx.save(); ctx.shadowColor = '#7dff4a'; ctx.shadowBlur = lowFx() ? 0 : 18;
+    ctx.fillStyle = off % 4 ? '#2fd06a' : '#1a9c4c'; ctx.beginPath(); ctx.arc(x, y, size, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
+    if (!off) {
+      // The head: wide jaws (open while aiming, snapping shut in the lunge) and two glowing eyes.
+      const open = worm.phase === 'aim' ? .5 + .15 * Math.sin(time * 20) : worm.phase === 'snap' ? .55 * (1 - Math.min(1, worm.t / WORM_SNAP)) : .2;
+      ctx.fillStyle = '#16051c'; ctx.beginPath(); ctx.ellipse(x, y + size * .1, size * .75, size * open, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#f4ffe9'; for (let i = -3; i <= 3; i++) { const tx = x + i * size * .2; polygon([[tx - size * .07, y + size * .1 - size * open], [tx + size * .07, y + size * .1 - size * open], [tx, y + size * .1 - size * open * .4]], '#f4ffe9'); polygon([[tx - size * .07, y + size * .1 + size * open], [tx + size * .07, y + size * .1 + size * open], [tx, y + size * .1 + size * open * .4]], '#f4ffe9'); }
+      ctx.fillStyle = worm.phase === 'aim' ? '#ff2a6d' : '#ddff46';
+      for (const e of [-1, 1]) { ctx.beginPath(); ctx.arc(x + e * size * .45, y - size * .55, size * .14, 0, TAU); ctx.fill(); }
+    }
+    ctx.restore();
+  }
   function drawTubeSegment(s, a, b, t) {
     const A = tubeRing(a), B = tubeRing(b), tube = s.tube, n = s.depth > 70 ? 12 : 24, alt = Math.floor(s.index / 3) % 2;
     const at = (ring, phi) => [ring.x + Math.sin(phi) * ring.r, ring.y + Math.cos(phi) * ring.r];
@@ -4056,6 +4136,23 @@
       ctx.save(); ctx.shadowColor = '#ddff46'; ctx.shadowBlur = 25; ctx.fillStyle = '#ddff46'; ctx.beginPath(); ctx.arc(ox, oy, or, 0, TAU); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox - or * .3, oy - or * .3, or * .35, 0, TAU); ctx.fill(); ctx.restore();
     }
+    drawWorm(s, a, b);
+  }
+  // Photo finish: cinema bars during the slow motion, then a photo frame with the gap.
+  function drawPhotoFinish() {
+    if (!photoFinish || mode !== 'racing') return;
+    const bar = H * .09 * Math.min(1, (frameClock - photoFinish.started) * 3);
+    ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, bar); ctx.fillRect(0, H - bar, W, bar);
+    if (!photoFinish.crossed) return;
+    const k = Math.min(1, (frameClock - photoFinish.crossed) * 4), m = Math.min(W, H) * .05 * k, foot = Math.min(W, H) * .16 * k;
+    ctx.fillStyle = '#f7f3ea'; ctx.fillRect(0, 0, W, m); ctx.fillRect(0, 0, m, H); ctx.fillRect(W - m, 0, m, H); ctx.fillRect(0, H - foot, W, foot);
+    if (k < 1) return;
+    const fs = Math.max(16, Math.min(34, W * .035));
+    ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#16131f'; ctx.font = `bold ${fs}px 'Share Tech Mono', monospace`;
+    ctx.fillText('PHOTO FINISH', W / 2, H - foot * .58);
+    ctx.font = `${fs * .7}px 'Share Tech Mono', monospace`; ctx.fillStyle = photoFinish.won ? '#0b8f4d' : '#c2185b';
+    ctx.fillText(`${photoFinish.won ? 'WON BY' : 'BEHIND BY'} ${photoFinish.gap.toFixed(3)} S`, W / 2, H - foot * .24);
+    ctx.restore();
   }
   // ---- The looping: a vertical ring of road standing on a straight, drawn in true 3D. Ring-local coordinates: l lateral,
   // h height above the ring's ground, f forward from the ring's foot. A camera maps them to camera space [x right, y up, z ahead].
@@ -4318,7 +4415,7 @@
     if (roll || flip) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
-    const shipX = isMenu ? W * .56 : W * .5 + steerVisual * 12 - (photo ? photo.x * W * .42 : 0);
+    const shipX = isMenu ? W * .56 : W * .5 + steerVisual * 12 - (photo ? photo.x * W * .42 : 0) - finishPan * W * .42;
     const groundShipY = isMenu ? H * .73 : H * .79 + (photo ? photo.h * H * .12 : 0), shipY = groundShipY - jumpHeight;
     const shipSize = Math.min(W * (isMenu ? .085 : .074), isMenu ? 130 : 110);
     if (mutator('night') && !isMenu) drawNight(shipX, shipY);
@@ -4352,6 +4449,7 @@
       flash.addColorStop(.24, `rgba(255,55,153,${flashAmount(screenFlash) * .2})`); flash.addColorStop(1, '#ff3b9a00');
       ctx.fillStyle = flash; ctx.fillRect(0, 0, W, H);
     }
+    drawPhotoFinish();
     if (gesture.id !== null && (mode === 'racing' || mode === 'countdown')) drawStick();
     if (mode === 'invasion' && finale) drawAlarm();
     if (blackHole && mode === 'blackhole') drawBlackHole(shipX, shipY, shipSize);
