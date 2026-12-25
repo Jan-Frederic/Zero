@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.58.0](https://github.com/Jan-Frederic/Zero/compare/v1.57.0...v1.58.0) (2026-12-25)
+
+### Features
+
+* bounty board ([255b364](https://github.com/Jan-Frederic/Zero/commit/255b364673b45993d0ae50a50badbfc83b602d48))
+
 # [1.57.0](https://github.com/Jan-Frederic/Zero/compare/v1.56.0...v1.57.0) (2026-12-25)
 
 ### Features
