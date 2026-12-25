@@ -779,3 +779,8 @@ body.mirror-on .circuit-preview svg{transform:scaleX(-1)}
 /* The garage panel grows with every new feature: keep its top (circuit name and arrows) on screen and scroll the rest. */
 @media(min-width:901px){.circuit-panel{max-height:calc(100% - 52px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}}
 @media(max-width:600px){.mirror-info{flex-wrap:wrap;gap:4px 12px}.mirror-info b{flex-basis:100%}}
+/* Epochs: 1985 is green vector monochrome with scanlines, 3000 a cool, bright crystal palette. GPU filters on the race canvas. */
+body.era-0 #game{filter:grayscale(1) sepia(1) hue-rotate(65deg) saturate(4.5) contrast(1.25) brightness(.95)}
+body.era-0::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,#00000038 0 1px,transparent 1px 3px)}
+body.era-2 #game{filter:saturate(.35) brightness(1.18) contrast(1.12)}
+body.era-2::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;background:linear-gradient(180deg,#7fe9ff40,#3f6bff26 60%,#c9f6ff30)}

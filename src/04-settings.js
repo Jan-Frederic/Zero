@@ -13,7 +13,7 @@
   };
   const diff = () => DIFFICULTY[settings.difficulty] || DIFFICULTY.normal;
   // Mutators: optional twists for a race, each one pays 15 % more credits.
-  const MUTATORS = { mirror: '⇋ MIRROR', night: '☾ NIGHT', lowgrav: '⇡ LOW GRAVITY', reverse: '⟲ REVERSE', ngplus: '👑 NEW GAME+' };
+  const MUTATORS = { mirror: '⇋ MIRROR', night: '☾ NIGHT', lowgrav: '⇡ LOW GRAVITY', reverse: '⟲ REVERSE', epochs: '⌛ EPOCHS', ngplus: '👑 NEW GAME+' };
   // New Game+ (unlocked by the grand finale) is a mutator too: mirrored circuits, faster and tougher rivals, +50 % credits.
   const mutator = id => (id !== 'ngplus' || !!profile.ngPlus) && Array.isArray(settings.mutators) && settings.mutators.includes(id);
   const mutatorBonus = () => 1 + .15 * Object.keys(MUTATORS).filter(mutator).length + (mutator('ngplus') ? .35 : 0);
@@ -22,7 +22,7 @@
     const list = new Set(Array.isArray(settings.mutators) ? settings.mutators : []);
     if (list.has(id)) list.delete(id); else list.add(id);
     settings.mutators = [...list]; saveSettings(); renderMutators();
-    if ((id === 'mirror' || id === 'reverse' || id === 'ngplus') && mode === 'menu') buildTrack();
+    if ((id === 'mirror' || id === 'reverse' || id === 'ngplus' || id === 'epochs') && mode === 'menu') buildTrack();
   }
   function renderMutators() {
     renderMirror();

@@ -229,6 +229,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'chrono', icon: '⌛', name: 'TIME TRAVELLER', info: 'Race through four eras in one epoch race.' },
     { id: 'glass', icon: '⇋', name: 'LOOKING GLASS', info: 'Win gold mirror medals on three circuits.' },
     { id: 'master', icon: '🌳', name: 'MASTER OF ONE', info: 'Learn every talent of one branch.' },
     { id: 'highroller', icon: '🎲', name: 'HIGH ROLLER', info: 'Win a bet with a 500 CR stake.' },
@@ -312,7 +313,7 @@
   };
   const diff = () => DIFFICULTY[settings.difficulty] || DIFFICULTY.normal;
   // Mutators: optional twists for a race, each one pays 15 % more credits.
-  const MUTATORS = { mirror: '⇋ MIRROR', night: '☾ NIGHT', lowgrav: '⇡ LOW GRAVITY', reverse: '⟲ REVERSE', ngplus: '👑 NEW GAME+' };
+  const MUTATORS = { mirror: '⇋ MIRROR', night: '☾ NIGHT', lowgrav: '⇡ LOW GRAVITY', reverse: '⟲ REVERSE', epochs: '⌛ EPOCHS', ngplus: '👑 NEW GAME+' };
   // New Game+ (unlocked by the grand finale) is a mutator too: mirrored circuits, faster and tougher rivals, +50 % credits.
   const mutator = id => (id !== 'ngplus' || !!profile.ngPlus) && Array.isArray(settings.mutators) && settings.mutators.includes(id);
   const mutatorBonus = () => 1 + .15 * Object.keys(MUTATORS).filter(mutator).length + (mutator('ngplus') ? .35 : 0);
@@ -321,7 +322,7 @@
     const list = new Set(Array.isArray(settings.mutators) ? settings.mutators : []);
     if (list.has(id)) list.delete(id); else list.add(id);
     settings.mutators = [...list]; saveSettings(); renderMutators();
-    if ((id === 'mirror' || id === 'reverse' || id === 'ngplus') && mode === 'menu') buildTrack();
+    if ((id === 'mirror' || id === 'reverse' || id === 'ngplus' || id === 'epochs') && mode === 'menu') buildTrack();
   }
   function renderMutators() {
     renderMirror();
@@ -749,6 +750,18 @@
     "NO MEDAL YET": "NOCH KEINE MEDAILLE",
     "LOOKING GLASS": "SPIEGELKABINETT",
     "Win gold mirror medals on three circuits.": "Hol auf drei Strecken Gold-Spiegelmedaillen.",
+    "⌛ EPOCHS": "⌛ EPOCHEN",
+    "VECTOR AGE": "VEKTORZEITALTER",
+    "NEON AGE": "NEONZEITALTER",
+    "CRYSTAL AGE": "KRISTALLZEITALTER",
+    "JUMP THE PIXEL WALLS": "SPRING ÜBER DIE PIXELMAUERN",
+    "DODGE THE CRYSTALS": "WEICH DEN KRISTALLEN AUS",
+    "BACK TO NEON": "ZURÜCK ZUM NEON",
+    "PIXEL WALL!": "PIXELMAUER!",
+    "CRYSTAL SHATTERED!": "KRISTALL ZERSPLITTERT!",
+    "SPEED -30%": "TEMPO -30 %",
+    "TIME TRAVELLER": "ZEITREISENDER",
+    "Race through four eras in one epoch race.": "Fahre in einem Epochen-Rennen durch vier Zeitalter.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -952,6 +965,8 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^PIXEL WALL!  SHIELD -(\d+)$/, 'PIXELMAUER!  SCHILD -$1'],
+    [/^PIXEL WALL!  INVINCIBLE$/, 'PIXELMAUER!  UNVERWUNDBAR'],
     [/^(🥇|🥈|🥉) (GOLD|SILVER|BRONZE)$/, (m, e, n) => `${e} ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[n]}`],
     [/^⇋ (NEW )?MIRROR MEDAL: (🥇|🥈|🥉) (GOLD|SILVER|BRONZE)$/, (m, nw, e, n) => `⇋ ${nw ? 'NEUE ' : ''}SPIEGELMEDAILLE: ${e} ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[n]}`],
     [/^🌳 TALENTS · (\d+) PTS$/, '🌳 TALENTE · $1 PKT'],
@@ -1384,7 +1399,7 @@
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
     for (const s of segments) if (s.fork) { s.bank = 0; s.pad = false; s.clear = true; }
     for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
-    placeDataChips(); placeProps(); placeRails();
+    placeDataChips(); placeProps(); placeRails(); placeEpochSites();
     try { bestLap = Number(localStorage.getItem(bestKey())) || 0; } catch { bestLap = 0; }
   }
   // The circuit counter in the garage, with the gold rank once the circuit is won in New Game+.
@@ -2723,7 +2738,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : (mirrored() ? '⇋ ' : '') + tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-mirror').classList.add('hidden'); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; resetEpochs(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-mirror').classList.add('hidden'); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2740,7 +2755,7 @@
     }
   }
   function garage() {
-    abandonBet(); renderTalentButton(); renderMirror(); renderWeekly();
+    abandonBet(); resetEpochs(); renderTalentButton(); renderMirror(); renderWeekly();
     grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
@@ -3388,6 +3403,78 @@
   function renderDataLog() {
     $('data-count').textContent = `${chipTotal()}/${CHIP_TOTAL} CHIPS FOUND`;
     $('data-log').innerHTML = DATA_LORE.map((lines, i) => `<div class="data-track"><b>${tracks[i].name} <i>${[0, 1, 2].map(n => chipHas(i, n) ? '◆' : '◇').join('')}</i></b>${lines.map((l, n) => chipHas(i, n) ? `<p>${l}</p>` : '<p class="locked">▒▒▒ ENCRYPTED ▒▒▒</p>').join('')}</div>`).join('');
+  }
+  // ==== Epochs (mutator): every lap is another era. 1985 is a green vector world where pixel walls stand on the road,
+  // 2097 is the race as it is, 3000 is a crystal future where crystal shards grow out of the asphalt and slow the ship
+  // down. The look is a GPU filter on the race canvas (cheap); the walls and shards share sites that sit empty in 2097.
+  const EPOCHS = [
+    { year: 1985, name: 'VECTOR AGE', color: '#5dff7a' },
+    { year: 2097, name: 'NEON AGE', color: '#ff4eb8' },
+    { year: 3000, name: 'CRYSTAL AGE', color: '#9ff4ff' },
+  ];
+  let epochIndex = -1, epochHits = new Set(), epochsSeen = 0;
+  const epochsOn = () => mutator('epochs') && !customRun;
+  const epochOf = l => epochsOn() ? (l - 1) % 3 : 1;
+  function placeEpochSites() {
+    for (const s of segments) delete s.epoch;
+    if (!epochsOn()) return;
+    const free = s => !s.clear && !s.fork && !s.tube && !s.loop && !s.collapse && !s.zerog && !s.teleport && !s.pit && !s.chip && !s.prop && !s.hazard && !s.trampoline && !s.stargate && !s.powerup && !s.shortcut && s.shortcutLead === undefined;
+    // One site at least every 14 segments where the road is free (the next free segment after each mark).
+    for (let i = START_GRID + 40, last = -99, k = 0; i < COUNT - 20; i++) {
+      if (i - last < 14 || !free(segments[i])) continue;
+      segments[i].epoch = { lane: [-.5, 0, .5, -.25, .25][k++ % 5] }; last = i;
+    }
+  }
+  function resetEpochs() { epochIndex = -1; epochHits = new Set(); epochsSeen = 0; document.body.classList.remove('era-0', 'era-1', 'era-2'); }
+  // Called every frame while racing: switches the era when the lap changes.
+  function updateEpoch() {
+    const e = epochOf(lap);
+    if (e === epochIndex) return;
+    const first = epochIndex < 0; epochIndex = e;
+    document.body.classList.remove('era-0', 'era-1', 'era-2'); if (epochsOn()) document.body.classList.add(`era-${e}`);
+    if (!epochsOn()) return;
+    epochsSeen++;
+    const ep = EPOCHS[e]; showCallout(`⌛ ${ep.year}`, ep.color); showMessage(`${ep.name}  /  ${e === 0 ? 'JUMP THE PIXEL WALLS' : e === 2 ? 'DODGE THE CRYSTALS' : 'BACK TO NEON'}`, 1.8);
+    if (!first) { screenFlash = Math.max(screenFlash, .5); playToneSweep(e === 0 ? 300 : 1400, e === 0 ? 1200 : 200, .6, e === 0 ? 'square' : 'sine', .06); }
+    if (epochsSeen >= 4) unlockAchievement('chrono');
+  }
+  // Hits on the current segment: a pixel wall (1985) unless jumped, a crystal shard (3000) unless steered round.
+  function hitEpochSite(roadSegment, id, track) {
+    const site = roadSegment.epoch;
+    if (!site || epochIndex === 1 || epochHits.has(id) || mode !== 'racing') return;
+    if (Math.abs(playerX - site.lane * track.width) > .16 * track.width) return;
+    if (epochIndex === 0 && jumpHeight > 35) return;
+    epochHits.add(id); shake = .7; playImpactSound(.8);
+    if (epochIndex === 0) {
+      speed *= .8; showMessage('PIXEL WALL!  ' + shieldText(10), 1); createExplosion(distance + 1050, site.lane * track.width, '#5dff7a', .6);
+      if (damageShield(10)) updateHUD();
+    } else {
+      speed *= .7; showMessage('CRYSTAL SHATTERED!  /  SPEED -30%', 1); createExplosion(distance + 1050, site.lane * track.width, '#9ff4ff', .7);
+    }
+  }
+  // 1985: a green wireframe block; 3000: a cluster of glowing crystal shards.
+  function drawEpochSite(s) {
+    if (epochIndex === 1 || epochIndex < 0) return;
+    const a = s.p1, b = s.p2, w = lerp(a.w, b.w, .5), x = lerp(a.x, b.x, .5) + w * s.epoch.lane, y = lerp(a.y, b.y, .5), r = w * .13;
+    if (r < 2) return;
+    ctx.save();
+    if (epochIndex === 0) {
+      const h = r * 1.6, d = r * .5;
+      ctx.strokeStyle = '#5dff7a'; ctx.lineWidth = Math.max(1, r * .08); ctx.fillStyle = '#04280c'; ctx.shadowColor = '#5dff7a'; ctx.shadowBlur = 12;
+      ctx.fillRect(x - r, y - h, r * 2, h); ctx.strokeRect(x - r, y - h, r * 2, h);
+      ctx.beginPath(); ctx.moveTo(x - r, y - h); ctx.lineTo(x - r + d, y - h - d); ctx.lineTo(x + r + d, y - h - d); ctx.lineTo(x + r, y - h); ctx.moveTo(x + r + d, y - h - d); ctx.lineTo(x + r + d, y - d); ctx.lineTo(x + r, y); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.globalAlpha = .5;
+      for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x - r, y - h * k / 4); ctx.lineTo(x + r, y - h * k / 4); ctx.moveTo(x - r + r * k / 2, y - h); ctx.lineTo(x - r + r * k / 2, y); ctx.stroke(); }
+    } else {
+      ctx.shadowColor = '#9ff4ff'; ctx.shadowBlur = 18;
+      for (const [dx, hh, tilt] of [[-.55, 1.5, -.25], [0, 2.3, 0], [.5, 1.7, .3]]) {
+        const bx = x + dx * r, top = y - hh * r, lean = tilt * r;
+        const g = ctx.createLinearGradient(bx, top, bx, y); g.addColorStop(0, '#effeff'); g.addColorStop(1, '#3fa8ff88');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx - r * .32, y); ctx.lineTo(bx + lean, top); ctx.lineTo(bx + r * .32, y); ctx.closePath(); ctx.fill();
+      }
+      ctx.shadowBlur = 0; ctx.strokeStyle = '#ffffffaa'; ctx.lineWidth = Math.max(1, r * .05); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 2.3 * r); ctx.stroke();
+    }
+    ctx.restore();
   }
   // ==== Rival feuds: a nemesis who finishes ahead of you calls for a rematch. The next time they are on the grid they
   // race a little harder and open on the radio; finish ahead of them to settle it and win their trophy.
@@ -5020,7 +5107,7 @@
     if (updateLoop(seg, track)) { updateHUD(); return; }
     updatePit(dt, seg, track); updateRepairDrone(dt);
     if (updateTrackBoss(dt, seg, track) || updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
-    updateGrind(dt, seg, track, steer); updateTalents(dt);
+    updateGrind(dt, seg, track, steer); updateTalents(dt); updateEpoch();
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
     else if (!fseg.tube && !floatingAt(seg) && Math.abs(playerX) > edgeLimit) {
@@ -5092,7 +5179,7 @@
       }
       const gate = roadSegment.stargate;
       if (gate && !hitGates.has(id) && Math.abs(playerX - gate.lane * track.width) < .3 * track.width * magnetReach()) { hitGates.add(id); activateHyper(); }
-      collectTubeOrb(roadSegment, id, track); collectDataChip(roadSegment, track);
+      collectTubeOrb(roadSegment, id, track); collectDataChip(roadSegment, track); hitEpochSite(roadSegment, id, track);
       const pickup = roadSegment.powerup;
       if (pickup && !hitPowerups.has(id) && Math.abs(playerX - pickup.lane * track.width) < .26 * track.width * magnetReach()) { hitPowerups.add(id); collectPowerup(pickup.type); }
       const trampoline = roadSegment.trampoline;
@@ -6503,6 +6590,7 @@
           if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
         }
         if (s.rail) drawRail(s, a, b, t);
+        if (s.epoch && mode !== 'menu') drawEpochSite(s);
         if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
         if (s.shortcut && mode !== 'menu' && s.depth > 3) drawShortcut(s);
         if (side > 0 && s.fork.k >= -8 && s.fork.k < 3) drawSkyRamp(s, a, b);
