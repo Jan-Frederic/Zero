@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.59.0](https://github.com/Jan-Frederic/Zero/compare/v1.58.0...v1.59.0) (2026-12-25)
+
+### Features
+
+* grind rails ([db2a837](https://github.com/Jan-Frederic/Zero/commit/db2a8374586952c9565b83b40550add6b3f9bf11))
+
 # [1.58.0](https://github.com/Jan-Frederic/Zero/compare/v1.57.0...v1.58.0) (2026-12-25)
 
 ### Features
