@@ -64,7 +64,8 @@
     const brake = keys.has('ArrowDown') || keys.has('KeyS') || gesture.brake;
     const accelerate = (keys.has('ArrowUp') || keys.has('KeyW') || gesture.accel) && !brake;
     const keySteer = Number(keys.has('ArrowRight') || keys.has('KeyD')) - Number(keys.has('ArrowLeft') || keys.has('KeyA')) || padSteer;
-    const steer = keySteer || (gyroActive() ? tiltSteer() : gesture.steer);
+    // Upside down (gravity flip) steering stays on screen: right is still right.
+    const steer = (keySteer || (gyroActive() ? tiltSteer() : gesture.steer)) * (Math.cos(flipRoll) < 0 ? -1 : 1);
     updateTutorial(dt, steer);
     const boostHeld = keys.has('Space') || keys.has('ShiftLeft') || keys.has('ShiftRight') || gesture.boost;
     if (!boostHeld) boostLocked = false;
@@ -108,10 +109,12 @@
     playerX += steer * dt * (1.08 + speed / 16000) * machine.handling * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
     if (track.current) playerX += Math.sin(distance / 9000) * dt * track.current * track.width;
     if (weather && weather.type === 'gravity') playerX += Math.sin((time - weather.started) * 1.4) * dt * .55 * track.width;
-    playerX -= seg.curve * dt * speed / 10700 * .62;
+    playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
-    updateTube(dt, seg, track); updateLoop(seg, track);
+    updateTube(dt, seg, track);
+    bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
+    if (updateLoop(seg, track)) { updateHUD(); return; }
     const edgeLimit = .93 * track.width;
     if (!seg.tube && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
@@ -336,14 +339,31 @@
   }
   // The looping: on the ring the ship is held on the road (the side rails keep it on, without scraping) and carried round
   // at a minimum speed, so it never stalls upside down. The picture itself is drawn by the looping camera (render).
-  let loopInside = false;
+  // At the top of the ring there is a gap: at full throttle the ship jumps it upside down, too slow and it falls through
+  // (shield damage, back to the run-up). Returns true when the fall wrecked the ship.
+  let loopInside = false, loopWarned = false, loopGap = null;
   function updateLoop(seg, track) {
-    const onRing = !!seg.loop && seg.loop.k >= 0 && seg.loop.k < LOOP_ARC;
-    if (onRing && !loopInside) { showMessage('LOOPING!  HOLD ON TIGHT', 1.6); robotSay('Looping!', 'looping'); playToneSweep(220, 1600, 1.6, 'sawtooth', .05); buzz([30, 40, 30]); }
+    const k = seg.loop ? seg.loop.k : -1e9, onRing = k >= 0 && k < LOOP_ARC;
+    if (k >= -28 && k < 0 && !loopWarned) { loopWarned = true; showMessage('GAP IN THE LOOPING  /  FULL THROTTLE!', 1.6); }
+    if (!seg.loop) loopWarned = false;
+    if (onRing && !loopInside) { showMessage('LOOPING!  HOLD ON TIGHT', 1.6); robotSay('Looping!', 'looping'); playToneSweep(220, 1600, 1.6, 'sawtooth', .05); buzz([30, 40, 30]); loopGap = null; }
     loopInside = onRing;
-    if (!onRing) return;
+    if (!onRing) return false;
     speed = Math.max(speed, 8600);
     playerX = clamp(playerX, -.9 * track.width, .9 * track.width);
+    const u = mod(distance + 1050 - loopArcIndex * SEG, LENGTH), inGap = Math.abs(u / LOOP_R - Math.PI) < LOOP_GAP / 2;
+    if (inGap && !loopGap) {
+      if (speed >= LOOP_GAP_SPEED) { loopGap = 'air'; showMessage('JUMP!', .6); playToneSweep(500, 1800, .5, 'triangle', .05); }
+      else {
+        loopGap = 'fell'; createExplosion(distance + 1100, playerX, '#ff8a2e', 1.1); playExplosionSound(1); shake = 1; screenFlash = Math.max(screenFlash, .5); buzz([60, 30, 120]);
+        showMessage('TOO SLOW  /  FELL THROUGH THE GAP  /  ' + shieldText(15), 1.8);
+        if (damageShield(15)) return true;
+        distance -= u + 24 * SEG; position = mod(distance, LENGTH); speed = 6500; playerX = 0; loopInside = false; raceInvulnUntil = Math.max(raceInvulnUntil, time + 1.2);
+      }
+    } else if (!inGap && loopGap === 'air') {
+      loopGap = 'cleared'; energy = Math.min(100, energy + 15); showMessage('GAP CLEARED!  +15 BOOST', 1.1); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
+    }
+    return false;
   }
   // A boost orb on a tube wall or the ceiling: collected when the ship is at the same angle round the pipe.
   function collectTubeOrb(roadSegment, id, track) {

@@ -52,6 +52,8 @@
   // is LOOP_ARC segments of track (its circumference), then LOOP_OUT straight segments (the first LOOP_FLAT of them level).
   const LOOP_AT = .625, LOOP_IN = 30, LOOP_ARC = 126, LOOP_OUT = 45, LOOP_FLAT = 20, LOOP_R = LOOP_ARC * SEG / TAU;
   let loopArcIndex = 0; // the segment where the ring starts climbing
+  // The gap at the top of the ring (radians round it) and the speed it takes to jump it.
+  const LOOP_GAP = .5, LOOP_GAP_SPEED = 9000;
   const START_GRID = 30; // an item moved out of the way (tubes, looping, other items) never lands on the start grid
   const TUBE_ORB_LANES = [2, 1.2, -1.2, 2, -2, 1, -1], TUBE_EXIT = 40; // the last segments ease the ship back onto the floor
   function buildTrack() {
@@ -89,6 +91,10 @@
         s.loop = { k: k - LOOP_IN }; // < 0 on the run-up, 0 … LOOP_ARC - 1 on the ring, beyond on the way out
       }
     }
+    // Banked curves: the sharpest bends of every circuit tilt. The picture leans with them and they push the ship outwards less.
+    const maxCurve = Math.max(...segments.map(s => Math.abs(s.curve))) || 1;
+    const rawBank = segments.map(s => s.clear ? 0 : clamp((Math.abs(s.curve) / maxCurve - .55) / .3, 0, 1) * Math.sign(s.curve));
+    segments.forEach((s, i) => { let sum = 0; for (let j = -10; j <= 10; j++) sum += rawBank[mod(i + j, COUNT)]; s.bank = sum / 21; });
     const placed = [];
     for (let i = 0; i < (t.hazards || 0); i++) {
       let index = Math.floor((i + 1) * COUNT / (t.hazards + 1));

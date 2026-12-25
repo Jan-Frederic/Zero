@@ -50,7 +50,7 @@
   let laserAmmo = BASE_LASER_CAPACITY, laserCharge = 0, laserCooldown = 0, screenFlash = 0, wreckedAt = 0, wreckRank = PILOT_COUNT, wreckBurst = null;
   const mod = (a, n) => ((a % n) + n) % n;
   // Tubes and loopings: whether the ship is in one, how far the view has blended into it (0-1) and the screen roll.
-  let tubeInside = false, tubeBlend = 0, tubeRoll = 0;
+  let tubeInside = false, tubeBlend = 0, tubeRoll = 0, bankRoll = 0, flipRoll = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const random = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -428,7 +428,7 @@
     'ROTATE TO LANDSCAPE': 'INS QUERFORMAT DREHEN', 'ROTATE TO PORTRAIT': 'INS HOCHFORMAT DREHEN', 'Your screen setting is': 'Deine Bildschirm-Einstellung ist', '. Turn your device to play.': '. Dreh dein Gerät zum Spielen.',
     'SWITCH TO': 'WECHSELN ZU', 'INSTEAD': '', 'CONGRATULATIONS!': 'GLÜCKWUNSCH!',
     // Race messages
-    'BACK IN THE FIGHT!': 'ZURÜCK IM KAMPF!', 'BACK IN THE RACE!': 'ZURÜCK IM RENNEN!', 'BARRIER CONTACT': 'BANDENKONTAKT', 'BOMB DODGED!': 'BOMBE AUSGEWICHEN!',
+    'BACK IN THE FIGHT!': 'ZURÜCK IM KAMPF!', 'BACK IN THE RACE!': 'ZURÜCK IM RENNEN!', 'BARRIER CONTACT': 'BANDENKONTAKT', 'BOMB DODGED!': 'BOMBE AUSGEWICHEN!', 'JUMP!': 'SPRUNG!',
     'BOOST DEPLETED': 'BOOST LEER', 'BOOST RAM': 'BOOST-RAMME', 'RIVAL DESTROYED': 'RIVALE ZERSTÖRT', 'HULL CONTACT': 'RUMPFKONTAKT', 'HYPERDRIVE OFFLINE': 'HYPERANTRIEB AUS',
     'HYPERDRIVE!': 'HYPERANTRIEB!', 'LASER CELLS RECHARGING': 'LASERZELLEN LADEN', 'LEGENDARY!  SHIELD + LASER RESTORED': 'LEGENDÄR!  SCHILD + LASER WIEDERHERGESTELLT',
     'LIGHT SPEED': 'LICHTGESCHWINDIGKEIT', 'INVINCIBLE': 'UNVERWUNDBAR', 'MEGA LASER': 'MEGA-LASER', '∞ BOOST': '∞ BOOST', 'MEGA BLAST!': 'MEGA-EXPLOSION!',
@@ -456,7 +456,8 @@
     'RIVAL DESTROYED  /  +1 PLACE': 'RIVALE ZERSTÖRT  /  +1 PLATZ', 'BOSS DOWN': 'BOSS BESIEGT', 'RIVAL DOWN': 'RIVALE ERLEDIGT', 'UFO DOWN': 'UFO ERLEDIGT',
     'MOTHERSHIP DOWN': 'MUTTERSCHIFF ERLEDIGT', 'NEMESIS DOWN': 'ERZFEIND ERLEDIGT', 'DAILY STREAK BONUS': 'TAGESSERIEN-BONUS',
     'WATCH THE IMPACT MARKERS!': 'ACHTE AUF DIE EINSCHLAGMARKER!', 'VISIBILITY DROPPING': 'SICHT SINKT', 'THE TRACK PULLS YOU SIDEWAYS': 'DIE STRECKE ZIEHT DICH ZUR SEITE',
-    '☄ METEOR SHOWER': '☄ METEORSCHAUER', '🌪 SANDSTORM': '🌪 SANDSTURM', '〰 GRAVITY WAVES': '〰 SCHWERKRAFTWELLEN',
+    '☄ METEOR SHOWER': '☄ METEORSCHAUER', '🌪 SANDSTORM': '🌪 SANDSTURM', '〰 GRAVITY WAVES': '〰 SCHWERKRAFTWELLEN', '⇅ GRAVITY FLIP': '⇅ SCHWERKRAFT-UMKEHR', 'UPSIDE DOWN!  STEERING STAYS ON SCREEN': 'KOPFÜBER!  LENKEN WIE AUF DEM BILDSCHIRM',
+    'GAP IN THE LOOPING  /  FULL THROTTLE!': 'LÜCKE IM LOOPING  /  VOLLGAS!', 'GAP CLEARED!  +15 BOOST': 'LÜCKE GESCHAFFT!  +15 BOOST',
     'MAGNET': 'MAGNET', 'SHIELD BUBBLE': 'SCHUTZBLASE', 'TIME WARP': 'ZEITLUPE', 'MULTI-LASER': 'MULTI-LASER',
     'PULLS IN PADS, CATS, GATES AND POWER-UPS': 'ZIEHT PADS, KATZEN, TORE UND POWER-UPS AN', 'ABSORBS THE NEXT 3 HITS': 'FÄNGT DIE NÄCHSTEN 3 TREFFER AB',
     'EVERYONE ELSE MOVES IN SLOW MOTION': 'ALLE ANDEREN FAHREN IN ZEITLUPE', 'EVERY SHOT HITS UP TO 3 TARGETS': 'JEDER SCHUSS TRIFFT BIS ZU 3 ZIELE',
@@ -547,7 +548,7 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],
@@ -673,6 +674,8 @@
   // is LOOP_ARC segments of track (its circumference), then LOOP_OUT straight segments (the first LOOP_FLAT of them level).
   const LOOP_AT = .625, LOOP_IN = 30, LOOP_ARC = 126, LOOP_OUT = 45, LOOP_FLAT = 20, LOOP_R = LOOP_ARC * SEG / TAU;
   let loopArcIndex = 0; // the segment where the ring starts climbing
+  // The gap at the top of the ring (radians round it) and the speed it takes to jump it.
+  const LOOP_GAP = .5, LOOP_GAP_SPEED = 9000;
   const START_GRID = 30; // an item moved out of the way (tubes, looping, other items) never lands on the start grid
   const TUBE_ORB_LANES = [2, 1.2, -1.2, 2, -2, 1, -1], TUBE_EXIT = 40; // the last segments ease the ship back onto the floor
   function buildTrack() {
@@ -710,6 +713,10 @@
         s.loop = { k: k - LOOP_IN }; // < 0 on the run-up, 0 … LOOP_ARC - 1 on the ring, beyond on the way out
       }
     }
+    // Banked curves: the sharpest bends of every circuit tilt. The picture leans with them and they push the ship outwards less.
+    const maxCurve = Math.max(...segments.map(s => Math.abs(s.curve))) || 1;
+    const rawBank = segments.map(s => s.clear ? 0 : clamp((Math.abs(s.curve) / maxCurve - .55) / .3, 0, 1) * Math.sign(s.curve));
+    segments.forEach((s, i) => { let sum = 0; for (let j = -10; j <= 10; j++) sum += rawBank[mod(i + j, COUNT)]; s.bank = sum / 21; });
     const placed = [];
     for (let i = 0; i < (t.hazards || 0); i++) {
       let index = Math.floor((i + 1) * COUNT / (t.hazards + 1));
@@ -2042,7 +2049,7 @@
     if (trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; loopInside = false;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null;
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
     const track = tracks[trackIndex];
     const lanes = [-.6, -.3, 0, .3, .6], colors = ['#ff46bc', '#ffda46', '#9d6aff', '#3dffa6', '#ff774b', '#66aaff', '#e3ff6c', '#ff795e', '#a7ff54', '#61baff', '#e874ff', '#ffcb4d', '#73f1ed', '#fc69a7', '#a2ff72', '#d0a3ff', '#ff8756', '#59d8ff', '#f4f067'];
@@ -2075,7 +2082,7 @@
   }
   function garage() {
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; loopInside = false;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
     explosions = []; laserShots = []; enemyShots = []; bombs = []; ufos = []; particles = []; screenFlash = 0;
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; callout = null; hyperTime = 0; boss = null; bossAttacks = []; document.body.classList.remove('hyper', 'boss');
@@ -2372,10 +2379,14 @@
     sandstorm: { name: '🌪 SANDSTORM', info: 'VISIBILITY DROPPING', color: '#e0b070' },
     gravity: { name: '〰 GRAVITY WAVES', info: 'THE TRACK PULLS YOU SIDEWAYS', color: '#a88aff' },
     snow: { name: '❄ SNOWFALL', info: 'SLIPPERY TRACK — STEER GENTLY', color: '#dff4ff', season: 'xmas' },
+    flip: { name: '⇅ GRAVITY FLIP', info: 'UPSIDE DOWN!  STEERING STAYS ON SCREEN', color: '#6dfcff' },
     ghosts: { name: '👻 GHOST FOG', info: 'SOMETHING IS WATCHING…', color: '#9dff6a', season: 'halloween' },
   };
   let weather = null, nextWeatherAt = 25;
   function updateWeather(dt, track) {
+    // Gravity flip: the world turns upside down for the event (the turn takes about 0.7 s each way).
+    const flipTo = weather && weather.type === 'flip' && time < weather.until - .7 ? Math.PI : 0;
+    flipRoll += clamp(flipTo - flipRoll, -dt * 4.5, dt * 4.5);
     if (!weather && time >= nextWeatherAt) {
       const types = Object.keys(WEATHER).filter(t => !WEATHER[t].season || WEATHER[t].season === season()), type = types[Math.floor(random(Math.floor(time * 3) + trackIndex) * types.length) % types.length];
       weather = { type, started: time, until: time + 9, nextMeteor: time + .6 };
@@ -2513,7 +2524,8 @@
     const brake = keys.has('ArrowDown') || keys.has('KeyS') || gesture.brake;
     const accelerate = (keys.has('ArrowUp') || keys.has('KeyW') || gesture.accel) && !brake;
     const keySteer = Number(keys.has('ArrowRight') || keys.has('KeyD')) - Number(keys.has('ArrowLeft') || keys.has('KeyA')) || padSteer;
-    const steer = keySteer || (gyroActive() ? tiltSteer() : gesture.steer);
+    // Upside down (gravity flip) steering stays on screen: right is still right.
+    const steer = (keySteer || (gyroActive() ? tiltSteer() : gesture.steer)) * (Math.cos(flipRoll) < 0 ? -1 : 1);
     updateTutorial(dt, steer);
     const boostHeld = keys.has('Space') || keys.has('ShiftLeft') || keys.has('ShiftRight') || gesture.boost;
     if (!boostHeld) boostLocked = false;
@@ -2557,10 +2569,12 @@
     playerX += steer * dt * (1.08 + speed / 16000) * machine.handling * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
     if (track.current) playerX += Math.sin(distance / 9000) * dt * track.current * track.width;
     if (weather && weather.type === 'gravity') playerX += Math.sin((time - weather.started) * 1.4) * dt * .55 * track.width;
-    playerX -= seg.curve * dt * speed / 10700 * .62;
+    playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
-    updateTube(dt, seg, track); updateLoop(seg, track);
+    updateTube(dt, seg, track);
+    bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
+    if (updateLoop(seg, track)) { updateHUD(); return; }
     const edgeLimit = .93 * track.width;
     if (!seg.tube && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
@@ -2785,14 +2799,31 @@
   }
   // The looping: on the ring the ship is held on the road (the side rails keep it on, without scraping) and carried round
   // at a minimum speed, so it never stalls upside down. The picture itself is drawn by the looping camera (render).
-  let loopInside = false;
+  // At the top of the ring there is a gap: at full throttle the ship jumps it upside down, too slow and it falls through
+  // (shield damage, back to the run-up). Returns true when the fall wrecked the ship.
+  let loopInside = false, loopWarned = false, loopGap = null;
   function updateLoop(seg, track) {
-    const onRing = !!seg.loop && seg.loop.k >= 0 && seg.loop.k < LOOP_ARC;
-    if (onRing && !loopInside) { showMessage('LOOPING!  HOLD ON TIGHT', 1.6); robotSay('Looping!', 'looping'); playToneSweep(220, 1600, 1.6, 'sawtooth', .05); buzz([30, 40, 30]); }
+    const k = seg.loop ? seg.loop.k : -1e9, onRing = k >= 0 && k < LOOP_ARC;
+    if (k >= -28 && k < 0 && !loopWarned) { loopWarned = true; showMessage('GAP IN THE LOOPING  /  FULL THROTTLE!', 1.6); }
+    if (!seg.loop) loopWarned = false;
+    if (onRing && !loopInside) { showMessage('LOOPING!  HOLD ON TIGHT', 1.6); robotSay('Looping!', 'looping'); playToneSweep(220, 1600, 1.6, 'sawtooth', .05); buzz([30, 40, 30]); loopGap = null; }
     loopInside = onRing;
-    if (!onRing) return;
+    if (!onRing) return false;
     speed = Math.max(speed, 8600);
     playerX = clamp(playerX, -.9 * track.width, .9 * track.width);
+    const u = mod(distance + 1050 - loopArcIndex * SEG, LENGTH), inGap = Math.abs(u / LOOP_R - Math.PI) < LOOP_GAP / 2;
+    if (inGap && !loopGap) {
+      if (speed >= LOOP_GAP_SPEED) { loopGap = 'air'; showMessage('JUMP!', .6); playToneSweep(500, 1800, .5, 'triangle', .05); }
+      else {
+        loopGap = 'fell'; createExplosion(distance + 1100, playerX, '#ff8a2e', 1.1); playExplosionSound(1); shake = 1; screenFlash = Math.max(screenFlash, .5); buzz([60, 30, 120]);
+        showMessage('TOO SLOW  /  FELL THROUGH THE GAP  /  ' + shieldText(15), 1.8);
+        if (damageShield(15)) return true;
+        distance -= u + 24 * SEG; position = mod(distance, LENGTH); speed = 6500; playerX = 0; loopInside = false; raceInvulnUntil = Math.max(raceInvulnUntil, time + 1.2);
+      }
+    } else if (!inGap && loopGap === 'air') {
+      loopGap = 'cleared'; energy = Math.min(100, energy + 15); showMessage('GAP CLEARED!  +15 BOOST', 1.1); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
+    }
+    return false;
   }
   // A boost orb on a tube wall or the ceiling: collected when the ship is at the same angle round the pipe.
   function collectTubeOrb(roadSegment, id, track) {
@@ -3934,6 +3965,7 @@
         polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
         line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
       }
+      if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
       if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
       if (s.arch && s.depth > 6) drawArch(s, t);
       }
@@ -4055,6 +4087,10 @@
     for (let i = 0; i < n; i++) {
       const t0 = i / n * TAU, t1 = (i + 1) / n * TAU, tm = (t0 + t1) / 2, mid = at(tm, 0), up = at(tm, 0, 100);
       const inside = -(mid[0] * (up[0] - mid[0]) + mid[1] * (up[1] - mid[1]) + mid[2] * (up[2] - mid[2])) > 0;
+      // The gap at the top; the slices on either side carry hazard stripes.
+      const gapOff = Math.abs(tm - Math.PI) - LOOP_GAP / 2;
+      if (gapOff < 0) continue;
+      const edgeOfGap = gapOff < TAU / n;
       items.push({ z: mid[2], draw() {
         const alt = Math.floor(i / 2) % 2, band = (a, b, color) => poly3([at(t0, a * half), at(t0, b * half), at(t1, b * half), at(t1, a * half)], color);
         if (inside) {
@@ -4064,6 +4100,7 @@
           band(-.986, -.974, '#ffffff80'); band(.974, .986, '#ffffff80');
           if (i % 4 < 2) { band(-.34, -.326, '#b6c7ff90'); band(.326, .34, '#b6c7ff90'); }
           if (i % 3 === 0) line3(at(t0, -half), at(t0, half), t.second + '70', 12);
+          if (edgeOfGap) for (let q = -5; q < 5; q++) band(q / 5 + .02, (q + 1) / 5 - .02, q % 2 ? '#ddff46' : '#160d22');
         } else {
           band(-1.12, 1.12, i % 2 ? '#16112f' : '#120c2a'); band(-.06, .06, alt ? t.edge + '90' : t.second + '70');
         }
@@ -4139,6 +4176,17 @@
       if (p && p[2] > LOOP_NEAR) extra.push({ z: p[2], draw() { drawLoopRacer(r, p, q, t); } });
     }
     drawLoopRing(cam, t, extra);
+  }
+  // Warning boards on the outside of a banked bend, arrows pointing the way it turns.
+  function drawBankChevrons(s, t) {
+    const p = s.p1, dir = Math.sign(s.bank), x = p.x - dir * p.w * 1.2, h = p.w * .16, w = p.w * .3;
+    if (w < 6) return;
+    polygon([[x - w / 2, p.y - h * 1.9], [x + w / 2, p.y - h * 1.9], [x + w / 2, p.y - h * .9], [x - w / 2, p.y - h * .9]], '#120a24', t.edge, Math.max(1, w * .03));
+    ctx.fillStyle = '#ddff46';
+    for (let i = -1; i <= 1; i++) {
+      const cx = x + i * w * .28, cy = p.y - h * 1.4, a = w * .1;
+      polygon([[cx - dir * a, cy - h * .35], [cx + dir * a * .2, cy - h * .35], [cx + dir * a * 1.2, cy], [cx + dir * a * .2, cy + h * .35], [cx - dir * a, cy + h * .35], [cx, cy]], '#ddff46');
+    }
   }
   function drawScenery(s, t) {
     const a = s.p1, side = s.index % 18 === 0 ? -1 : 1;
@@ -4257,11 +4305,17 @@
     if (photo && photo.zoom !== 1) { ctx.translate(W / 2, H * .55); ctx.scale(photo.zoom, photo.zoom); ctx.translate(-W / 2, -H * .55); }
     if (shakeAmount() > .03 && (mode === 'racing' || mode === 'wrecked' || mode === 'invasion' || mode === 'respawning')) ctx.translate(Math.sin(time * 121) * shakeAmount() * 8, Math.cos(time * 93) * shakeAmount() * 5);
     // In a tube the whole picture turns with the ship, so the ship always stays at the bottom.
-    const roll = mode === 'menu' ? 0 : tubeRoll;
-    if (roll) { ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.translate(-W / 2, -H * .45); }
+    // Banked curves lean it a little (zoomed in so no corner shows); a gravity flip turns it upside down.
+    const roll = mode === 'menu' ? 0 : tubeRoll + bankRoll, flip = mode === 'menu' ? 0 : flipRoll;
+    if (roll || flip) {
+      ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H); ctx.save();
+      if (flip) { ctx.translate(W / 2, H / 2); ctx.rotate(flip); ctx.translate(-W / 2, -H / 2); }
+      const zoom = 1 + 1.15 * Math.abs(Math.sin(bankRoll)) + .12 * Math.abs(Math.sin(flip));
+      ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H * .45);
+    }
     const loopCam = photo ? null : loopCamera();
     if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); }
-    if (roll) ctx.restore();
+    if (roll || flip) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
     const shipX = isMenu ? W * .56 : W * .5 + steerVisual * 12 - (photo ? photo.x * W * .42 : 0);

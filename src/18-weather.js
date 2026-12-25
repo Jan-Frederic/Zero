@@ -5,10 +5,14 @@
     sandstorm: { name: '🌪 SANDSTORM', info: 'VISIBILITY DROPPING', color: '#e0b070' },
     gravity: { name: '〰 GRAVITY WAVES', info: 'THE TRACK PULLS YOU SIDEWAYS', color: '#a88aff' },
     snow: { name: '❄ SNOWFALL', info: 'SLIPPERY TRACK — STEER GENTLY', color: '#dff4ff', season: 'xmas' },
+    flip: { name: '⇅ GRAVITY FLIP', info: 'UPSIDE DOWN!  STEERING STAYS ON SCREEN', color: '#6dfcff' },
     ghosts: { name: '👻 GHOST FOG', info: 'SOMETHING IS WATCHING…', color: '#9dff6a', season: 'halloween' },
   };
   let weather = null, nextWeatherAt = 25;
   function updateWeather(dt, track) {
+    // Gravity flip: the world turns upside down for the event (the turn takes about 0.7 s each way).
+    const flipTo = weather && weather.type === 'flip' && time < weather.until - .7 ? Math.PI : 0;
+    flipRoll += clamp(flipTo - flipRoll, -dt * 4.5, dt * 4.5);
     if (!weather && time >= nextWeatherAt) {
       const types = Object.keys(WEATHER).filter(t => !WEATHER[t].season || WEATHER[t].season === season()), type = types[Math.floor(random(Math.floor(time * 3) + trackIndex) * types.length) % types.length];
       weather = { type, started: time, until: time + 9, nextMeteor: time + .6 };
