@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.45.0](https://github.com/Jan-Frederic/Zero/compare/v1.44.0...v1.45.0) (2026-12-25)
+
+### Features
+
+* longer laps and four new long circuits ([b65e5bf](https://github.com/Jan-Frederic/Zero/commit/b65e5bf509fe7b3d1a74afada04aa471e2d37ecd))
+
 # [1.44.0](https://github.com/Jan-Frederic/Zero/compare/v1.43.0...v1.44.0) (2026-12-25)
 
 ### Features
