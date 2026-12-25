@@ -152,7 +152,7 @@
     COUNT = customRun && customTrack ? BASE_COUNT : t.segs || BASE_COUNT; LENGTH = SEG * COUNT;
     const m = COUNT / BASE_COUNT, f = k => Math.max(1, Math.round(k * m)); // longer laps keep the same density of bends and hills
     segments = Array.from({ length: COUNT }, (_, i) => {
-      const flip = mutator('reverse'), angle = (flip ? mod(COUNT - i, COUNT) : i) / COUNT * TAU, sign = (flip ? -1 : 1) * (mutator('mirror') ? -1 : 1);
+      const flip = mutator('reverse'), angle = (flip ? mod(COUNT - i, COUNT) : i) / COUNT * TAU, sign = (flip ? -1 : 1) * (mutator('mirror') || mutator('ngplus') ? -1 : 1);
       const intro = Math.min(1, i / 90);
       const curve = t.bends.reduce((sum, [frequency, amplitude], bend) => sum + Math.sin(angle * f(frequency) + bend * .7) * amplitude, 0);
       const padPosition = i % t.padEvery;
@@ -288,13 +288,15 @@
     placeDataChips();
     try { bestLap = Number(localStorage.getItem(bestKey())) || 0; } catch { bestLap = 0; }
   }
+  // The circuit counter in the garage, with the gold rank once the circuit is won in New Game+.
+  function renderTrackPill() { document.querySelector('.pill').textContent = `${String(trackIndex + 1).padStart(2, '0')} — ${String(tracks.length).padStart(2, '0')}${hasGold(trackIndex) ? '  🥇' : ''}`; }
   function selectTrack(delta) {
     trackIndex = mod(trackIndex + delta, tracks.length); buildTrack();
     const t = tracks[trackIndex];
     $('track-name').textContent = t.name; $('track-type').textContent = t.type;
     $('track-class').textContent = t.class; $('track-km').textContent = (KM_PER_LAP * (t.segs || BASE_COUNT) / BASE_COUNT).toFixed(1); $('feed-label').textContent = t.feed;
     document.querySelector('.map-caption').textContent = t.sector;
-    document.querySelector('.pill').textContent = `${String(trackIndex + 1).padStart(2, '0')} — ${String(tracks.length).padStart(2, '0')}`;
+    renderTrackPill();
     renderGameMode();
     $('difficulty').innerHTML = '▰'.repeat(t.difficulty) + '<em>' + '▰'.repeat(8 - t.difficulty) + '</em>';
     const points = Array.from({ length: 96 }, (_, i) => {

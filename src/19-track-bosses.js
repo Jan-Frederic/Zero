@@ -8,7 +8,7 @@
     comet: { name: 'COMET SWARM', color: '#ff7ad9', hp: 6, scar: 'crater', clip: 'comet-swarm', intro: 'COMET SWARM!  DODGE THE IMPACTS  /  SHOOT THE CORE COMET' },
   };
   const TB_AHEAD = 7200, TB_REACH = 2200, TB_STAY = 42, TB_WARN = .95, TB_OPEN = 1.9;
-  let tboss = null, scars = [], tbossVisits = 0, tbossNextAt = 0, tbossReturnLap = 0; // a boss that retreats comes back once, a lap later
+  let tboss = null, scars = [], tbossVisits = 0, tbossNextAt = 0, tbossReturnLap = 0, tbossLap = 0, tbossWaitLap = 0; // a boss that retreats comes back once, a lap later
   function tbossBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || seg.zerog || seg.pit || seg.teleport || boss || mech); }
   function startTrackBoss(kind) {
     const def = TRACK_BOSSES[kind];
@@ -33,8 +33,15 @@
       if (damageShield(dmg)) return true;
     }
     scars = scars.filter(c => p - c.distance < 3000);
-    const kind = track.boss;
+    const kind = grandFinale ? grandBoss() : track.boss;
     if (!tboss) {
+      // Grand finale: a different beast on each of laps 2 to 5, one visit each.
+      if (grandFinale) {
+        if (!kind || tbossLap === laps.length) return false;
+        if (tbossWaitLap !== laps.length) { tbossWaitLap = laps.length; tbossNextAt = time + 5; }
+        if (time > tbossNextAt && !tbossBlocked(seg)) { tbossLap = laps.length; startTrackBoss(kind); }
+        return false;
+      }
       if (!kind || customRun || survival || laps.length < 1 || tbossVisits >= 2) return false;
       if (tbossReturnLap && laps.length >= tbossReturnLap) { tbossReturnLap = 0; tbossNextAt = time + 4; }
       if (!tbossNextAt) tbossNextAt = time + 6;
@@ -87,7 +94,7 @@
     robotSay('Beast defeated!', 'beast-down');
     return true;
   }
-  function resetTrackBoss() { tboss = null; scars = []; tbossVisits = 0; tbossNextAt = 0; tbossReturnLap = 0; }
+  function resetTrackBoss() { tboss = null; scars = []; tbossVisits = 0; tbossNextAt = 0; tbossReturnLap = 0; tbossLap = 0; tbossWaitLap = 0; }
   // ---- Drawing (called per road segment, like the mech): scars on the road, the warning, the beast itself.
   function drawTrackBossParts(s, a, b, t) {
     for (const c of scars) {

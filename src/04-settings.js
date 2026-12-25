@@ -13,20 +13,21 @@
   };
   const diff = () => DIFFICULTY[settings.difficulty] || DIFFICULTY.normal;
   // Mutators: optional twists for a race, each one pays 15 % more credits.
-  const MUTATORS = { mirror: '⇋ MIRROR', night: '☾ NIGHT', lowgrav: '⇡ LOW GRAVITY', reverse: '⟲ REVERSE' };
-  const mutator = id => Array.isArray(settings.mutators) && settings.mutators.includes(id);
-  const mutatorBonus = () => 1 + .15 * Object.keys(MUTATORS).filter(mutator).length;
+  const MUTATORS = { mirror: '⇋ MIRROR', night: '☾ NIGHT', lowgrav: '⇡ LOW GRAVITY', reverse: '⟲ REVERSE', ngplus: '👑 NEW GAME+' };
+  // New Game+ (unlocked by the grand finale) is a mutator too: mirrored circuits, faster and tougher rivals, +50 % credits.
+  const mutator = id => (id !== 'ngplus' || !!profile.ngPlus) && Array.isArray(settings.mutators) && settings.mutators.includes(id);
+  const mutatorBonus = () => 1 + .15 * Object.keys(MUTATORS).filter(mutator).length + (mutator('ngplus') ? .35 : 0);
   function toggleMutator(id) {
-    if (!MUTATORS[id]) return;
+    if (!MUTATORS[id] || (id === 'ngplus' && !profile.ngPlus)) return;
     const list = new Set(Array.isArray(settings.mutators) ? settings.mutators : []);
     if (list.has(id)) list.delete(id); else list.add(id);
     settings.mutators = [...list]; saveSettings(); renderMutators();
-    if ((id === 'mirror' || id === 'reverse') && mode === 'menu') buildTrack();
+    if ((id === 'mirror' || id === 'reverse' || id === 'ngplus') && mode === 'menu') buildTrack();
   }
   function renderMutators() {
     document.querySelectorAll('[data-mutator]').forEach(b => b.classList.toggle('selected', mutator(b.dataset.mutator)));
     const n = Object.keys(MUTATORS).filter(mutator).length;
-    if ($('mutator-info')) $('mutator-info').textContent = n ? `${Object.keys(MUTATORS).filter(mutator).map(id => MUTATORS[id]).join(' · ')}  ·  +${n * 15}% CREDITS` : 'OPTIONAL TWISTS · EACH ONE +15% CREDITS';
+    if ($('mutator-info')) $('mutator-info').textContent = n ? `${Object.keys(MUTATORS).filter(mutator).map(id => MUTATORS[id]).join(' · ')}  ·  +${Math.round((mutatorBonus() - 1) * 100)}% CREDITS` : 'OPTIONAL TWISTS · EACH ONE +15% CREDITS';
   }
   // Generic option buttons: <button data-setting="key" data-value="value">. Hooks run after a change.
   const settingHooks = {};
