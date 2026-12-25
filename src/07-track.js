@@ -78,7 +78,7 @@
   ];
   // Best laps are kept per circuit and lap length (a circuit that grew longer starts a fresh record).
   const trackBestKey = i => `chroma-best-${i}${(tracks[i].segs || BASE_COUNT) === BASE_COUNT ? '' : `-${tracks[i].segs}`}`;
-  const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : trackBestKey(trackIndex);
+  const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : trackBestKey(trackIndex) + (mutator('mirror') || mutator('ngplus') ? '-mirror' : '');
   const pieceById = id => PIECES.find(p => p.id === id) || PIECES[0];
   let customTrack = null, customRun = false; // customTrack: { theme, slots } with slots a normalised 12-character string
   // Repairs any layout string: the start slot stays plain, two-slot pieces need room and get their '-', one looping only.
@@ -296,7 +296,7 @@
     $('track-name').textContent = t.name; $('track-type').textContent = t.type;
     $('track-class').textContent = t.class; $('track-km').textContent = (KM_PER_LAP * (t.segs || BASE_COUNT) / BASE_COUNT).toFixed(1); $('feed-label').textContent = t.feed;
     document.querySelector('.map-caption').textContent = t.sector;
-    renderTrackPill();
+    renderTrackPill(); renderMirror();
     renderGameMode();
     $('difficulty').innerHTML = '▰'.repeat(t.difficulty) + '<em>' + '▰'.repeat(8 - t.difficulty) + '</em>';
     const points = Array.from({ length: 96 }, (_, i) => {

@@ -25,6 +25,7 @@
     if ((id === 'mirror' || id === 'reverse' || id === 'ngplus') && mode === 'menu') buildTrack();
   }
   function renderMutators() {
+    renderMirror();
     document.querySelectorAll('[data-mutator]').forEach(b => b.classList.toggle('selected', mutator(b.dataset.mutator)));
     const n = Object.keys(MUTATORS).filter(mutator).length;
     if ($('mutator-info')) $('mutator-info').textContent = n ? `${Object.keys(MUTATORS).filter(mutator).map(id => MUTATORS[id]).join(' · ')}  ·  +${Math.round((mutatorBonus() - 1) * 100)}% CREDITS` : 'OPTIONAL TWISTS · EACH ONE +15% CREDITS';

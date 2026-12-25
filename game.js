@@ -229,6 +229,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'glass', icon: '⇋', name: 'LOOKING GLASS', info: 'Win gold mirror medals on three circuits.' },
     { id: 'master', icon: '🌳', name: 'MASTER OF ONE', info: 'Learn every talent of one branch.' },
     { id: 'highroller', icon: '🎲', name: 'HIGH ROLLER', info: 'Win a bet with a 500 CR stake.' },
     { id: 'zen', icon: '◷', name: 'TIME BENDER', info: 'Use focus five times in one race.' },
@@ -323,6 +324,7 @@
     if ((id === 'mirror' || id === 'reverse' || id === 'ngplus') && mode === 'menu') buildTrack();
   }
   function renderMutators() {
+    renderMirror();
     document.querySelectorAll('[data-mutator]').forEach(b => b.classList.toggle('selected', mutator(b.dataset.mutator)));
     const n = Object.keys(MUTATORS).filter(mutator).length;
     if ($('mutator-info')) $('mutator-info').textContent = n ? `${Object.keys(MUTATORS).filter(mutator).map(id => MUTATORS[id]).join(' · ')}  ·  +${Math.round((mutatorBonus() - 1) * 100)}% CREDITS` : 'OPTIONAL TWISTS · EACH ONE +15% CREDITS';
@@ -742,6 +744,11 @@
     "+1 TALENT POINT": "+1 TALENTPUNKT",
     "MASTER OF ONE": "MEISTER EINES FACHS",
     "Learn every talent of one branch.": "Lerne alle Talente eines Astes.",
+    "⇋ MIRROR CIRCUIT": "⇋ SPIEGEL-STRECKE",
+    "⇋ MIRROR CIRCUIT ON": "⇋ SPIEGEL-STRECKE AN",
+    "NO MEDAL YET": "NOCH KEINE MEDAILLE",
+    "LOOKING GLASS": "SPIEGELKABINETT",
+    "Win gold mirror medals on three circuits.": "Hol auf drei Strecken Gold-Spiegelmedaillen.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -945,6 +952,8 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^(🥇|🥈|🥉) (GOLD|SILVER|BRONZE)$/, (m, e, n) => `${e} ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[n]}`],
+    [/^⇋ (NEW )?MIRROR MEDAL: (🥇|🥈|🥉) (GOLD|SILVER|BRONZE)$/, (m, nw, e, n) => `⇋ ${nw ? 'NEUE ' : ''}SPIEGELMEDAILLE: ${e} ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[n]}`],
     [/^🌳 TALENTS · (\d+) PTS$/, '🌳 TALENTE · $1 PKT'],
     [/^(\d+) TALENT POINTS$/, '$1 TALENTPUNKTE'],
     [/^FINISH AHEAD OF (\S+)$/, 'VOR $1 INS ZIEL'],
@@ -1168,7 +1177,7 @@
   ];
   // Best laps are kept per circuit and lap length (a circuit that grew longer starts a fresh record).
   const trackBestKey = i => `chroma-best-${i}${(tracks[i].segs || BASE_COUNT) === BASE_COUNT ? '' : `-${tracks[i].segs}`}`;
-  const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : trackBestKey(trackIndex);
+  const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : trackBestKey(trackIndex) + (mutator('mirror') || mutator('ngplus') ? '-mirror' : '');
   const pieceById = id => PIECES.find(p => p.id === id) || PIECES[0];
   let customTrack = null, customRun = false; // customTrack: { theme, slots } with slots a normalised 12-character string
   // Repairs any layout string: the start slot stays plain, two-slot pieces need room and get their '-', one looping only.
@@ -1386,7 +1395,7 @@
     $('track-name').textContent = t.name; $('track-type').textContent = t.type;
     $('track-class').textContent = t.class; $('track-km').textContent = (KM_PER_LAP * (t.segs || BASE_COUNT) / BASE_COUNT).toFixed(1); $('feed-label').textContent = t.feed;
     document.querySelector('.map-caption').textContent = t.sector;
-    renderTrackPill();
+    renderTrackPill(); renderMirror();
     renderGameMode();
     $('difficulty').innerHTML = '▰'.repeat(t.difficulty) + '<em>' + '▰'.repeat(8 - t.difficulty) + '</em>';
     const points = Array.from({ length: 96 }, (_, i) => {
@@ -2713,8 +2722,8 @@
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
-    $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-wing').classList.add('hidden');
+    $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : (mirrored() ? '⇋ ' : '') + tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
+    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-mirror').classList.add('hidden'); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2731,7 +2740,7 @@
     }
   }
   function garage() {
-    abandonBet(); renderTalentButton(); renderWeekly();
+    abandonBet(); renderTalentButton(); renderMirror(); renderWeekly();
     grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
@@ -2971,6 +2980,7 @@
     if (grandWin !== undefined) showEnding(grandWin);
     if (tourRun) showTourLine(tourRaceDone(false));
     const wingLine = wingFinish(rank); $('result-wing').textContent = wingLine; $('result-wing').classList.toggle('hidden', !wingLine);
+    const mirrorLine = mirrorFinish(rank); $('result-mirror').textContent = mirrorLine; $('result-mirror').classList.toggle('hidden', !mirrorLine);
     const betLine = settleBet(rank); $('result-bet').textContent = betLine; $('result-bet').classList.toggle('hidden', !betLine);
     const bountyLine = claimBounties(rank); $('result-bounty').textContent = bountyLine; $('result-bounty').classList.toggle('hidden', !bountyLine);
     checkDaily();
@@ -4036,6 +4046,31 @@
     m.dying = time; showMessage('MECH DOWN!', 1.6); showCallout('MECH DOWN', '#ffd23f'); addCredits(150, 'MECH DOWN'); unlockAchievement('mech');
     robotSay('Mech destroyed', 'mech-down'); return true;
   }
+  // ==== Mirror circuits: every circuit has a mirrored twin (the MIRROR mutator, or New Game+, which mirrors too). The
+  // twin keeps its own lap record and its own medal: 🥉 for a top-10 finish, 🥈 for the podium, 🥇 for the win. The garage
+  // shows the medal and record under the circuit and switches between the two with one tap.
+  const MIRROR_MEDALS = ['', '🥉', '🥈', '🥇'], MIRROR_NAMES = ['', 'BRONZE', 'SILVER', 'GOLD'];
+  const mirrored = () => mutator('mirror') || mutator('ngplus');
+  const mirrorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const mirrorMedal = i => (profile.mirror && profile.mirror[i]) || 0;
+  function mirrorBest(i) { try { return Number(localStorage.getItem(trackBestKey(i) + '-mirror')) || 0; } catch { return 0; } }
+  // At the finish of a mirrored race: the medal for the rank (kept if better than before).
+  function mirrorFinish(rank) {
+    if (!mirrored() || !mirrorEligible()) return '';
+    const medal = rank === 1 ? 3 : rank <= 3 ? 2 : rank <= 10 ? 1 : 0, before = mirrorMedal(trackIndex);
+    if (medal <= before) return medal ? `⇋ MIRROR MEDAL: ${MIRROR_MEDALS[before]} ${MIRROR_NAMES[before]}` : '';
+    (profile.mirror = profile.mirror || {})[trackIndex] = medal;
+    if (tracks.filter((_, i) => mirrorMedal(i) === 3).length >= 3) unlockAchievement('glass');
+    saveProfile(); return `⇋ NEW MIRROR MEDAL: ${MIRROR_MEDALS[medal]} ${MIRROR_NAMES[medal]}`;
+  }
+  function renderMirror() {
+    const btn = $('mirror-info'); if (!btn) return;
+    const on = mirrored(), medal = mirrorMedal(trackIndex), best = mirrorBest(trackIndex);
+    btn.innerHTML = `<b>${on ? '⇋ MIRROR CIRCUIT ON' : '⇋ MIRROR CIRCUIT'}</b><span>${medal ? `${MIRROR_MEDALS[medal]} ${MIRROR_NAMES[medal]}` : 'NO MEDAL YET'}</span><span>${best ? `BEST ${formatTime(best)}` : 'BEST — —:—'}</span>`;
+    btn.classList.toggle('selected', on); btn.classList.toggle('hidden', trackIndex >= profile.unlocked);
+    document.body.classList.toggle('mirror-on', on);
+  }
+  $('mirror-info').addEventListener('click', () => { if (!mutator('ngplus')) toggleMutator('mirror'); renderMirror(); });
   // ==== Pit lane (long circuits) and the repair drone.
   // The pit lane runs along the right half of the road just before the long second half of a lap. Keep right inside it:
   // the speed limiter kicks in and the crew refills shield, boost and laser cells while you roll through.
@@ -7425,7 +7460,7 @@
     renderRivalTrophies(); renderDataLog();
     $('profile-code').value = ''; $('profile-note').textContent = ''; renderErrorLog();
   }
-  const exportCode = () => 'MR1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ profile, settings, best: Object.fromEntries(tracks.map((_, i) => { try { return [i, localStorage.getItem(trackBestKey(i))]; } catch { return [i, null]; } })) }))));
+  const exportCode = () => 'MR1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ profile, settings, best: Object.fromEntries(tracks.map((_, i) => { try { return [i, localStorage.getItem(trackBestKey(i))]; } catch { return [i, null]; } })), mirrorBest: Object.fromEntries(tracks.map((_, i) => [i, mirrorBest(i) || null])) }))));
   function importCode(code) {
     try {
       const data = JSON.parse(decodeURIComponent(escape(atob(String(code).trim().replace(/^MR1-/, '')))));
@@ -7433,6 +7468,7 @@
       localStorage.setItem(PROFILE_KEY, JSON.stringify(data.profile));
       if (data.settings) localStorage.setItem(SETTINGS_KEY, JSON.stringify(data.settings));
       for (const [i, v] of Object.entries(data.best || {})) if (v) { if (tracks[Number(i)]) localStorage.setItem(trackBestKey(Number(i)), v); }
+      for (const [i, v] of Object.entries(data.mirrorBest || {})) if (v && tracks[Number(i)]) localStorage.setItem(trackBestKey(Number(i)) + '-mirror', String(v));
       return true;
     } catch { return false; }
   }

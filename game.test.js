@@ -1214,8 +1214,8 @@ test('achievements unlock and are listed in the trophy cabinet', () => {
   for (const id of ['first-race', 'podium', 'win', 'flawless']) assert.ok(got.includes(id), id);
   assert.match(el('achievement').innerHTML, /ACHIEVEMENT UNLOCKED/);
   el('garage').fire('click'); el('open-trophies').fire('click');
-  assert.match(el('trophy-count').textContent, /^4 \/ 49$/);
-  assert.match(el('open-trophies').textContent, /4\/49/);
+  assert.match(el('trophy-count').textContent, /^4 \/ 50$/);
+  assert.match(el('open-trophies').textContent, /4\/50/);
 });
 
 test('the boss roster has eight different bosses before any MK II repeat', () => {
@@ -2442,4 +2442,28 @@ test('talent tree: a point per level, branches unlock in order, talents change t
   sandbox.__setShield(1); sandbox.__hit(50);
   assert.equal(inspect().mode, 'racing'); assert.ok(Math.abs(sandbox.__talentState().shield - 10) < .2, 'last stand');
   sandbox.__setShield(1); sandbox.__hit(50); assert.notEqual(inspect().mode, 'racing', 'only once per race');
+});
+
+test('mirror circuits: the mirrored twin has its own lap record and a medal by finishing rank', () => {
+  const { element: el, step, key, sandbox, storage, setRacePosition, eliminateRivals, disableAirRaid, inspect } = harness({ profile: { tutorialDone: true, unlocked: 4, mirror: { 1: 3, 2: 3 } } });
+  storage.set('chroma-best-0', '70');
+  assert.match(el('mirror-info').innerHTML, /<b>⇋ MIRROR CIRCUIT<\/b><span>NO MEDAL YET<\/span><span>BEST — —:—<\/span>/);
+  // One tap mirrors the circuit; the plain record is not the mirror record.
+  el('mirror-info').fire('click');
+  assert.match(el('mirror-info').innerHTML, /⇋ MIRROR CIRCUIT ON/); assert.equal(el('mirror-info').classList.contains('selected'), true);
+  assert.equal(el('body').classList.contains('mirror-on'), true);
+  el('start').fire('click'); key('ArrowUp'); step(4.2);
+  assert.match(el('hud-track').textContent, /^⇋ NEON HORIZON$/); assert.match(el('best-label').textContent, /BEST — —:—/);
+  eliminateRivals(); disableAirRaid(); sandbox.__noCats();
+  const { LAP_COUNT, LENGTH } = sandbox.__finalLap(); setRacePosition(LAP_COUNT * LENGTH - 2200, 0); sandbox.__setSpeed(10000);
+  for (let i = 0; i < 200 && inspect().mode !== 'finished'; i++) step(.05);
+  assert.equal(inspect().mode, 'finished');
+  assert.match(el('result-mirror').textContent, /⇋ NEW MIRROR MEDAL: 🥇 GOLD/);
+  const profile = JSON.parse(storage.get('morbid-profile-v1'));
+  assert.equal(profile.mirror[0], 3); assert.ok(profile.achievements.glass, 'LOOKING GLASS');
+  assert.ok(Number(storage.get('chroma-best-0-mirror')) > 0, 'own mirror record'); assert.equal(storage.get('chroma-best-0'), '70', 'plain record untouched');
+  el('garage').fire('click');
+  assert.match(el('mirror-info').innerHTML, /🥇 GOLD<\/span><span>BEST \d\d:/);
+  // Switched back: a plain race shows no mirror line.
+  el('mirror-info').fire('click'); assert.match(el('mirror-info').innerHTML, /<b>⇋ MIRROR CIRCUIT<\/b>/); assert.equal(el('body').classList.contains('mirror-on'), false);
 });

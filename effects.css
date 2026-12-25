@@ -770,3 +770,12 @@ body.focus .hud{filter:saturate(.6) hue-rotate(-12deg)}
 .talent-link{display:block;width:2px;height:8px;margin:0 auto;background:#ffffff2a}
 .talent-card #talent-points{color:#ddff46}
 @media (max-width:600px){.talent-tree{grid-template-columns:1fr}}
+/* Mirror circuits */
+.mirror-info{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 2px;padding:7px 12px;background:#121226;border:1px solid #c77dff55;color:#d9a8ff;font:11px var(--mono);letter-spacing:1px;cursor:pointer;text-align:left}
+.mirror-info b{flex:1;font-weight:700;white-space:nowrap}.mirror-info span{color:#e4dcf6;opacity:.85;white-space:nowrap;font-size:10px}
+.mirror-info.selected{background:#c77dff22;border-color:#c77dff;box-shadow:0 0 12px #c77dff40}
+body.mirror-on .circuit-preview svg{transform:scaleX(-1)}
+.result-mirror{color:#d9a8ff!important}
+/* The garage panel grows with every new feature: keep its top (circuit name and arrows) on screen and scroll the rest. */
+@media(min-width:901px){.circuit-panel{max-height:calc(100% - 52px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}}
+@media(max-width:600px){.mirror-info{flex-wrap:wrap;gap:4px 12px}.mirror-info b{flex-basis:100%}}
