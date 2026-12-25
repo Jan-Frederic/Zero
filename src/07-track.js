@@ -51,7 +51,16 @@
   // The looping: a vertical ring of road standing on a straight. LOOP_IN straight segments lead up to it, the ring itself
   // is LOOP_ARC segments of track (its circumference), then LOOP_OUT straight segments (the first LOOP_FLAT of them level).
   const LOOP_AT = .625, LOOP_IN = 30, LOOP_ARC = 126, LOOP_OUT = 45, LOOP_FLAT = 20, LOOP_R = LOOP_ARC * SEG / TAU;
-  let loopArcIndex = 0; // the segment where the ring starts climbing
+  let loopArcIndex = 0;
+  // The fork: before the corkscrew the road splits like a Y. Left leads into the corkscrew tube, right over a ramp into
+  // a flight through glowing rings. fork.k runs from -FORK_LEAD (split starts) through the branch (0..len) to the merge.
+  const FORK_LEAD = 40, FORK_MERGE = 40, FORK_SEP = 2, SKY_ALT = 2200, SKY_RING_LANES = [.55, -.4, .1, -.6, .5, -.1, .65, -.5];
+  let forkStartIndex = 0;
+  function forkSep(k, len) {
+    const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+    return k < 0 ? FORK_SEP * smooth((k + FORK_LEAD) / FORK_LEAD) : k < len ? FORK_SEP : FORK_SEP * (1 - smooth((k - len) / FORK_MERGE));
+  }
+  const skyAltAt = (k, len) => k > 0 && k < len ? 4 * SKY_ALT * (k / len) * (1 - k / len) : 0; // the segment where the ring starts climbing
   // The gap at the top of the ring (radians round it) and the speed it takes to jump it.
   const LOOP_GAP = .5, LOOP_GAP_SPEED = 9000;
   const START_GRID = 30; // an item moved out of the way (tubes, looping, other items) never lands on the start grid
@@ -91,6 +100,15 @@
         s.loop = { k: k - LOOP_IN }; // < 0 on the run-up, 0 … LOOP_ARC - 1 on the ring, beyond on the way out
       }
     }
+    {
+      const zone = TUBE_ZONES[1], start = Math.floor(zone.at * COUNT);
+      forkStartIndex = mod(start - FORK_LEAD, COUNT);
+      for (let k = -FORK_LEAD; k < zone.len + FORK_MERGE; k++) {
+        const s = segments[mod(start + k, COUNT)], ring = k >= 14 && k < zone.len - 30 && (k - 14) % 12 === 0;
+        s.arch = false; s.tower = false; // items and pads are stripped after placement (so the rest of the circuit keeps its layout)
+        s.fork = { k, len: zone.len, q: [{ p1: {}, p2: {} }, { p1: {}, p2: {} }], ring: ring ? SKY_RING_LANES[(k - 14) / 12 % SKY_RING_LANES.length] : undefined };
+      }
+    }
     // Banked curves: the sharpest bends of every circuit tilt. The picture leans with them and they push the ship outwards less.
     const maxCurve = Math.max(...segments.map(s => Math.abs(s.curve))) || 1;
     const rawBank = segments.map(s => s.clear ? 0 : clamp((Math.abs(s.curve) / maxCurve - .55) / .3, 0, 1) * Math.sign(s.curve));
@@ -124,34 +142,35 @@
     const gateLanes = [.4, -.4, 0];
     for (let i = 0; i < 2; i++) {
       let index = mod(Math.floor((i + .62) * COUNT / 2), COUNT);
-      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
       placed.push(index);
       segments[index].stargate = { index, lane: gateLanes[(i + trackIndex) % gateLanes.length] };
     }
     const powerLanes = [-.42, .42, 0, .3, -.3, 0];
     for (let i = 0; i < 6; i++) {
       let index = mod(Math.floor((i + .38) * COUNT / 6), COUNT);
-      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: powerLanes[i], type: POWERUP_ORDER[(i + trackIndex) % POWERUP_ORDER.length] };
     }
     // Attack boxes: one of each per lap, in the second half of the field.
     for (let i = 0; i < ATTACK_ORDER.length; i++) {
       let index = mod(Math.floor((i + .7) * COUNT / 3), COUNT);
-      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: [.35, -.35, 0][(i + trackIndex) % 3], type: ATTACK_ORDER[(i + trackIndex) % ATTACK_ORDER.length] };
     }
     // Shortcuts: a narrow tunnel portal at the road edge, announced by chevrons. Hit it dead centre to warp ahead.
     for (let i = 0; i < 2; i++) {
       let index = Math.floor(COUNT * (i ? .74 : .31)) + trackIndex * 7;
-      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || [...Array(SHORTCUT_LEAD + 1).keys()].some(k => { const s = segments[mod(index - k, COUNT)]; return s.clear || s.pad || s.hazard || s.trampoline || s.stargate || s.powerup; }) || placed.some(other => Math.abs(other - index) < 30)); tries++) index = mod(index + 13, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || [...Array(SHORTCUT_LEAD + 1).keys()].some(k => { const s = segments[mod(index - k, COUNT)]; return s.clear || s.fork || s.pad || s.hazard || s.trampoline || s.stargate || s.powerup; }) || placed.some(other => Math.abs(other - index) < 30)); tries++) index = mod(index + 13, COUNT);
       placed.push(index);
       const lane = (i + trackIndex) % 2 ? .78 : -.78;
       segments[index].shortcut = { index, lane };
       for (let k = 1; k <= SHORTCUT_LEAD; k++) segments[mod(index - k, COUNT)].shortcutLead = lane;
     }
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
+    for (const s of segments) if (s.fork) { s.bank = 0; s.pad = false; s.clear = true; }
     for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
     try { bestLap = Number(localStorage.getItem(`chroma-best-${trackIndex}`)) || 0; } catch { bestLap = 0; }
   }

@@ -118,11 +118,13 @@
     playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
-    if (updateTube(dt, seg, track)) { updateHUD(); return; }
+    const fseg = updateFork(seg, track);
+    if (updateTube(dt, fseg, track)) { updateHUD(); return; }
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
-    const edgeLimit = .93 * track.width;
-    if (!seg.tube && Math.abs(playerX) > edgeLimit) {
+    const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
+    if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
+    else if (!fseg.tube && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
       for (let i = 0; i < 3; i++) particles.push({ x: W * .5 + side * 65, y: H * .81, vx: (random(time * 200 + i) - .5) * 600, vy: -random(time * 300 + i) * 260, life: .4, color: '#ffbd45' });
       if (wallCooldown <= 0) {
@@ -250,7 +252,7 @@
           showMessage('RIVAL LASER LOCK!  BREAK LINE OF SIGHT', .9); playLaserSound();
         }
       }
-      if (Math.abs(r.distance - (distance + 1050)) < 340 && Math.abs(r.x * track.width - playerX) < .2 * track.width && collisionCooldown <= 0 && jumpHeight < 90) {
+      if (!seg.fork && Math.abs(r.distance - (distance + 1050)) < 340 && Math.abs(r.x * track.width - playerX) < .2 * track.width && collisionCooldown <= 0 && jumpHeight < 90) {
         if (boosting || hyper()) {
           // Hyperdrive smashes straight through; a boost ram costs the rival three shield points and shoves it ahead.
           const destroyed = hyper() ? (knockOut(r), true) : hitRival(r, HEAVY_HIT);
@@ -344,6 +346,52 @@
     tubeBlend = clamp(tubeBlend + (tube ? dt * 3 : -dt * 3), 0, 1);
     tubeRoll = playerX / w * Math.PI / 2 * tubeBlend;
     return updateWorm(dt, tube, w);
+  }
+  // ---- The fork. Where the two roads part, the side the ship is on picks the branch: from then on playerX counts from
+  // the middle of that branch. The right branch ends at a ramp: a long flight (the camera rises with the ship) through a
+  // chain of rings, each one worth boost, then a touchdown before the roads merge again.
+  function updateFork(seg, track) {
+    const w = track.width, d = mod(position + 1050, LENGTH), f = seg.fork;
+    for (const r of rivals) {
+      const rs = segments[Math.floor(mod(r.distance, LENGTH) / SEG)], rf = rs.fork, sep = rf ? forkSep(rf.k, rf.len) : 0;
+      if (!rf || sep === 0) { r.forkSide = 0; continue; }
+      if (!r.forkSide && sep >= 1) r.forkSide = r.x < 0 ? -1 : 1;
+      if (r.forkSide && sep >= 1) { const lo = r.forkSide > 0 ? .05 : -.95, hi = lo + .9; r.x = clamp(r.x, lo, hi); r.lane = clamp(r.lane, lo, hi); }
+    }
+    if (!f) { forkSide = 0; skyAlt = 0; sky = null; return seg; }
+    const kf = f.k + d % SEG / SEG, sep = forkSep(kf, f.len);
+    if (!sky) {
+      sky = { hit: 0, total: Math.ceil((f.len - 30 - 14) / 12), passed: new Set(), hitKs: new Set(), flying: false, landed: false };
+      showMessage('FORK AHEAD  /  LEFT: CORKSCREW  ·  RIGHT: SKY JUMP', 1.8); playToneSweep(500, 900, .3, 'triangle', .04);
+    }
+    if (!forkSide && sep >= 1) {
+      forkSide = playerX < 0 ? -1 : 1; playerX -= forkSide * Math.min(sep, 1.2) * w;
+      if (forkSide > 0) showMessage('SKY JUMP!  HIT THE RAMP AT FULL SPEED', 1.2);
+    }
+    if (forkSide > 0 && kf >= 0 && kf < f.len) {
+      skyAlt = skyAltAt(kf, f.len);
+      if (!sky.flying && !sky.landed) {
+        sky.flying = true; shake = .5; playJetBlast(1.2); buzz(40); robotSay('Sky jump!', 'sky-jump');
+        showMessage('SKY JUMP!  FLY THROUGH THE RINGS', 1.4);
+      }
+      for (let k = 14, i = 0; k < f.len - 30; k += 12, i++) {
+        if (k > kf || sky.passed.has(k)) continue;
+        sky.passed.add(k);
+        if (Math.abs(playerX - SKY_RING_LANES[i % SKY_RING_LANES.length] * w) < .3 * w) {
+          sky.hit++; sky.hitKs.add(k); energy = Math.min(100, energy + 8); boostLocked = false; screenFlash = Math.max(screenFlash, .15);
+          playToneSweep(700 + sky.hit * 90, 1500 + sky.hit * 90, .18, 'sine', .06); showMessage(`RING ${sky.hit}/${sky.total}  +8 BOOST`, .8);
+        } else playToneSweep(300, 180, .15, 'square', .03);
+      }
+    } else {
+      skyAlt = 0;
+      if (sky.flying) {
+        sky.flying = false; sky.landed = true; shake = .7; playImpactSound(.6); buzz([30, 20, 40]);
+        if (sky.hit === sky.total) { energy = Math.min(100, energy + 20); showMessage('ALL RINGS!  +20 BOOST', 1.4); unlockAchievement('rings'); }
+        else showMessage(`TOUCHDOWN  /  ${sky.hit}/${sky.total} RINGS`, 1.2);
+      }
+    }
+    if (forkSide && sep === 0) forkSide = 0;
+    return forkSide > 0 && seg.tube ? Object.assign({}, seg, { tube: null }) : seg;
   }
   // ---- The tube worm: in the long tube a neon worm lurks ahead. It locks on to where the ship is round the pipe (a red
   // wedge on the walls), then lunges: whoever is still in that spot gets bitten. Keep moving round the walls.

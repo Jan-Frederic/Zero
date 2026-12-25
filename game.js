@@ -50,7 +50,7 @@
   let laserAmmo = BASE_LASER_CAPACITY, laserCharge = 0, laserCooldown = 0, screenFlash = 0, wreckedAt = 0, wreckRank = PILOT_COUNT, wreckBurst = null;
   const mod = (a, n) => ((a % n) + n) % n;
   // Tubes and loopings: whether the ship is in one, how far the view has blended into it (0-1) and the screen roll.
-  let tubeInside = false, tubeBlend = 0, tubeRoll = 0, bankRoll = 0, flipRoll = 0, worm = null, photoFinish = null, finishPan = 0;
+  let tubeInside = false, tubeBlend = 0, tubeRoll = 0, bankRoll = 0, flipRoll = 0, worm = null, photoFinish = null, finishPan = 0, forkSide = 0, skyAlt = 0, sky = null;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const random = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -156,6 +156,7 @@
     { id: 'podium', icon: '🥉', name: 'PODIUM PILOT', info: 'Finish in the top 3.' },
     { id: 'win', icon: '🏆', name: 'PURE OVERDRIVE', info: 'Win a race.' },
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
+    { id: 'rings', icon: '⭕', name: 'RING MASTER', info: 'Fly through every ring of the sky jump.' },
     { id: 'cats10', icon: '🐱', name: 'CRAZY CAT PILOT', info: 'Pixel-poof 10 cats.' },
     { id: 'maze', icon: '🕳', name: 'EVENT HORIZON', info: 'Escape the maze inside the black hole.' },
     { id: 'ufo25', icon: '🛸', name: 'ALIEN KILLER', info: 'Shoot down 25 UFOs.' },
@@ -387,7 +388,9 @@
     'FACTORY': 'WERKSLACK', 'EQUIPPED': 'AUSGERÜSTET', 'STEALTH': 'TARNKAPPE', 'CHROME': 'CHROM', 'HOT RODS': 'FLAMMEN', 'RACING STRIPES': 'RENNSTREIFEN', '24K GOLD': '24K GOLD',
     'NEON KITTY': 'NEON-KÄTZCHEN', 'HYPER RAINBOW': 'HYPER-REGENBOGEN', 'BACK TO THE GARAGE': 'ZURÜCK IN DIE GARAGE',
     'HALL OF FAME': 'RUHMESHALLE', 'TROPHIES': 'TROPHÄEN', 'UNLOCKED': 'FREIGESCHALTET', 'ACHIEVEMENT UNLOCKED': 'ERFOLG FREIGESCHALTET',
-    'Finish your first race.': 'Beende dein erstes Rennen.', 'Finish in the top 3.': 'Komm unter die Top 3.', 'Win a race.': 'Gewinne ein Rennen.',
+    'Finish your first race.': 'Beende dein erstes Rennen.', 'Fly through every ring of the sky jump.': 'Flieg bei der Schanze durch alle Ringe.',
+    'FORK AHEAD  /  LEFT: CORKSCREW  ·  RIGHT: SKY JUMP': 'GABELUNG  /  LINKS: KORKENZIEHER  ·  RECHTS: SCHANZE', 'SKY JUMP!  HIT THE RAMP AT FULL SPEED': 'SCHANZE!  VOLLGAS AUF DIE RAMPE',
+    'SKY JUMP!  FLY THROUGH THE RINGS': 'SCHANZE!  FLIEG DURCH DIE RINGE', 'ALL RINGS!  +20 BOOST': 'ALLE RINGE!  +20 BOOST', 'CORKSCREW': 'KORKENZIEHER', 'SKY JUMP': 'SCHANZE', 'Finish in the top 3.': 'Komm unter die Top 3.', 'Win a race.': 'Gewinne ein Rennen.',
     'Win a race without losing a life.': 'Gewinne ein Rennen, ohne ein Leben zu verlieren.', 'Pixel-poof 10 cats.': 'Pixel-poffe 10 Katzen.', 'Shoot down 25 UFOs.': 'Schieß 25 UFOs ab.',
     'Destroy 50 rivals.': 'Zerstöre 50 Rivalen.', 'Destroy a mothership.': 'Zerstöre ein Mutterschiff.', 'Fly through a star gate.': 'Flieg durch ein Sternentor.',
     'Collect all four power-up types.': 'Sammle alle vier Power-up-Arten.', 'Defeat the final boss and reach the disco.': 'Besiege den Endboss und erreiche die Disco.',
@@ -549,7 +552,7 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],
@@ -674,7 +677,16 @@
   // The looping: a vertical ring of road standing on a straight. LOOP_IN straight segments lead up to it, the ring itself
   // is LOOP_ARC segments of track (its circumference), then LOOP_OUT straight segments (the first LOOP_FLAT of them level).
   const LOOP_AT = .625, LOOP_IN = 30, LOOP_ARC = 126, LOOP_OUT = 45, LOOP_FLAT = 20, LOOP_R = LOOP_ARC * SEG / TAU;
-  let loopArcIndex = 0; // the segment where the ring starts climbing
+  let loopArcIndex = 0;
+  // The fork: before the corkscrew the road splits like a Y. Left leads into the corkscrew tube, right over a ramp into
+  // a flight through glowing rings. fork.k runs from -FORK_LEAD (split starts) through the branch (0..len) to the merge.
+  const FORK_LEAD = 40, FORK_MERGE = 40, FORK_SEP = 2, SKY_ALT = 2200, SKY_RING_LANES = [.55, -.4, .1, -.6, .5, -.1, .65, -.5];
+  let forkStartIndex = 0;
+  function forkSep(k, len) {
+    const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+    return k < 0 ? FORK_SEP * smooth((k + FORK_LEAD) / FORK_LEAD) : k < len ? FORK_SEP : FORK_SEP * (1 - smooth((k - len) / FORK_MERGE));
+  }
+  const skyAltAt = (k, len) => k > 0 && k < len ? 4 * SKY_ALT * (k / len) * (1 - k / len) : 0; // the segment where the ring starts climbing
   // The gap at the top of the ring (radians round it) and the speed it takes to jump it.
   const LOOP_GAP = .5, LOOP_GAP_SPEED = 9000;
   const START_GRID = 30; // an item moved out of the way (tubes, looping, other items) never lands on the start grid
@@ -714,6 +726,15 @@
         s.loop = { k: k - LOOP_IN }; // < 0 on the run-up, 0 … LOOP_ARC - 1 on the ring, beyond on the way out
       }
     }
+    {
+      const zone = TUBE_ZONES[1], start = Math.floor(zone.at * COUNT);
+      forkStartIndex = mod(start - FORK_LEAD, COUNT);
+      for (let k = -FORK_LEAD; k < zone.len + FORK_MERGE; k++) {
+        const s = segments[mod(start + k, COUNT)], ring = k >= 14 && k < zone.len - 30 && (k - 14) % 12 === 0;
+        s.arch = false; s.tower = false; // items and pads are stripped after placement (so the rest of the circuit keeps its layout)
+        s.fork = { k, len: zone.len, q: [{ p1: {}, p2: {} }, { p1: {}, p2: {} }], ring: ring ? SKY_RING_LANES[(k - 14) / 12 % SKY_RING_LANES.length] : undefined };
+      }
+    }
     // Banked curves: the sharpest bends of every circuit tilt. The picture leans with them and they push the ship outwards less.
     const maxCurve = Math.max(...segments.map(s => Math.abs(s.curve))) || 1;
     const rawBank = segments.map(s => s.clear ? 0 : clamp((Math.abs(s.curve) / maxCurve - .55) / .3, 0, 1) * Math.sign(s.curve));
@@ -747,34 +768,35 @@
     const gateLanes = [.4, -.4, 0];
     for (let i = 0; i < 2; i++) {
       let index = mod(Math.floor((i + .62) * COUNT / 2), COUNT);
-      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
       placed.push(index);
       segments[index].stargate = { index, lane: gateLanes[(i + trackIndex) % gateLanes.length] };
     }
     const powerLanes = [-.42, .42, 0, .3, -.3, 0];
     for (let i = 0; i < 6; i++) {
       let index = mod(Math.floor((i + .38) * COUNT / 6), COUNT);
-      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: powerLanes[i], type: POWERUP_ORDER[(i + trackIndex) % POWERUP_ORDER.length] };
     }
     // Attack boxes: one of each per lap, in the second half of the field.
     for (let i = 0; i < ATTACK_ORDER.length; i++) {
       let index = mod(Math.floor((i + .7) * COUNT / 3), COUNT);
-      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: [.35, -.35, 0][(i + trackIndex) % 3], type: ATTACK_ORDER[(i + trackIndex) % ATTACK_ORDER.length] };
     }
     // Shortcuts: a narrow tunnel portal at the road edge, announced by chevrons. Hit it dead centre to warp ahead.
     for (let i = 0; i < 2; i++) {
       let index = Math.floor(COUNT * (i ? .74 : .31)) + trackIndex * 7;
-      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || [...Array(SHORTCUT_LEAD + 1).keys()].some(k => { const s = segments[mod(index - k, COUNT)]; return s.clear || s.pad || s.hazard || s.trampoline || s.stargate || s.powerup; }) || placed.some(other => Math.abs(other - index) < 30)); tries++) index = mod(index + 13, COUNT);
+      for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || [...Array(SHORTCUT_LEAD + 1).keys()].some(k => { const s = segments[mod(index - k, COUNT)]; return s.clear || s.fork || s.pad || s.hazard || s.trampoline || s.stargate || s.powerup; }) || placed.some(other => Math.abs(other - index) < 30)); tries++) index = mod(index + 13, COUNT);
       placed.push(index);
       const lane = (i + trackIndex) % 2 ? .78 : -.78;
       segments[index].shortcut = { index, lane };
       for (let k = 1; k <= SHORTCUT_LEAD; k++) segments[mod(index - k, COUNT)].shortcutLead = lane;
     }
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
+    for (const s of segments) if (s.fork) { s.bank = 0; s.pad = false; s.clear = true; }
     for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
     try { bestLap = Number(localStorage.getItem(`chroma-best-${trackIndex}`)) || 0; } catch { bestLap = 0; }
   }
@@ -817,7 +839,7 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
   const VOICE_DE = {
@@ -830,7 +852,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
     'taunt-null9': 'Null Neun. Ziel erfasst.', 'down-null9': 'Null Neun. Offline.',
@@ -2050,7 +2072,7 @@
     if (trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null;
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
     const track = tracks[trackIndex];
     const lanes = [-.6, -.3, 0, .3, .6], colors = ['#ff46bc', '#ffda46', '#9d6aff', '#3dffa6', '#ff774b', '#66aaff', '#e3ff6c', '#ff795e', '#a7ff54', '#61baff', '#e874ff', '#ffcb4d', '#73f1ed', '#fc69a7', '#a2ff72', '#d0a3ff', '#ff8756', '#59d8ff', '#f4f067'];
@@ -2083,7 +2105,7 @@
   }
   function garage() {
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
     explosions = []; laserShots = []; enemyShots = []; bombs = []; ufos = []; particles = []; screenFlash = 0;
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; callout = null; hyperTime = 0; boss = null; bossAttacks = []; document.body.classList.remove('hyper', 'boss');
@@ -2581,11 +2603,13 @@
     playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
-    if (updateTube(dt, seg, track)) { updateHUD(); return; }
+    const fseg = updateFork(seg, track);
+    if (updateTube(dt, fseg, track)) { updateHUD(); return; }
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
-    const edgeLimit = .93 * track.width;
-    if (!seg.tube && Math.abs(playerX) > edgeLimit) {
+    const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
+    if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
+    else if (!fseg.tube && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
       for (let i = 0; i < 3; i++) particles.push({ x: W * .5 + side * 65, y: H * .81, vx: (random(time * 200 + i) - .5) * 600, vy: -random(time * 300 + i) * 260, life: .4, color: '#ffbd45' });
       if (wallCooldown <= 0) {
@@ -2713,7 +2737,7 @@
           showMessage('RIVAL LASER LOCK!  BREAK LINE OF SIGHT', .9); playLaserSound();
         }
       }
-      if (Math.abs(r.distance - (distance + 1050)) < 340 && Math.abs(r.x * track.width - playerX) < .2 * track.width && collisionCooldown <= 0 && jumpHeight < 90) {
+      if (!seg.fork && Math.abs(r.distance - (distance + 1050)) < 340 && Math.abs(r.x * track.width - playerX) < .2 * track.width && collisionCooldown <= 0 && jumpHeight < 90) {
         if (boosting || hyper()) {
           // Hyperdrive smashes straight through; a boost ram costs the rival three shield points and shoves it ahead.
           const destroyed = hyper() ? (knockOut(r), true) : hitRival(r, HEAVY_HIT);
@@ -2807,6 +2831,52 @@
     tubeBlend = clamp(tubeBlend + (tube ? dt * 3 : -dt * 3), 0, 1);
     tubeRoll = playerX / w * Math.PI / 2 * tubeBlend;
     return updateWorm(dt, tube, w);
+  }
+  // ---- The fork. Where the two roads part, the side the ship is on picks the branch: from then on playerX counts from
+  // the middle of that branch. The right branch ends at a ramp: a long flight (the camera rises with the ship) through a
+  // chain of rings, each one worth boost, then a touchdown before the roads merge again.
+  function updateFork(seg, track) {
+    const w = track.width, d = mod(position + 1050, LENGTH), f = seg.fork;
+    for (const r of rivals) {
+      const rs = segments[Math.floor(mod(r.distance, LENGTH) / SEG)], rf = rs.fork, sep = rf ? forkSep(rf.k, rf.len) : 0;
+      if (!rf || sep === 0) { r.forkSide = 0; continue; }
+      if (!r.forkSide && sep >= 1) r.forkSide = r.x < 0 ? -1 : 1;
+      if (r.forkSide && sep >= 1) { const lo = r.forkSide > 0 ? .05 : -.95, hi = lo + .9; r.x = clamp(r.x, lo, hi); r.lane = clamp(r.lane, lo, hi); }
+    }
+    if (!f) { forkSide = 0; skyAlt = 0; sky = null; return seg; }
+    const kf = f.k + d % SEG / SEG, sep = forkSep(kf, f.len);
+    if (!sky) {
+      sky = { hit: 0, total: Math.ceil((f.len - 30 - 14) / 12), passed: new Set(), hitKs: new Set(), flying: false, landed: false };
+      showMessage('FORK AHEAD  /  LEFT: CORKSCREW  ·  RIGHT: SKY JUMP', 1.8); playToneSweep(500, 900, .3, 'triangle', .04);
+    }
+    if (!forkSide && sep >= 1) {
+      forkSide = playerX < 0 ? -1 : 1; playerX -= forkSide * Math.min(sep, 1.2) * w;
+      if (forkSide > 0) showMessage('SKY JUMP!  HIT THE RAMP AT FULL SPEED', 1.2);
+    }
+    if (forkSide > 0 && kf >= 0 && kf < f.len) {
+      skyAlt = skyAltAt(kf, f.len);
+      if (!sky.flying && !sky.landed) {
+        sky.flying = true; shake = .5; playJetBlast(1.2); buzz(40); robotSay('Sky jump!', 'sky-jump');
+        showMessage('SKY JUMP!  FLY THROUGH THE RINGS', 1.4);
+      }
+      for (let k = 14, i = 0; k < f.len - 30; k += 12, i++) {
+        if (k > kf || sky.passed.has(k)) continue;
+        sky.passed.add(k);
+        if (Math.abs(playerX - SKY_RING_LANES[i % SKY_RING_LANES.length] * w) < .3 * w) {
+          sky.hit++; sky.hitKs.add(k); energy = Math.min(100, energy + 8); boostLocked = false; screenFlash = Math.max(screenFlash, .15);
+          playToneSweep(700 + sky.hit * 90, 1500 + sky.hit * 90, .18, 'sine', .06); showMessage(`RING ${sky.hit}/${sky.total}  +8 BOOST`, .8);
+        } else playToneSweep(300, 180, .15, 'square', .03);
+      }
+    } else {
+      skyAlt = 0;
+      if (sky.flying) {
+        sky.flying = false; sky.landed = true; shake = .7; playImpactSound(.6); buzz([30, 20, 40]);
+        if (sky.hit === sky.total) { energy = Math.min(100, energy + 20); showMessage('ALL RINGS!  +20 BOOST', 1.4); unlockAchievement('rings'); }
+        else showMessage(`TOUCHDOWN  /  ${sky.hit}/${sky.total} RINGS`, 1.2);
+      }
+    }
+    if (forkSide && sep === 0) forkSide = 0;
+    return forkSide > 0 && seg.tube ? Object.assign({}, seg, { tube: null }) : seg;
   }
   // ---- The tube worm: in the long tube a neon worm lurks ahead. It locks on to where the ship is round the pipe (a red
   // wedge on the walls), then lunges: whoever is still in that spot gets bitten. Keep moving round the walls.
@@ -3953,7 +4023,9 @@
   function drawRoad() {
     const t = tracks[trackIndex], base = Math.floor(position / SEG), percent = position % SEG / SEG;
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
-    const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0) + finishPan;
+    const pd = mod(position + 1050, LENGTH), pf = segments[Math.floor(pd / SEG)].fork;
+    const forkCam = forkSide && pf ? forkSide * forkSep(pf.k + pd % SEG / SEG, pf.len) * t.width : 0;
+    const cameraY = elevation + 1030 + skyAlt + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + forkCam + (photo ? photo.x : 0) + finishPan;
     let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
@@ -3968,6 +4040,12 @@
       const z = (n - percent) * SEG - pull;
       project(s.p1, x - camX * ROAD, s.y, z, cameraY);
       project(s.p2, x + dx - camX * ROAD, next.y, z + SEG, cameraY);
+      if (s.fork) {
+        // The two branches of the fork: copies of the road pushed apart to either side.
+        const f = s.fork, sa = forkSep(f.k, f.len) * ROAD * t.width, sb = forkSep(f.k + 1, f.len) * ROAD * t.width;
+        f.on = sa > 0 || sb > 0;
+        if (f.on) for (const side of [-1, 1]) { const q = f.q[side > 0 ? 1 : 0]; project(q.p1, x - camX * ROAD + side * sa, s.y, z, cameraY); project(q.p2, x + dx - camX * ROAD + side * sb, next.y, z + SEG, cameraY); }
+      }
       x += dx; dx += s.curve;
       s.clip = clipY; s.depth = n - pull / SEG;
       if (z <= DEPTH || s.p2.y >= s.p1.y || s.p2.y >= clipY) continue;
@@ -3981,111 +4059,176 @@
       drawLoopRing((l, h, fw) => [f.x + l, f.y + h, f.z + fw], t);
       ctx.restore();
     };
-    for (let i = visible.length - 1; i >= 0; i--) {
-      const s = visible[i], a = s.p1, b = s.p2;
-      if (ring && s.depth < ring.depth) drawRing();
+    // One segment (or one branch copy of it): part 1 is the road with its items and the rivals, part 2 the shots, bombs,
+    // UFOs and explosions (drawn once, on the player's branch).
+    const drawSeg = (s, a, b, side, part) => {
+      const skyGap = side > 0 && s.fork.k >= 3 && s.fork.k < s.fork.len - 30;
       ctx.save();
-      if (s.tube) drawTubeSegment(s, a, b, t);
-      else {
-      ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
-      const alt = Math.floor(s.index / 3) % 2;
-      roadStrip(a, b, -1.12, 1.12, '#070e26');
-      roadStrip(a, b, -1.055, 1.055, alt ? t.edge : t.second);
-      roadStrip(a, b, -1, 1, alt ? t.road : '#11102e');
-      roadStrip(a, b, -.986, -.974, '#ffffff80'); roadStrip(a, b, .974, .986, '#ffffff80');
-      if (s.index % 9 < 4) { roadStrip(a, b, -.338, -.332, '#b6c7ff55'); roadStrip(a, b, .332, .338, '#b6c7ff55'); }
-      if (s.index % 6 === 0) line(b.x - b.w, b.y, b.x + b.w, b.y, t.second + '20');
-      if (s.pad) {
-        roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 ? '#d1ffff' : '#15bccc');
-        if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
-      }
-      if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
-      if (s.shortcut && mode !== 'menu' && s.depth > 3) drawShortcut(s);
-      if (s.trampoline) drawTrampoline(s, t);
-      if (s.stargate && mode !== 'menu' && s.depth > 3) drawStarGate(s, t);
-      if (s.powerup && mode !== 'menu' && s.depth > 3 && !hitPowerups.has(Math.floor((distance + (s.index * SEG < mod(distance, LENGTH) ? LENGTH : 0)) / LENGTH) * COUNT + s.index)) drawPowerupPickup(s);
-      if (s.hazard) drawHazard(s, t);
-      for (const bomb of bombs) {
-        const worldPosition = mod(bomb.distance, LENGTH);
-        if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 4) drawBomb(s, bomb, t);
-      }
-      if (s.index < 5) {
-        for (let c = 0; c < 14; c++) roadStrip(a, b, -1 + c / 7, -1 + (c + 1) / 7, (c + s.index) % 2 ? '#ebf7ff' : '#202047');
-      }
-      // Raised luminous barrier strips give the floating road its shape.
-      const railA = Math.min(40, a.w * .052), railB = Math.min(40, b.w * .052);
-      for (const side of [-1, 1]) {
-        polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
-        line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
-      }
-      if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
-      if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
-      if (s.arch && s.depth > 6) drawArch(s, t);
-      }
-      for (const ufo of ufos) {
-        const worldPosition = mod(ufo.distance, LENGTH);
-        if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);
-      }
-      if (s.depth > 90 && !s.tube) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
-      if (mode !== 'menu') {
-        for (const r of rivals) {
-          if (!r.alive && !r.dying) continue;
-          const rz = mod(r.distance, LENGTH);
-          if (Math.floor(rz / SEG) === s.index && s.depth > 5 && !(s.loop && s.loop.k >= 0 && s.loop.k < LOOP_ARC)) {
-            const f = rz % SEG / SEG, rw = lerp(a.w, b.w, f);
-            let rx = lerp(a.x, b.x, f) + rw * r.x, ry = lerp(a.y, b.y, f) - rw * .035, roll = 0;
-            if (s.tube) { const ring = tubeRingAt(a, b, f), phi = r.x * Math.PI / 2; rx = ring.x + Math.sin(phi) * ring.r * .95; ry = ring.y + Math.cos(phi) * ring.r * .95; roll = -phi; }
-            r.screen = { x: rx, y: ry, size: rw * .115, at: time };
-            if (r.dying) {
-              // Spin accelerates and the ship sags as its anti-gravity fails.
-              const t = clamp((time - r.dying.started) / WRECK_TIME, 0, 1);
-              const flicker = Math.sin(time * 40) > .3 ? '#ffffff' : r.color;
-              if (fruitRace) drawFruitRacer(rx, ry + rw * .02 * t, rw * .115, r, r.dying.spin * (t * t * 14 + t * 2));
-              else drawShip(rx, ry + rw * .02 * t, rw * .115, t > .7 ? flicker : r.color, '#1d1828', 0, false, false, false, r.dying.spin * (t * t * 14 + t * 2));
-              drawSmoke(rx, ry, rw * .115, r);
-            } else {
-              if (fruitRace) drawFruitRacer(rx, ry, rw * .115, r, roll); else drawShip(rx, ry, rw * .115, r.color, r.dark || '#393156', Math.sin(time + r.seed) * .1, false, r.boosting, false, roll);
-              if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
-              if (r.nemesis && rw * .115 > 26) {
-                const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
-                const label = `☠ ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
-                ctx.fillStyle = '#09091acc'; ctx.fillRect(rx - w / 2, ty - fs, w, fs + 6); ctx.fillStyle = r.nemesis.color; ctx.fillText(label, rx, ty); ctx.restore();
+      if (part & 1) {
+        if (s.tube) drawTubeSegment(s, a, b, t);
+        else if (skyGap) { if (s.fork.ring !== undefined) drawSkyRing(s, a, b); }
+        else {
+        ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
+        const alt = Math.floor(s.index / 3) % 2;
+        roadStrip(a, b, -1.12, 1.12, '#070e26');
+        roadStrip(a, b, -1.055, 1.055, alt ? t.edge : t.second);
+        roadStrip(a, b, -1, 1, alt ? t.road : '#11102e');
+        roadStrip(a, b, -.986, -.974, '#ffffff80'); roadStrip(a, b, .974, .986, '#ffffff80');
+        if (s.index % 9 < 4) { roadStrip(a, b, -.338, -.332, '#b6c7ff55'); roadStrip(a, b, .332, .338, '#b6c7ff55'); }
+        if (s.index % 6 === 0) line(b.x - b.w, b.y, b.x + b.w, b.y, t.second + '20');
+        if (s.pad) {
+          roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 ? '#d1ffff' : '#15bccc');
+          if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
+        }
+        if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
+        if (s.shortcut && mode !== 'menu' && s.depth > 3) drawShortcut(s);
+        if (side > 0 && s.fork.k >= -8 && s.fork.k < 3) drawSkyRamp(s, a, b);
+        if (s.trampoline) drawTrampoline(s, t);
+        if (s.stargate && mode !== 'menu' && s.depth > 3) drawStarGate(s, t);
+        if (s.powerup && mode !== 'menu' && s.depth > 3 && !hitPowerups.has(Math.floor((distance + (s.index * SEG < mod(distance, LENGTH) ? LENGTH : 0)) / LENGTH) * COUNT + s.index)) drawPowerupPickup(s);
+        if (s.hazard) drawHazard(s, t);
+        for (const bomb of bombs) {
+          const worldPosition = mod(bomb.distance, LENGTH);
+          if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 4) drawBomb(s, bomb, t);
+        }
+        if (s.index < 5) {
+          for (let c = 0; c < 14; c++) roadStrip(a, b, -1 + c / 7, -1 + (c + 1) / 7, (c + s.index) % 2 ? '#ebf7ff' : '#202047');
+        }
+        // Raised luminous barrier strips give the floating road its shape.
+        const railA = Math.min(40, a.w * .052), railB = Math.min(40, b.w * .052);
+        for (const side of [-1, 1]) {
+          polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
+          line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
+        }
+        if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
+        if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
+        if (s.arch && s.depth > 6) drawArch(s, t);
+        }
+        if (s.depth > 90 && !s.tube && !skyGap) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
+        if (mode !== 'menu') {
+          for (const r of rivals) {
+            if (!r.alive && !r.dying) continue;
+            const rz = mod(r.distance, LENGTH);
+            const rs = side ? r.forkSide || (r.x < 0 ? -1 : 1) : 0;
+            if (rs === side && Math.floor(rz / SEG) === s.index && s.depth > 5 && !(s.loop && s.loop.k >= 0 && s.loop.k < LOOP_ARC)) {
+              const f = rz % SEG / SEG, rw = lerp(a.w, b.w, f), lx = side ? r.x - rs * Math.min(1, forkSep(s.fork.k + f, s.fork.len)) : r.x;
+              let rx = lerp(a.x, b.x, f) + rw * lx, ry = lerp(a.y, b.y, f) - rw * .035 - (side > 0 ? skyAltAt(s.fork.k + f, s.fork.len) * lerp(a.scale, b.scale, f) * H * .5 : 0), roll = 0;
+              if (s.tube) { const ring = tubeRingAt(a, b, f), phi = lx * Math.PI / 2; rx = ring.x + Math.sin(phi) * ring.r * .95; ry = ring.y + Math.cos(phi) * ring.r * .95; roll = -phi; }
+              r.screen = { x: rx, y: ry, size: rw * .115, at: time };
+              if (r.dying) {
+                // Spin accelerates and the ship sags as its anti-gravity fails.
+                const t = clamp((time - r.dying.started) / WRECK_TIME, 0, 1);
+                const flicker = Math.sin(time * 40) > .3 ? '#ffffff' : r.color;
+                if (fruitRace) drawFruitRacer(rx, ry + rw * .02 * t, rw * .115, r, r.dying.spin * (t * t * 14 + t * 2));
+                else drawShip(rx, ry + rw * .02 * t, rw * .115, t > .7 ? flicker : r.color, '#1d1828', 0, false, false, false, r.dying.spin * (t * t * 14 + t * 2));
+                drawSmoke(rx, ry, rw * .115, r);
+              } else {
+                if (fruitRace) drawFruitRacer(rx, ry, rw * .115, r, roll); else drawShip(rx, ry, rw * .115, r.color, r.dark || '#393156', Math.sin(time + r.seed) * .1, false, r.boosting, false, roll);
+                if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
+                if (r.nemesis && rw * .115 > 26) {
+                  const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
+                  const label = `☠ ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
+                  ctx.fillStyle = '#09091acc'; ctx.fillRect(rx - w / 2, ty - fs, w, fs + 6); ctx.fillStyle = r.nemesis.color; ctx.fillText(label, rx, ty); ctx.restore();
+                }
               }
             }
           }
         }
       }
-      for (const m of missiles) {
-        const wp = mod(m.distance, LENGTH);
-        if (mode !== 'menu' && Math.floor(wp / SEG) === s.index && s.depth > 4) { const f = wp % SEG / SEG, rw = lerp(a.w, b.w, f); drawMissile(lerp(a.x, b.x, f) + rw * m.lane, lerp(a.y, b.y, f) - rw * .06, rw, m); }
-      }
-      for (const explosion of explosions) {
-        const worldPosition = mod(explosion.distance, LENGTH);
-        if (Math.floor(worldPosition / SEG) === s.index && s.depth > 5) {
-          const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
-          drawExplosion(lerp(a.x, b.x, f) + rw * explosion.lane, lerp(a.y, b.y, f) - rw * .035, rw * .36, explosion);
+      if (part & 2) {
+        for (const ufo of ufos) {
+          const worldPosition = mod(ufo.distance, LENGTH);
+          if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);
         }
-      }
-      for (const shot of laserShots) {
-        if (shot.screen) continue;
-        const worldPosition = mod(shot.distance, LENGTH);
-        if (Math.floor(worldPosition / SEG) === s.index && s.depth > 4) {
-          const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
-          shot.x = lerp(a.x, b.x, f) + rw * shot.lane;
-          shot.y = lerp(a.y, b.y, f) - rw * (shot.air ? .43 : .035);
+        for (const m of missiles) {
+          const wp = mod(m.distance, LENGTH);
+          if (mode !== 'menu' && Math.floor(wp / SEG) === s.index && s.depth > 4) { const f = wp % SEG / SEG, rw = lerp(a.w, b.w, f); drawMissile(lerp(a.x, b.x, f) + rw * m.lane, lerp(a.y, b.y, f) - rw * .06, rw, m); }
         }
-      }
-      for (const shot of enemyShots) {
-        const worldPosition = mod(shot.sourceDistance, LENGTH);
-        if (Math.floor(worldPosition / SEG) === s.index && s.depth > 5) {
-          const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
-          shot.x = lerp(a.x, b.x, f) + rw * shot.sourceLane;
-          shot.y = lerp(a.y, b.y, f) - rw * .14;
+        for (const explosion of explosions) {
+          const worldPosition = mod(explosion.distance, LENGTH);
+          if (Math.floor(worldPosition / SEG) === s.index && s.depth > 5) {
+            const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
+            drawExplosion(lerp(a.x, b.x, f) + rw * explosion.lane, lerp(a.y, b.y, f) - rw * .035, rw * .36, explosion);
+          }
+        }
+        for (const shot of laserShots) {
+          if (shot.screen) continue;
+          const worldPosition = mod(shot.distance, LENGTH);
+          if (Math.floor(worldPosition / SEG) === s.index && s.depth > 4) {
+            const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
+            shot.x = lerp(a.x, b.x, f) + rw * shot.lane;
+            shot.y = lerp(a.y, b.y, f) - rw * (shot.air ? .43 : .035);
+          }
+        }
+        for (const shot of enemyShots) {
+          const worldPosition = mod(shot.sourceDistance, LENGTH);
+          if (Math.floor(worldPosition / SEG) === s.index && s.depth > 5) {
+            const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
+            shot.x = lerp(a.x, b.x, f) + rw * shot.sourceLane;
+            shot.y = lerp(a.y, b.y, f) - rw * .14;
+          }
         }
       }
       ctx.restore();
+    };
+    const drawForkCopies = s => {
+      const f = s.fork, p1 = s.p1, p2 = s.p2, tube = s.tube;
+      for (const side of forkSide > 0 ? [-1, 1] : [1, -1]) {
+        const q = f.q[side > 0 ? 1 : 0]; s.p1 = q.p1; s.p2 = q.p2; if (side > 0) s.tube = null;
+        drawSeg(s, q.p1, q.p2, side, 1); s.tube = tube;
+      }
+      const main = forkSide ? f.q[forkSide > 0 ? 1 : 0] : { p1, p2 };
+      s.p1 = main.p1; s.p2 = main.p2; drawSeg(s, main.p1, main.p2, 0, 2); s.p1 = p1; s.p2 = p2;
+      if ((f.k === -36 || f.k === -20) && s.depth > 3 && mode !== 'menu') drawForkMarks(s, t);
+    };
+    for (let i = visible.length - 1; i >= 0; i--) {
+      const s = visible[i];
+      if (ring && s.depth < ring.depth) drawRing();
+      if (s.fork && s.fork.on) drawForkCopies(s); else drawSeg(s, s.p1, s.p2, 0, 3);
     }
     if (ring && ring.z > 0) drawRing();
+  }
+  // ---- The fork: the sign gantry, the split pillar, the ramp and the rings of the sky jump.
+  function drawForkMarks(s, t) {
+    const L = s.fork.q[0].p2, R = s.fork.q[1].p2, w = L.w;
+    if (s.fork.k === -20) {
+      const cx = (L.x + R.x) / 2, y = L.y, pw = w * .14, ph = w * .55;
+      ctx.save(); ctx.shadowColor = '#ffd23f'; ctx.shadowBlur = lowFx() ? 0 : 16;
+      polygon([[cx - pw, y], [cx + pw, y], [cx + pw * .6, y - ph], [cx - pw * .6, y - ph]], '#16131f');
+      for (let i = 0; i < 4; i++) polygon([[cx - pw * .8, y - ph * (i + .2) / 4], [cx + pw * .8, y - ph * (i + .2) / 4], [cx + pw * .7, y - ph * (i + .6) / 4], [cx - pw * .7, y - ph * (i + .6) / 4]], '#ffd23f');
+      ctx.restore(); return;
+    }
+    const left = L.x - w * 1.12, right = R.x + R.w * 1.12, y = L.y, top = y - w * .95, ph = w * .3, fs = Math.max(8, w * .12);
+    ctx.save(); ctx.lineWidth = Math.max(2, w * .025);
+    line(left, y, left, top, '#8c87b8', Math.max(2, w * .03)); line(right, y, right, top, '#8c87b8', Math.max(2, w * .03)); line(left, top, right, top, '#8c87b8', Math.max(2, w * .03));
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `bold ${fs}px 'Share Tech Mono', monospace`;
+    for (const [P, side, color, label] of [[L, -1, '#ff4eb8', 'CORKSCREW'], [R, 1, '#4df8ff', 'SKY JUMP']]) {
+      const pw = w * .8, cy = top + ph * .65;
+      ctx.fillStyle = '#0b0a1ee6'; ctx.fillRect(P.x - pw, cy - ph / 2, pw * 2, ph);
+      ctx.strokeStyle = color; ctx.shadowColor = color; ctx.shadowBlur = lowFx() ? 0 : 12; ctx.strokeRect(P.x - pw, cy - ph / 2, pw * 2, ph);
+      ctx.fillStyle = color; ctx.fillText(label, P.x + side * fs * .5, cy);
+      const ax = P.x - side * pw * .8, ah = ph * .28;
+      polygon([[ax + side * ah * .8, cy - ah], [ax - side * ah * .8, cy], [ax + side * ah * .8, cy + ah]], color); ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+  }
+  function drawSkyRamp(s, a, b) {
+    const k = s.fork.k;
+    roadStrip(a, b, -1, 1, k % 2 ? '#ffd23f' : '#1d1830');
+    if (k % 2 === 0) { const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, aw = (a.w + b.w) / 2; for (const l of [-.5, 0, .5]) polygon([[cx + aw * (l - .12), a.y], [cx + aw * l, b.y], [cx + aw * (l + .12), a.y], [cx + aw * l, cy]], '#ffd23f'); }
+    if (k === 2) { const lip = b.w * .16; polygon([[b.x - b.w, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y - lip], [b.x - b.w, b.y - lip]], '#ffd23f'); line(b.x - b.w, b.y - lip, b.x + b.w, b.y - lip, '#ffffff', Math.max(1, lip * .2)); }
+  }
+  function drawSkyRing(s, a, b) {
+    if (s.depth < 2 || s.depth > 150) return;
+    const f = s.fork, scale = (a.scale + b.scale) / 2, rw = (a.w + b.w) / 2, x = (a.x + b.x) / 2 + rw * f.ring;
+    const y = (a.y + b.y) / 2 - (skyAltAt(f.k + .5, f.len) + 250) * scale * H * .5, r = rw * .3;
+    const done = sky && sky.passed.has(f.k), hit = done && sky.hitKs.has(f.k), color = hit ? '#7dff4a' : done ? '#55507a' : '#ffd23f';
+    ctx.save(); ctx.globalAlpha = s.depth > 110 ? Math.max(0, 1 - (s.depth - 110) / 40) : 1;
+    ctx.strokeStyle = color; ctx.shadowColor = color; ctx.shadowBlur = lowFx() || done ? 0 : 20;
+    ctx.lineWidth = Math.max(2, r * .16 * (done ? .6 : 1 + .15 * Math.sin(time * 6 + f.k)));
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * 1.05, 0, 0, TAU); ctx.stroke();
+    ctx.lineWidth = Math.max(1, r * .04); ctx.strokeStyle = '#ffffff'; ctx.globalAlpha *= .6; ctx.beginPath(); ctx.ellipse(x, y, r * .86, r * .9, 0, 0, TAU); ctx.stroke();
+    ctx.restore();
   }
   // ---- Tubes: each segment is a ring around the camera axis (the floor of the ring is the road).
   const TUBE_R = 1030;
