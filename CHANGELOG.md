@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.47.0](https://github.com/Jan-Frederic/Zero/compare/v1.46.0...v1.47.0) (2026-12-25)
+
+### Features
+
+* a boss for each of the four long circuits ([2b0f7e3](https://github.com/Jan-Frederic/Zero/commit/2b0f7e3d0c527bd1ab8086e79d3572fbbf4d67e4))
+
 # [1.46.0](https://github.com/Jan-Frederic/Zero/compare/v1.45.0...v1.46.0) (2026-12-25)
 
 ### Features
