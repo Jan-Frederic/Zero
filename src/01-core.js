@@ -50,7 +50,7 @@
   let laserAmmo = BASE_LASER_CAPACITY, laserCharge = 0, laserCooldown = 0, screenFlash = 0, wreckedAt = 0, wreckRank = PILOT_COUNT, wreckBurst = null;
   const mod = (a, n) => ((a % n) + n) % n;
   // Tubes and loopings: whether the ship is in one, how far the view has blended into it (0-1) and the screen roll.
-  let tubeInside = false, tubeBlend = 0, tubeRoll = 0;
+  let tubeInside = false, tubeBlend = 0, tubeRoll = 0, bankRoll = 0, flipRoll = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const random = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };

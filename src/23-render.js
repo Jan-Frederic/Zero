@@ -268,6 +268,7 @@
         polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
         line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
       }
+      if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
       if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
       if (s.arch && s.depth > 6) drawArch(s, t);
       }
@@ -389,6 +390,10 @@
     for (let i = 0; i < n; i++) {
       const t0 = i / n * TAU, t1 = (i + 1) / n * TAU, tm = (t0 + t1) / 2, mid = at(tm, 0), up = at(tm, 0, 100);
       const inside = -(mid[0] * (up[0] - mid[0]) + mid[1] * (up[1] - mid[1]) + mid[2] * (up[2] - mid[2])) > 0;
+      // The gap at the top; the slices on either side carry hazard stripes.
+      const gapOff = Math.abs(tm - Math.PI) - LOOP_GAP / 2;
+      if (gapOff < 0) continue;
+      const edgeOfGap = gapOff < TAU / n;
       items.push({ z: mid[2], draw() {
         const alt = Math.floor(i / 2) % 2, band = (a, b, color) => poly3([at(t0, a * half), at(t0, b * half), at(t1, b * half), at(t1, a * half)], color);
         if (inside) {
@@ -398,6 +403,7 @@
           band(-.986, -.974, '#ffffff80'); band(.974, .986, '#ffffff80');
           if (i % 4 < 2) { band(-.34, -.326, '#b6c7ff90'); band(.326, .34, '#b6c7ff90'); }
           if (i % 3 === 0) line3(at(t0, -half), at(t0, half), t.second + '70', 12);
+          if (edgeOfGap) for (let q = -5; q < 5; q++) band(q / 5 + .02, (q + 1) / 5 - .02, q % 2 ? '#ddff46' : '#160d22');
         } else {
           band(-1.12, 1.12, i % 2 ? '#16112f' : '#120c2a'); band(-.06, .06, alt ? t.edge + '90' : t.second + '70');
         }
@@ -473,6 +479,17 @@
       if (p && p[2] > LOOP_NEAR) extra.push({ z: p[2], draw() { drawLoopRacer(r, p, q, t); } });
     }
     drawLoopRing(cam, t, extra);
+  }
+  // Warning boards on the outside of a banked bend, arrows pointing the way it turns.
+  function drawBankChevrons(s, t) {
+    const p = s.p1, dir = Math.sign(s.bank), x = p.x - dir * p.w * 1.2, h = p.w * .16, w = p.w * .3;
+    if (w < 6) return;
+    polygon([[x - w / 2, p.y - h * 1.9], [x + w / 2, p.y - h * 1.9], [x + w / 2, p.y - h * .9], [x - w / 2, p.y - h * .9]], '#120a24', t.edge, Math.max(1, w * .03));
+    ctx.fillStyle = '#ddff46';
+    for (let i = -1; i <= 1; i++) {
+      const cx = x + i * w * .28, cy = p.y - h * 1.4, a = w * .1;
+      polygon([[cx - dir * a, cy - h * .35], [cx + dir * a * .2, cy - h * .35], [cx + dir * a * 1.2, cy], [cx + dir * a * .2, cy + h * .35], [cx - dir * a, cy + h * .35], [cx, cy]], '#ddff46');
+    }
   }
   function drawScenery(s, t) {
     const a = s.p1, side = s.index % 18 === 0 ? -1 : 1;
@@ -591,11 +608,17 @@
     if (photo && photo.zoom !== 1) { ctx.translate(W / 2, H * .55); ctx.scale(photo.zoom, photo.zoom); ctx.translate(-W / 2, -H * .55); }
     if (shakeAmount() > .03 && (mode === 'racing' || mode === 'wrecked' || mode === 'invasion' || mode === 'respawning')) ctx.translate(Math.sin(time * 121) * shakeAmount() * 8, Math.cos(time * 93) * shakeAmount() * 5);
     // In a tube the whole picture turns with the ship, so the ship always stays at the bottom.
-    const roll = mode === 'menu' ? 0 : tubeRoll;
-    if (roll) { ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.translate(-W / 2, -H * .45); }
+    // Banked curves lean it a little (zoomed in so no corner shows); a gravity flip turns it upside down.
+    const roll = mode === 'menu' ? 0 : tubeRoll + bankRoll, flip = mode === 'menu' ? 0 : flipRoll;
+    if (roll || flip) {
+      ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H); ctx.save();
+      if (flip) { ctx.translate(W / 2, H / 2); ctx.rotate(flip); ctx.translate(-W / 2, -H / 2); }
+      const zoom = 1 + 1.15 * Math.abs(Math.sin(bankRoll)) + .12 * Math.abs(Math.sin(flip));
+      ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H * .45);
+    }
     const loopCam = photo ? null : loopCamera();
     if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); }
-    if (roll) ctx.restore();
+    if (roll || flip) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
     const shipX = isMenu ? W * .56 : W * .5 + steerVisual * 12 - (photo ? photo.x * W * .42 : 0);
