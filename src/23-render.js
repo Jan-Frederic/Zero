@@ -203,7 +203,9 @@
   function drawRoad() {
     const t = tracks[trackIndex], base = Math.floor(position / SEG), percent = position % SEG / SEG;
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
-    const cameraY = elevation + 1030 + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + (photo ? photo.x : 0) + finishPan;
+    const pd = mod(position + 1050, LENGTH), pf = segments[Math.floor(pd / SEG)].fork;
+    const forkCam = forkSide && pf ? forkSide * forkSep(pf.k + pd % SEG / SEG, pf.len) * t.width : 0;
+    const cameraY = elevation + 1030 + skyAlt + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + forkCam + (photo ? photo.x : 0) + finishPan;
     let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
@@ -218,6 +220,12 @@
       const z = (n - percent) * SEG - pull;
       project(s.p1, x - camX * ROAD, s.y, z, cameraY);
       project(s.p2, x + dx - camX * ROAD, next.y, z + SEG, cameraY);
+      if (s.fork) {
+        // The two branches of the fork: copies of the road pushed apart to either side.
+        const f = s.fork, sa = forkSep(f.k, f.len) * ROAD * t.width, sb = forkSep(f.k + 1, f.len) * ROAD * t.width;
+        f.on = sa > 0 || sb > 0;
+        if (f.on) for (const side of [-1, 1]) { const q = f.q[side > 0 ? 1 : 0]; project(q.p1, x - camX * ROAD + side * sa, s.y, z, cameraY); project(q.p2, x + dx - camX * ROAD + side * sb, next.y, z + SEG, cameraY); }
+      }
       x += dx; dx += s.curve;
       s.clip = clipY; s.depth = n - pull / SEG;
       if (z <= DEPTH || s.p2.y >= s.p1.y || s.p2.y >= clipY) continue;
@@ -231,111 +239,176 @@
       drawLoopRing((l, h, fw) => [f.x + l, f.y + h, f.z + fw], t);
       ctx.restore();
     };
-    for (let i = visible.length - 1; i >= 0; i--) {
-      const s = visible[i], a = s.p1, b = s.p2;
-      if (ring && s.depth < ring.depth) drawRing();
+    // One segment (or one branch copy of it): part 1 is the road with its items and the rivals, part 2 the shots, bombs,
+    // UFOs and explosions (drawn once, on the player's branch).
+    const drawSeg = (s, a, b, side, part) => {
+      const skyGap = side > 0 && s.fork.k >= 3 && s.fork.k < s.fork.len - 30;
       ctx.save();
-      if (s.tube) drawTubeSegment(s, a, b, t);
-      else {
-      ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
-      const alt = Math.floor(s.index / 3) % 2;
-      roadStrip(a, b, -1.12, 1.12, '#070e26');
-      roadStrip(a, b, -1.055, 1.055, alt ? t.edge : t.second);
-      roadStrip(a, b, -1, 1, alt ? t.road : '#11102e');
-      roadStrip(a, b, -.986, -.974, '#ffffff80'); roadStrip(a, b, .974, .986, '#ffffff80');
-      if (s.index % 9 < 4) { roadStrip(a, b, -.338, -.332, '#b6c7ff55'); roadStrip(a, b, .332, .338, '#b6c7ff55'); }
-      if (s.index % 6 === 0) line(b.x - b.w, b.y, b.x + b.w, b.y, t.second + '20');
-      if (s.pad) {
-        roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 ? '#d1ffff' : '#15bccc');
-        if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
-      }
-      if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
-      if (s.shortcut && mode !== 'menu' && s.depth > 3) drawShortcut(s);
-      if (s.trampoline) drawTrampoline(s, t);
-      if (s.stargate && mode !== 'menu' && s.depth > 3) drawStarGate(s, t);
-      if (s.powerup && mode !== 'menu' && s.depth > 3 && !hitPowerups.has(Math.floor((distance + (s.index * SEG < mod(distance, LENGTH) ? LENGTH : 0)) / LENGTH) * COUNT + s.index)) drawPowerupPickup(s);
-      if (s.hazard) drawHazard(s, t);
-      for (const bomb of bombs) {
-        const worldPosition = mod(bomb.distance, LENGTH);
-        if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 4) drawBomb(s, bomb, t);
-      }
-      if (s.index < 5) {
-        for (let c = 0; c < 14; c++) roadStrip(a, b, -1 + c / 7, -1 + (c + 1) / 7, (c + s.index) % 2 ? '#ebf7ff' : '#202047');
-      }
-      // Raised luminous barrier strips give the floating road its shape.
-      const railA = Math.min(40, a.w * .052), railB = Math.min(40, b.w * .052);
-      for (const side of [-1, 1]) {
-        polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
-        line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
-      }
-      if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
-      if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
-      if (s.arch && s.depth > 6) drawArch(s, t);
-      }
-      for (const ufo of ufos) {
-        const worldPosition = mod(ufo.distance, LENGTH);
-        if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);
-      }
-      if (s.depth > 90 && !s.tube) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
-      if (mode !== 'menu') {
-        for (const r of rivals) {
-          if (!r.alive && !r.dying) continue;
-          const rz = mod(r.distance, LENGTH);
-          if (Math.floor(rz / SEG) === s.index && s.depth > 5 && !(s.loop && s.loop.k >= 0 && s.loop.k < LOOP_ARC)) {
-            const f = rz % SEG / SEG, rw = lerp(a.w, b.w, f);
-            let rx = lerp(a.x, b.x, f) + rw * r.x, ry = lerp(a.y, b.y, f) - rw * .035, roll = 0;
-            if (s.tube) { const ring = tubeRingAt(a, b, f), phi = r.x * Math.PI / 2; rx = ring.x + Math.sin(phi) * ring.r * .95; ry = ring.y + Math.cos(phi) * ring.r * .95; roll = -phi; }
-            r.screen = { x: rx, y: ry, size: rw * .115, at: time };
-            if (r.dying) {
-              // Spin accelerates and the ship sags as its anti-gravity fails.
-              const t = clamp((time - r.dying.started) / WRECK_TIME, 0, 1);
-              const flicker = Math.sin(time * 40) > .3 ? '#ffffff' : r.color;
-              if (fruitRace) drawFruitRacer(rx, ry + rw * .02 * t, rw * .115, r, r.dying.spin * (t * t * 14 + t * 2));
-              else drawShip(rx, ry + rw * .02 * t, rw * .115, t > .7 ? flicker : r.color, '#1d1828', 0, false, false, false, r.dying.spin * (t * t * 14 + t * 2));
-              drawSmoke(rx, ry, rw * .115, r);
-            } else {
-              if (fruitRace) drawFruitRacer(rx, ry, rw * .115, r, roll); else drawShip(rx, ry, rw * .115, r.color, r.dark || '#393156', Math.sin(time + r.seed) * .1, false, r.boosting, false, roll);
-              if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
-              if (r.nemesis && rw * .115 > 26) {
-                const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
-                const label = `☠ ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
-                ctx.fillStyle = '#09091acc'; ctx.fillRect(rx - w / 2, ty - fs, w, fs + 6); ctx.fillStyle = r.nemesis.color; ctx.fillText(label, rx, ty); ctx.restore();
+      if (part & 1) {
+        if (s.tube) drawTubeSegment(s, a, b, t);
+        else if (skyGap) { if (s.fork.ring !== undefined) drawSkyRing(s, a, b); }
+        else {
+        ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
+        const alt = Math.floor(s.index / 3) % 2;
+        roadStrip(a, b, -1.12, 1.12, '#070e26');
+        roadStrip(a, b, -1.055, 1.055, alt ? t.edge : t.second);
+        roadStrip(a, b, -1, 1, alt ? t.road : '#11102e');
+        roadStrip(a, b, -.986, -.974, '#ffffff80'); roadStrip(a, b, .974, .986, '#ffffff80');
+        if (s.index % 9 < 4) { roadStrip(a, b, -.338, -.332, '#b6c7ff55'); roadStrip(a, b, .332, .338, '#b6c7ff55'); }
+        if (s.index % 6 === 0) line(b.x - b.w, b.y, b.x + b.w, b.y, t.second + '20');
+        if (s.pad) {
+          roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 ? '#d1ffff' : '#15bccc');
+          if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
+        }
+        if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
+        if (s.shortcut && mode !== 'menu' && s.depth > 3) drawShortcut(s);
+        if (side > 0 && s.fork.k >= -8 && s.fork.k < 3) drawSkyRamp(s, a, b);
+        if (s.trampoline) drawTrampoline(s, t);
+        if (s.stargate && mode !== 'menu' && s.depth > 3) drawStarGate(s, t);
+        if (s.powerup && mode !== 'menu' && s.depth > 3 && !hitPowerups.has(Math.floor((distance + (s.index * SEG < mod(distance, LENGTH) ? LENGTH : 0)) / LENGTH) * COUNT + s.index)) drawPowerupPickup(s);
+        if (s.hazard) drawHazard(s, t);
+        for (const bomb of bombs) {
+          const worldPosition = mod(bomb.distance, LENGTH);
+          if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 4) drawBomb(s, bomb, t);
+        }
+        if (s.index < 5) {
+          for (let c = 0; c < 14; c++) roadStrip(a, b, -1 + c / 7, -1 + (c + 1) / 7, (c + s.index) % 2 ? '#ebf7ff' : '#202047');
+        }
+        // Raised luminous barrier strips give the floating road its shape.
+        const railA = Math.min(40, a.w * .052), railB = Math.min(40, b.w * .052);
+        for (const side of [-1, 1]) {
+          polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
+          line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
+        }
+        if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
+        if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
+        if (s.arch && s.depth > 6) drawArch(s, t);
+        }
+        if (s.depth > 90 && !s.tube && !skyGap) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
+        if (mode !== 'menu') {
+          for (const r of rivals) {
+            if (!r.alive && !r.dying) continue;
+            const rz = mod(r.distance, LENGTH);
+            const rs = side ? r.forkSide || (r.x < 0 ? -1 : 1) : 0;
+            if (rs === side && Math.floor(rz / SEG) === s.index && s.depth > 5 && !(s.loop && s.loop.k >= 0 && s.loop.k < LOOP_ARC)) {
+              const f = rz % SEG / SEG, rw = lerp(a.w, b.w, f), lx = side ? r.x - rs * Math.min(1, forkSep(s.fork.k + f, s.fork.len)) : r.x;
+              let rx = lerp(a.x, b.x, f) + rw * lx, ry = lerp(a.y, b.y, f) - rw * .035 - (side > 0 ? skyAltAt(s.fork.k + f, s.fork.len) * lerp(a.scale, b.scale, f) * H * .5 : 0), roll = 0;
+              if (s.tube) { const ring = tubeRingAt(a, b, f), phi = lx * Math.PI / 2; rx = ring.x + Math.sin(phi) * ring.r * .95; ry = ring.y + Math.cos(phi) * ring.r * .95; roll = -phi; }
+              r.screen = { x: rx, y: ry, size: rw * .115, at: time };
+              if (r.dying) {
+                // Spin accelerates and the ship sags as its anti-gravity fails.
+                const t = clamp((time - r.dying.started) / WRECK_TIME, 0, 1);
+                const flicker = Math.sin(time * 40) > .3 ? '#ffffff' : r.color;
+                if (fruitRace) drawFruitRacer(rx, ry + rw * .02 * t, rw * .115, r, r.dying.spin * (t * t * 14 + t * 2));
+                else drawShip(rx, ry + rw * .02 * t, rw * .115, t > .7 ? flicker : r.color, '#1d1828', 0, false, false, false, r.dying.spin * (t * t * 14 + t * 2));
+                drawSmoke(rx, ry, rw * .115, r);
+              } else {
+                if (fruitRace) drawFruitRacer(rx, ry, rw * .115, r, roll); else drawShip(rx, ry, rw * .115, r.color, r.dark || '#393156', Math.sin(time + r.seed) * .1, false, r.boosting, false, roll);
+                if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
+                if (r.nemesis && rw * .115 > 26) {
+                  const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
+                  const label = `☠ ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
+                  ctx.fillStyle = '#09091acc'; ctx.fillRect(rx - w / 2, ty - fs, w, fs + 6); ctx.fillStyle = r.nemesis.color; ctx.fillText(label, rx, ty); ctx.restore();
+                }
               }
             }
           }
         }
       }
-      for (const m of missiles) {
-        const wp = mod(m.distance, LENGTH);
-        if (mode !== 'menu' && Math.floor(wp / SEG) === s.index && s.depth > 4) { const f = wp % SEG / SEG, rw = lerp(a.w, b.w, f); drawMissile(lerp(a.x, b.x, f) + rw * m.lane, lerp(a.y, b.y, f) - rw * .06, rw, m); }
-      }
-      for (const explosion of explosions) {
-        const worldPosition = mod(explosion.distance, LENGTH);
-        if (Math.floor(worldPosition / SEG) === s.index && s.depth > 5) {
-          const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
-          drawExplosion(lerp(a.x, b.x, f) + rw * explosion.lane, lerp(a.y, b.y, f) - rw * .035, rw * .36, explosion);
+      if (part & 2) {
+        for (const ufo of ufos) {
+          const worldPosition = mod(ufo.distance, LENGTH);
+          if (mode !== 'menu' && Math.floor(worldPosition / SEG) === s.index && s.depth > 6 && s.depth < 150) drawUfo(s, ufo);
         }
-      }
-      for (const shot of laserShots) {
-        if (shot.screen) continue;
-        const worldPosition = mod(shot.distance, LENGTH);
-        if (Math.floor(worldPosition / SEG) === s.index && s.depth > 4) {
-          const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
-          shot.x = lerp(a.x, b.x, f) + rw * shot.lane;
-          shot.y = lerp(a.y, b.y, f) - rw * (shot.air ? .43 : .035);
+        for (const m of missiles) {
+          const wp = mod(m.distance, LENGTH);
+          if (mode !== 'menu' && Math.floor(wp / SEG) === s.index && s.depth > 4) { const f = wp % SEG / SEG, rw = lerp(a.w, b.w, f); drawMissile(lerp(a.x, b.x, f) + rw * m.lane, lerp(a.y, b.y, f) - rw * .06, rw, m); }
         }
-      }
-      for (const shot of enemyShots) {
-        const worldPosition = mod(shot.sourceDistance, LENGTH);
-        if (Math.floor(worldPosition / SEG) === s.index && s.depth > 5) {
-          const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
-          shot.x = lerp(a.x, b.x, f) + rw * shot.sourceLane;
-          shot.y = lerp(a.y, b.y, f) - rw * .14;
+        for (const explosion of explosions) {
+          const worldPosition = mod(explosion.distance, LENGTH);
+          if (Math.floor(worldPosition / SEG) === s.index && s.depth > 5) {
+            const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
+            drawExplosion(lerp(a.x, b.x, f) + rw * explosion.lane, lerp(a.y, b.y, f) - rw * .035, rw * .36, explosion);
+          }
+        }
+        for (const shot of laserShots) {
+          if (shot.screen) continue;
+          const worldPosition = mod(shot.distance, LENGTH);
+          if (Math.floor(worldPosition / SEG) === s.index && s.depth > 4) {
+            const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
+            shot.x = lerp(a.x, b.x, f) + rw * shot.lane;
+            shot.y = lerp(a.y, b.y, f) - rw * (shot.air ? .43 : .035);
+          }
+        }
+        for (const shot of enemyShots) {
+          const worldPosition = mod(shot.sourceDistance, LENGTH);
+          if (Math.floor(worldPosition / SEG) === s.index && s.depth > 5) {
+            const f = worldPosition % SEG / SEG, rw = lerp(a.w, b.w, f);
+            shot.x = lerp(a.x, b.x, f) + rw * shot.sourceLane;
+            shot.y = lerp(a.y, b.y, f) - rw * .14;
+          }
         }
       }
       ctx.restore();
+    };
+    const drawForkCopies = s => {
+      const f = s.fork, p1 = s.p1, p2 = s.p2, tube = s.tube;
+      for (const side of forkSide > 0 ? [-1, 1] : [1, -1]) {
+        const q = f.q[side > 0 ? 1 : 0]; s.p1 = q.p1; s.p2 = q.p2; if (side > 0) s.tube = null;
+        drawSeg(s, q.p1, q.p2, side, 1); s.tube = tube;
+      }
+      const main = forkSide ? f.q[forkSide > 0 ? 1 : 0] : { p1, p2 };
+      s.p1 = main.p1; s.p2 = main.p2; drawSeg(s, main.p1, main.p2, 0, 2); s.p1 = p1; s.p2 = p2;
+      if ((f.k === -36 || f.k === -20) && s.depth > 3 && mode !== 'menu') drawForkMarks(s, t);
+    };
+    for (let i = visible.length - 1; i >= 0; i--) {
+      const s = visible[i];
+      if (ring && s.depth < ring.depth) drawRing();
+      if (s.fork && s.fork.on) drawForkCopies(s); else drawSeg(s, s.p1, s.p2, 0, 3);
     }
     if (ring && ring.z > 0) drawRing();
+  }
+  // ---- The fork: the sign gantry, the split pillar, the ramp and the rings of the sky jump.
+  function drawForkMarks(s, t) {
+    const L = s.fork.q[0].p2, R = s.fork.q[1].p2, w = L.w;
+    if (s.fork.k === -20) {
+      const cx = (L.x + R.x) / 2, y = L.y, pw = w * .14, ph = w * .55;
+      ctx.save(); ctx.shadowColor = '#ffd23f'; ctx.shadowBlur = lowFx() ? 0 : 16;
+      polygon([[cx - pw, y], [cx + pw, y], [cx + pw * .6, y - ph], [cx - pw * .6, y - ph]], '#16131f');
+      for (let i = 0; i < 4; i++) polygon([[cx - pw * .8, y - ph * (i + .2) / 4], [cx + pw * .8, y - ph * (i + .2) / 4], [cx + pw * .7, y - ph * (i + .6) / 4], [cx - pw * .7, y - ph * (i + .6) / 4]], '#ffd23f');
+      ctx.restore(); return;
+    }
+    const left = L.x - w * 1.12, right = R.x + R.w * 1.12, y = L.y, top = y - w * .95, ph = w * .3, fs = Math.max(8, w * .12);
+    ctx.save(); ctx.lineWidth = Math.max(2, w * .025);
+    line(left, y, left, top, '#8c87b8', Math.max(2, w * .03)); line(right, y, right, top, '#8c87b8', Math.max(2, w * .03)); line(left, top, right, top, '#8c87b8', Math.max(2, w * .03));
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `bold ${fs}px 'Share Tech Mono', monospace`;
+    for (const [P, side, color, label] of [[L, -1, '#ff4eb8', 'CORKSCREW'], [R, 1, '#4df8ff', 'SKY JUMP']]) {
+      const pw = w * .8, cy = top + ph * .65;
+      ctx.fillStyle = '#0b0a1ee6'; ctx.fillRect(P.x - pw, cy - ph / 2, pw * 2, ph);
+      ctx.strokeStyle = color; ctx.shadowColor = color; ctx.shadowBlur = lowFx() ? 0 : 12; ctx.strokeRect(P.x - pw, cy - ph / 2, pw * 2, ph);
+      ctx.fillStyle = color; ctx.fillText(label, P.x + side * fs * .5, cy);
+      const ax = P.x - side * pw * .8, ah = ph * .28;
+      polygon([[ax + side * ah * .8, cy - ah], [ax - side * ah * .8, cy], [ax + side * ah * .8, cy + ah]], color); ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+  }
+  function drawSkyRamp(s, a, b) {
+    const k = s.fork.k;
+    roadStrip(a, b, -1, 1, k % 2 ? '#ffd23f' : '#1d1830');
+    if (k % 2 === 0) { const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, aw = (a.w + b.w) / 2; for (const l of [-.5, 0, .5]) polygon([[cx + aw * (l - .12), a.y], [cx + aw * l, b.y], [cx + aw * (l + .12), a.y], [cx + aw * l, cy]], '#ffd23f'); }
+    if (k === 2) { const lip = b.w * .16; polygon([[b.x - b.w, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y - lip], [b.x - b.w, b.y - lip]], '#ffd23f'); line(b.x - b.w, b.y - lip, b.x + b.w, b.y - lip, '#ffffff', Math.max(1, lip * .2)); }
+  }
+  function drawSkyRing(s, a, b) {
+    if (s.depth < 2 || s.depth > 150) return;
+    const f = s.fork, scale = (a.scale + b.scale) / 2, rw = (a.w + b.w) / 2, x = (a.x + b.x) / 2 + rw * f.ring;
+    const y = (a.y + b.y) / 2 - (skyAltAt(f.k + .5, f.len) + 250) * scale * H * .5, r = rw * .3;
+    const done = sky && sky.passed.has(f.k), hit = done && sky.hitKs.has(f.k), color = hit ? '#7dff4a' : done ? '#55507a' : '#ffd23f';
+    ctx.save(); ctx.globalAlpha = s.depth > 110 ? Math.max(0, 1 - (s.depth - 110) / 40) : 1;
+    ctx.strokeStyle = color; ctx.shadowColor = color; ctx.shadowBlur = lowFx() || done ? 0 : 20;
+    ctx.lineWidth = Math.max(2, r * .16 * (done ? .6 : 1 + .15 * Math.sin(time * 6 + f.k)));
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * 1.05, 0, 0, TAU); ctx.stroke();
+    ctx.lineWidth = Math.max(1, r * .04); ctx.strokeStyle = '#ffffff'; ctx.globalAlpha *= .6; ctx.beginPath(); ctx.ellipse(x, y, r * .86, r * .9, 0, 0, TAU); ctx.stroke();
+    ctx.restore();
   }
   // ---- Tubes: each segment is a ring around the camera axis (the floor of the ring is the road).
   const TUBE_R = 1030;
