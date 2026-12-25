@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.60.0](https://github.com/Jan-Frederic/Zero/compare/v1.59.0...v1.60.0) (2026-12-25)
+
+### Features
+
+* focus slow motion ([2230193](https://github.com/Jan-Frederic/Zero/commit/223019304f5add49598e122b2d04525d6e64e4c9))
+
 # [1.59.0](https://github.com/Jan-Frederic/Zero/compare/v1.58.0...v1.59.0) (2026-12-25)
 
 ### Features
