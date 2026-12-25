@@ -285,7 +285,7 @@
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
     for (const s of segments) if (s.fork) { s.bank = 0; s.pad = false; s.clear = true; }
     for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
-    placeDataChips(); placeProps(); placeRails();
+    placeDataChips(); placeProps(); placeRails(); placeEpochSites();
     try { bestLap = Number(localStorage.getItem(bestKey())) || 0; } catch { bestLap = 0; }
   }
   // The circuit counter in the garage, with the gold rank once the circuit is won in New Game+.

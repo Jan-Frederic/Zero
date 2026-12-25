@@ -130,7 +130,7 @@
     if (updateLoop(seg, track)) { updateHUD(); return; }
     updatePit(dt, seg, track); updateRepairDrone(dt);
     if (updateTrackBoss(dt, seg, track) || updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
-    updateGrind(dt, seg, track, steer); updateTalents(dt);
+    updateGrind(dt, seg, track, steer); updateTalents(dt); updateEpoch();
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
     else if (!fseg.tube && !floatingAt(seg) && Math.abs(playerX) > edgeLimit) {
@@ -202,7 +202,7 @@
       }
       const gate = roadSegment.stargate;
       if (gate && !hitGates.has(id) && Math.abs(playerX - gate.lane * track.width) < .3 * track.width * magnetReach()) { hitGates.add(id); activateHyper(); }
-      collectTubeOrb(roadSegment, id, track); collectDataChip(roadSegment, track);
+      collectTubeOrb(roadSegment, id, track); collectDataChip(roadSegment, track); hitEpochSite(roadSegment, id, track);
       const pickup = roadSegment.powerup;
       if (pickup && !hitPowerups.has(id) && Math.abs(playerX - pickup.lane * track.width) < .26 * track.width * magnetReach()) { hitPowerups.add(id); collectPowerup(pickup.type); }
       const trampoline = roadSegment.trampoline;
