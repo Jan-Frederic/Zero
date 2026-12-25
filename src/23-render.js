@@ -265,6 +265,7 @@
           roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 || bp > .6 ? '#d1ffff' : '#15bccc');
           if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
         }
+        if (s.rail) drawRail(s, a, b, t);
         if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
         if (s.shortcut && mode !== 'menu' && s.depth > 3) drawShortcut(s);
         if (side > 0 && s.fork.k >= -8 && s.fork.k < 3) drawSkyRamp(s, a, b);
