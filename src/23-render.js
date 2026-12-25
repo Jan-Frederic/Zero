@@ -296,7 +296,7 @@
         }
         if (s.depth > 90 && !s.tube && !skyGap && !floatingAt(s)) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
         if (mode !== 'menu') {
-          for (const r of rivals) {
+          for (const r of drawField()) {
             if (!r.alive && !r.dying) continue;
             const rz = mod(r.distance, LENGTH);
             const rs = side ? r.forkSide || (r.x < 0 ? -1 : 1) : 0;
@@ -315,6 +315,11 @@
               } else {
                 if (fruitRace) drawFruitRacer(rx, ry, rw * .115, r, roll); else drawShip(rx, ry, rw * .115, r.color, r.dark || '#393156', Math.sin(time + r.seed) * .1, false, r.boosting, false, roll);
                 if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
+                if (r.wing && rw * .115 > 22) {
+                  const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
+                  const label = `🤝 NOVA  ${WING_INFO[r.order].icon}`, w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .14;
+                  ctx.fillStyle = '#09091acc'; ctx.fillRect(rx - w / 2, ty - fs, w, fs + 6); ctx.fillStyle = WING_COLOR; ctx.fillText(label, rx, ty); ctx.restore();
+                }
                 if (r.nemesis && rw * .115 > 26) {
                   const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
                   const label = `${r.feud ? '⚔' : '☠'} ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
@@ -731,7 +736,7 @@
         }
       } });
     }
-    for (const r of mode === 'menu' ? [] : rivals) {
+    for (const r of mode === 'menu' ? [] : drawField()) {
       if (!r.alive && !r.dying) continue;
       const u = loopU(r.distance);
       if (u >= LOOP_ARC * SEG) continue;
@@ -788,7 +793,7 @@
     for (let j = 50; j >= 1; j--) road(0, 0, 0, 0, -j * SEG, -(j - 1) * SEG, Math.floor(mod(loopArcIndex - j, COUNT) / 3) % 2);
     // Racers on the ground join the ring's back-to-front order.
     const extra = [];
-    for (const r of mode === 'menu' ? [] : rivals) {
+    for (const r of mode === 'menu' ? [] : drawField()) {
       if (!r.alive && !r.dying) continue;
       const v = loopU(r.distance); let p, q;
       if (v >= arc && v < arc + 149 * SEG) { const a = ahead[Math.floor((v - arc) / SEG)], f = (v - arc) / SEG % 1, lx = lerp(a.x0, a.x1, f) + r.x * half, h = lerp(a.h0, a.h1, f); p = cam(lx, h + 60, v - arc); q = cam(lx, h + 600, v - arc); }
@@ -904,7 +909,7 @@
     };
     map.beginPath(); for (let i = 0; i <= 180; i++) { const [x, y] = point(i / 180); i ? map.lineTo(x, y) : map.moveTo(x, y); }
     map.strokeStyle = '#ffffff18'; map.lineWidth = 9; map.stroke(); map.strokeStyle = tracks[trackIndex].second; map.lineWidth = 1.5; map.stroke();
-    for (const r of rivals) { if (!r.alive) continue; const [x, y] = point(mod(r.distance, LENGTH) / LENGTH); map.fillStyle = r.color; map.beginPath(); map.arc(x, y, r.nemesis ? 4 : 2.5, 0, TAU); map.fill(); }
+    for (const r of drawField()) { if (!r.alive) continue; const [x, y] = point(mod(r.distance, LENGTH) / LENGTH); map.fillStyle = r.color; map.beginPath(); map.arc(x, y, r.nemesis || r.wing ? 4 : 2.5, 0, TAU); map.fill(); }
     const [x, y] = point(position / LENGTH); map.shadowColor = '#ddff46'; map.shadowBlur = 9; map.fillStyle = '#ddff46'; map.beginPath(); map.arc(x, y, 4, 0, TAU); map.fill(); map.shadowBlur = 0;
   }
   function drawStick() {

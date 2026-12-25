@@ -26,7 +26,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    applyTour(); applyLicense();
+    applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -44,7 +44,7 @@
   }
   function garage() {
     renderWeekly();
-    grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden');
+    grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; resetTrackBoss(); mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
@@ -278,6 +278,7 @@
     else if (rank === 1) { launchConfetti(); playFanfare(); robotSay('First place. Flawless victory', 'first-place'); }
     if (grandWin !== undefined) showEnding(grandWin);
     if (tourRun) showTourLine(tourRaceDone(false));
+    const wingLine = wingFinish(rank); $('result-wing').textContent = wingLine; $('result-wing').classList.toggle('hidden', !wingLine);
     checkDaily();
   }
   // ---- Rival AI: dodge hazards ahead, block the player (aggressive pilots), and use power-ups of their own.

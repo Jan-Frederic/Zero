@@ -173,6 +173,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'wing5', icon: '🤝', name: 'DREAM TEAM', info: 'Get your wingman NOVA to level 5.' },
     { id: 'lic-b', icon: '🎓', name: 'B LICENSE', info: 'Earn the B license.' },
     { id: 'lic-a', icon: '🎓', name: 'A LICENSE', info: 'Earn the A license.' },
     { id: 'lic-s', icon: '🎓', name: 'S LICENSE', info: 'Earn the S license.' },
@@ -549,6 +550,16 @@
     "FLIGHT ACE": "FLIEGERASS",
     "SUPERSTAR": "SUPERSTAR",
     "✓ EARNED": "✓ ERWORBEN",
+    "NOVA TAKEDOWN!": "NOVA SCHALTET AUS!",
+    "MISSILE INTERCEPTED": "RAKETE ABGEFANGEN",
+    "DREAM TEAM": "TRAUMTEAM",
+    "Get your wingman NOVA to level 5.": "Bring deinen Wingman NOVA auf Level 5.",
+    "GET IN MY SLIPSTREAM!": "AB IN MEINEN WINDSCHATTEN!",
+    "I HAVE GOT YOUR BACK!": "ICH HALTE DIR DEN RÜCKEN FREI!",
+    "GOING IN HOT!": "ICH GREIFE AN!",
+    "SPLASH ONE!": "EINER WENIGER!",
+    "MISSILE INTERCEPTED!": "RAKETE ABGEFANGEN!",
+    "WINGMAN LEVEL UP!": "WINGMAN STEIGT AUF!",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -752,6 +763,8 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^🤝 WINGMAN NOVA  ·  LV (\d+)  ·  (ON|OFF)$/, (m, a, b) => `🤝 WINGMAN NOVA  ·  LV ${a}  ·  ${b === 'ON' ? 'AN' : 'AUS'}`], [/^🤝 (➤|🛡|⚔) (DRAFT|GUARD|ATTACK)$/, (m, a, b) => `🤝 ${a} ${{ DRAFT: 'WINDSCHATTEN', GUARD: 'DECKUNG', ATTACK: 'ANGRIFF' }[b]}`],
+    [/^🤝 NOVA  ·  \+(\d+) XP  ·  LV (\d+)( ▲)?  ·  (\d+) TAKEDOWNS  ·  (\d+) SAVES$/, '🤝 NOVA  ·  +$1 XP  ·  LV $2$3  ·  $4 ABSCHÜSSE  ·  $5 RETTUNGEN'], [/^NOVA LEVEL (\d+)!$/, 'NOVA LEVEL $1!'], [/^🤝 NOVA  ·  WINGMAN LV (\d+)$/, '🤝 NOVA  ·  WINGMAN LV $1'],
     [/^🎓 PILOT LICENSES  ·  (\d+)\/(\d+)(.*)$/, '🎓 PILOTENLIZENZEN  ·  $1/$2$3'], [/^NEXT TEST: (\w+)$/, 'NÄCHSTE PRÜFUNG: $1'], [/^🎓 (\w) LICENSE EARNED!$/, '🎓 $1-LIZENZ ERWORBEN!'],
     [/^(🎓 \w\d(?: · |  ·  ))([A-Z ]+?)( ×\d| \d+\/\d+)(.*)$/, (m, a, g, n, rest) => `${a}${({ DRIFT: 'DRIFT', 'BIG AIR': 'GROSSER SPRUNG', 'UFO DOWN': 'UFO ABGESCHOSSEN', SLIPSTREAM: 'WINDSCHATTEN', 'CLOSE PASS': 'KNAPP VORBEI', TAKEDOWN: 'AUSGESCHALTET', RING: 'RING', 'LOOP GAP': 'LOOPING-LÜCKE', 'WALL RIDE': 'WANDFAHRT', SHORTCUT: 'ABKÜRZUNG', COMBO: 'COMBO', 'NEMESIS DOWN': 'ERZRIVALE AUSGESCHALTET' })[g] || g}${n}${rest.replace('🥇 ≤ ', '🥇 ≤ ').replace(/ S$/, ' S')}`],
     [/^PILOT LICENSE \/ (\w\d) · ([A-Z ]+?) ×(\d)$/, (m, id, g, n) => `PILOTENLIZENZ / ${id} · ${({ DRIFT: 'DRIFT', 'BIG AIR': 'GROSSER SPRUNG', 'UFO DOWN': 'UFO ABGESCHOSSEN', SLIPSTREAM: 'WINDSCHATTEN', 'CLOSE PASS': 'KNAPP VORBEI', TAKEDOWN: 'AUSGESCHALTET', RING: 'RING', 'LOOP GAP': 'LOOPING-LÜCKE', 'WALL RIDE': 'WANDFAHRT', SHORTCUT: 'ABKÜRZUNG', COMBO: 'COMBO', 'NEMESIS DOWN': 'ERZRIVALE AUSGESCHALTET' })[g] || g} ×${n}`],
@@ -1235,9 +1248,9 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up', 'new-game-plus', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up', 'new-game-plus', 'wing-draft', 'wing-guard', 'wing-attack', 'wing-takedown', 'wing-save', 'wing-level', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // Clips for rarer moments (nemesis radio, track events) are not part of the first download: they load once sound is on.
-  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up', 'new-game-plus']);
+  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', 'knocked-out', 'time-up', 'new-game-plus', 'wing-draft', 'wing-guard', 'wing-attack', 'wing-takedown', 'wing-save', 'wing-level']);
   const VOICE_BOOT = VOICE_CLIPS.filter(clip => !VOICE_LATE.has(clip));
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
@@ -1251,7 +1264,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'feud-won': 'Fehde beigelegt!', 'knocked-out': 'Ausgeschieden!', 'time-up': 'Zeit abgelaufen!', 'new-game-plus': 'New Game Plus freigeschaltet!', 'radio-feud-vex': 'Du schon wieder? Diesmal ist es persönlich.', 'radio-feud-kronos': 'Kronos vergisst nicht. Kronos zahlt heim.', 'radio-feud-null9': 'Grollprotokoll geladen. Ziel: du.', 'radio-feud-blaze': 'Revanche! Die Kameras wollen eine Revanche!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'feud-won': 'Fehde beigelegt!', 'knocked-out': 'Ausgeschieden!', 'time-up': 'Zeit abgelaufen!', 'new-game-plus': 'New Game Plus freigeschaltet!', 'wing-draft': 'Ab in meinen Windschatten!', 'wing-guard': 'Ich halte dir den Rücken frei!', 'wing-attack': 'Ich greife an!', 'wing-takedown': 'Einer weniger!', 'wing-save': 'Rakete abgefangen!', 'wing-level': 'Wingman steigt auf!', 'radio-feud-vex': 'Du schon wieder? Diesmal ist es persönlich.', 'radio-feud-kronos': 'Kronos vergisst nicht. Kronos zahlt heim.', 'radio-feud-null9': 'Grollprotokoll geladen. Ziel: du.', 'radio-feud-blaze': 'Revanche! Die Kameras wollen eine Revanche!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
     'radio-start-vex': 'Hier ist Vex. Versuch mitzuhalten, Anfänger.', 'radio-pass-vex': 'Zu langsam! Wir sehen uns im Ziel.', 'radio-passed-vex': 'Genieß die Führung, solange sie hält!', 'radio-last-vex': 'Letzte Runde. Verabschiede dich von deinem Schild.', 'radio-start-kronos': 'Kronos steht am Start. Zittere.', 'radio-pass-kronos': 'Aus dem Weg, Insekt!', 'radio-passed-kronos': 'Kronos lässt dich vorbei. Vorerst.', 'radio-last-kronos': 'Letzte Runde. Kronos verliert nie zweimal.', 'radio-start-null9': 'Null Neun online. Berechne deine Niederlage.', 'radio-pass-null9': 'Überholen abgeschlossen. Effizienz hundert Prozent.', 'radio-passed-null9': 'Fehler. Neuberechnung.', 'radio-last-null9': 'Letzte Runde. Wahrscheinlichkeit deines Sieges: null.', 'radio-start-blaze': 'Kameras auf mich, Baby!', 'radio-pass-blaze': 'Juhu! Hast du den Move gesehen?', 'radio-passed-blaze': 'Hey! Das war mein Scheinwerferlicht!', 'radio-last-blaze': 'Letzte Runde! Zeit für das große Finale!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
@@ -1836,7 +1849,7 @@
   // ---- Slipstream: tuck in right behind a rival to charge boost and pick up a little speed.
   let slip = 0, slipShown = false;
   function updateSlipstream(dt, track) {
-    const ahead = rivals.some(r => { const gap = r.distance - (distance + 1050); return r.alive && !r.dying && gap > 380 && gap < 2600 && Math.abs(r.x * track.width - playerX) < .2 * track.width; });
+    const ahead = wingSlip(track) || rivals.some(r => { const gap = r.distance - (distance + 1050); return r.alive && !r.dying && gap > 380 && gap < 2600 && Math.abs(r.x * track.width - playerX) < .2 * track.width; });
     slip = ahead ? Math.min(1, slip + dt * 2.5) : Math.max(0, slip - dt * 3);
     if (slip > .5) {
       energy = Math.min(100, energy + dt * 16);
@@ -2492,7 +2505,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    applyTour(); applyLicense();
+    applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2510,7 +2523,7 @@
   }
   function garage() {
     renderWeekly();
-    grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden');
+    grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; resetTrackBoss(); mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
@@ -2744,6 +2757,7 @@
     else if (rank === 1) { launchConfetti(); playFanfare(); robotSay('First place. Flawless victory', 'first-place'); }
     if (grandWin !== undefined) showEnding(grandWin);
     if (tourRun) showTourLine(tourRaceDone(false));
+    const wingLine = wingFinish(rank); $('result-wing').textContent = wingLine; $('result-wing').classList.toggle('hidden', !wingLine);
     checkDaily();
   }
   // ---- Rival AI: dodge hazards ahead, block the player (aggressive pilots), and use power-ups of their own.
@@ -3945,6 +3959,106 @@
       if (tutorial.step >= TUTORIAL.length) endTutorial(false); else renderTutorial();
     }
   }
+  // ==== Wingman: NOVA, an AI teammate who races alongside (switched on in the garage). Press C (or the 🤝 touch
+  // button) to cycle the order: DRAFT (drives just ahead in your lane, so you sit in its slipstream), GUARD (stays
+  // behind you and shoots down incoming missiles) and ATTACK (hunts the next rival ahead and rams it). NOVA is not a
+  // racer in the standings. Every race earns NOVA experience; higher levels mean shorter cooldowns.
+  const WING_ORDERS = ['draft', 'guard', 'attack'];
+  const WING_INFO = { draft: { icon: '➤', name: 'DRAFT' }, guard: { icon: '🛡', name: 'GUARD' }, attack: { icon: '⚔', name: 'ATTACK' } };
+  const WING_LINES = {
+    draft: 'Get in my slipstream!', guard: 'I have got your back!', attack: 'Going in hot!',
+    takedown: 'Splash one!', save: 'Missile intercepted!', level: 'Wingman level up!',
+  };
+  const WING_COLOR = '#3dffa6', WING_MAX_LEVEL = 10;
+  /** @type {any} */
+  let wing = null;
+  let fieldCache = null, fieldCacheAt = -1;
+  const wingXp = () => (profile.wing && profile.wing.xp) || 0;
+  const wingLevel = () => Math.min(WING_MAX_LEVEL, 1 + Math.floor(wingXp() / 100));
+  const wingCooldown = () => Math.max(8, 20 - wingLevel() * 1.2);
+  // Wingman races in the modes with a full field: grand prix, championship and knock-out (not in tests or the tour).
+  const wingAllowed = () => !!settings.wingman && ['race', 'cup', 'knockout'].includes(gameMode()) && !licTest && !tourRun;
+  // The racers to draw: the rivals plus NOVA (one array per frame).
+  function drawField() {
+    if (!wing) return rivals;
+    if (fieldCacheAt !== time || !fieldCache || fieldCache.length !== rivals.length + 1 || fieldCache[0] !== rivals[0]) { fieldCache = rivals.concat(wing); fieldCacheAt = time; }
+    return fieldCache;
+  }
+  // Called by startRace.
+  function spawnWing() {
+    wing = null; fieldCache = null; $('wing-order').classList.add('hidden');
+    if (!wingAllowed()) return;
+    wing = { wing: true, alive: true, dying: null, distance: distance + 1050 + 700, x: .32, lane: .32, speed: 0, color: WING_COLOR, dark: '#063a22', seed: 77, hull: 0, boosting: false, forkSide: 1, order: 'draft', readyAt: 0, takedowns: 0, saves: 0 };
+    renderWingOrder(); $('wing-order').classList.remove('hidden');
+  }
+  function wingRadio(kind) {
+    const line = WING_LINES[kind]; if (!line) return;
+    radioAt = time; radioUntil = time + 3;
+    const box = $('radio');
+    if (box) {
+      if (box.style && box.style.setProperty) box.style.setProperty('--radio', WING_COLOR);
+      $('radio-icon').textContent = '🤝'; $('radio-name').textContent = `🤝 NOVA  ·  WINGMAN LV ${wingLevel()}`; $('radio-text').textContent = line.toUpperCase();
+      box.classList.remove('hidden'); box.classList.remove('radio-down');
+    }
+    playNoiseBurst(.14, .04, 2600, 900); robotSay(line, `wing-${kind}`);
+  }
+  function cycleWingOrder() {
+    if (!wing || (mode !== 'racing' && mode !== 'countdown')) return;
+    wing.order = WING_ORDERS[(WING_ORDERS.indexOf(wing.order) + 1) % WING_ORDERS.length];
+    renderWingOrder(); wingRadio(wing.order);
+  }
+  function renderWingOrder() {
+    if (!wing) return;
+    const info = WING_INFO[wing.order]; $('wing-order').textContent = `🤝 ${info.icon} ${info.name}`;
+  }
+  // The rival NOVA goes after: the nearest one ahead of NOVA within reach.
+  function wingPrey() {
+    let best = null;
+    for (const r of rivals) if (r.alive && !r.dying && r.distance > wing.distance - 400 && r.distance - wing.distance < 12000 && (!best || r.distance < best.distance)) best = r;
+    return best;
+  }
+  function updateWing(dt, track) {
+    if (!wing || mode !== 'racing') return;
+    const p = distance + 1050, ready = time >= wing.readyAt;
+    let target, lane = clamp(playerX / track.width, -.7, .7), prey = null;
+    if (wing.order === 'draft') target = p + 1300;
+    else if (wing.order === 'guard') target = p - 900;
+    else { prey = wingPrey(); if (prey) { target = prey.distance - (ready ? 0 : 700); lane = prey.x; } else target = p + 2200; }
+    const gap = target - wing.distance, push = wing.order === 'attack' ? 9000 : 5000;
+    const want = Math.max(1500, speed + clamp(gap * 1.6, -5000, push));
+    wing.speed = lerp(wing.speed, want, Math.min(1, dt * 2.5)); wing.distance += wing.speed * dt;
+    wing.x = lerp(wing.x, lane, Math.min(1, dt * (wing.order === 'attack' ? 3 : 1.6))); wing.lane = wing.x;
+    wing.boosting = wing.speed > speed + 1500; wing.forkSide = forkSide || (wing.x < 0 ? -1 : 1);
+    if (prey && ready && Math.abs(prey.distance - wing.distance) < 260) {
+      wing.readyAt = time + wingCooldown();
+      createExplosion(prey.distance, prey.x * track.width, WING_COLOR, .6);
+      if (hitRival(prey, HEAVY_HIT * 2)) { wing.takedowns++; showCallout('NOVA TAKEDOWN!', WING_COLOR); wingRadio('takedown'); }
+    }
+    if (wing.order === 'guard' && ready && rivalMissiles.length) {
+      const m = rivalMissiles.shift(); wing.readyAt = time + wingCooldown(); wing.saves++;
+      createExplosion(m.distance, m.lane * track.width, WING_COLOR, .8); showCallout('MISSILE INTERCEPTED', WING_COLOR); wingRadio('save');
+    }
+  }
+  // NOVA's slipstream counts like a rival's.
+  const wingSlip = track => { if (!wing) return false; const gap = wing.distance - (distance + 1050); return gap > 380 && gap < 2600 && Math.abs(wing.x * track.width - playerX) < .2 * track.width; };
+  // Called at the finish: experience for NOVA. Returns the line for the results screen ('' without a wingman).
+  function wingFinish(placed) {
+    if (!wing) return '';
+    const before = wingLevel(), xp = 20 + wing.takedowns * 15 + wing.saves * 10 + (placed <= 3 ? 10 : 0);
+    profile.wing = { xp: wingXp() + xp }; saveProfile();
+    const lv = wingLevel();
+    if (lv > before) { showCallout(`NOVA LEVEL ${lv}!`, WING_COLOR); wingRadio('level'); }
+    if (lv >= 5) unlockAchievement('wing5');
+    return `🤝 NOVA  ·  +${xp} XP  ·  LV ${lv}${lv > before ? ' ▲' : ''}  ·  ${wing.takedowns} TAKEDOWNS  ·  ${wing.saves} SAVES`;
+  }
+  function renderWingToggle() {
+    const b = $('toggle-wing'); if (!b) return;
+    b.textContent = `🤝 WINGMAN NOVA  ·  LV ${wingLevel()}  ·  ${settings.wingman ? 'ON' : 'OFF'}`; b.classList.toggle('selected', !!settings.wingman);
+  }
+  $('toggle-wing').addEventListener('click', () => { setSetting('wingman', settings.wingman ? 'off' : 'on'); renderWingToggle(); });
+  $('wing-order').addEventListener('click', cycleWingOrder);
+  window.addEventListener('keydown', e => { if (e.code === 'KeyC' && !e.repeat) cycleWingOrder(); });
+  renderWingToggle();
   // ==== Zero-g zone and teleporters.
   // ---- Zero-g: the road ends and the ship floats on through an asteroid field. Throttle runs by itself in there;
   // up/down (▲▼, W/S) float the ship up and down instead. Rocks can be dodged sideways, over or under, or shot.
@@ -4319,7 +4433,7 @@
     if ((keys.has('KeyX') || keys.has('KeyF') || gesture.fire || gesture.fireQueued) && laserCooldown <= 0) { gesture.fireQueued = false; fireLaser(); }
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
-    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); updateLicense(dt); closePasses(track); updateStunts(dt);
+    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); updateLicense(dt); closePasses(track); updateStunts(dt); updateWing(dt, track);
     checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
@@ -5665,7 +5779,7 @@
         }
         if (s.depth > 90 && !s.tube && !skyGap && !floatingAt(s)) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
         if (mode !== 'menu') {
-          for (const r of rivals) {
+          for (const r of drawField()) {
             if (!r.alive && !r.dying) continue;
             const rz = mod(r.distance, LENGTH);
             const rs = side ? r.forkSide || (r.x < 0 ? -1 : 1) : 0;
@@ -5684,6 +5798,11 @@
               } else {
                 if (fruitRace) drawFruitRacer(rx, ry, rw * .115, r, roll); else drawShip(rx, ry, rw * .115, r.color, r.dark || '#393156', Math.sin(time + r.seed) * .1, false, r.boosting, false, roll);
                 if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
+                if (r.wing && rw * .115 > 22) {
+                  const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
+                  const label = `🤝 NOVA  ${WING_INFO[r.order].icon}`, w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .14;
+                  ctx.fillStyle = '#09091acc'; ctx.fillRect(rx - w / 2, ty - fs, w, fs + 6); ctx.fillStyle = WING_COLOR; ctx.fillText(label, rx, ty); ctx.restore();
+                }
                 if (r.nemesis && rw * .115 > 26) {
                   const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
                   const label = `${r.feud ? '⚔' : '☠'} ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
@@ -6100,7 +6219,7 @@
         }
       } });
     }
-    for (const r of mode === 'menu' ? [] : rivals) {
+    for (const r of mode === 'menu' ? [] : drawField()) {
       if (!r.alive && !r.dying) continue;
       const u = loopU(r.distance);
       if (u >= LOOP_ARC * SEG) continue;
@@ -6157,7 +6276,7 @@
     for (let j = 50; j >= 1; j--) road(0, 0, 0, 0, -j * SEG, -(j - 1) * SEG, Math.floor(mod(loopArcIndex - j, COUNT) / 3) % 2);
     // Racers on the ground join the ring's back-to-front order.
     const extra = [];
-    for (const r of mode === 'menu' ? [] : rivals) {
+    for (const r of mode === 'menu' ? [] : drawField()) {
       if (!r.alive && !r.dying) continue;
       const v = loopU(r.distance); let p, q;
       if (v >= arc && v < arc + 149 * SEG) { const a = ahead[Math.floor((v - arc) / SEG)], f = (v - arc) / SEG % 1, lx = lerp(a.x0, a.x1, f) + r.x * half, h = lerp(a.h0, a.h1, f); p = cam(lx, h + 60, v - arc); q = cam(lx, h + 600, v - arc); }
@@ -6273,7 +6392,7 @@
     };
     map.beginPath(); for (let i = 0; i <= 180; i++) { const [x, y] = point(i / 180); i ? map.lineTo(x, y) : map.moveTo(x, y); }
     map.strokeStyle = '#ffffff18'; map.lineWidth = 9; map.stroke(); map.strokeStyle = tracks[trackIndex].second; map.lineWidth = 1.5; map.stroke();
-    for (const r of rivals) { if (!r.alive) continue; const [x, y] = point(mod(r.distance, LENGTH) / LENGTH); map.fillStyle = r.color; map.beginPath(); map.arc(x, y, r.nemesis ? 4 : 2.5, 0, TAU); map.fill(); }
+    for (const r of drawField()) { if (!r.alive) continue; const [x, y] = point(mod(r.distance, LENGTH) / LENGTH); map.fillStyle = r.color; map.beginPath(); map.arc(x, y, r.nemesis || r.wing ? 4 : 2.5, 0, TAU); map.fill(); }
     const [x, y] = point(position / LENGTH); map.shadowColor = '#ddff46'; map.shadowBlur = 9; map.fillStyle = '#ddff46'; map.beginPath(); map.arc(x, y, 4, 0, TAU); map.fill(); map.shadowBlur = 0;
   }
   function drawStick() {
