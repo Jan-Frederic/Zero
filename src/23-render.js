@@ -270,6 +270,7 @@
         if (s.trampoline) drawTrampoline(s, t);
         if (s.stargate && mode !== 'menu' && s.depth > 3) drawStarGate(s, t);
         if (s.powerup && mode !== 'menu' && s.depth > 3 && !hitPowerups.has(Math.floor((distance + (s.index * SEG < mod(distance, LENGTH) ? LENGTH : 0)) / LENGTH) * COUNT + s.index)) drawPowerupPickup(s);
+        if (s.chip && mode !== 'menu' && s.depth > 3 && !chipHas(trackIndex, s.chip.n)) drawDataChip(s);
         if (s.hazard) drawHazard(s, t);
         for (const bomb of bombs) {
           const worldPosition = mod(bomb.distance, LENGTH);
@@ -315,7 +316,7 @@
                 if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
                 if (r.nemesis && rw * .115 > 26) {
                   const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
-                  const label = `☠ ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
+                  const label = `${r.feud ? '⚔' : '☠'} ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
                   ctx.fillStyle = '#09091acc'; ctx.fillRect(rx - w / 2, ty - fs, w, fs + 6); ctx.fillStyle = r.nemesis.color; ctx.fillText(label, rx, ty); ctx.restore();
                 }
               }

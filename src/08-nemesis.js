@@ -8,12 +8,12 @@
   // ---- Rival radio: the nemeses talk to you over the radio (a panel with their name and a voice line): at the start,
   // when they overtake you or you overtake them, on the final lap, when they hit you and a last curse when they go down.
   const RADIO_LINES = {
-    vex: { start: 'Vex here. Try to keep up, rookie.', pass: 'Too slow! See you at the finish.', passed: 'Enjoy the lead while it lasts!', last: 'Last lap. Say goodbye to your shield.', taunt: 'Vex here. You are going down, rookie!', down: 'Impossible! Vex is out!' },
-    kronos: { start: 'Kronos is on the grid. Tremble.', pass: 'Out of my way, insect!', passed: 'Kronos lets you pass. For now.', last: 'Final lap. Kronos never loses twice.', taunt: 'Kronos owns this track!', down: 'Kronos will return!' },
-    null9: { start: 'Null nine online. Calculating your defeat.', pass: 'Overtake complete. Efficiency one hundred percent.', passed: 'Error. Recalculating.', last: 'Final lap. Probability of your victory: zero.', taunt: 'Null nine. Target acquired.', down: 'Null nine. Offline.' },
-    blaze: { start: 'Cameras on me, baby!', pass: 'Woo! Did you see that move?', passed: 'Hey! That was my spotlight!', last: 'Last lap! Time for the big finale!', taunt: 'Ha! Eat my exhaust!', down: 'Noooo, my beautiful ship!' },
+    vex: { feud: 'You again? This time it is personal.', start: 'Vex here. Try to keep up, rookie.', pass: 'Too slow! See you at the finish.', passed: 'Enjoy the lead while it lasts!', last: 'Last lap. Say goodbye to your shield.', taunt: 'Vex here. You are going down, rookie!', down: 'Impossible! Vex is out!' },
+    kronos: { feud: 'Kronos remembers. Kronos repays.', start: 'Kronos is on the grid. Tremble.', pass: 'Out of my way, insect!', passed: 'Kronos lets you pass. For now.', last: 'Final lap. Kronos never loses twice.', taunt: 'Kronos owns this track!', down: 'Kronos will return!' },
+    null9: { feud: 'Grudge protocol loaded. Target: you.', start: 'Null nine online. Calculating your defeat.', pass: 'Overtake complete. Efficiency one hundred percent.', passed: 'Error. Recalculating.', last: 'Final lap. Probability of your victory: zero.', taunt: 'Null nine. Target acquired.', down: 'Null nine. Offline.' },
+    blaze: { feud: 'Rematch! The cameras want a rematch!', start: 'Cameras on me, baby!', pass: 'Woo! Did you see that move?', passed: 'Hey! That was my spotlight!', last: 'Last lap! Time for the big finale!', taunt: 'Ha! Eat my exhaust!', down: 'Noooo, my beautiful ship!' },
   };
-  const RADIO_KINDS = ['start', 'pass', 'passed', 'last'];
+  const RADIO_KINDS = ['start', 'pass', 'passed', 'last', 'feud'];
   let radioUntil = 0, radioAt = -99;
   function rivalRadio(r, kind, force = false) {
     const n = r && r.nemesis, line = n && RADIO_LINES[n.id][kind];
@@ -21,7 +21,7 @@
     radioAt = time; radioUntil = time + 3.6;
     const box = $('radio');
     if (box) {
-      if (box.style && box.style.setProperty) box.style.setProperty('--radio', n.color); $('radio-name').textContent = `☠ ${n.name}  ·  ${n.title}`; $('radio-text').textContent = line.toUpperCase();
+      if (box.style && box.style.setProperty) box.style.setProperty('--radio', n.color); $('radio-icon').textContent = kind === 'feud' ? '⚔' : '📻'; $('radio-name').textContent = kind === 'feud' ? `⚔ FEUD  ·  ${n.name}` : `☠ ${n.name}  ·  ${n.title}`; $('radio-text').textContent = line.toUpperCase();
       box.classList.remove('hidden'); box.classList.toggle('radio-down', kind === 'down');
     }
     playNoiseBurst(.18, .05, 2400, 800); robotSay(line, kind === 'taunt' || kind === 'down' ? `${kind}-${n.id}` : `radio-${kind}-${n.id}`);

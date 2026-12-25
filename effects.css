@@ -637,3 +637,14 @@ body.photo .radio{visibility:hidden!important}
 @media (max-width:600px) and (orientation:portrait){.radio{top:25%}.radio-body b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.radio,.radio-bars i{animation:none}}
 .home-action-wide.weekly-open{color:#ffd23f;border-color:#ffd23f66}
+/* Rival feuds and the data log (stats screen), feud line on the results screen */
+.result-feud{font:12px var(--mono)!important;letter-spacing:1px;color:#ff9bf2!important;margin:6px 0 0!important}
+.rival-trophies{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rival-trophy{--rival:#ff2a8a;display:grid;justify-items:center;gap:2px;padding:8px 4px;background:#ffffff08;border:1px solid #ffffff14;border-bottom:3px solid color-mix(in srgb,var(--rival) 40%,transparent);opacity:.6}
+.rival-trophy.won{opacity:1;border-bottom-color:var(--rival);box-shadow:0 0 14px color-mix(in srgb,var(--rival) 30%,transparent)}
+.rival-trophy i{font-style:normal;font-size:22px}.rival-trophy b{font:13px var(--mono);color:var(--rival)}.rival-trophy small{font:10px var(--mono);letter-spacing:1px;color:#a9a1bd}
+.data-log{display:grid;gap:6px;max-height:320px;overflow:auto;padding-right:4px}
+.data-track{padding:7px 10px;background:#ffffff08;border:1px solid #ffffff14;border-left:3px solid #4dffd2}
+.data-track b{display:flex;justify-content:space-between;font:12px var(--mono);letter-spacing:1px;color:#fff}.data-track b i{font-style:normal;color:#4dffd2;letter-spacing:3px}
+.data-track p{margin:4px 0 0;font:11px/1.4 var(--mono);color:#cfe9e2}.data-track p.locked{color:#5d5873}
+@media (max-width:600px){.rival-trophies{grid-template-columns:repeat(2,1fr)}}
