@@ -205,7 +205,7 @@
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
     const pd = mod(position + 1050, LENGTH), pf = segments[Math.floor(pd / SEG)].fork;
     const forkCam = forkSide && pf ? forkSide * forkSep(pf.k + pd % SEG / SEG, pf.len) * t.width : 0;
-    const cameraY = elevation + 1030 + skyAlt + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + forkCam + (photo ? photo.x : 0) + finishPan;
+    const cameraY = elevation + 1030 + skyAlt + zeroAlt + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + forkCam + (photo ? photo.x : 0) + finishPan;
     let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
@@ -248,6 +248,7 @@
       if (fall >= 0) { drawFallingSegment(s, a, b, t, fall); ctx.restore(); return; }
       if (part & 1) {
         if (s.tube) drawTubeSegment(s, a, b, t);
+        else if (floatingAt(s)) drawZeroGSegment(s, a, b, t);
         else if (skyGap) { if (s.fork.ring !== undefined) drawSkyRing(s, a, b); }
         else {
         ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
@@ -283,11 +284,13 @@
           line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
         }
         if (s.collapse && s.collapse.k >= 0) drawBridge(s, a, b, t);
+        if (s.zerog && s.zerog.k < 0 && s.zerog.k >= -3) roadStrip(a, b, -1, 1, s.index % 2 ? '#ffd23f' : '#1a1530');
+        if (s.teleport && s.teleport.k === 0 && s.depth > 2) drawPortals(s, a, b);
         if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
         if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
         if (s.arch && s.depth > 6) drawArch(s, t);
         }
-        if (s.depth > 90 && !s.tube && !skyGap) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
+        if (s.depth > 90 && !s.tube && !skyGap && !floatingAt(s)) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
         if (mode !== 'menu') {
           for (const r of rivals) {
             if (!r.alive && !r.dying) continue;
@@ -413,6 +416,57 @@
       line(a.x + a.w * l + tw, a.y + da, a.x + a.w * r + tw, a.y + da + tw * .3, '#ff7a2a', Math.max(1, a.w * .01));
     }
     ctx.globalAlpha = 1;
+  }
+  // ---- Zero-g: no road, just a void with stars, a corridor of glowing guide lines and tumbling asteroids.
+  function drawZeroGSegment(s, a, b, t) {
+    ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
+    const top = h => (ZEROG_TOP + 500) * h.scale * H * .5;
+    roadStrip(a, b, -1.6, 1.6, '#03020dd0');
+    ctx.fillStyle = '#ffffffaa';
+    for (let i = 0; i < 2; i++) { const f = random(s.index * 5 + i), x = lerp(a.x, b.x, f) + lerp(a.w, b.w, f) * (random(s.index * 11 + i) - .5) * 3, y = lerp(a.y, b.y, f); ctx.fillRect(x, y, 1.5, 1.5); }
+    if (s.index % 2 === 0) for (const side of [-1, 1]) {
+      line(a.x + a.w * side * 1.1, a.y, b.x + b.w * side * 1.1, b.y, t.second + 'aa', Math.max(1, a.w * .006));
+      line(a.x + a.w * side * 1.1, a.y - top(a), b.x + b.w * side * 1.1, b.y - top(b), t.edge + '88', Math.max(1, a.w * .006));
+    }
+    if (s.index % 10 === 0 && s.depth > 2) {
+      ctx.save(); ctx.strokeStyle = t.second; ctx.globalAlpha = Math.min(.8, s.depth / 20); ctx.lineWidth = Math.max(1, b.w * .01); ctx.shadowColor = t.second; ctx.shadowBlur = lowFx() ? 0 : 12;
+      ctx.strokeRect(b.x - b.w * 1.1, b.y - top(b), b.w * 2.2, top(b)); ctx.restore();
+    }
+    const rock = s.zerog.rock;
+    if (rock && s.depth > 1 && !(zeroG && zeroG.broken.has(rock.id))) {
+      const sc = (a.scale + b.scale) / 2, w = (a.w + b.w) / 2, x = (a.x + b.x) / 2 + w * rock.lane, y = (a.y + b.y) / 2 - rock.alt * sc * H * .5, r = w * .24, spin = time * .5 + rock.id;
+      const pts = []; for (let i = 0; i < 9; i++) { const ang = spin + i / 9 * TAU, rr = r * (.75 + .35 * random(rock.id * 9 + i)); pts.push([x + Math.cos(ang) * rr, y + Math.sin(ang) * rr * .9]); }
+      ctx.save(); if (s.depth > 110) ctx.globalAlpha = Math.max(0, 1 - (s.depth - 110) / 60);
+      polygon(pts, '#4a3f66'); ctx.strokeStyle = '#b9a7d8'; ctx.lineWidth = Math.max(1, r * .06); ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = '#2c2440'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x + Math.cos(spin * 1.3 + i * 2) * r * .4, y + Math.sin(spin * 1.3 + i * 2) * r * .35, r * (.12 + i * .04), 0, TAU); ctx.fill(); }
+      ctx.restore();
+    }
+  }
+  // ---- Teleporters: two swirling portals; the trap one gives itself away with a short red flicker now and then.
+  function drawPortals(s, a, b) {
+    const lapId = Math.floor((distance + 1050) / LENGTH), used = teleportsUsed.has(lapId * COUNT + s.index), trap = trapSide(s.index, lapId);
+    TELEPORT_LANES.forEach((lane, i) => {
+      const rx = b.w * .25, ry = b.w * .4, cx = b.x + b.w * lane, cy = b.y - ry * 1.02, flick = mode !== 'menu' && i === trap && (time + s.index) % 1.9 < .09;
+      const color = flick ? '#ff2a6d' : i ? '#7dfcff' : '#c77dff';
+      ctx.save(); ctx.globalAlpha = used ? .35 : 1;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rx); g.addColorStop(0, '#ffffff'); g.addColorStop(.35, color + 'cc'); g.addColorStop(1, '#1a0a3a');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#ffffffaa'; ctx.lineWidth = Math.max(1, rx * .05);
+      for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(cx, cy, rx * (.3 + k * .22), ry * (.3 + k * .22), 0, time * (2 + k) + k, time * (2 + k) + k + 2.2); ctx.stroke(); }
+      ctx.strokeStyle = color; ctx.shadowColor = color; ctx.shadowBlur = lowFx() ? 0 : 22; ctx.lineWidth = Math.max(2, rx * .14); ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.fillStyle = '#ffffff'; ctx.font = `900 ${Math.max(8, rx * .7)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('?', cx, cy - ry * 1.15);
+      ctx.restore();
+    });
+  }
+  function drawWarpFx() {
+    if (!warpFx) return;
+    const k = (time - warpFx.at) / .7;
+    if (k >= 1) { warpFx = null; return; }
+    const color = warpFx.trap ? '#ff2a6d' : '#7dfcff';
+    ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = color; ctx.lineWidth = 6 * (1 - k) + 1;
+    for (let i = 0; i < 4; i++) { const r = (k * 1.4 + i * .18) * Math.max(W, H) * .5; ctx.beginPath(); ctx.ellipse(W / 2, H * .45, r, r * .6, 0, 0, TAU); ctx.stroke(); }
+    for (let i = 0; i < 24; i++) { const ang = random(i * 3) * TAU, r0 = (.1 + k) * W * .3, r1 = r0 + W * .25; line(W / 2 + Math.cos(ang) * r0, H * .45 + Math.sin(ang) * r0 * .6, W / 2 + Math.cos(ang) * r1, H * .45 + Math.sin(ang) * r1 * .6, color, 2); }
+    ctx.restore();
   }
   // ---- The giant mech: body beside the road at its segment; the fist (raised over your lane or slamming) at its
   // target segment, so it is drawn over the road in between; craters where it struck.
@@ -841,7 +895,7 @@
       ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H * .45);
     }
     const loopCam = photo ? null : loopCamera();
-    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); drawCollapseChasm(); }
+    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); drawCollapseChasm(); drawWarpFx(); }
     if (roll || flip) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];

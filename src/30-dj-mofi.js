@@ -40,7 +40,7 @@
   function startDJ() {
     if (mode !== 'menu') return;
     unlockQuietly(); loadPoster();
-    mode = 'dj'; dj = { at: time, discs: [], record: null, shown: false };
+    closeForVideo(); mode = 'dj'; dj = { at: time, discs: [], record: null, shown: false };
     $('menu').classList.add('hidden'); document.body.classList.add('dj');
     enterClub();
   }
@@ -91,7 +91,7 @@
   function startIntro(scene = Math.max(0, nextCutscene())) {
     unlockQuietly();
     const def = CUTSCENES[scene];
-    mode = 'intro'; intro = { scene, def, at: time, said: {}, muzak: def.music ? def.music() : null, burst: null, hero: null, nextCrackle: 0, state: {} };
+    closeForVideo(); mode = 'intro'; intro = { scene, def, at: time, said: {}, muzak: def.music ? def.music() : null, burst: null, hero: null, nextCrackle: 0, state: {} };
     $('menu').classList.add('hidden'); document.body.classList.add('dj'); $('dj-skip').classList.remove('hidden');
   }
   function skipIntro() {
