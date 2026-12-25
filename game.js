@@ -32,6 +32,7 @@
   let mode = 'menu', position = 0, playerX = 0, speed = 0, energy = 100, shield = 100, elapsed = 0, lap = 1, lapStart = 0;
   let laps = [], rivals = [], ufos = [], bombs = [], segments = [], countdown = 3.6, messageTime = 0, collisionCooldown = 0, wallCooldown = 0, boosting = false;
   let jumpHeight = 0, jumpVelocity = 0, jumpBoostTimer = 0;
+  let tourRun = false; // racing a node of the galaxy tour (19-galaxy-tour.js)
   // Shot-down UFOs fly wild screen-space crash paths; new UFOs warp in to replace them.
   let musicHold = 0, lostLifeThisRace = false;
   let frameClock = 0;
@@ -119,7 +120,7 @@
   const laserCap = () => BASE_LASER_CAPACITY + profile.upgrades.laser * 2;
   const laserRecharge = () => BASE_LASER_RECHARGE * (1 - profile.upgrades.laser * .15);
   const boostDrain = () => 1 - profile.upgrades.boost * .2;
-  const topSpeed = () => (1 + profile.upgrades.boost * .03) * (survival ? 1 + (survival.level - 1) * .04 : 1);
+  const topSpeed = () => (1 + profile.upgrades.boost * .03) * (survival ? 1 + (survival.level - 1) * .04 : 1) * tourSpeed();
   let raceEarned = 0, creditPopAt = -9;
   function stat(key, add = 1) { profile.stats[key] = (profile.stats[key] || 0) + add; saveProfile(); return profile.stats[key]; }
   function addCredits(amount, why) {
@@ -169,6 +170,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'tour', icon: '🌌', name: 'STAR SAILOR', info: 'Win a galaxy tour.' },
     { id: 'combo5', icon: '🔥', name: 'ON FIRE', info: 'Push a stunt combo to ×5.' },
     { id: 'stylish', icon: '🕶', name: 'STYLE ICON', info: 'Finish a race with style grade S.' },
     { id: 'tamer', icon: '🐉', name: 'BEAST TAMER', info: 'Defeat the boss of each of the four long circuits.' },
@@ -492,6 +494,34 @@
     "Push a stunt combo to ×5.": "Treib eine Stunt-Combo auf ×5.",
     "STYLE ICON": "STIL-IKONE",
     "Finish a race with style grade S.": "Beende ein Rennen mit Stilnote S.",
+    "🌌 GALAXY TOUR": "🌌 GALAXIE-TOUR",
+    "GALAXY TOUR": "GALAXIE-TOUR",
+    "ROGUELIKE RUN / STAR MAP": "ROGUELIKE / STERNENKARTE",
+    "RACE": "RENNEN",
+    "ELITE RACE": "ELITE-RENNEN",
+    "REPAIR DOCK": "REPARATURDOCK",
+    "BLACK MARKET": "SCHWARZMARKT",
+    "SIGNAL": "SIGNAL",
+    "FLAGSHIP": "FLAGGSCHIFF",
+    "ARMOR PLATING": "PANZERUNG",
+    "OVERDRIVE CORE": "OVERDRIVE-KERN",
+    "SALVAGE DRONE": "BERGUNGSDROHNE",
+    "SPARE HULL": "ERSATZRUMPF",
+    "A SMUGGLER PAYS FOR AN ESCORT  ·  +200 CR TO THE BANK": "EIN SCHMUGGLER ZAHLT FÜR GELEITSCHUTZ  ·  +200 CR IN DIE KASSE",
+    "ION STORM  ·  HULL -25%": "IONENSTURM  ·  RUMPF -25 %",
+    "DERELICT FREIGHTER  ·  SALVAGED A FREE PERK": "VERLASSENER FRACHTER  ·  GRATIS-PERK GEBORGEN",
+    "AMBUSH AHEAD  ·  NEXT RACE STARTS WITH -20% HULL BUT PAYS DOUBLE": "HINTERHALT  ·  NÄCHSTES RENNEN MIT -20 % RUMPF, ABER DOPPELTER PRÄMIE",
+    "PICK A ROUTE INTO SECTOR 1.": "WÄHLE EINE ROUTE IN SEKTOR 1.",
+    "REPAIR DOCK  ·  HULL RESTORED TO 100%": "REPARATURDOCK  ·  RUMPF WIEDER AUF 100 %",
+    "RACE PENDING  ·  FINISH IT TO GO ON.": "RENNEN OFFEN  ·  BEENDE ES, UM WEITERZUKOMMEN.",
+    "LOST A LIFE. THE SECTOR IS STILL OPEN.": "EIN LEBEN VERLOREN. DER SEKTOR IST NOCH OFFEN.",
+    "SIX SECTORS  ·  HULL AND LIVES CARRY OVER  ·  WIN THE FLAGSHIP RACE": "SECHS SEKTOREN  ·  RUMPF UND LEBEN BLEIBEN  ·  GEWINNE DAS FLAGGSCHIFF-RENNEN",
+    "🏁 RACE: TOP 3  ·  ☠ ELITE: FASTER RIVALS, DOUBLE PAY, FREE PERK  ·  🔧 REPAIR  ·  🛒 PERKS  ·  📡 RANDOM EVENT  ·  👾 FLAGSHIP: WIN IT": "🏁 RENNEN: TOP 3  ·  ☠ ELITE: SCHNELLERE RIVALEN, DOPPELTE PRÄMIE, GRATIS-PERK  ·  🔧 REPARATUR  ·  🛒 PERKS  ·  📡 ZUFALLSEREIGNIS  ·  👾 FLAGGSCHIFF: GEWINNEN",
+    "START A NEW TOUR": "NEUE TOUR STARTEN",
+    "ABANDON TOUR  ·  HALF THE BANK": "TOUR ABBRECHEN  ·  HALBE KASSE",
+    "🌌 BACK TO THE STAR MAP": "🌌 ZURÜCK ZUR STERNENKARTE",
+    "STAR SAILOR": "STERNENSEGLER",
+    "Win a galaxy tour.": "Gewinne eine Galaxie-Tour.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -695,6 +725,14 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^🌌 GALAXY TOUR  ·  SECTOR (\d)\/(\d)$/, '🌌 GALAXIE-TOUR  ·  SEKTOR $1/$2'], [/^SECTOR (\d)\/(\d)  ·  HULL (\d+)%  ·  LIVES (\d+)  ·  BANK (\d+) CR$/, 'SEKTOR $1/$2  ·  RUMPF $3 %  ·  LEBEN $4  ·  KASSE $5 CR'],
+    [/^🌌 SECTOR (\d)\/(\d) · (RACE|ELITE RACE|FLAGSHIP) · (.+)$/, (m, a, b, c, d) => `🌌 SEKTOR ${a}/${b} · ${{ RACE: 'RENNEN', 'ELITE RACE': 'ELITE-RENNEN', FLAGSHIP: 'FLAGGSCHIFF' }[c]} · ${d}`],
+    [/^🌌 SECTOR (\d) CLEARED  ·  \+(\d+) CR TO THE TOUR BANK(.*)$/, (m, a, b, c) => `🌌 SEKTOR ${a} GESCHAFFT  ·  +${b} CR IN DIE TOUR-KASSE${c ? '  ·  ' + tr(c.replace(/^  ·  /, '')) : ''}`],
+    [/^SECTOR (\d) CLEARED\. PICK A ROUTE INTO SECTOR (\d)\.$/, 'SEKTOR $1 GESCHAFFT. WÄHLE EINE ROUTE IN SEKTOR $2.'], [/^🌌 P(\d+)  ·  TOP (\d) NEEDED  ·  -1 LIFE, TRY AGAIN$/, '🌌 P$1  ·  TOP $2 NÖTIG  ·  -1 LEBEN, NOCH EINMAL'],
+    [/^(🌌 )?TOUR WON  ·  (\d+) CR PAID OUT$/, '$1TOUR GEWONNEN  ·  $2 CR AUSGEZAHLT'], [/^(🌌 )?TOUR OVER IN SECTOR (\d)  ·  (\d+) CR PAID OUT$/, '$1TOUR VORBEI IN SEKTOR $2  ·  $3 CR AUSGEZAHLT'],
+    [/^BLACK MARKET  ·  (\d+) CR FROM THE BANK PER PERK$/, 'SCHWARZMARKT  ·  $1 CR AUS DER KASSE PRO PERK'], [/^BOUGHT (.+)$/, (m, a) => `GEKAUFT: ${tr(a)}`],
+    [/^(🛡|⚡|🛰|♥) (ARMOR PLATING|OVERDRIVE CORE|SALVAGE DRONE|SPARE HULL)  ·  (.+)$/, (m, a, b, c) => `${a} ${tr(b)}  ·  ${{ '-20% damage': '-20 % Schaden', '+4% top speed': '+4 % Spitzentempo', '+25% race pay': '+25 % Rennprämie', '+1 life': '+1 Leben' }[c] || c}`],
+    [/^\+(\d+) CR  (GALAXY TOUR|TOUR PAYOUT)$/, (m, a, b) => `+${a} CR  ${b === 'GALAXY TOUR' ? 'GALAXIE-TOUR' : 'TOUR-AUSZAHLUNG'}`],
     [/^COMBO ×(\d)  ·  \+(\d+) STYLE$/, 'COMBO ×$1  ·  +$2 STIL'], [/^STYLE ([SABC])  ·  (\d+) PTS  ·  BEST COMBO ×(\d)$/, 'STILNOTE $1  ·  $2 PKT  ·  BESTE COMBO ×$3'], [/^\+(\d+) CR  STYLE ([SABC])$/, '+$1 CR  STILNOTE $2'],
     [/^👑 GRAND FINALE  ·  (\d+)\/(\d+) WINS$/, '👑 GROSSES FINALE  ·  $1/$2 SIEGE'], [/^👑 GRAND FINALE  ·  🏆$/, '👑 GROSSES FINALE  ·  🏆'], [/^👑 GRAND FINALE · (.+)$/, '👑 GROSSES FINALE · $1'],
     [/^(\d+) LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS (\d+)$/, '$1 RUNDEN · NACH JEDER RUNDE FLIEGT DAS HINTERE FELD RAUS · SIEGE $2'], [/^BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD (\d+) CHECKPOINTS$/, 'GEGEN DIE UHR · JEDES TOR BRINGT ZEIT · REKORD $1 CHECKPOINTS'],
@@ -2418,7 +2456,9 @@
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
+    $('result-tour').classList.add('hidden');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
+    applyTour();
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2436,7 +2476,7 @@
   }
   function garage() {
     renderWeekly();
-    grandFinale = false;
+    grandFinale = false; tourRun = false;
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; resetTrackBoss(); mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
@@ -2603,7 +2643,7 @@
       showMessage(bubbleHits ? `BUBBLE ABSORBED IT  /  ${bubbleHits} LEFT` : 'BUBBLE POPPED!', .9); return false;
     }
     breakCombo();
-    shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) / hullStrength());
+    shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) * tourDamage() / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
     if (shield === 0) { destroyPlayer(); return true; }
     return false;
@@ -2622,6 +2662,7 @@
     $('result-lap').textContent = laps.length ? formatTime(Math.min(...laps)) : '— —:—';
     $('result-record').textContent = 'HULL LOST / THE WHOLE PACK WENT NOVA';
     $('results').classList.remove('hidden');
+    if (tourRun) showTourLine(tourRaceDone(true));
   }
   function finishTrial() {
     mode = 'finished'; boosting = false; document.body.classList.remove('boosting'); document.body.classList.add('paused');
@@ -2667,6 +2708,7 @@
     if (cup) showCupResults();
     else if (rank === 1) { launchConfetti(); playFanfare(); robotSay('First place. Flawless victory', 'first-place'); }
     if (grandWin !== undefined) showEnding(grandWin);
+    if (tourRun) showTourLine(tourRaceDone(false));
     checkDaily();
   }
   // ---- Rival AI: dodge hazards ahead, block the player (aggressive pilots), and use power-ups of their own.
@@ -2944,6 +2986,168 @@
       return `<div class="rival-trophy ${f.won ? 'won' : ''}" style="--rival:${n.color}"><i>${f.won ? '🏆' : f.open ? '⚔' : '☠'}</i><b>${n.name}</b><small>${state}</small></div>`;
     }).join('');
   }
+  // ==== Galaxy tour: a roguelike run across a star map of six sectors with branching routes.
+  // Every sector offers two or three nodes linked to the next sector: races (top 3 to go on), elite races (faster
+  // rivals, double pay and a free perk), repair docks, a black market selling perks and signals with random events.
+  // Hull and lives carry over from race to race; a wreck or a finish outside the top 3 costs a life. The flagship race
+  // in the last sector must be won. Race money piles up in the tour bank, paid out in full for a win, half otherwise.
+  // The tour lives in the profile, so it survives a reload.
+  const TOUR_SECTORS = 6, TOUR_PERK_PRICE = 150, TOUR_WIN_BONUS = 500;
+  const TOUR_NODES = {
+    race: { icon: '🏁', name: 'RACE' }, elite: { icon: '☠', name: 'ELITE RACE' }, repair: { icon: '🔧', name: 'REPAIR DOCK' },
+    shop: { icon: '🛒', name: 'BLACK MARKET' }, event: { icon: '📡', name: 'SIGNAL' }, final: { icon: '👾', name: 'FLAGSHIP' },
+  };
+  const TOUR_PERKS = {
+    armor: { icon: '🛡', name: 'ARMOR PLATING', info: '-20% damage' },
+    core: { icon: '⚡', name: 'OVERDRIVE CORE', info: '+4% top speed' },
+    salvage: { icon: '🛰', name: 'SALVAGE DRONE', info: '+25% race pay' },
+    life: { icon: '♥', name: 'SPARE HULL', info: '+1 life' },
+  };
+  const TOUR_EVENTS = {
+    smuggler: 'A SMUGGLER PAYS FOR AN ESCORT  ·  +200 CR TO THE BANK',
+    storm: 'ION STORM  ·  HULL -25%',
+    derelict: 'DERELICT FREIGHTER  ·  SALVAGED A FREE PERK',
+    ambush: 'AMBUSH AHEAD  ·  NEXT RACE STARTS WITH -20% HULL BUT PAYS DOUBLE',
+  };
+  const tourRandom = seed => () => { seed = seed + 0x6d2b79f5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  // Function declarations, not consts: topSpeed() and damageShield() call these, also before this part has loaded.
+  function tourOn() { return !!(profile.tour && !profile.tour.over); }
+  function tourPerk(id) { return tourRun && tourOn() && (profile.tour.perks[id] || 0) > 0; }
+  function tourDamage() { return tourPerk('armor') ? .8 : 1; }
+  function tourSpeed() { return tourPerk('core') ? 1.04 : 1; }
+  // A map: five sectors of two or three nodes, then the flagship. Links go to the nodes in the next sector that sit
+  // at about the same height, so the routes branch and merge.
+  function makeTourMap(seed) {
+    const rnd = tourRandom(seed), open = Math.max(1, Math.min(tracks.length, profile.unlocked || 1)), map = [];
+    for (let c = 0; c < TOUR_SECTORS - 1; c++) {
+      const n = c === 0 ? 2 : 2 + Math.floor(rnd() * 2), col = [];
+      for (let i = 0; i < n; i++) {
+        const r = rnd(), t = c === 0 ? 'race' : r < .45 ? 'race' : r < .6 ? 'elite' : r < .73 ? 'repair' : r < .86 ? 'shop' : 'event';
+        col.push({ t, k: Math.floor(rnd() * open), l: [] });
+      }
+      if (!col.some(x => x.t === 'race' || x.t === 'elite')) col[Math.floor(rnd() * n)].t = 'race';
+      map.push(col);
+    }
+    const bossTracks = [9, 10, 11, 12].filter(i => i < open);
+    map.push([{ t: 'final', k: bossTracks.length ? bossTracks[Math.floor(rnd() * bossTracks.length)] : open - 1, l: [] }]);
+    for (let c = 0; c < map.length - 1; c++) {
+      const a = map[c], b = map[c + 1], pos = (i, len) => len === 1 ? .5 : i / (len - 1);
+      a.forEach((node, i) => { b.forEach((_, j) => { if (Math.abs(pos(i, a.length) - pos(j, b.length)) <= .5) node.l.push(j); }); });
+    }
+    return map;
+  }
+  function newTour(seed = Math.floor(Math.random() * 1e9)) {
+    profile.tour = { seed, map: makeTourMap(seed), c: -1, i: -1, hull: 100, lives: Math.max(2, startLives()), bank: 0, perks: {}, ambush: false, over: false, won: false, note: 'PICK A ROUTE INTO SECTOR 1.' };
+    saveProfile(); renderTour();
+  }
+  // The nodes the player may pick now: all of sector 1 at the start, then the links of the current node.
+  const tourReachable = () => { const t = profile.tour; return t.c < 0 ? t.map[0].map((_, i) => i) : t.map[t.c][t.i].l; };
+  function pickTourNode(c, i) {
+    const t = profile.tour; if (!tourOn()) return;
+    if (t.pending) { if (c === t.c && i === t.i) raceTourNode(); return; } // a race left unfinished must be raced again
+    if (c !== t.c + 1 || !tourReachable().includes(i)) return;
+    const node = t.map[c][i]; t.prevI = t.i; t.c = c; t.i = i; t.choice = null;
+    if (node.t === 'race' || node.t === 'elite' || node.t === 'final') { t.pending = true; t.note = 'RACE PENDING  ·  FINISH IT TO GO ON.'; saveProfile(); raceTourNode(); return; }
+    if (node.t === 'repair') { t.hull = 100; t.note = 'REPAIR DOCK  ·  HULL RESTORED TO 100%'; }
+    if (node.t === 'shop') { t.choice = tourPerkOffer(tourRandom(t.seed + c * 31 + i)); t.note = `BLACK MARKET  ·  ${TOUR_PERK_PRICE} CR FROM THE BANK PER PERK`; }
+    if (node.t === 'event') {
+      const keys = Object.keys(TOUR_EVENTS), ev = keys[Math.floor(tourRandom(t.seed + c * 17 + i)() * keys.length)];
+      if (ev === 'smuggler') t.bank += 200;
+      if (ev === 'storm') t.hull = Math.max(10, t.hull - 25);
+      if (ev === 'derelict') grantTourPerk(tourPerkOffer(tourRandom(t.seed + c * 7 + i))[0]);
+      if (ev === 'ambush') t.ambush = true;
+      t.note = TOUR_EVENTS[ev];
+    }
+    soundEffect(660, .12, 'triangle'); saveProfile(); renderTour();
+  }
+  // Two different perks, SPARE HULL always possible, the others only once.
+  function tourPerkOffer(rnd) {
+    const pool = Object.keys(TOUR_PERKS).filter(id => id === 'life' || !profile.tour.perks[id]), out = [];
+    while (out.length < 2 && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+    return out;
+  }
+  function grantTourPerk(id) {
+    const t = profile.tour; if (!id) return;
+    t.perks[id] = (t.perks[id] || 0) + 1; if (id === 'life') t.lives++;
+  }
+  function buyTourPerk(id) {
+    const t = profile.tour; if (!tourOn() || !t.choice || !t.choice.includes(id) || t.bank < TOUR_PERK_PRICE) return;
+    t.bank -= TOUR_PERK_PRICE; grantTourPerk(id); t.choice = null; t.note = `BOUGHT ${TOUR_PERKS[id].name}`;
+    playToneSweep(500, 1100, .2, 'triangle', .05); saveProfile(); renderTour();
+  }
+  function raceTourNode() {
+    closeDialogs(); if (gameMode() !== 'race') setSetting('gameMode', 'race');
+    const t = profile.tour, node = t.map[t.c][t.i];
+    customRun = false; grandFinale = false; tourRun = true; selectTrack(node.k - trackIndex); startRace();
+  }
+  // Called by startRace: the tour's hull, lives and rival pace.
+  function applyTour() {
+    if (!tourRun || !tourOn()) { tourRun = false; return; }
+    const t = profile.tour, node = t.map[t.c][t.i];
+    if (t.ambush) { t.ambush = false; t.ambushPaid = true; saveProfile(); }
+    shield = Math.max(10, t.hull - (t.ambushPaid ? 20 : 0)); lives = t.lives;
+    if (node.t === 'elite' || node.t === 'final') rivals.forEach(r => { r.speed *= node.t === 'final' ? 1.08 : 1.06; });
+    $('hud-track').textContent = `🌌 SECTOR ${t.c + 1}/${TOUR_SECTORS} · ${TOUR_NODES[node.t].name} · ${tracks[trackIndex].name}`;
+  }
+  // Called at the finish (wrecked = shields down with no life left). Returns the line for the results screen.
+  function tourRaceDone(wrecked) {
+    const t = profile.tour, node = t.map[t.c][t.i], need = node.t === 'final' ? 1 : 3, place = wrecked ? wreckRank : rank;
+    const pass = !wrecked && place <= need;
+    t.hull = wrecked ? 60 : Math.max(10, Math.round(shield)); t.lives = wrecked ? 0 : lives; t.pending = false;
+    let line;
+    if (pass) {
+      let pay = 120 + t.c * 60; if (node.t === 'elite') pay *= 2; if (t.perks.salvage) pay = Math.round(pay * 1.25);
+      if (t.ambushPaid) pay *= 2;
+      t.bank += pay; line = `🌌 SECTOR ${t.c + 1} CLEARED  ·  +${pay} CR TO THE TOUR BANK`;
+      if (node.t === 'elite') { const p = tourPerkOffer(tourRandom(t.seed + t.c * 13))[0]; grantTourPerk(p); line += `  ·  ${TOUR_PERKS[p].name}`; }
+      if (node.t === 'final') { t.won = true; t.bank += TOUR_WIN_BONUS; line = endTour(true); }
+      else t.note = `SECTOR ${t.c + 1} CLEARED. PICK A ROUTE INTO SECTOR ${t.c + 2}.`;
+    } else {
+      t.lives = Math.max(0, (wrecked ? 1 : t.lives) - 1);
+      if (t.lives <= 0) line = endTour(false);
+      else { t.c--; t.i = t.c < 0 ? -1 : t.prevI; line = `🌌 P${place}  ·  TOP ${need} NEEDED  ·  -1 LIFE, TRY AGAIN`; t.note = 'LOST A LIFE. THE SECTOR IS STILL OPEN.'; }
+    }
+    t.ambushPaid = false; saveProfile(); renderTour();
+    invasionArmed = false; advanceTrack = false;
+    const again = $('again').firstElementChild; if (again) again.textContent = t.over ? 'BACK TO THE GARAGE' : '🌌 BACK TO THE STAR MAP';
+    return line;
+  }
+  function endTour(won) {
+    const t = profile.tour, pay = won ? t.bank : Math.floor(t.bank / 2);
+    t.over = true; t.won = won; t.note = won ? `TOUR WON  ·  ${pay} CR PAID OUT` : `TOUR OVER IN SECTOR ${t.c + 1}  ·  ${pay} CR PAID OUT`;
+    const st = profile.stats; st.tourBest = Math.max(st.tourBest || 0, won ? TOUR_SECTORS : t.c + 1);
+    if (won) { st.toursWon = (st.toursWon || 0) + 1; unlockAchievement('tour'); }
+    if (pay) addCredits(pay, won ? 'GALAXY TOUR' : 'TOUR PAYOUT');
+    saveProfile();
+    return `🌌 ${t.note}`;
+  }
+  function showTourLine(line) { $('result-tour').textContent = line; $('result-tour').classList.remove('hidden'); }
+  function abandonTour() { if (!tourOn()) return; endTour(false); renderTour(); }
+  function renderTour() {
+    const b = $('open-tour'), t = profile.tour, on = tourOn();
+    if (b) b.textContent = on ? `🌌 GALAXY TOUR  ·  SECTOR ${Math.max(1, t.c + 1)}/${TOUR_SECTORS}` : '🌌 GALAXY TOUR';
+    const map = $('tour-map'); if (!map) return;
+    $('tour-new').classList.toggle('hidden', on); $('tour-abandon').classList.toggle('hidden', !on);
+    if (!t) { map.innerHTML = ''; $('tour-status').textContent = 'SIX SECTORS  ·  HULL AND LIVES CARRY OVER  ·  WIN THE FLAGSHIP RACE'; $('tour-note').textContent = ''; $('tour-choice').innerHTML = ''; $('tour-perks').textContent = ''; return; }
+    const reach = on ? tourReachable() : [];
+    map.innerHTML = t.map.map((col, c) => `<div class="tour-col"><small>${c + 1}</small>${col.map((node, i) => {
+      const here = c === t.c && i === t.i, open = on && (t.pending ? here : c === t.c + 1 && reach.includes(i)), past = c < t.c || here;
+      const label = node.t === 'race' || node.t === 'elite' || node.t === 'final' ? tracks[node.k].name : TOUR_NODES[node.t].name;
+      return `<button type="button" class="tour-node tour-${node.t}${here ? ' current' : ''}${open ? ' open' : ''}${past && !here ? ' past' : ''}" data-c="${c}" data-i="${i}"${open ? '' : ' disabled'}><b>${TOUR_NODES[node.t].icon}</b><span>${label}</span></button>`;
+    }).join('')}</div>`).join('');
+    $('tour-status').textContent = `SECTOR ${Math.max(1, t.c + 1)}/${TOUR_SECTORS}  ·  HULL ${t.hull}%  ·  LIVES ${t.lives}  ·  BANK ${t.bank} CR`;
+    $('tour-note').textContent = t.note || '';
+    const perks = Object.entries(t.perks).filter(([, n]) => n > 0).map(([id, n]) => `${TOUR_PERKS[id].icon} ${TOUR_PERKS[id].name}${n > 1 ? ` ×${n}` : ''}`);
+    $('tour-perks').textContent = perks.length ? perks.join('  ·  ') : '';
+    $('tour-choice').innerHTML = on && t.choice ? t.choice.map(id => `<button type="button" class="setup-option tour-perk" data-perk="${id}"${t.bank < TOUR_PERK_PRICE ? ' disabled' : ''}>${TOUR_PERKS[id].icon} ${TOUR_PERKS[id].name}  ·  ${TOUR_PERKS[id].info}</button>`).join('') : '';
+  }
+  function openTour() { renderTour(); openDialog('tour-screen'); }
+  $('open-tour').addEventListener('click', openTour);
+  $('tour-new').addEventListener('click', () => newTour());
+  $('tour-abandon').addEventListener('click', abandonTour);
+  $('tour-map').addEventListener('click', e => { const n = /** @type {HTMLElement} */ (e.target).closest?.('.tour-node'); if (n) pickTourNode(Number(n.getAttribute('data-c')), Number(n.getAttribute('data-i'))); });
+  $('tour-choice').addEventListener('click', e => { const n = /** @type {HTMLElement} */ (e.target).closest?.('[data-perk]'); if (n) buyTourPerk(n.getAttribute('data-perk')); });
+  renderTour();
   // ==== Grand finale and New Game+.
   // Win every story circuit (P1) to open the grand finale: STARLINE ORBIT with all four nemeses on the grid and the four
   // track bosses one after another (laps 2 to 5). Winning it unlocks New Game+, a mutator: mirrored circuits, faster and
@@ -4161,6 +4365,7 @@
   // After a win the main button leads on to the next circuit: first the invasion, then (from its results) the next race.
   let advanceTrack = false;
   function raceAgain() {
+    if (tourRun) { garage(); openTour(); return; }
     if (invasionArmed) startInvasion();
     else if (advanceTrack) { advanceTrack = false; selectTrack(1); startRace(); }
     else startRace();
@@ -6279,7 +6484,7 @@
   renderLock();
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
-  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
   function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).
