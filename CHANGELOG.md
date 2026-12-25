@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.37.0](https://github.com/Jan-Frederic/Zero/compare/v1.36.0...v1.37.0) (2026-12-25)
+
+### Features
+
+* banked curves, a gap at the top of the looping and a gravity-flip event ([efb60c3](https://github.com/Jan-Frederic/Zero/commit/efb60c3bcf93382da187402f01a6040399c7acbe))
+
 # [1.36.0](https://github.com/Jan-Frederic/Zero/compare/v1.35.0...v1.36.0) (2026-12-24)
 
 ### Features
