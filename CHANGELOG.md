@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.40.0](https://github.com/Jan-Frederic/Zero/compare/v1.39.0...v1.40.0) (2026-12-25)
+
+### Features
+
+* track builder with share links ([c1a70ae](https://github.com/Jan-Frederic/Zero/commit/c1a70ae4a4981b9fe996bb86220dda1dae29e9c9))
+
 # [1.39.0](https://github.com/Jan-Frederic/Zero/compare/v1.38.0...v1.39.0) (2026-12-25)
 
 ### Features
