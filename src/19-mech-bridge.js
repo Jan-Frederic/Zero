@@ -44,7 +44,7 @@
     mech = { side: Math.random() < .5 ? -1 : 1, started: time, phase: 'arrive', t: 0, gap: 18000, arms: [MECH_ARM_HP, MECH_ARM_HP], arm: 0, lane: 0, dying: 0, leaving: 0 };
     showMessage('GIANT MECH!  DODGE ITS FIST  /  SHOOT THE RAISED ARM', 2); robotSay('Giant mech incoming!', 'giant-mech'); playToneSweep(90, 40, 1.4, 'sawtooth', .1); shake = Math.max(shake, .8);
   }
-  function mechBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || boss); }
+  function mechBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || seg.zerog || boss); }
   function updateMech(dt, seg, track) {
     const w = track.width, p = distance + 1050;
     // Craters: driving through one hurts and brakes.

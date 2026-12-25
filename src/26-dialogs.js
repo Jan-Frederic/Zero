@@ -73,6 +73,8 @@
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
   function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
+  function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).
   let healthSeen = false;
   try { healthSeen = sessionStorage.getItem('morbid-health-ok') === '1'; } catch { /* show it */ }

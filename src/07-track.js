@@ -94,8 +94,8 @@
   }
   // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
   function trackZones() {
-    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }] };
-    const z = { tubes: [], loopStart: -1, forks: [], collapses: [] };
+    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG] };
+    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [] };
     [...customTrack.slots].forEach((id, i) => {
       const at = i * SLOT_LEN;
       if (id === '7' || id === '8') z.tubes.push({ start: at, len: SLOT_LEN, loop: id === '8' });
@@ -172,6 +172,15 @@
     }
     // Collapsing bridges: a short run-up (k < 0) where the warning comes, then the bridge itself.
     for (const zone of zones.collapses) for (let k = -25; k < zone.len; k++) { const s = segments[mod(zone.start + k, COUNT)]; s.collapse = { k, len: zone.len }; if (k >= 0) { s.tower = false; s.arch = false; } }
+    // Zero-g zones: the road ends and the ship floats through an asteroid field (k < 0: the run-up with the warning).
+    for (const zone of zones.zerog) for (let k = -25; k < zone.len + 6; k++) {
+      const s = segments[mod(zone.start + k, COUNT)], rock = k >= 8 && k < zone.len - 14 && k % 7 === 1;
+      s.zerog = { k, len: zone.len, rock: rock ? { lane: ZEROG_ROCK_LANES[(k - 1) / 7 % ZEROG_ROCK_LANES.length], alt: ZEROG_ROCK_ALTS[(k - 1) / 7 % ZEROG_ROCK_ALTS.length], id: zone.start + k } : undefined };
+      if (k >= 0 && k < zone.len) { s.tower = false; s.arch = false; }
+      if (k >= -4) { s.pad = false; s.clear = true; }
+    }
+    // Teleporters: two portals side by side; one warps you ahead, the other one is a trap.
+    for (const index of zones.teleports) for (let k = -4; k <= 4; k++) { const s = segments[mod(index + k, COUNT)]; s.teleport = { k, index }; s.pad = false; s.clear = true; }
     // Banked curves: the sharpest bends of every circuit tilt. The picture leans with them and they push the ship outwards less.
     const maxCurve = Math.max(...segments.map(s => Math.abs(s.curve))) || 1;
     const rawBank = segments.map(s => s.clear ? 0 : clamp((Math.abs(s.curve) / maxCurve - .55) / .3, 0, 1) * Math.sign(s.curve));

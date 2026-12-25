@@ -156,6 +156,7 @@
     { id: 'podium', icon: '🥉', name: 'PODIUM PILOT', info: 'Finish in the top 3.' },
     { id: 'win', icon: '🏆', name: 'PURE OVERDRIVE', info: 'Win a race.' },
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
+    { id: 'zerog', icon: '🪐', name: 'SPACE WALKER', info: 'Float through a zero-g zone without touching an asteroid.' },
     { id: 'mech', icon: '🦾', name: 'SCRAP METAL', info: 'Bring down the giant mech.' },
     { id: 'rings', icon: '⭕', name: 'RING MASTER', info: 'Fly through every ring of the sky jump.' },
     { id: 'cats10', icon: '🐱', name: 'CRAZY CAT PILOT', info: 'Pixel-poof 10 cats.' },
@@ -393,7 +394,10 @@
     'FORK AHEAD  /  LEFT: CORKSCREW  ·  RIGHT: SKY JUMP': 'GABELUNG  /  LINKS: KORKENZIEHER  ·  RECHTS: SCHANZE', 'SKY JUMP!  HIT THE RAMP AT FULL SPEED': 'SCHANZE!  VOLLGAS AUF DIE RAMPE',
     'SKY JUMP!  FLY THROUGH THE RINGS': 'SCHANZE!  FLIEG DURCH DIE RINGE', 'ALL RINGS!  +20 BOOST': 'ALLE RINGE!  +20 BOOST', 'CORKSCREW': 'KORKENZIEHER', 'SKY JUMP': 'SCHANZE',
     "UNSTABLE BRIDGE  /  DON'T SLOW DOWN!": 'BRÜCKE INSTABIL  /  NICHT LANGSAMER WERDEN!', 'GIANT MECH!  DODGE ITS FIST  /  SHOOT THE RAISED ARM': 'RIESEN-MECH!  WEICH DER FAUST AUS  /  SCHIESS AUF DEN ERHOBENEN ARM',
-    'THE MECH STOMPS OFF': 'DER MECH STAMPFT DAVON', 'MECH ARM BLOWN OFF!': 'MECH-ARM ABGESCHOSSEN!', 'MECH DOWN!': 'MECH ZERSTÖRT!', 'MECH DOWN': 'MECH ZERSTÖRT', 'Bring down the giant mech.': 'Bring den Riesen-Mech zu Fall.',
+    'THE MECH STOMPS OFF': 'DER MECH STAMPFT DAVON',
+    'ZERO-G AHEAD  /  ▲▼ TO FLOAT': 'SCHWERELOS-ZONE  /  ▲▼ ZUM SCHWEBEN', 'CLEAN FLIGHT!  +20 BOOST': 'SAUBERER FLUG!  +20 BOOST', 'ASTEROID BLASTED': 'ASTEROID ZERSCHOSSEN',
+    'TELEPORTERS  /  ONE OF THEM IS A TRAP': 'TELEPORTER  /  EINER IST EINE FALLE', 'TRAP PORTAL!  THROWN BACK': 'FALLE!  ZURÜCKGEWORFEN', 'WARP!  JUMPED AHEAD': 'WARP!  WEIT NACH VORN',
+    'Float through a zero-g zone without touching an asteroid.': 'Schwebe durch eine Schwerelos-Zone, ohne einen Asteroiden zu berühren.', 'MECH ARM BLOWN OFF!': 'MECH-ARM ABGESCHOSSEN!', 'MECH DOWN!': 'MECH ZERSTÖRT!', 'MECH DOWN': 'MECH ZERSTÖRT', 'Bring down the giant mech.': 'Bring den Riesen-Mech zu Fall.',
     '🧱 TRACK BUILDER': '🧱 STRECKEN-BAUKASTEN', 'TRACK BUILDER': 'STRECKEN-BAUKASTEN', 'BUILD · RACE · SHARE': 'BAUEN · FAHREN · TEILEN', 'PICK A PIECE, THEN TAP A SLOT': 'BAUTEIL WÄHLEN, DANN EIN FELD ANTIPPEN',
     '🎲 RANDOM': '🎲 ZUFALL', '⌫ CLEAR': '⌫ LEEREN', '🔗 SHARE LINK': '🔗 LINK TEILEN', 'RACE THIS TRACK': 'DIESE STRECKE FAHREN', 'STRAIGHT': 'GERADE', 'LEFT': 'LINKS', 'RIGHT': 'RECHTS', 'HARD LEFT': 'SCHARF LINKS', 'HARD RIGHT': 'SCHARF RECHTS',
     'S-BEND': 'S-KURVE', 'HILLS': 'HÜGEL', 'TUBE': 'RÖHRE', 'FORK': 'GABELUNG', 'THE START NEEDS A PLAIN PIECE': 'DER START BRAUCHT EIN EINFACHES TEIL', 'NO ROOM FOR THAT PIECE HERE': 'HIER IST KEIN PLATZ FÜR DIESES TEIL',
@@ -559,7 +563,7 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^THE BRIDGE COLLAPSED!  (.+)$/, (m, a) => `DIE BRÜCKE IST EINGESTÜRZT!  ${tr(a)}`], [/^CRATER!  (.+)$/, (m, a) => `KRATER!  ${tr(a)}`], [/^MECH ARM HIT  (▮*)$/, 'MECH-ARM GETROFFEN  $1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^THE BRIDGE COLLAPSED!  (.+)$/, (m, a) => `DIE BRÜCKE IST EINGESTÜRZT!  ${tr(a)}`], [/^ASTEROID!  (.+)$/, (m, a) => `ASTEROID!  ${tr(a)}`], [/^CRATER!  (.+)$/, (m, a) => `KRATER!  ${tr(a)}`], [/^MECH ARM HIT  (▮*)$/, 'MECH-ARM GETROFFEN  $1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],
@@ -727,8 +731,8 @@
   }
   // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
   function trackZones() {
-    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }] };
-    const z = { tubes: [], loopStart: -1, forks: [], collapses: [] };
+    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG] };
+    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [] };
     [...customTrack.slots].forEach((id, i) => {
       const at = i * SLOT_LEN;
       if (id === '7' || id === '8') z.tubes.push({ start: at, len: SLOT_LEN, loop: id === '8' });
@@ -805,6 +809,15 @@
     }
     // Collapsing bridges: a short run-up (k < 0) where the warning comes, then the bridge itself.
     for (const zone of zones.collapses) for (let k = -25; k < zone.len; k++) { const s = segments[mod(zone.start + k, COUNT)]; s.collapse = { k, len: zone.len }; if (k >= 0) { s.tower = false; s.arch = false; } }
+    // Zero-g zones: the road ends and the ship floats through an asteroid field (k < 0: the run-up with the warning).
+    for (const zone of zones.zerog) for (let k = -25; k < zone.len + 6; k++) {
+      const s = segments[mod(zone.start + k, COUNT)], rock = k >= 8 && k < zone.len - 14 && k % 7 === 1;
+      s.zerog = { k, len: zone.len, rock: rock ? { lane: ZEROG_ROCK_LANES[(k - 1) / 7 % ZEROG_ROCK_LANES.length], alt: ZEROG_ROCK_ALTS[(k - 1) / 7 % ZEROG_ROCK_ALTS.length], id: zone.start + k } : undefined };
+      if (k >= 0 && k < zone.len) { s.tower = false; s.arch = false; }
+      if (k >= -4) { s.pad = false; s.clear = true; }
+    }
+    // Teleporters: two portals side by side; one warps you ahead, the other one is a trap.
+    for (const index of zones.teleports) for (let k = -4; k <= 4; k++) { const s = segments[mod(index + k, COUNT)]; s.teleport = { k, index }; s.pad = false; s.clear = true; }
     // Banked curves: the sharpest bends of every circuit tilt. The picture leans with them and they push the ship outwards less.
     const maxCurve = Math.max(...segments.map(s => Math.abs(s.curve))) || 1;
     const rawBank = segments.map(s => s.clear ? 0 : clamp((Math.abs(s.curve) / maxCurve - .55) / .3, 0, 1) * Math.sign(s.curve));
@@ -909,7 +922,7 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
   const VOICE_DE = {
@@ -922,7 +935,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'teleport': 'Wähle ein Portal!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
     'taunt-null9': 'Null Neun. Ziel erfasst.', 'down-null9': 'Null Neun. Offline.',
@@ -2142,7 +2155,7 @@
     if (!customRun && trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; mech = null; craters = []; mechNextAt = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null;
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
     const track = tracks[trackIndex];
     const lanes = [-.6, -.3, 0, .3, .6], colors = ['#ff46bc', '#ffda46', '#9d6aff', '#3dffa6', '#ff774b', '#66aaff', '#e3ff6c', '#ff795e', '#a7ff54', '#61baff', '#e874ff', '#ffcb4d', '#73f1ed', '#fc69a7', '#a2ff72', '#d0a3ff', '#ff8756', '#59d8ff', '#f4f067'];
@@ -2176,7 +2189,7 @@
   function garage() {
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; mech = null; craters = []; mechNextAt = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
     explosions = []; laserShots = []; enemyShots = []; bombs = []; ufos = []; particles = []; screenFlash = 0;
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; callout = null; hyperTime = 0; boss = null; bossAttacks = []; document.body.classList.remove('hyper', 'boss');
@@ -2186,7 +2199,7 @@
   function fireLaser() {
     if (tutorial) tutorial.fired = true;
     if (laserAmmo <= 0 && !hyper()) { laserCooldown = .5; showMessage('LASER CELLS RECHARGING', .7); return; }
-    if (hitMechArm()) return;
+    if (hitMechArm() || hitAsteroid()) return;
     const track = tracks[trackIndex];
     const reach = hyper() ? .6 : .32;
     const target = rivals.filter(r => r.alive && r.distance > distance + 1350 && r.distance < distance + (hyper() ? 26000 : 19000) && Math.abs(r.x * track.width - playerX) < track.width * reach)
@@ -2568,7 +2581,7 @@
     mech = { side: Math.random() < .5 ? -1 : 1, started: time, phase: 'arrive', t: 0, gap: 18000, arms: [MECH_ARM_HP, MECH_ARM_HP], arm: 0, lane: 0, dying: 0, leaving: 0 };
     showMessage('GIANT MECH!  DODGE ITS FIST  /  SHOOT THE RAISED ARM', 2); robotSay('Giant mech incoming!', 'giant-mech'); playToneSweep(90, 40, 1.4, 'sawtooth', .1); shake = Math.max(shake, .8);
   }
-  function mechBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || boss); }
+  function mechBlocked(seg) { return !!(seg.tube || seg.loop || seg.fork || seg.collapse || seg.zerog || boss); }
   function updateMech(dt, seg, track) {
     const w = track.width, p = distance + 1050;
     // Craters: driving through one hurts and brakes.
@@ -2658,6 +2671,81 @@
       if (tutorial.step >= TUTORIAL.length) endTutorial(false); else renderTutorial();
     }
   }
+  // ==== Zero-g zone and teleporters.
+  // ---- Zero-g: the road ends and the ship floats on through an asteroid field. Throttle runs by itself in there;
+  // up/down (▲▼, W/S) float the ship up and down instead. Rocks can be dodged sideways, over or under, or shot.
+  const ZEROG_START = 380, ZEROG_LEN = 90, ZEROG_TOP = 2600, ZEROG_EXIT = 14;
+  const ZEROG_ROCK_LANES = [-.4, .45, 0, -.55, .3, .6, -.2, .1, -.5, .5, 0], ZEROG_ROCK_ALTS = [300, 1400, 2200, 900, 300, 2000, 1500, 600, 2300, 1100, 400];
+  let zeroAlt = 0, zeroV = 0, zeroG = null; // zeroG: { hits, broken: Set of rock ids, lap } while in or near a zone
+  const floatingAt = seg => !!(seg && seg.zerog && seg.zerog.k >= 0 && seg.zerog.k < seg.zerog.len);
+  function updateZeroG(dt, seg, track, lift) {
+    const z = seg.zerog, p = distance + 1050, lapId = Math.floor(p / LENGTH);
+    if (!z || z.k >= z.len) {
+      zeroAlt = Math.max(0, zeroAlt - dt * 5000); zeroV = 0;
+      if (zeroG && !zeroG.done && z) {
+        zeroG.done = true;
+        if (!zeroG.hits) { energy = Math.min(100, energy + 20); showMessage('CLEAN FLIGHT!  +20 BOOST', 1.2); unlockAchievement('zerog'); playToneSweep(500, 1300, .4, 'sine', .07); }
+      }
+      if (!z) zeroG = null;
+      return false;
+    }
+    if (!zeroG || zeroG.lap !== lapId) {
+      zeroG = { hits: 0, broken: new Set(), lap: lapId, done: false };
+      showMessage('ZERO-G AHEAD  /  ▲▼ TO FLOAT', 1.6); robotSay('Zero gravity!', 'zero-g'); playToneSweep(300, 900, .8, 'sine', .05);
+    }
+    if (z.k < 0) return false;
+    if (z.k < z.len - ZEROG_EXIT) {
+      zeroV += lift * 10000 * dt + Math.sin(time * 1.7) * 160 * dt; zeroV *= Math.pow(.05, dt);
+      zeroAlt += zeroV * dt;
+      if (zeroAlt < 0 || zeroAlt > ZEROG_TOP) { zeroAlt = clamp(zeroAlt, 0, ZEROG_TOP); zeroV = 0; }
+    } else { zeroAlt = lerp(zeroAlt, 0, Math.min(1, dt * 3.5)); zeroV = 0; playerX = lerp(playerX, clamp(playerX, -.8 * track.width, .8 * track.width), Math.min(1, dt * 12)); }
+    playerX = clamp(playerX, -1.15 * track.width, 1.15 * track.width);
+    const rock = z.rock;
+    if (rock && !zeroG.broken.has(rock.id) && Math.abs(playerX - rock.lane * track.width) < .3 * track.width && Math.abs(zeroAlt - rock.alt) < 520) {
+      zeroG.broken.add(rock.id); zeroG.hits++; speed *= .7; buzz(70);
+      createExplosion(p + 150, rock.lane * track.width, '#b9a7d8', .8); playImpactSound(1);
+      showMessage('ASTEROID!  ' + shieldText(12), 1);
+      if (damageShield(12)) return true;
+    }
+    return false;
+  }
+  // Laser: the nearest rock ahead in line with the ship.
+  function hitAsteroid() {
+    if (!zeroG) return false;
+    const track = tracks[trackIndex], from = Math.floor(mod(distance + 1050, LENGTH) / SEG);
+    for (let n = 1; n < 30; n++) {
+      const s = segments[mod(from + n, COUNT)], rock = s.zerog && s.zerog.rock;
+      if (!rock || zeroG.broken.has(rock.id) || Math.abs(rock.lane * track.width - playerX) > .35 * track.width || Math.abs(rock.alt - zeroAlt) > 800) continue;
+      if (!hyper()) laserAmmo--; laserCooldown = hyper() ? .1 : .24;
+      const at = distance + 1050 + n * SEG;
+      laserShots.push({ distance: at, lane: rock.lane * track.width, air: true, color: track.second, mega: hyper(), started: time, duration: .2, x: W * .5, y: H * .79 });
+      zeroG.broken.add(rock.id); createExplosion(at, rock.lane * track.width, '#b9a7d8', .9); playLaserSound(); playExplosionSound(.8);
+      showMessage('ASTEROID BLASTED', .6); return true;
+    }
+    return false;
+  }
+  // ---- Teleporters: two portals across the road. One warps you far ahead, the other is a trap that throws you back
+  // (which one changes every lap; the trap flickers red now and then, if you look closely).
+  const TELEPORT_SEG = 80, TELEPORT_LANES = [-.45, .45], WARP_AHEAD = 90, TRAP_BACK = 45;
+  let teleportsUsed = new Set(), warpFx = null;
+  const trapSide = (index, lapId) => random(index * 7 + lapId * 13 + trackIndex * 3) < .5 ? 0 : 1;
+  function updateTeleport(seg, track) {
+    const p = distance + 1050, lapId = Math.floor(p / LENGTH), tp = seg.teleport;
+    if (!tp) return false;
+    const id = lapId * COUNT + tp.index;
+    if (tp.k === -4 && !teleportsUsed.has(id) && !teleportsUsed.has('msg' + id)) { teleportsUsed.add('msg' + id); showMessage('TELEPORTERS  /  ONE OF THEM IS A TRAP', 1.4); robotSay('Choose a portal!', 'teleport'); }
+    if (tp.k !== 0 || teleportsUsed.has(id) || jumpHeight > 90) return false;
+    const lane = playerX / track.width, side = TELEPORT_LANES.findIndex(l => Math.abs(lane - l) < .3);
+    if (side < 0) return false;
+    teleportsUsed.add(id);
+    const trap = side === trapSide(tp.index, lapId);
+    distance += (trap ? -TRAP_BACK : WARP_AHEAD) * SEG; position = mod(distance, LENGTH);
+    playerX = 0; raceInvulnUntil = Math.max(raceInvulnUntil, time + .8); warpFx = { at: time, trap };
+    screenFlash = 1; buzz(trap ? [60, 40, 60] : 40);
+    if (trap) { speed *= .5; showMessage('TRAP PORTAL!  THROWN BACK', 1.3); playToneSweep(900, 80, .7, 'sawtooth', .08); }
+    else { showMessage('WARP!  JUMPED AHEAD', 1.2); playToneSweep(200, 2400, .5, 'sine', .08); playNoiseBurst(.3, .06, 4000, 900); }
+    return false;
+  }
   // ==== Per-frame update loop and HUD.
   let playClock = 0;
   function update(dt) {
@@ -2727,8 +2815,11 @@
     elapsed += dt; collisionCooldown = Math.max(0, collisionCooldown - dt); wallCooldown = Math.max(0, wallCooldown - dt); laserCooldown = Math.max(0, laserCooldown - dt); shake *= Math.pow(.008, dt);
     if (messageTime > 0) { messageTime -= dt; if (messageTime <= 0) $('race-message').classList.remove('visible'); }
     const machine = machines[shipIndex], track = tracks[trackIndex];
-    const brake = keys.has('ArrowDown') || keys.has('KeyS') || gesture.brake;
-    const accelerate = (keys.has('ArrowUp') || keys.has('KeyW') || gesture.accel) && !brake;
+    // In a zero-g zone throttle runs by itself and up/down float the ship instead.
+    const floating = floatingAt(segments[Math.floor(mod(position + 1050, LENGTH) / SEG)]);
+    const downHeld = keys.has('ArrowDown') || keys.has('KeyS') || gesture.brake, upHeld = keys.has('ArrowUp') || keys.has('KeyW') || gesture.accel;
+    const brake = downHeld && !floating;
+    const accelerate = floating || (upHeld && !brake);
     const keySteer = Number(keys.has('ArrowRight') || keys.has('KeyD')) - Number(keys.has('ArrowLeft') || keys.has('KeyA')) || padSteer;
     // Upside down (gravity flip) steering stays on screen: right is still right.
     const steer = (keySteer || (gyroActive() ? tiltSteer() : gesture.steer)) * (Math.cos(flipRoll) < 0 ? -1 : 1);
@@ -2782,10 +2873,10 @@
     if (updateTube(dt, fseg, track)) { updateHUD(); return; }
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
-    if (updateCollapse(dt, seg, track) || updateMech(dt, seg, track)) { updateHUD(); return; }
+    if (updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
-    else if (!fseg.tube && Math.abs(playerX) > edgeLimit) {
+    else if (!fseg.tube && !floatingAt(seg) && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
       for (let i = 0; i < 3; i++) particles.push({ x: W * .5 + side * 65, y: H * .81, vx: (random(time * 200 + i) - .5) * 600, vy: -random(time * 300 + i) * 260, life: .4, color: '#ffbd45' });
       if (wallCooldown <= 0) {
@@ -2913,7 +3004,7 @@
           showMessage('RIVAL LASER LOCK!  BREAK LINE OF SIGHT', .9); playLaserSound();
         }
       }
-      if (!seg.fork && Math.abs(r.distance - (distance + 1050)) < 340 && Math.abs(r.x * track.width - playerX) < .2 * track.width && collisionCooldown <= 0 && jumpHeight < 90) {
+      if (!seg.fork && Math.abs(r.distance - (distance + 1050)) < 340 && Math.abs(r.x * track.width - playerX) < .2 * track.width && collisionCooldown <= 0 && jumpHeight < 90 && zeroAlt < 400) {
         if (boosting || hyper()) {
           // Hyperdrive smashes straight through; a boost ram costs the rival three shield points and shoves it ahead.
           const destroyed = hyper() ? (knockOut(r), true) : hitRival(r, HEAVY_HIT);
@@ -4201,7 +4292,7 @@
     const playerSeg = mod(base + 5, COUNT), elevation = lerp(segments[playerSeg].y, segments[mod(playerSeg + 1, COUNT)].y, percent);
     const pd = mod(position + 1050, LENGTH), pf = segments[Math.floor(pd / SEG)].fork;
     const forkCam = forkSide && pf ? forkSide * forkSep(pf.k + pd % SEG / SEG, pf.len) * t.width : 0;
-    const cameraY = elevation + 1030 + skyAlt + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + forkCam + (photo ? photo.x : 0) + finishPan;
+    const cameraY = elevation + 1030 + skyAlt + zeroAlt + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + forkCam + (photo ? photo.x : 0) + finishPan;
     let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
@@ -4244,6 +4335,7 @@
       if (fall >= 0) { drawFallingSegment(s, a, b, t, fall); ctx.restore(); return; }
       if (part & 1) {
         if (s.tube) drawTubeSegment(s, a, b, t);
+        else if (floatingAt(s)) drawZeroGSegment(s, a, b, t);
         else if (skyGap) { if (s.fork.ring !== undefined) drawSkyRing(s, a, b); }
         else {
         ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
@@ -4279,11 +4371,13 @@
           line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
         }
         if (s.collapse && s.collapse.k >= 0) drawBridge(s, a, b, t);
+        if (s.zerog && s.zerog.k < 0 && s.zerog.k >= -3) roadStrip(a, b, -1, 1, s.index % 2 ? '#ffd23f' : '#1a1530');
+        if (s.teleport && s.teleport.k === 0 && s.depth > 2) drawPortals(s, a, b);
         if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
         if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
         if (s.arch && s.depth > 6) drawArch(s, t);
         }
-        if (s.depth > 90 && !s.tube && !skyGap) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
+        if (s.depth > 90 && !s.tube && !skyGap && !floatingAt(s)) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }
         if (mode !== 'menu') {
           for (const r of rivals) {
             if (!r.alive && !r.dying) continue;
@@ -4409,6 +4503,57 @@
       line(a.x + a.w * l + tw, a.y + da, a.x + a.w * r + tw, a.y + da + tw * .3, '#ff7a2a', Math.max(1, a.w * .01));
     }
     ctx.globalAlpha = 1;
+  }
+  // ---- Zero-g: no road, just a void with stars, a corridor of glowing guide lines and tumbling asteroids.
+  function drawZeroGSegment(s, a, b, t) {
+    ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
+    const top = h => (ZEROG_TOP + 500) * h.scale * H * .5;
+    roadStrip(a, b, -1.6, 1.6, '#03020dd0');
+    ctx.fillStyle = '#ffffffaa';
+    for (let i = 0; i < 2; i++) { const f = random(s.index * 5 + i), x = lerp(a.x, b.x, f) + lerp(a.w, b.w, f) * (random(s.index * 11 + i) - .5) * 3, y = lerp(a.y, b.y, f); ctx.fillRect(x, y, 1.5, 1.5); }
+    if (s.index % 2 === 0) for (const side of [-1, 1]) {
+      line(a.x + a.w * side * 1.1, a.y, b.x + b.w * side * 1.1, b.y, t.second + 'aa', Math.max(1, a.w * .006));
+      line(a.x + a.w * side * 1.1, a.y - top(a), b.x + b.w * side * 1.1, b.y - top(b), t.edge + '88', Math.max(1, a.w * .006));
+    }
+    if (s.index % 10 === 0 && s.depth > 2) {
+      ctx.save(); ctx.strokeStyle = t.second; ctx.globalAlpha = Math.min(.8, s.depth / 20); ctx.lineWidth = Math.max(1, b.w * .01); ctx.shadowColor = t.second; ctx.shadowBlur = lowFx() ? 0 : 12;
+      ctx.strokeRect(b.x - b.w * 1.1, b.y - top(b), b.w * 2.2, top(b)); ctx.restore();
+    }
+    const rock = s.zerog.rock;
+    if (rock && s.depth > 1 && !(zeroG && zeroG.broken.has(rock.id))) {
+      const sc = (a.scale + b.scale) / 2, w = (a.w + b.w) / 2, x = (a.x + b.x) / 2 + w * rock.lane, y = (a.y + b.y) / 2 - rock.alt * sc * H * .5, r = w * .24, spin = time * .5 + rock.id;
+      const pts = []; for (let i = 0; i < 9; i++) { const ang = spin + i / 9 * TAU, rr = r * (.75 + .35 * random(rock.id * 9 + i)); pts.push([x + Math.cos(ang) * rr, y + Math.sin(ang) * rr * .9]); }
+      ctx.save(); if (s.depth > 110) ctx.globalAlpha = Math.max(0, 1 - (s.depth - 110) / 60);
+      polygon(pts, '#4a3f66'); ctx.strokeStyle = '#b9a7d8'; ctx.lineWidth = Math.max(1, r * .06); ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = '#2c2440'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x + Math.cos(spin * 1.3 + i * 2) * r * .4, y + Math.sin(spin * 1.3 + i * 2) * r * .35, r * (.12 + i * .04), 0, TAU); ctx.fill(); }
+      ctx.restore();
+    }
+  }
+  // ---- Teleporters: two swirling portals; the trap one gives itself away with a short red flicker now and then.
+  function drawPortals(s, a, b) {
+    const lapId = Math.floor((distance + 1050) / LENGTH), used = teleportsUsed.has(lapId * COUNT + s.index), trap = trapSide(s.index, lapId);
+    TELEPORT_LANES.forEach((lane, i) => {
+      const rx = b.w * .25, ry = b.w * .4, cx = b.x + b.w * lane, cy = b.y - ry * 1.02, flick = mode !== 'menu' && i === trap && (time + s.index) % 1.9 < .09;
+      const color = flick ? '#ff2a6d' : i ? '#7dfcff' : '#c77dff';
+      ctx.save(); ctx.globalAlpha = used ? .35 : 1;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rx); g.addColorStop(0, '#ffffff'); g.addColorStop(.35, color + 'cc'); g.addColorStop(1, '#1a0a3a');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#ffffffaa'; ctx.lineWidth = Math.max(1, rx * .05);
+      for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(cx, cy, rx * (.3 + k * .22), ry * (.3 + k * .22), 0, time * (2 + k) + k, time * (2 + k) + k + 2.2); ctx.stroke(); }
+      ctx.strokeStyle = color; ctx.shadowColor = color; ctx.shadowBlur = lowFx() ? 0 : 22; ctx.lineWidth = Math.max(2, rx * .14); ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.fillStyle = '#ffffff'; ctx.font = `900 ${Math.max(8, rx * .7)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('?', cx, cy - ry * 1.15);
+      ctx.restore();
+    });
+  }
+  function drawWarpFx() {
+    if (!warpFx) return;
+    const k = (time - warpFx.at) / .7;
+    if (k >= 1) { warpFx = null; return; }
+    const color = warpFx.trap ? '#ff2a6d' : '#7dfcff';
+    ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = color; ctx.lineWidth = 6 * (1 - k) + 1;
+    for (let i = 0; i < 4; i++) { const r = (k * 1.4 + i * .18) * Math.max(W, H) * .5; ctx.beginPath(); ctx.ellipse(W / 2, H * .45, r, r * .6, 0, 0, TAU); ctx.stroke(); }
+    for (let i = 0; i < 24; i++) { const ang = random(i * 3) * TAU, r0 = (.1 + k) * W * .3, r1 = r0 + W * .25; line(W / 2 + Math.cos(ang) * r0, H * .45 + Math.sin(ang) * r0 * .6, W / 2 + Math.cos(ang) * r1, H * .45 + Math.sin(ang) * r1 * .6, color, 2); }
+    ctx.restore();
   }
   // ---- The giant mech: body beside the road at its segment; the fist (raised over your lane or slamming) at its
   // target segment, so it is drawn over the road in between; craters where it struck.
@@ -4837,7 +4982,7 @@
       ctx.translate(W / 2, H * .45); ctx.rotate(roll); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H * .45);
     }
     const loopCam = photo ? null : loopCamera();
-    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); drawCollapseChasm(); }
+    if (loopCam !== null) drawLoopView(loopCam); else { background(); drawRoad(); drawLaserBeams(); drawCollapseChasm(); drawWarpFx(); }
     if (roll || flip) ctx.restore();
     const isMenu = mode === 'menu';
     const m = machines[shipIndex];
@@ -5101,6 +5246,8 @@
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
   function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
+  function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).
   let healthSeen = false;
   try { healthSeen = sessionStorage.getItem('morbid-health-ok') === '1'; } catch { /* show it */ }
@@ -6177,7 +6324,7 @@
   function startDJ() {
     if (mode !== 'menu') return;
     unlockQuietly(); loadPoster();
-    mode = 'dj'; dj = { at: time, discs: [], record: null, shown: false };
+    closeForVideo(); mode = 'dj'; dj = { at: time, discs: [], record: null, shown: false };
     $('menu').classList.add('hidden'); document.body.classList.add('dj');
     enterClub();
   }
@@ -6228,7 +6375,7 @@
   function startIntro(scene = Math.max(0, nextCutscene())) {
     unlockQuietly();
     const def = CUTSCENES[scene];
-    mode = 'intro'; intro = { scene, def, at: time, said: {}, muzak: def.music ? def.music() : null, burst: null, hero: null, nextCrackle: 0, state: {} };
+    closeForVideo(); mode = 'intro'; intro = { scene, def, at: time, said: {}, muzak: def.music ? def.music() : null, burst: null, hero: null, nextCrackle: 0, state: {} };
     $('menu').classList.add('hidden'); document.body.classList.add('dj'); $('dj-skip').classList.remove('hidden');
   }
   function skipIntro() {

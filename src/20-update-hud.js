@@ -67,8 +67,11 @@
     elapsed += dt; collisionCooldown = Math.max(0, collisionCooldown - dt); wallCooldown = Math.max(0, wallCooldown - dt); laserCooldown = Math.max(0, laserCooldown - dt); shake *= Math.pow(.008, dt);
     if (messageTime > 0) { messageTime -= dt; if (messageTime <= 0) $('race-message').classList.remove('visible'); }
     const machine = machines[shipIndex], track = tracks[trackIndex];
-    const brake = keys.has('ArrowDown') || keys.has('KeyS') || gesture.brake;
-    const accelerate = (keys.has('ArrowUp') || keys.has('KeyW') || gesture.accel) && !brake;
+    // In a zero-g zone throttle runs by itself and up/down float the ship instead.
+    const floating = floatingAt(segments[Math.floor(mod(position + 1050, LENGTH) / SEG)]);
+    const downHeld = keys.has('ArrowDown') || keys.has('KeyS') || gesture.brake, upHeld = keys.has('ArrowUp') || keys.has('KeyW') || gesture.accel;
+    const brake = downHeld && !floating;
+    const accelerate = floating || (upHeld && !brake);
     const keySteer = Number(keys.has('ArrowRight') || keys.has('KeyD')) - Number(keys.has('ArrowLeft') || keys.has('KeyA')) || padSteer;
     // Upside down (gravity flip) steering stays on screen: right is still right.
     const steer = (keySteer || (gyroActive() ? tiltSteer() : gesture.steer)) * (Math.cos(flipRoll) < 0 ? -1 : 1);
@@ -122,10 +125,10 @@
     if (updateTube(dt, fseg, track)) { updateHUD(); return; }
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
-    if (updateCollapse(dt, seg, track) || updateMech(dt, seg, track)) { updateHUD(); return; }
+    if (updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
-    else if (!fseg.tube && Math.abs(playerX) > edgeLimit) {
+    else if (!fseg.tube && !floatingAt(seg) && Math.abs(playerX) > edgeLimit) {
       const side = Math.sign(playerX); playerX = side * edgeLimit; speed = Math.max(2800, speed - dt * 15500); energy = Math.max(0, energy - dt * 10); shake = .5; screenFlash = Math.max(screenFlash, .08);
       for (let i = 0; i < 3; i++) particles.push({ x: W * .5 + side * 65, y: H * .81, vx: (random(time * 200 + i) - .5) * 600, vy: -random(time * 300 + i) * 260, life: .4, color: '#ffbd45' });
       if (wallCooldown <= 0) {
@@ -253,7 +256,7 @@
           showMessage('RIVAL LASER LOCK!  BREAK LINE OF SIGHT', .9); playLaserSound();
         }
       }
-      if (!seg.fork && Math.abs(r.distance - (distance + 1050)) < 340 && Math.abs(r.x * track.width - playerX) < .2 * track.width && collisionCooldown <= 0 && jumpHeight < 90) {
+      if (!seg.fork && Math.abs(r.distance - (distance + 1050)) < 340 && Math.abs(r.x * track.width - playerX) < .2 * track.width && collisionCooldown <= 0 && jumpHeight < 90 && zeroAlt < 400) {
         if (boosting || hyper()) {
           // Hyperdrive smashes straight through; a boost ram costs the rival three shield points and shoves it ahead.
           const destroyed = hyper() ? (knockOut(r), true) : hitRival(r, HEAVY_HIT);
