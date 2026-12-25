@@ -37,7 +37,7 @@
     const ground = ctx.createLinearGradient(0, H * .5, 0, H); ground.addColorStop(0, t.fog); ground.addColorStop(.12, '#311248'); ground.addColorStop(1, '#0e0925');
     ctx.fillStyle = ground; ctx.fillRect(0, H * .55, W, H * .45);
     const gridHorizon = H * .51;
-    for (let i = -14; i <= 14; i++) line(W / 2 + i * 22 - playerX * 15, gridHorizon, W / 2 + i * W / 7 - playerX * 130, H, t.edge + '28');
+    for (let i = -14; i <= 14; i++) line(W / 2 + i * 22 - playerX * 15, gridHorizon, W / 2 + i * W / 7 - playerX * 130, H, t.edge + (beatPulse() > .5 ? '55' : '28'));
     for (let i = 0; i < 22; i++) { const q = mod(i / 22 + position / 50000, 1); const y = gridHorizon + q ** 3 * (H - gridHorizon); line(0, y, W, y, t.edge + '35'); }
   }
   let skylineCache = null;
@@ -256,13 +256,13 @@
         ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
         const alt = Math.floor(s.index / 3) % 2;
         roadStrip(a, b, -1.12, 1.12, '#070e26');
-        roadStrip(a, b, -1.055, 1.055, alt ? t.edge : t.second);
+        const bp = beatPulse(); roadStrip(a, b, -1.055 - bp * .035, 1.055 + bp * .035, alt ? t.edge : t.second);
         roadStrip(a, b, -1, 1, alt ? t.road : '#11102e');
         roadStrip(a, b, -.986, -.974, '#ffffff80'); roadStrip(a, b, .974, .986, '#ffffff80');
         if (s.index % 9 < 4) { roadStrip(a, b, -.338, -.332, '#b6c7ff55'); roadStrip(a, b, .332, .338, '#b6c7ff55'); }
         if (s.index % 6 === 0) line(b.x - b.w, b.y, b.x + b.w, b.y, t.second + '20');
         if (s.pad) {
-          roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 ? '#d1ffff' : '#15bccc');
+          roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 || bp > .6 ? '#d1ffff' : '#15bccc');
           if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
         }
         if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
@@ -957,6 +957,7 @@
         ctx.beginPath(); ctx.ellipse(shipX, groundShipY + shipSize * .12, shipSize * (.52 + jumpHeight / 650), shipSize * .12, 0, 0, TAU); ctx.fill(); ctx.restore();
       }
       drawShip(shipX, shipY, shipSize, m.color, m.dark, isMenu ? -.12 : -steerVisual, true, false, jumpHeight > 75);
+      if (mode === 'racing') drawBeatRing(shipX, shipY, shipSize);
       if (isMenu) menuShipBox = { x: shipX, y: shipY, s: shipSize };
       if (!isMenu) { drawShipDamage(shipX, shipY, shipSize); drawPowerupAura(shipX, shipY, shipSize); drawRepairDrone(shipX, shipY, shipSize); }
     }

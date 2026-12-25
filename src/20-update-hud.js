@@ -80,6 +80,7 @@
     if (!boostHeld) boostLocked = false;
     const wasBoosting = boosting;
     if (hyper()) { energy = 100; boostLocked = false; }
+    updateBeatSync(dt, boostHeld);
     boosting = boostHeld && !boostLocked && energy > 0 && speed > 2500 && !brake;
     if (boosting && !wasBoosting) { playBoostSound(1); playJetBlast(.75); raceStats.boost++; }
     if (boosting) {

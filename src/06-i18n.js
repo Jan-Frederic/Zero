@@ -219,6 +219,10 @@
     "WRECKAGE HIT": "TRÜMMER GETROFFEN",
     "DEMOLITION CREW": "ABRISSKOMMANDO",
     "Crush 10 rivals under falling scenery.": "Begrab 10 Rivalen unter umstürzender Kulisse.",
+    "ON BEAT": "IM TAKT",
+    "EXTRA THRUST": "EXTRASCHUB",
+    "IN THE GROOVE": "IM GROOVE",
+    "Boost on the beat four times in a row.": "Boost viermal hintereinander genau im Takt.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -422,6 +426,7 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^ON BEAT ×(\d)$/, 'IM TAKT ×$1'],
     [/^(\d+) RIVALS CRUSHED!$/, '$1 RIVALEN ZERQUETSCHT!'],
     [/^🔒 LEVEL (\d+)$/, '🔒 LEVEL $1'],
     [/^([+-]\d+% (?:TOP SPEED|HANDLING|DRIFT BOOST|BOOST DRAIN|DAMAGE|MAGNET REACH|AIM CONE)|[+-]\d+ LASER CELLS|2× LASER DAMAGE)(  ·  .+)?$/, (m) => m.split('  ·  ').map(x => x.replace(/^([+-]\d+)% (.+)$/, (q, n, l) => `${n} % ${{ 'TOP SPEED': 'SPITZENTEMPO', HANDLING: 'HANDLING', 'DRIFT BOOST': 'DRIFT-BOOST', 'BOOST DRAIN': 'BOOST-VERBRAUCH', DAMAGE: 'SCHADEN', 'MAGNET REACH': 'MAGNETREICHWEITE', 'AIM CONE': 'ZIELKEGEL' }[l]}`).replace(/^([+-]\d+) LASER CELLS$/, '$1 LASERZELLEN').replace('2× LASER DAMAGE', '2× LASERSCHADEN')).join('  ·  ')],

@@ -206,6 +206,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'groove', icon: '🎵', name: 'IN THE GROOVE', info: 'Boost on the beat four times in a row.' },
     { id: 'demolition', icon: '🏗', name: 'DEMOLITION CREW', info: 'Crush 10 rivals under falling scenery.' },
     { id: 'gearhead', icon: '🔧', name: 'GEARHEAD', info: 'Fit a new part in all four workshop slots.' },
     { id: 'wing5', icon: '🤝', name: 'DREAM TEAM', info: 'Get your wingman NOVA to level 5.' },
@@ -634,6 +635,10 @@
     "WRECKAGE HIT": "TRÜMMER GETROFFEN",
     "DEMOLITION CREW": "ABRISSKOMMANDO",
     "Crush 10 rivals under falling scenery.": "Begrab 10 Rivalen unter umstürzender Kulisse.",
+    "ON BEAT": "IM TAKT",
+    "EXTRA THRUST": "EXTRASCHUB",
+    "IN THE GROOVE": "IM GROOVE",
+    "Boost on the beat four times in a row.": "Boost viermal hintereinander genau im Takt.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -837,6 +842,7 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^ON BEAT ×(\d)$/, 'IM TAKT ×$1'],
     [/^(\d+) RIVALS CRUSHED!$/, '$1 RIVALEN ZERQUETSCHT!'],
     [/^🔒 LEVEL (\d+)$/, '🔒 LEVEL $1'],
     [/^([+-]\d+% (?:TOP SPEED|HANDLING|DRIFT BOOST|BOOST DRAIN|DAMAGE|MAGNET REACH|AIM CONE)|[+-]\d+ LASER CELLS|2× LASER DAMAGE)(  ·  .+)?$/, (m) => m.split('  ·  ').map(x => x.replace(/^([+-]\d+)% (.+)$/, (q, n, l) => `${n} % ${{ 'TOP SPEED': 'SPITZENTEMPO', HANDLING: 'HANDLING', 'DRIFT BOOST': 'DRIFT-BOOST', 'BOOST DRAIN': 'BOOST-VERBRAUCH', DAMAGE: 'SCHADEN', 'MAGNET REACH': 'MAGNETREICHWEITE', 'AIM CONE': 'ZIELKEGEL' }[l]}`).replace(/^([+-]\d+) LASER CELLS$/, '$1 LASERZELLEN').replace('2× LASER DAMAGE', '2× LASERSCHADEN')).join('  ·  ')],
@@ -1388,6 +1394,10 @@
       musicSource = audioContext.createMediaElementSource(audio); musicSource.connect(analyser); analyser.connect(musicGain); musicGain.connect(audioContext.destination);
       sfxBus.connect(audioContext.destination);
       frequency = new Uint8Array(analyser.frequencyBinCount);
+      // Beat sync listens to the bass alone, unsmoothed (19-beat-sync.js); the silent gain keeps the tap running.
+      const bassOnly = audioContext.createBiquadFilter(), silent = audioContext.createGain(); bassOnly.type = 'lowpass'; bassOnly.frequency.value = 150; silent.gain.value = 0;
+      beatTap = audioContext.createAnalyser(); beatTap.fftSize = 2048; beatTap.smoothingTimeConstant = 0; beatBuf = new Float32Array(beatTap.fftSize);
+      musicSource.connect(bassOnly); bassOnly.connect(beatTap); beatTap.connect(silent); silent.connect(audioContext.destination);
       engineOsc = audioContext.createOscillator(); engineOsc.type = 'sawtooth';
       const filter = audioContext.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 220;
       engineGain = audioContext.createGain(); engineGain.gain.value = 0;
@@ -2582,7 +2592,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2999,6 +3009,46 @@
       ctx.globalCompositeOperation = 'lighter';
       for (let i = 0; i < 10; i++) { const ph = mod(time * .7 + random(i + 70), 1), x = W * (.1 + random(i + 80) * .8) - ph * W * .25, y = -40 + ph * H * .6; ctx.globalAlpha = k * (1 - ph); line(x, y, x + 60, y - 90, '#ffb347', 3); ctx.fillStyle = '#fff1c2'; ctx.beginPath(); ctx.arc(x, y, 4, 0, TAU); ctx.fill(); }
     }
+    ctx.restore();
+  }
+  // ==== Beat sync: the bass of the music drives a beat clock (onsets from the analyser, 120 BPM without music). The
+  // neon edges, boost pads and grid pulse on the beat, a ring closes in on the ship towards the next beat, and a boost
+  // pressed on the beat gives extra thrust; a streak of on-beat boosts thrusts harder (up to ×4).
+  const BEAT_WINDOW = .12, BEAT_FALLBACK = .5;
+  /** @type {AnalyserNode|null} */ let beatTap = null; /** @type {Float32Array|null} */ let beatBuf = null;
+  let beatAt = -9, beatPeriod = BEAT_FALLBACK, beatRaw = 0, beatAvg = 0, beatStreak = 0, boostWas = false, beatHitAt = -9;
+  const beatPulse = () => settings.calm ? 0 : Math.max(0, 1 - (time - beatAt) / .22);
+  const onBeat = () => Math.min(time - beatAt, beatAt + beatPeriod - time) < BEAT_WINDOW;
+  function updateBeatSync(dt, boostHeld) {
+    if (beatTap && beatBuf && !audio.paused && !muted) {
+      beatTap.getFloatTimeDomainData(beatBuf);
+      let raw = 0; for (let i = 0; i < beatBuf.length; i++) raw += beatBuf[i] * beatBuf[i];
+      raw = Math.sqrt(raw / beatBuf.length);
+      beatAvg = lerp(beatAvg, raw, Math.min(1, dt * 2.5));
+      if (raw > beatAvg * 1.25 && raw > beatRaw && raw > .01 && time - beatAt > .28) {
+        const gap = time - beatAt; if (gap > .3 && gap < 1.1) beatPeriod = lerp(beatPeriod, gap, .3);
+        beatAt = time;
+      } else if (time - beatAt > beatPeriod * 1.2) beatAt += beatPeriod; // keep time through quiet bars
+      beatRaw = raw;
+    } else if (time - beatAt >= BEAT_FALLBACK) { beatPeriod = BEAT_FALLBACK; beatAt = time - mod(time, BEAT_FALLBACK); }
+    if (boostHeld && !boostWas && mode === 'racing' && energy > 5 && !boostLocked) {
+      if (onBeat()) {
+        beatStreak = Math.min(4, beatStreak + 1); beatHitAt = time;
+        speed += 500 + beatStreak * 250; energy = Math.min(100, energy + 3);
+        stunt('ON BEAT', 30 * beatStreak); showMessage(beatStreak > 1 ? `ON BEAT ×${beatStreak}  /  EXTRA THRUST` : 'ON BEAT  /  EXTRA THRUST', .7);
+        playToneSweep(660 + beatStreak * 110, 1320 + beatStreak * 220, .12, 'triangle', .035);
+        if (beatStreak >= 4) unlockAchievement('groove');
+      } else beatStreak = 0;
+    }
+    boostWas = boostHeld;
+  }
+  // The ring that closes in on the ship and lands on the next beat; it flashes on an on-beat boost.
+  function drawBeatRing(x, y, size) {
+    const p = clamp((time - beatAt) / beatPeriod, 0, 1), hit = Math.max(0, 1 - (time - beatHitAt) / .3);
+    ctx.save(); ctx.globalAlpha = .38 + .5 * hit + .12 * beatPulse();
+    ctx.strokeStyle = hit > 0 ? '#ddff46' : tracks[trackIndex].second; ctx.lineWidth = Math.max(2, size * (.035 + hit * .03));
+    ctx.beginPath(); ctx.ellipse(x, y + size * .05, size * (.75 + (1 - p) * .9), size * (.75 + (1 - p) * .9) * .45, 0, 0, TAU); ctx.stroke();
+    if (beatStreak > 1) { ctx.globalAlpha = .6 + .4 * hit; ctx.fillStyle = '#ddff46'; ctx.font = `800 ${Math.max(10, size * .16)}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(`♪×${beatStreak}`, x + size * .95, y + size * .45); }
     ctx.restore();
   }
   // ==== Data chips: three hidden on every story circuit. Two hug the barrier, the third floats above a trampoline and
@@ -4477,6 +4527,7 @@
     if (!boostHeld) boostLocked = false;
     const wasBoosting = boosting;
     if (hyper()) { energy = 100; boostLocked = false; }
+    updateBeatSync(dt, boostHeld);
     boosting = boostHeld && !boostLocked && energy > 0 && speed > 2500 && !brake;
     if (boosting && !wasBoosting) { playBoostSound(1); playJetBlast(.75); raceStats.boost++; }
     if (boosting) {
@@ -5778,7 +5829,7 @@
     const ground = ctx.createLinearGradient(0, H * .5, 0, H); ground.addColorStop(0, t.fog); ground.addColorStop(.12, '#311248'); ground.addColorStop(1, '#0e0925');
     ctx.fillStyle = ground; ctx.fillRect(0, H * .55, W, H * .45);
     const gridHorizon = H * .51;
-    for (let i = -14; i <= 14; i++) line(W / 2 + i * 22 - playerX * 15, gridHorizon, W / 2 + i * W / 7 - playerX * 130, H, t.edge + '28');
+    for (let i = -14; i <= 14; i++) line(W / 2 + i * 22 - playerX * 15, gridHorizon, W / 2 + i * W / 7 - playerX * 130, H, t.edge + (beatPulse() > .5 ? '55' : '28'));
     for (let i = 0; i < 22; i++) { const q = mod(i / 22 + position / 50000, 1); const y = gridHorizon + q ** 3 * (H - gridHorizon); line(0, y, W, y, t.edge + '35'); }
   }
   let skylineCache = null;
@@ -5997,13 +6048,13 @@
         ctx.beginPath(); ctx.rect(0, 0, W, s.clip); ctx.clip();
         const alt = Math.floor(s.index / 3) % 2;
         roadStrip(a, b, -1.12, 1.12, '#070e26');
-        roadStrip(a, b, -1.055, 1.055, alt ? t.edge : t.second);
+        const bp = beatPulse(); roadStrip(a, b, -1.055 - bp * .035, 1.055 + bp * .035, alt ? t.edge : t.second);
         roadStrip(a, b, -1, 1, alt ? t.road : '#11102e');
         roadStrip(a, b, -.986, -.974, '#ffffff80'); roadStrip(a, b, .974, .986, '#ffffff80');
         if (s.index % 9 < 4) { roadStrip(a, b, -.338, -.332, '#b6c7ff55'); roadStrip(a, b, .332, .338, '#b6c7ff55'); }
         if (s.index % 6 === 0) line(b.x - b.w, b.y, b.x + b.w, b.y, t.second + '20');
         if (s.pad) {
-          roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 ? '#d1ffff' : '#15bccc');
+          roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 || bp > .6 ? '#d1ffff' : '#15bccc');
           if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
         }
         if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
@@ -6698,6 +6749,7 @@
         ctx.beginPath(); ctx.ellipse(shipX, groundShipY + shipSize * .12, shipSize * (.52 + jumpHeight / 650), shipSize * .12, 0, 0, TAU); ctx.fill(); ctx.restore();
       }
       drawShip(shipX, shipY, shipSize, m.color, m.dark, isMenu ? -.12 : -steerVisual, true, false, jumpHeight > 75);
+      if (mode === 'racing') drawBeatRing(shipX, shipY, shipSize);
       if (isMenu) menuShipBox = { x: shipX, y: shipY, s: shipSize };
       if (!isMenu) { drawShipDamage(shipX, shipY, shipSize); drawPowerupAura(shipX, shipY, shipSize); drawRepairDrone(shipX, shipY, shipSize); }
     }
