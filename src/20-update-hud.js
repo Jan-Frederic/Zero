@@ -2,6 +2,12 @@
   let playClock = 0;
   function update(dt) {
     if (photo) return;
+    // Photo finish: slow motion up to the line, then (almost) frozen while the photo is taken.
+    const realDt = dt; finishPan = lerp(finishPan, photoFinish ? .8 : 0, Math.min(1, realDt * 2.5));
+    if (photoFinish && mode === 'racing') {
+      if (photoFinish.crossed && frameClock - photoFinish.crossed > PHOTO_HOLD) { photoFinish = null; finishRace(); return; }
+      dt *= photoFinish.crossed ? .02 : .22;
+    }
     time += dt; screenFlash = Math.max(0, screenFlash - dt * 2.4);
     updateBoot(); tickAchievement(); updateClip(); if (catLeaps.length) catLeaps = catLeaps.filter(l => time - l.at < CAT_LEAP_TIME);
     if (frameClock - subtitleAt > 2.8 && $('subtitle')) $('subtitle').classList.remove('visible');
@@ -112,7 +118,7 @@
     playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
-    updateTube(dt, seg, track);
+    if (updateTube(dt, seg, track)) { updateHUD(); return; }
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
     const edgeLimit = .93 * track.width;
@@ -281,9 +287,10 @@
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
     rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length;
+    checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
-      if (laps.length === LAP_COUNT && !survival) { finishRace(); } else { lap = laps.length + 1; if (!survival) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
+      if (laps.length === LAP_COUNT && !survival) { if (photoFinish) takeFinishPhoto(); else finishRace(); } else { lap = laps.length + 1; if (!survival) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
     }
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 450 * dt; p.life -= dt; }
     particles = particles.filter(p => p.life > 0).slice(lowFx() ? -30 : -100);
@@ -336,6 +343,43 @@
     }
     tubeBlend = clamp(tubeBlend + (tube ? dt * 3 : -dt * 3), 0, 1);
     tubeRoll = playerX / w * Math.PI / 2 * tubeBlend;
+    return updateWorm(dt, tube, w);
+  }
+  // ---- The tube worm: in the long tube a neon worm lurks ahead. It locks on to where the ship is round the pipe (a red
+  // wedge on the walls), then lunges: whoever is still in that spot gets bitten. Keep moving round the walls.
+  const WORM_REST = .5, WORM_AIM = .85, WORM_SNAP = .35, WORM_REACH = .55;
+  function updateWorm(dt, tube, w) {
+    if (!tube || tube.loop || tube.k < 25 || tube.k > tube.len - TUBE_EXIT - 6) { worm = null; return false; }
+    const angle = playerX / w * Math.PI / 2;
+    if (!worm) {
+      worm = { phase: 'rest', t: 0, angle, look: angle };
+      showMessage('TUBE WORM!  KEEP MOVING ROUND THE PIPE', 1.6); robotSay('Tube worm!', 'tube-worm'); playToneSweep(140, 50, .9, 'sawtooth', .08);
+    }
+    worm.t += dt; worm.look += (angle - worm.look) * Math.min(1, dt * 3);
+    if (worm.phase === 'rest' && worm.t > WORM_REST) { worm.phase = 'aim'; worm.t = 0; worm.angle = angle; playToneSweep(300, 520, .3, 'square', .03); }
+    else if (worm.phase === 'aim' && worm.t > WORM_AIM) {
+      worm.phase = 'snap'; worm.t = 0; playToneSweep(900, 140, .25, 'sawtooth', .07);
+      if (Math.abs(mod(angle - worm.angle + Math.PI, TAU) - Math.PI) < WORM_REACH && jumpHeight < 90) {
+        shake = .9; screenFlash = Math.max(screenFlash, .35); buzz([50, 30, 80]); playImpactSound(1); showMessage('WORM BITE!  ' + shieldText(12), 1);
+        if (damageShield(12)) return true;
+      } else showMessage('WORM DODGED!', .7);
+    } else if (worm.phase === 'snap' && worm.t > WORM_SNAP) { worm.phase = 'rest'; worm.t = 0; worm.look = worm.angle; }
+    return false;
+  }
+  // ---- Photo finish: when a rival is right alongside on the last few hundred metres of the final lap, time slows down and
+  // the camera swings aside; on the line a photo is taken and shows the gap, then the results come up.
+  const PHOTO_HOLD = 1.8;
+  function checkPhotoFinish() {
+    if (photoFinish || survival || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
+    if ((laps.length + 1) * LENGTH - distance > Math.max(2500, speed * .45)) return;
+    if (!rivals.some(r => r.alive && Math.abs(r.distance - (distance + 1050)) < 900)) return;
+    photoFinish = { started: frameClock, crossed: 0, gap: 0, won: false };
+    showMessage('PHOTO FINISH!', 1.4); playToneSweep(400, 1200, .5, 'triangle', .05);
+  }
+  function takeFinishPhoto() {
+    const gaps = rivals.filter(r => r.alive).map(r => r.distance - (distance + 1050)), g = gaps.reduce((a, b) => Math.abs(b) < Math.abs(a) ? b : a, 1e9);
+    photoFinish.crossed = frameClock; photoFinish.won = g < 0; photoFinish.gap = Math.abs(g) / Math.max(speed, 1000);
+    screenFlash = 1; playToneSweep(2400, 1200, .12, 'square', .05); soundEffect(180, .08, 'square');
   }
   // The looping: on the ring the ship is held on the road (the side rails keep it on, without scraping) and carried round
   // at a minimum speed, so it never stalls upside down. The picture itself is drawn by the looping camera (render).
