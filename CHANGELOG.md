@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.57.0](https://github.com/Jan-Frederic/Zero/compare/v1.56.0...v1.57.0) (2026-12-25)
+
+### Features
+
+* beat sync ([f8dd293](https://github.com/Jan-Frederic/Zero/commit/f8dd293ad5740d4375a163e9efd832c302476ae7))
+
 # [1.56.0](https://github.com/Jan-Frederic/Zero/compare/v1.55.0...v1.56.0) (2026-12-25)
 
 ### Features
