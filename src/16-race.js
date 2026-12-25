@@ -26,7 +26,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
+    resetProps(); applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -59,6 +59,8 @@
     if (laserAmmo <= 0 && !hyper()) { laserCooldown = .5; showMessage('LASER CELLS RECHARGING', .7); return; }
     if (hitMechArm() || hitTrackBoss() || hitAsteroid()) return;
     const track = tracks[trackIndex];
+    const prop = propTarget(track);
+    if (prop) { if (!hyper()) laserAmmo--; laserCooldown = hyper() ? .1 : .24; shootProp(prop, track); return; }
     const reach = hyper() ? .6 : .32 * partStat('aim');
     const target = rivals.filter(r => r.alive && r.distance > distance + 1350 && r.distance < distance + (hyper() ? 26000 : 19000) && Math.abs(r.x * track.width - playerX) < track.width * reach)
       .sort((a, b) => a.distance - b.distance)[0];

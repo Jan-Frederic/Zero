@@ -101,6 +101,7 @@
   function drawHazard(s, t) {
     const hazard = s.hazard, a = s.p1, b = s.p2, width = lerp(a.w, b.w, .5), y = lerp(a.y, b.y, .5);
     if (hazard.type === 'cat') { drawCat(s); return; }
+    if (hazard.type === 'debris') { drawDebris(s); return; }
     const x = lerp(a.x, b.x, .5) + width * hazardLane(hazard), size = width * (hazard.type === 'gate' ? .17 : .135);
     if (size < 2) return;
     const color = hazard.type === 'gate' ? '#ff456d' : hazard.type === 'drone' ? '#eaff55' : hazard.type === 'jelly' ? '#ff7ae6' : '#ff783e';
@@ -292,6 +293,7 @@
         if (s.teleport && s.teleport.k === 0 && s.depth > 2) drawPortals(s, a, b);
         if (Math.abs(s.bank || 0) > .45 && s.index % 6 === 0 && s.depth > 4 && s.depth < 120) drawBankChevrons(s, t);
         if (s.tower && s.depth > 9 && s.depth < 145 && !(hyperTime > 0 && hyperFade() > .5)) drawScenery(s, t);
+        if (s.prop && s.depth > 2 && s.depth < 150) drawProp(s, t);
         if (s.arch && s.depth > 6) drawArch(s, t);
         }
         if (s.depth > 90 && !s.tube && !skyGap && !floatingAt(s)) { ctx.globalAlpha = (s.depth - 90) / 95 * .6; roadStrip(a, b, -1.09, 1.09, t.fog); ctx.globalAlpha = 1; }

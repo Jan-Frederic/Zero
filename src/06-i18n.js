@@ -210,6 +210,15 @@
     "GEARHEAD": "SCHRAUBERKÖNIG",
     "Fit a new part in all four workshop slots.": "Bau in alle vier Werkstatt-Plätze ein neues Teil ein.",
     "2× LASER DAMAGE": "2× LASERSCHADEN",
+    "DEMOLITION": "ABRISS",
+    "BILLBOARD DOWN": "PLAKATWAND GEFÄLLT",
+    "TOWER DOWN": "FUNKTURM GEFÄLLT",
+    "CRANE DOWN": "KRAN GEFÄLLT",
+    "TIMBER!": "ACHTUNG, ES FÄLLT!",
+    "RIVAL CRUSHED!": "RIVALE ZERQUETSCHT!",
+    "WRECKAGE HIT": "TRÜMMER GETROFFEN",
+    "DEMOLITION CREW": "ABRISSKOMMANDO",
+    "Crush 10 rivals under falling scenery.": "Begrab 10 Rivalen unter umstürzender Kulisse.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -413,6 +422,7 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^(\d+) RIVALS CRUSHED!$/, '$1 RIVALEN ZERQUETSCHT!'],
     [/^🔒 LEVEL (\d+)$/, '🔒 LEVEL $1'],
     [/^([+-]\d+% (?:TOP SPEED|HANDLING|DRIFT BOOST|BOOST DRAIN|DAMAGE|MAGNET REACH|AIM CONE)|[+-]\d+ LASER CELLS|2× LASER DAMAGE)(  ·  .+)?$/, (m) => m.split('  ·  ').map(x => x.replace(/^([+-]\d+)% (.+)$/, (q, n, l) => `${n} % ${{ 'TOP SPEED': 'SPITZENTEMPO', HANDLING: 'HANDLING', 'DRIFT BOOST': 'DRIFT-BOOST', 'BOOST DRAIN': 'BOOST-VERBRAUCH', DAMAGE: 'SCHADEN', 'MAGNET REACH': 'MAGNETREICHWEITE', 'AIM CONE': 'ZIELKEGEL' }[l]}`).replace(/^([+-]\d+) LASER CELLS$/, '$1 LASERZELLEN').replace('2× LASER DAMAGE', '2× LASERSCHADEN')).join('  ·  ')],
     [/^🤝 WINGMAN NOVA  ·  LV (\d+)  ·  (ON|OFF)$/, (m, a, b) => `🤝 WINGMAN NOVA  ·  LV ${a}  ·  ${b === 'ON' ? 'AN' : 'AUS'}`], [/^🤝 (➤|🛡|⚔) (DRAFT|GUARD|ATTACK)$/, (m, a, b) => `🤝 ${a} ${{ DRAFT: 'WINDSCHATTEN', GUARD: 'DECKUNG', ATTACK: 'ANGRIFF' }[b]}`],
