@@ -5,6 +5,7 @@
     { id: 'podium', icon: '🥉', name: 'PODIUM PILOT', info: 'Finish in the top 3.' },
     { id: 'win', icon: '🏆', name: 'PURE OVERDRIVE', info: 'Win a race.' },
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
+    { id: 'tamer', icon: '🐉', name: 'BEAST TAMER', info: 'Defeat the boss of each of the four long circuits.' },
     { id: 'pit', icon: '🔧', name: 'PIT CREW', info: 'Get 50% shield back in one pit stop.' },
     { id: 'weekly', icon: '📅', name: 'TRACK OF THE WEEK', info: 'Win the weekly track.' },
     { id: 'storm', icon: '⚡', name: 'LIGHTNING ROD', info: 'Get charged by lightning three times in one race.' },

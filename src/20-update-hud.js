@@ -127,7 +127,7 @@
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
     updatePit(dt, seg, track); updateRepairDrone(dt);
-    if (updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
+    if (updateTrackBoss(dt, seg, track) || updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
     else if (!fseg.tube && !floatingAt(seg) && Math.abs(playerX) > edgeLimit) {
