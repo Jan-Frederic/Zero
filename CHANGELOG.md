@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.64.0](https://github.com/Jan-Frederic/Zero/compare/v1.63.0...v1.64.0) (2026-12-25)
+
+### Features
+
+* epoch races ([ec6fb2e](https://github.com/Jan-Frederic/Zero/commit/ec6fb2edcade6e068a895c2054a12cd45272c9a2))
+
 # [1.63.0](https://github.com/Jan-Frederic/Zero/compare/v1.62.0...v1.63.0) (2026-12-25)
 
 ### Features
