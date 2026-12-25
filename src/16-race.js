@@ -59,7 +59,7 @@
     if (laserAmmo <= 0 && !hyper()) { laserCooldown = .5; showMessage('LASER CELLS RECHARGING', .7); return; }
     if (hitMechArm() || hitTrackBoss() || hitAsteroid()) return;
     const track = tracks[trackIndex];
-    const reach = hyper() ? .6 : .32;
+    const reach = hyper() ? .6 : .32 * partStat('aim');
     const target = rivals.filter(r => r.alive && r.distance > distance + 1350 && r.distance < distance + (hyper() ? 26000 : 19000) && Math.abs(r.x * track.width - playerX) < track.width * reach)
       .sort((a, b) => a.distance - b.distance)[0];
     const shipScreenX = W * .5 + steerVisual * 12;
@@ -95,7 +95,7 @@
       target.bubbleUntil = 0; createExplosion(target.distance, lane, '#4df8ff', .35); showMessage('RIVAL SHIELD POPPED', .8); playToneSweep(900, 1500, .2, 'sine', .05); return;
     }
     if (target) {
-      target.hull = hyper() ? 0 : target.hull - 1; target.stunnedUntil = time + .32;
+      target.hull = hyper() ? 0 : target.hull - 1 - partStat('laserDmg'); target.stunnedUntil = time + .32;
       createExplosion(target.distance, lane, target.color, target.hull > 0 ? .3 : .45);
       if (target.hull <= 0) {
         knockOut(target); showMessage(target.nemesis ? `NEMESIS ${target.nemesis.name} DESTROYED!` : 'RIVAL DESTROYED  /  +1 PLACE', 1.1);
@@ -211,7 +211,7 @@
       showMessage(bubbleHits ? `BUBBLE ABSORBED IT  /  ${bubbleHits} LEFT` : 'BUBBLE POPPED!', .9); return false;
     }
     breakCombo();
-    shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) * tourDamage() / hullStrength());
+    shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) * tourDamage() * partStat('damage') / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
     if (shield === 0) { destroyPlayer(); return true; }
     return false;

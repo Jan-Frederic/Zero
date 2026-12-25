@@ -717,3 +717,15 @@ body.license-result #result-position+span{visibility:hidden}
 .wing-order.hidden{display:none}
 .result-wing{color:#3dffa6!important}
 @media (max-width:600px){.wing-order{top:auto;bottom:calc(var(--touch-h, 330px) + 20px);right:8px;font-size:11px;padding:6px 9px}}
+/* Workshop: ship preview, four slots of parts */
+.dialog-card.workshop-card{width:min(860px,94vw)}
+.workshop-top{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:8px 0}
+.workshop-preview{width:200px;height:168px;border:1px solid #ffffff22;background:#07071a;image-rendering:auto}
+.workshop-info{font:12px/1.5 var(--mono);color:#d9cfee;margin:8px 0 0}
+.workshop-list{display:grid;gap:10px}
+.workshop-slot h3{margin:0 0 6px;font:12px var(--mono);letter-spacing:3px;color:#8d86a3}
+.workshop-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.workshop-part{display:grid;gap:4px;align-content:start;padding:8px;text-align:left;background:#121226;border:1px solid #ffffff1f;color:#e4dcf6;cursor:pointer;font-family:var(--mono)}
+.workshop-part b{font-size:11px;letter-spacing:1px}.workshop-part small{font-size:10px;line-height:1.35;color:#a9a0c4}.workshop-part em{font-style:normal;font-size:10px;color:#ddff46;letter-spacing:1px}
+.workshop-part.selected{border-color:#ddff46;background:#ddff4614}.workshop-part.locked em{color:#ffd35a}.workshop-part:disabled{opacity:.5;cursor:default}
+@media (max-width:600px){.workshop-top{grid-template-columns:1fr}.workshop-preview{width:100%;height:auto;aspect-ratio:300/252}.workshop-parts{grid-template-columns:1fr 1fr}}

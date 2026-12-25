@@ -16,7 +16,7 @@
   const POWERUP_ORDER = ['magnet', 'bubble', 'warp', 'multi'];
   let power = {}, bubbleHits = 0, hitPowerups = new Set();
   const powerOn = type => (power[type] || 0) > time && (mode === 'racing' || mode === 'respawning');
-  const magnetReach = () => powerOn('magnet') ? 2.6 : 1;
+  const magnetReach = () => (powerOn('magnet') ? 2.6 : 1) * partStat('magnet');
   const worldPace = () => powerOn('warp') ? .45 : 1;
   function collectPowerup(type) {
     const p = POWERUPS[type];
@@ -136,7 +136,7 @@
     } else {
       drift = Math.max(0, drift - dt * 4);
       if (driftTime > 1 && drift === 0) {
-        const bonus = Math.min(30, Math.round(driftTime * 8));
+        const bonus = Math.min(40, Math.round(driftTime * 8 * partStat('drift')));
         energy = Math.min(100, energy + bonus); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
         showMessage(`DRIFT ${driftTime.toFixed(1)} S  /  +${bonus} BOOST`, 1); playToneSweep(400, 1200, .25, 'triangle', .05);
         raceStats.drifts = (raceStats.drifts || 0) + 1; stunt('DRIFT', Math.round(40 + driftTime * 40)); mission('drift', driftTime); profile.stats.driftSeconds = (profile.stats.driftSeconds || 0) + driftTime;

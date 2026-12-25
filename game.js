@@ -94,6 +94,39 @@
     { id: 'pumpkin', name: 'PUMPKIN PATCH', season: 'halloween', color: '#ff7a1a', dark: '#2a0e00', accent: '#7dff3a', pattern: 'spots' },
     { id: 'frost', name: 'FROSTBITE', season: 'xmas', color: '#e8f6ff', dark: '#1b4a7a', accent: '#ff3b55', pattern: 'stripes' },
   ];
+  // ---- Workshop parts (19-workshop.js): four slots, each part changes the look of the ship and some stats.
+  // Multipliers (top, handling, drain, damage, magnet, aim, drift) and additions (laserCap, laserDmg).
+  // A part costs credits or unlocks at a pilot level.
+  const PART_SLOTS = ['wings', 'engine', 'cockpit', 'weapon'];
+  const PARTS = {
+    wings: [
+      { id: 'std', name: 'STANDARD WINGS' },
+      { id: 'swept', name: 'SWEPT WINGS', cost: 400, handling: 1.08, top: .98 },
+      { id: 'delta', name: 'DELTA WINGS', cost: 600, top: 1.03, handling: .94 },
+      { id: 'canard', name: 'CANARD FINS', level: 8, handling: 1.05, drift: 1.3 },
+    ],
+    engine: [
+      { id: 'stock', name: 'STOCK ENGINE' },
+      { id: 'ion', name: 'ION DRIVE', cost: 500, drain: .8, top: .985 },
+      { id: 'twin', name: 'TWIN-JET', cost: 700, top: 1.03, drain: 1.15 },
+      { id: 'fusion', name: 'FUSION CORE', level: 12, top: 1.05, damage: 1.1 },
+    ],
+    cockpit: [
+      { id: 'std', name: 'STANDARD CANOPY' },
+      { id: 'scanner', name: 'SCANNER DOME', cost: 450, magnet: 1.4 },
+      { id: 'armored', name: 'ARMORED CANOPY', cost: 500, damage: .85, top: .98 },
+      { id: 'racing', name: 'RACING VISOR', level: 5, handling: 1.04 },
+    ],
+    weapon: [
+      { id: 'pulse', name: 'PULSE LASER' },
+      { id: 'twin', name: 'TWIN CANNONS', cost: 600, laserCap: 6 },
+      { id: 'rail', name: 'RAIL GUN', cost: 800, laserDmg: 1, laserCap: -4 },
+      { id: 'scatter', name: 'SCATTER LASER', level: 10, aim: 1.6 },
+    ],
+  };
+  const partOf = slot => { const sel = profile.parts && profile.parts[slot]; return PARTS[slot].find(p => p.id === sel) || PARTS[slot][0]; };
+  // The product (multipliers) or the sum (additions) of a stat over the four equipped parts.
+  function partStat(stat) { let v = stat === 'laserCap' || stat === 'laserDmg' ? 0 : 1; for (const slot of PART_SLOTS) { const p = partOf(slot); if (p[stat] !== undefined) v = stat === 'laserCap' || stat === 'laserDmg' ? v + p[stat] : v * p[stat]; } return v; }
   // ---- Seasonal events by date: Halloween (15 Oct – 7 Nov) and winter (1 Dec – 6 Jan). ?season=… forces one for testing.
   const SEASONS = { halloween: { name: '🎃 HALLOWEEN EVENT', info: 'PUMPKIN UFOS · GHOST FOG · FREE PAINT: PUMPKIN PATCH' }, xmas: { name: '🎄 WINTER EVENT', info: 'SNOWFALL · SLIPPERY TRACKS · FREE PAINT: FROSTBITE' } };
   let seasonOverride = null;
@@ -120,10 +153,10 @@
     return { color: p.color, dark: p.dark, accent: p.accent, pattern: p.pattern };
   }
   const hullStrength = () => BASE_HULL_STRENGTH * (1 + profile.upgrades.armor * .25);
-  const laserCap = () => BASE_LASER_CAPACITY + profile.upgrades.laser * 2;
+  const laserCap = () => BASE_LASER_CAPACITY + profile.upgrades.laser * 2 + partStat('laserCap');
   const laserRecharge = () => BASE_LASER_RECHARGE * (1 - profile.upgrades.laser * .15);
   const boostDrain = () => 1 - profile.upgrades.boost * .2;
-  const topSpeed = () => (1 + profile.upgrades.boost * .03) * (survival ? 1 + (survival.level - 1) * .04 : 1) * tourSpeed();
+  const topSpeed = () => (1 + profile.upgrades.boost * .03) * (survival ? 1 + (survival.level - 1) * .04 : 1) * tourSpeed() * partStat('top');
   let raceEarned = 0, creditPopAt = -9;
   function stat(key, add = 1) { profile.stats[key] = (profile.stats[key] || 0) + add; saveProfile(); return profile.stats[key]; }
   function addCredits(amount, why) {
@@ -173,6 +206,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'gearhead', icon: '🔧', name: 'GEARHEAD', info: 'Fit a new part in all four workshop slots.' },
     { id: 'wing5', icon: '🤝', name: 'DREAM TEAM', info: 'Get your wingman NOVA to level 5.' },
     { id: 'lic-b', icon: '🎓', name: 'B LICENSE', info: 'Earn the B license.' },
     { id: 'lic-a', icon: '🎓', name: 'A LICENSE', info: 'Earn the A license.' },
@@ -560,6 +594,36 @@
     "SPLASH ONE!": "EINER WENIGER!",
     "MISSILE INTERCEPTED!": "RAKETE ABGEFANGEN!",
     "WINGMAN LEVEL UP!": "WINGMAN STEIGT AUF!",
+    "🔧 WORKSHOP": "🔧 WERKSTATT",
+    "WORKSHOP": "WERKSTATT",
+    "HANGAR 07 / BUILD YOUR MACHINE": "HANGAR 07 / BAU DEINE MASCHINE",
+    "Every part shows on your ship and changes its stats. Buy parts with credits or unlock them with your pilot level; owned parts can be swapped any time.": "Jedes Teil ist an deinem Schiff zu sehen und verändert seine Werte. Kauf Teile mit Credits oder schalte sie mit deinem Pilotenlevel frei; eigene Teile kannst du jederzeit tauschen.",
+    "WINGS": "FLÜGEL",
+    "ENGINE": "ANTRIEB",
+    "COCKPIT": "COCKPIT",
+    "WEAPON": "WAFFE",
+    "STANDARD WINGS": "STANDARDFLÜGEL",
+    "SWEPT WINGS": "PFEILFLÜGEL",
+    "DELTA WINGS": "DELTAFLÜGEL",
+    "CANARD FINS": "ENTENFLÜGEL",
+    "STOCK ENGINE": "SERIENANTRIEB",
+    "ION DRIVE": "IONENANTRIEB",
+    "TWIN-JET": "ZWILLINGSDÜSE",
+    "FUSION CORE": "FUSIONSKERN",
+    "STANDARD CANOPY": "STANDARDKANZEL",
+    "SCANNER DOME": "SCANNERKUPPEL",
+    "ARMORED CANOPY": "PANZERKANZEL",
+    "RACING VISOR": "RENNVISIER",
+    "PULSE LASER": "PULSLASER",
+    "TWIN CANNONS": "ZWILLINGSKANONEN",
+    "RAIL GUN": "RAILGUN",
+    "SCATTER LASER": "STREULASER",
+    "BALANCED": "AUSGEWOGEN",
+    "✓ EQUIPPED": "✓ MONTIERT",
+    "OWNED": "IM BESITZ",
+    "GEARHEAD": "SCHRAUBERKÖNIG",
+    "Fit a new part in all four workshop slots.": "Bau in alle vier Werkstatt-Plätze ein neues Teil ein.",
+    "2× LASER DAMAGE": "2× LASERSCHADEN",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -763,6 +827,8 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^🔒 LEVEL (\d+)$/, '🔒 LEVEL $1'],
+    [/^([+-]\d+% (?:TOP SPEED|HANDLING|DRIFT BOOST|BOOST DRAIN|DAMAGE|MAGNET REACH|AIM CONE)|[+-]\d+ LASER CELLS|2× LASER DAMAGE)(  ·  .+)?$/, (m) => m.split('  ·  ').map(x => x.replace(/^([+-]\d+)% (.+)$/, (q, n, l) => `${n} % ${{ 'TOP SPEED': 'SPITZENTEMPO', HANDLING: 'HANDLING', 'DRIFT BOOST': 'DRIFT-BOOST', 'BOOST DRAIN': 'BOOST-VERBRAUCH', DAMAGE: 'SCHADEN', 'MAGNET REACH': 'MAGNETREICHWEITE', 'AIM CONE': 'ZIELKEGEL' }[l]}`).replace(/^([+-]\d+) LASER CELLS$/, '$1 LASERZELLEN').replace('2× LASER DAMAGE', '2× LASERSCHADEN')).join('  ·  ')],
     [/^🤝 WINGMAN NOVA  ·  LV (\d+)  ·  (ON|OFF)$/, (m, a, b) => `🤝 WINGMAN NOVA  ·  LV ${a}  ·  ${b === 'ON' ? 'AN' : 'AUS'}`], [/^🤝 (➤|🛡|⚔) (DRAFT|GUARD|ATTACK)$/, (m, a, b) => `🤝 ${a} ${{ DRAFT: 'WINDSCHATTEN', GUARD: 'DECKUNG', ATTACK: 'ANGRIFF' }[b]}`],
     [/^🤝 NOVA  ·  \+(\d+) XP  ·  LV (\d+)( ▲)?  ·  (\d+) TAKEDOWNS  ·  (\d+) SAVES$/, '🤝 NOVA  ·  +$1 XP  ·  LV $2$3  ·  $4 ABSCHÜSSE  ·  $5 RETTUNGEN'], [/^NOVA LEVEL (\d+)!$/, 'NOVA LEVEL $1!'], [/^🤝 NOVA  ·  WINGMAN LV (\d+)$/, '🤝 NOVA  ·  WINGMAN LV $1'],
     [/^🎓 PILOT LICENSES  ·  (\d+)\/(\d+)(.*)$/, '🎓 PILOTENLIZENZEN  ·  $1/$2$3'], [/^NEXT TEST: (\w+)$/, 'NÄCHSTE PRÜFUNG: $1'], [/^🎓 (\w) LICENSE EARNED!$/, '🎓 $1-LIZENZ ERWORBEN!'],
@@ -1762,7 +1828,7 @@
   const POWERUP_ORDER = ['magnet', 'bubble', 'warp', 'multi'];
   let power = {}, bubbleHits = 0, hitPowerups = new Set();
   const powerOn = type => (power[type] || 0) > time && (mode === 'racing' || mode === 'respawning');
-  const magnetReach = () => powerOn('magnet') ? 2.6 : 1;
+  const magnetReach = () => (powerOn('magnet') ? 2.6 : 1) * partStat('magnet');
   const worldPace = () => powerOn('warp') ? .45 : 1;
   function collectPowerup(type) {
     const p = POWERUPS[type];
@@ -1882,7 +1948,7 @@
     } else {
       drift = Math.max(0, drift - dt * 4);
       if (driftTime > 1 && drift === 0) {
-        const bonus = Math.min(30, Math.round(driftTime * 8));
+        const bonus = Math.min(40, Math.round(driftTime * 8 * partStat('drift')));
         energy = Math.min(100, energy + bonus); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
         showMessage(`DRIFT ${driftTime.toFixed(1)} S  /  +${bonus} BOOST`, 1); playToneSweep(400, 1200, .25, 'triangle', .05);
         raceStats.drifts = (raceStats.drifts || 0) + 1; stunt('DRIFT', Math.round(40 + driftTime * 40)); mission('drift', driftTime); profile.stats.driftSeconds = (profile.stats.driftSeconds || 0) + driftTime;
@@ -2538,7 +2604,7 @@
     if (laserAmmo <= 0 && !hyper()) { laserCooldown = .5; showMessage('LASER CELLS RECHARGING', .7); return; }
     if (hitMechArm() || hitTrackBoss() || hitAsteroid()) return;
     const track = tracks[trackIndex];
-    const reach = hyper() ? .6 : .32;
+    const reach = hyper() ? .6 : .32 * partStat('aim');
     const target = rivals.filter(r => r.alive && r.distance > distance + 1350 && r.distance < distance + (hyper() ? 26000 : 19000) && Math.abs(r.x * track.width - playerX) < track.width * reach)
       .sort((a, b) => a.distance - b.distance)[0];
     const shipScreenX = W * .5 + steerVisual * 12;
@@ -2574,7 +2640,7 @@
       target.bubbleUntil = 0; createExplosion(target.distance, lane, '#4df8ff', .35); showMessage('RIVAL SHIELD POPPED', .8); playToneSweep(900, 1500, .2, 'sine', .05); return;
     }
     if (target) {
-      target.hull = hyper() ? 0 : target.hull - 1; target.stunnedUntil = time + .32;
+      target.hull = hyper() ? 0 : target.hull - 1 - partStat('laserDmg'); target.stunnedUntil = time + .32;
       createExplosion(target.distance, lane, target.color, target.hull > 0 ? .3 : .45);
       if (target.hull <= 0) {
         knockOut(target); showMessage(target.nemesis ? `NEMESIS ${target.nemesis.name} DESTROYED!` : 'RIVAL DESTROYED  /  +1 PLACE', 1.1);
@@ -2690,7 +2756,7 @@
       showMessage(bubbleHits ? `BUBBLE ABSORBED IT  /  ${bubbleHits} LEFT` : 'BUBBLE POPPED!', .9); return false;
     }
     breakCombo();
-    shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) * tourDamage() / hullStrength());
+    shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) * tourDamage() * partStat('damage') / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
     if (shield === 0) { destroyPlayer(); return true; }
     return false;
@@ -4059,6 +4125,74 @@
   $('wing-order').addEventListener('click', cycleWingOrder);
   window.addEventListener('keydown', e => { if (e.code === 'KeyC' && !e.repeat) cycleWingOrder(); });
   renderWingToggle();
+  // ==== Workshop: put the ship together from parts (wings, engine, cockpit, weapon; the table is in 02-profile.js).
+  // Every part shows on the ship (drawn on top of it by drawShip) and changes some stats. Parts cost credits or unlock
+  // at a pilot level; owned parts can be swapped freely. The preview copies the garage ship from the main canvas.
+  const SLOT_NAMES = { wings: 'WINGS', engine: 'ENGINE', cockpit: 'COCKPIT', weapon: 'WEAPON' };
+  let menuShipBox = null; // where the garage draws the player's ship (set by the renderer)
+  const partKey = (slot, id) => `${slot}:${id}`;
+  function partOwned(slot, p) { return !p.cost && !p.level || (profile.parts && profile.parts.owned || []).includes(partKey(slot, p.id)) || (!!p.level && (profile.level || 1) >= p.level); }
+  // The stats of a part as a short line, good ones first.
+  function partInfo(p) {
+    const out = []; // [text, good]
+    const pct = (v, label, lowerIsBetter = false) => { const d = Math.round((v - 1) * 100); out.push([`${d > 0 ? '+' : ''}${d}% ${label}`, lowerIsBetter ? d < 0 : d > 0]); };
+    if (p.top) pct(p.top, 'TOP SPEED'); if (p.handling) pct(p.handling, 'HANDLING'); if (p.drift) pct(p.drift, 'DRIFT BOOST');
+    if (p.drain) pct(p.drain, 'BOOST DRAIN', true); if (p.damage) pct(p.damage, 'DAMAGE', true); if (p.magnet) pct(p.magnet, 'MAGNET REACH'); if (p.aim) pct(p.aim, 'AIM CONE');
+    if (p.laserCap) out.push([`${p.laserCap > 0 ? '+' : ''}${p.laserCap} LASER CELLS`, p.laserCap > 0]); if (p.laserDmg) out.push(['2× LASER DAMAGE', true]);
+    return out.length ? out.sort((a, b) => Number(b[1]) - Number(a[1])).map(x => x[0]).join('  ·  ') : 'BALANCED';
+  }
+  function pickPart(slot, id) {
+    const p = PARTS[slot].find(x => x.id === id); if (!p) return;
+    profile.parts = profile.parts || { owned: [] }; profile.parts.owned = profile.parts.owned || [];
+    if (!partOwned(slot, p)) {
+      if (!p.cost || profile.credits < p.cost) { playToneSweep(220, 120, .2, 'square', .04); return; }
+      profile.credits -= p.cost; profile.parts.owned.push(partKey(slot, p.id)); playToneSweep(500, 1200, .25, 'triangle', .05);
+    }
+    profile.parts[slot] = p.id;
+    if (PART_SLOTS.every(s => partOf(s) !== PARTS[s][0])) unlockAchievement('gearhead');
+    saveProfile(); renderWorkshop(); if (typeof renderShop === 'function') renderShop();
+  }
+  function renderWorkshop() {
+    const list = $('workshop-list'); if (!list) return;
+    $('workshop-credits').textContent = `${profile.credits} CR`;
+    list.innerHTML = PART_SLOTS.map(slot => `<div class="workshop-slot"><h3>${SLOT_NAMES[slot]}</h3><div class="workshop-parts">${PARTS[slot].map(p => {
+      const owned = partOwned(slot, p), on = partOf(slot) === p, price = owned ? (on ? '✓ EQUIPPED' : 'OWNED') : p.cost ? `${p.cost} CR` : `🔒 LEVEL ${p.level}`;
+      const can = owned || (p.cost && profile.credits >= p.cost);
+      return `<button type="button" class="workshop-part${on ? ' selected' : ''}${owned ? '' : ' locked'}" data-slot="${slot}" data-part="${p.id}"${can ? '' : ' disabled'}><b>${p.name}</b><small>${partInfo(p)}</small><em>${price}</em></button>`;
+    }).join('')}</div></div>`).join('');
+  }
+  // Copy the garage ship into the preview canvas while the workshop is open.
+  function workshopPreview() {
+    const screen = $('workshop-screen'); if (!screen || screen.classList.contains('hidden')) return;
+    const pv = /** @type {HTMLCanvasElement} */ ($('workshop-preview')), pc = pv.getContext && pv.getContext('2d');
+    if (pc && menuShipBox) {
+      const { x, y, s } = menuShipBox, sx = (x - s * 1.25) * dpr, sy = (y - s * 1.05) * dpr, sw = s * 2.5 * dpr, sh = s * 2.1 * dpr;
+      pc.fillStyle = '#07071a'; pc.fillRect(0, 0, pv.width, pv.height);
+      try { pc.drawImage(canvas, sx, sy, sw, sh, 0, 0, pv.width, pv.height); } catch { /* canvas not ready */ }
+    }
+    requestAnimationFrame(workshopPreview);
+  }
+  // The parts on the ship, in the ship's own coordinates (drawShip: 100 units across, nose at -81).
+  function drawShipParts(color, dark) {
+    const w = partOf('wings').id, e = partOf('engine').id, c = partOf('cockpit').id, g = partOf('weapon').id;
+    for (const s of [-1, 1]) {
+      if (w === 'swept') polygon([[s * 84, -1], [s * 116, -26], [s * 104, 4], [s * 96, 22]], color, dark, 1.5);
+      if (w === 'delta') polygon([[s * 47, 17], [s * 96, 22], [s * 118, 34], [s * 40, 30]], dark, color, 1.5);
+      if (w === 'canard') polygon([[s * 20, -52], [s * 46, -62], [s * 40, -50], [s * 24, -40]], color, '#ffffff', 1);
+      if (e === 'twin') { polygon([[s * 24, 22], [s * 34, 22], [s * 33, 36], [s * 25, 36]], '#2a2a44', color, 1); const f = 24 + Math.sin(time * 40 + s) * 6 + (boosting ? 30 : 0); polygon([[s * 25, 36], [s * 33, 36], [s * 29, 36 + f]], '#9fe8ffcc'); }
+      if (e === 'ion') { ctx.strokeStyle = '#4dd2ff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(s * 51, 8, 13, 5, 0, 0, TAU); ctx.stroke(); }
+      if (g === 'twin') { line(s * 44, -18, s * 44, -50, '#d9e4f2', 4); line(s * 44, -50, s * 44, -56, '#ff5a8a', 3); }
+      if (g === 'scatter') line(s * 3, -78, s * 14, -96, '#ffd35a', 3);
+    }
+    if (e === 'fusion') { ctx.save(); ctx.shadowColor = '#ff9a2a'; ctx.shadowBlur = 16; ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.arc(0, 20, 7 + Math.sin(time * 12) * 1.5, 0, TAU); ctx.fill(); ctx.restore(); }
+    if (c === 'armored') polygon([[0, -56], [-17, -28], [-15, -2], [15, -2], [17, -28]], '#5b6070', '#cfd6e4', 1.5);
+    if (c === 'scanner') { polygon([[0, -54], [-15, -28], [-13, -4], [13, -4], [15, -28]], '#0d3a2a', '#3dffa6', 1.5); line(0, -54, 0, -70, '#3dffa6', 1.5); ctx.fillStyle = '#3dffa6'; ctx.beginPath(); ctx.arc(0, -71, 2.5 + Math.sin(time * 6), 0, TAU); ctx.fill(); }
+    if (c === 'racing') polygon([[0, -54], [-15, -28], [-13, -4], [13, -4], [15, -28]], '#3a2a04', '#ffd35a', 1.5);
+    if (g === 'rail') { line(0, -80, 0, -104, '#d9e4f2', 4); line(0, -104, 0, -110, '#4dd2ff', 3); }
+    if (g === 'scatter') line(0, -81, 0, -98, '#ffd35a', 3);
+  }
+  $('open-workshop').addEventListener('click', () => { renderWorkshop(); openDialog('workshop-screen'); requestAnimationFrame(workshopPreview); });
+  $('workshop-list').addEventListener('click', e => { const n = /** @type {HTMLElement} */ (e.target).closest?.('[data-part]'); if (n) pickPart(n.getAttribute('data-slot'), n.getAttribute('data-part')); });
   // ==== Zero-g zone and teleporters.
   // ---- Zero-g: the road ends and the ship floats on through an asteroid field. Throttle runs by itself in there;
   // up/down (▲▼, W/S) float the ship up and down instead. Rocks can be dodged sideways, over or under, or shot.
@@ -4222,7 +4356,7 @@
     boosting = boostHeld && !boostLocked && energy > 0 && speed > 2500 && !brake;
     if (boosting && !wasBoosting) { playBoostSound(1); playJetBlast(.75); raceStats.boost++; }
     if (boosting) {
-      speed = Math.min((hyper() ? 19800 : 14900) * machine.top * topSpeed(), speed + (hyper() ? 14000 : 9000) * dt); if (!hyper()) energy = Math.max(0, energy - machine.drain * boostDrain() * dt);
+      speed = Math.min((hyper() ? 19800 : 14900) * machine.top * topSpeed(), speed + (hyper() ? 14000 : 9000) * dt); if (!hyper()) energy = Math.max(0, energy - machine.drain * boostDrain() * partStat('drain') * dt);
       if (energy <= 0) { boostLocked = true; showMessage('BOOST DEPLETED', 1); }
     } else {
       const target = brake ? 3000 : accelerate ? 10700 * machine.top * topSpeed() : 6500;
@@ -4255,7 +4389,7 @@
       }
     }
     const seg = segments[Math.floor(mod(position + 1050, LENGTH) / SEG)];
-    playerX += steer * dt * (1.08 + speed / 16000) * machine.handling * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
+    playerX += steer * dt * (1.08 + speed / 16000) * machine.handling * partStat('handling') * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
     if (track.current) playerX += Math.sin(distance / 9000) * dt * track.current * track.width;
     if (weather && weather.type === 'gravity') playerX += Math.sin((time - weather.started) * 1.4) * dt * .55 * track.width;
     playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
@@ -6354,7 +6488,7 @@
     polygon([[49, -25], [63, -14], [66, 13], [43, 13]], '#16152c', '#ddf9ff', 1);
     for (const side of [-1, 1]) { line(side * 43, 14, side * 61, 14, '#fff', 3); line(side * 44, 19, side * 60, 19, color, 4); }
     line(0, 1, 0, 18, '#fff', 2);
-    if (player) { ctx.fillStyle = '#142439'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText('07', 0, 11); }
+    if (player) { drawShipParts(color, dark); ctx.fillStyle = '#142439'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText('07', 0, 11); }
     ctx.restore();
   }
   function drawLaserBeams() {
@@ -6438,6 +6572,7 @@
         ctx.beginPath(); ctx.ellipse(shipX, groundShipY + shipSize * .12, shipSize * (.52 + jumpHeight / 650), shipSize * .12, 0, 0, TAU); ctx.fill(); ctx.restore();
       }
       drawShip(shipX, shipY, shipSize, m.color, m.dark, isMenu ? -.12 : -steerVisual, true, false, jumpHeight > 75);
+      if (isMenu) menuShipBox = { x: shipX, y: shipY, s: shipSize };
       if (!isMenu) { drawShipDamage(shipX, shipY, shipSize); drawPowerupAura(shipX, shipY, shipSize); drawRepairDrone(shipX, shipY, shipSize); }
     }
     if (boosting && mode === 'racing') {
@@ -6746,7 +6881,7 @@
   renderLock();
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
-  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen', 'workshop-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
   function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).
@@ -7042,6 +7177,7 @@
   // ==== Upgrade and paint shop.
   // ---- Upgrade shop in the garage.
   function renderShop() {
+    renderWorkshop();
     $('shop-credits').textContent = `${profile.credits} CR`;
     $('open-shop').textContent = `🛠 UPGRADES · ${profile.credits} CR`;
     $('shop-list').innerHTML = Object.entries(UPGRADES).map(([key, u]) => {

@@ -33,6 +33,39 @@
     { id: 'pumpkin', name: 'PUMPKIN PATCH', season: 'halloween', color: '#ff7a1a', dark: '#2a0e00', accent: '#7dff3a', pattern: 'spots' },
     { id: 'frost', name: 'FROSTBITE', season: 'xmas', color: '#e8f6ff', dark: '#1b4a7a', accent: '#ff3b55', pattern: 'stripes' },
   ];
+  // ---- Workshop parts (19-workshop.js): four slots, each part changes the look of the ship and some stats.
+  // Multipliers (top, handling, drain, damage, magnet, aim, drift) and additions (laserCap, laserDmg).
+  // A part costs credits or unlocks at a pilot level.
+  const PART_SLOTS = ['wings', 'engine', 'cockpit', 'weapon'];
+  const PARTS = {
+    wings: [
+      { id: 'std', name: 'STANDARD WINGS' },
+      { id: 'swept', name: 'SWEPT WINGS', cost: 400, handling: 1.08, top: .98 },
+      { id: 'delta', name: 'DELTA WINGS', cost: 600, top: 1.03, handling: .94 },
+      { id: 'canard', name: 'CANARD FINS', level: 8, handling: 1.05, drift: 1.3 },
+    ],
+    engine: [
+      { id: 'stock', name: 'STOCK ENGINE' },
+      { id: 'ion', name: 'ION DRIVE', cost: 500, drain: .8, top: .985 },
+      { id: 'twin', name: 'TWIN-JET', cost: 700, top: 1.03, drain: 1.15 },
+      { id: 'fusion', name: 'FUSION CORE', level: 12, top: 1.05, damage: 1.1 },
+    ],
+    cockpit: [
+      { id: 'std', name: 'STANDARD CANOPY' },
+      { id: 'scanner', name: 'SCANNER DOME', cost: 450, magnet: 1.4 },
+      { id: 'armored', name: 'ARMORED CANOPY', cost: 500, damage: .85, top: .98 },
+      { id: 'racing', name: 'RACING VISOR', level: 5, handling: 1.04 },
+    ],
+    weapon: [
+      { id: 'pulse', name: 'PULSE LASER' },
+      { id: 'twin', name: 'TWIN CANNONS', cost: 600, laserCap: 6 },
+      { id: 'rail', name: 'RAIL GUN', cost: 800, laserDmg: 1, laserCap: -4 },
+      { id: 'scatter', name: 'SCATTER LASER', level: 10, aim: 1.6 },
+    ],
+  };
+  const partOf = slot => { const sel = profile.parts && profile.parts[slot]; return PARTS[slot].find(p => p.id === sel) || PARTS[slot][0]; };
+  // The product (multipliers) or the sum (additions) of a stat over the four equipped parts.
+  function partStat(stat) { let v = stat === 'laserCap' || stat === 'laserDmg' ? 0 : 1; for (const slot of PART_SLOTS) { const p = partOf(slot); if (p[stat] !== undefined) v = stat === 'laserCap' || stat === 'laserDmg' ? v + p[stat] : v * p[stat]; } return v; }
   // ---- Seasonal events by date: Halloween (15 Oct – 7 Nov) and winter (1 Dec – 6 Jan). ?season=… forces one for testing.
   const SEASONS = { halloween: { name: '🎃 HALLOWEEN EVENT', info: 'PUMPKIN UFOS · GHOST FOG · FREE PAINT: PUMPKIN PATCH' }, xmas: { name: '🎄 WINTER EVENT', info: 'SNOWFALL · SLIPPERY TRACKS · FREE PAINT: FROSTBITE' } };
   let seasonOverride = null;
@@ -59,10 +92,10 @@
     return { color: p.color, dark: p.dark, accent: p.accent, pattern: p.pattern };
   }
   const hullStrength = () => BASE_HULL_STRENGTH * (1 + profile.upgrades.armor * .25);
-  const laserCap = () => BASE_LASER_CAPACITY + profile.upgrades.laser * 2;
+  const laserCap = () => BASE_LASER_CAPACITY + profile.upgrades.laser * 2 + partStat('laserCap');
   const laserRecharge = () => BASE_LASER_RECHARGE * (1 - profile.upgrades.laser * .15);
   const boostDrain = () => 1 - profile.upgrades.boost * .2;
-  const topSpeed = () => (1 + profile.upgrades.boost * .03) * (survival ? 1 + (survival.level - 1) * .04 : 1) * tourSpeed();
+  const topSpeed = () => (1 + profile.upgrades.boost * .03) * (survival ? 1 + (survival.level - 1) * .04 : 1) * tourSpeed() * partStat('top');
   let raceEarned = 0, creditPopAt = -9;
   function stat(key, add = 1) { profile.stats[key] = (profile.stats[key] || 0) + add; saveProfile(); return profile.stats[key]; }
   function addCredits(amount, why) {
