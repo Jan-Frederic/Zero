@@ -26,7 +26,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : (mirrored() ? '⇋ ' : '') + tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; resetEpochs(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-mirror').classList.add('hidden'); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; resetEpochs(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); startSponsorRace(); $('result-sponsor').classList.add('hidden'); $('result-bet').classList.add('hidden'); $('result-mirror').classList.add('hidden'); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -43,7 +43,7 @@
     }
   }
   function garage() {
-    abandonBet(); resetEpochs(); renderTalentButton(); renderMirror(); renderWeekly();
+    abandonBet(); abandonSponsor(); resetEpochs(); renderTalentButton(); renderMirror(); renderWeekly();
     grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
@@ -213,7 +213,7 @@
       if (!bubbleHits) power.bubble = 0;
       showMessage(bubbleHits ? `BUBBLE ABSORBED IT  /  ${bubbleHits} LEFT` : 'BUBBLE POPPED!', .9); return false;
     }
-    breakCombo();
+    breakCombo(); sponsorHit();
     shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) * tourDamage() * partStat('damage') / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
     if (shield === 0 && lastStand()) return false;
@@ -284,6 +284,7 @@
     if (tourRun) showTourLine(tourRaceDone(false));
     const wingLine = wingFinish(rank); $('result-wing').textContent = wingLine; $('result-wing').classList.toggle('hidden', !wingLine);
     const mirrorLine = mirrorFinish(rank); $('result-mirror').textContent = mirrorLine; $('result-mirror').classList.toggle('hidden', !mirrorLine);
+    const sponsorLine = settleSponsor(rank); $('result-sponsor').textContent = sponsorLine; $('result-sponsor').classList.toggle('hidden', !sponsorLine);
     const betLine = settleBet(rank); $('result-bet').textContent = betLine; $('result-bet').classList.toggle('hidden', !betLine);
     const bountyLine = claimBounties(rank); $('result-bounty').textContent = bountyLine; $('result-bounty').classList.toggle('hidden', !bountyLine);
     checkDaily();

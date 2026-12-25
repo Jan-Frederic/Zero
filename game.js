@@ -93,6 +93,18 @@
     { id: 'superstar', name: 'SUPERSTAR', trophy: 'lic-s', color: '#ff2fa8', dark: '#2a0a40', accent: '#ffd35a', pattern: 'flames' },
     { id: 'pumpkin', name: 'PUMPKIN PATCH', season: 'halloween', color: '#ff7a1a', dark: '#2a0e00', accent: '#7dff3a', pattern: 'spots' },
     { id: 'frost', name: 'FROSTBITE', season: 'xmas', color: '#e8f6ff', dark: '#1b4a7a', accent: '#ff3b55', pattern: 'stripes' },
+    { id: 'volta', name: 'VOLTA RED', sponsor: 'volta', color: '#e8141e', dark: '#3a0204', accent: '#ffffff', pattern: 'stripes' },
+    { id: 'orbital', name: 'ORBITAL BLUE', sponsor: 'orbital', color: '#1aa8ff', dark: '#04203a', accent: '#e8f8ff', pattern: 'spots' },
+    { id: 'noodle', name: 'NOODLE GOLD', sponsor: 'nebula', color: '#ffc21a', dark: '#4a2a00', accent: '#ff3b3b', pattern: 'flames' },
+    { id: 'prism', name: 'PRISMATIC', sponsor: 'prism', color: '#c77dff', dark: '#24083a', accent: '#7dffe8', pattern: 'spots' },
+  ];
+  // Sponsors (19-sponsors.js): a contract runs three races with one condition per race; fulfilled it pays a bonus and
+  // unlocks the sponsor's paint, broken it is gone.
+  const SPONSORS = [
+    { id: 'volta', name: 'VOLTA COLA', icon: '⚡', color: '#e8141e', rule: 'FINISH ON THE PODIUM IN EVERY RACE' },
+    { id: 'orbital', name: 'ORBITAL INSURANCE', icon: '🛡', color: '#1aa8ff', rule: 'NO DAMAGE ON LAP 1, TOP 10 FINISH' },
+    { id: 'nebula', name: 'NEBULA NOODLES', icon: '🍜', color: '#ffc21a', rule: 'TAKE DOWN 2 RIVALS IN EVERY RACE' },
+    { id: 'prism', name: 'PRISM OPTICS', icon: '🔺', color: '#c77dff', rule: 'SCORE 1500 STYLE IN EVERY RACE' },
   ];
   // ---- Workshop parts (19-workshop.js): four slots, each part changes the look of the ship and some stats.
   // Multipliers (top, handling, drain, damage, magnet, aim, drift) and additions (laserCap, laserDmg).
@@ -163,7 +175,7 @@
   }
   profile.paints = profile.paints || ['factory']; profile.chips = profile.chips || {}; profile.feuds = profile.feuds || {};
   const chipTotal = () => Object.values(profile.chips).reduce((sum, bits) => sum + (bits & 1) + (bits >> 1 & 1) + (bits >> 2 & 1), 0);
-  const paintOwned = p => p.cost === 0 || (p.season && p.season === season()) || profile.paints.includes(p.id) || (p.trophy && profile.achievements && profile.achievements[p.trophy]) || (p.chips && chipTotal() >= p.chips);
+  const paintOwned = p => p.cost === 0 || (p.season && p.season === season()) || profile.paints.includes(p.id) || (p.trophy && profile.achievements && profile.achievements[p.trophy]) || (p.chips && chipTotal() >= p.chips) || (p.sponsor && (profile.sponsorsDone || []).includes(p.sponsor));
   // drawShip appends alpha digits to colours ('#rrggbb' + '60'), so paints must be 6-digit hex.
   function hslHex(h, sat, l) {
     const k = n => (n + h / 30) % 12, a = sat * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
@@ -229,6 +241,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'ambassador', icon: '📝', name: 'BRAND AMBASSADOR', info: 'Fulfil a sponsor contract.' },
     { id: 'chrono', icon: '⌛', name: 'TIME TRAVELLER', info: 'Race through four eras in one epoch race.' },
     { id: 'glass', icon: '⇋', name: 'LOOKING GLASS', info: 'Win gold mirror medals on three circuits.' },
     { id: 'master', icon: '🌳', name: 'MASTER OF ONE', info: 'Learn every talent of one branch.' },
@@ -762,6 +775,24 @@
     "SPEED -30%": "TEMPO -30 %",
     "TIME TRAVELLER": "ZEITREISENDER",
     "Race through four eras in one epoch race.": "Fahre in einem Epochen-Rennen durch vier Zeitalter.",
+    "📝 SPONSORS": "📝 SPONSOREN",
+    "SPONSORS": "SPONSOREN",
+    "Sponsors": "Sponsoren",
+    "SEASON CONTRACTS / THREE RACES": "SAISONVERTRÄGE / DREI RENNEN",
+    "Sign one sponsor for three races (grand prix, cup or knock-out). Meet the condition in every race for a bonus each time, the signing bonus at the end and the sponsor's own paint. Miss it once, wreck out or quit and the contract is gone.": "Unterschreib bei einem Sponsor für drei Rennen (Grand Prix, Cup oder Knock-out). Erfülle in jedem Rennen die Bedingung: Dafür gibt es jedes Mal einen Bonus, am Ende die Prämie und die Lackierung des Sponsors. Einmal verfehlt, Totalschaden oder Abbruch – und der Vertrag ist weg.",
+    "NO CONTRACT": "KEIN VERTRAG",
+    "SIGN": "UNTERSCHREIBEN",
+    "FINISH ON THE PODIUM IN EVERY RACE": "IN JEDEM RENNEN AUFS PODEST",
+    "NO DAMAGE ON LAP 1, TOP 10 FINISH": "KEIN SCHADEN IN RUNDE 1, TOP-10-PLATZ",
+    "TAKE DOWN 2 RIVALS IN EVERY RACE": "IN JEDEM RENNEN 2 RIVALEN AUSSCHALTEN",
+    "SCORE 1500 STYLE IN EVERY RACE": "IN JEDEM RENNEN 1500 STILPUNKTE",
+    "VOLTA RED": "VOLTA-ROT",
+    "ORBITAL BLUE": "ORBITAL-BLAU",
+    "NOODLE GOLD": "NUDEL-GOLD",
+    "PRISMATIC": "PRISMATISCH",
+    "BRAND AMBASSADOR": "MARKENBOTSCHAFTER",
+    "Fulfil a sponsor contract.": "Erfülle einen Sponsorenvertrag.",
+    "CONTRACT LOST": "VERTRAG VERLOREN",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -801,7 +832,7 @@
     'Earn credits for finishing positions, podiums, rival and UFO kills, motherships and bosses.': 'Credits gibt es für Platzierungen, Podien, Abschüsse von Rivalen und UFOs, Mutterschiffe und Bosse.',
     '🛡 HULL ARMOR': '🛡 RUMPFPANZER', '◎ LASER BANK': '◎ LASERSPEICHER', 'ϟ BOOST CORE': 'ϟ BOOST-KERN', 'MAX': 'MAX',
     'PAINT SHOP': 'LACKIEREREI', 'Change the look of your ship. Trophy paint jobs unlock with the named trophy.': 'Ändere das Aussehen deines Schiffs. Trophäen-Lackierungen schaltest du mit der genannten Trophäe frei.',
-    'FACTORY': 'WERKSLACK', 'EQUIPPED': 'AUSGERÜSTET', 'STEALTH': 'TARNKAPPE', 'CHROME': 'CHROM', 'HOT RODS': 'FLAMMEN', 'RACING STRIPES': 'RENNSTREIFEN', '24K GOLD': '24K GOLD',
+    'FACTORY': 'WERKSLACK', 'EQUIPPED': 'AUSGERÜSTET', 'EQUIP': 'AUSRÜSTEN', 'STEALTH': 'TARNKAPPE', 'CHROME': 'CHROM', 'HOT RODS': 'FLAMMEN', 'RACING STRIPES': 'RENNSTREIFEN', '24K GOLD': '24K GOLD',
     'NEON KITTY': 'NEON-KÄTZCHEN', 'HYPER RAINBOW': 'HYPER-REGENBOGEN', 'BACK TO THE GARAGE': 'ZURÜCK IN DIE GARAGE',
     'HALL OF FAME': 'RUHMESHALLE', 'TROPHIES': 'TROPHÄEN', 'UNLOCKED': 'FREIGESCHALTET', 'ACHIEVEMENT UNLOCKED': 'ERFOLG FREIGESCHALTET',
     'Finish your first race.': 'Beende dein erstes Rennen.', 'Fly through every ring of the sky jump.': 'Flieg bei der Schanze durch alle Ringe.',
@@ -965,6 +996,11 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^📝 CONTRACT LOST: (.+?)  ·  (.+)$/, (m, n, r) => `📝 VERTRAG VERLOREN: ${n}  ·  ${tr(r)}`],
+    [/^📝 CONTRACT FULFILLED: (.+?)  ·  \+(\d+) CR  ·  🎨 (.+)$/, (m, n, c, p) => `📝 VERTRAG ERFÜLLT: ${n}  ·  +${c} CR  ·  🎨 ${tr(p)}`],
+    [/^📝 (.+?) (\d)\/3  ·  RACE (\d)\/3$/, '📝 $1 $2/3  ·  RENNEN $3/3'],
+    [/^📝 (.+?)  ·  RACE (\d)\/3$/, '📝 $1  ·  RENNEN $2/3'],
+    [/^\+(\d+) CR \/ RACE  ·  \+(\d+) CR  ·  🎨 (.+?)(  ·  ✓)?$/, (m, a, b, p, d) => `+${a} CR / RENNEN  ·  +${b} CR  ·  🎨 ${tr(p)}${d || ''}`],
     [/^PIXEL WALL!  SHIELD -(\d+)$/, 'PIXELMAUER!  SCHILD -$1'],
     [/^PIXEL WALL!  INVINCIBLE$/, 'PIXELMAUER!  UNVERWUNDBAR'],
     [/^(🥇|🥈|🥉) (GOLD|SILVER|BRONZE)$/, (m, e, n) => `${e} ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[n]}`],
@@ -2738,7 +2774,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : (mirrored() ? '⇋ ' : '') + tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; resetEpochs(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-mirror').classList.add('hidden'); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; resetEpochs(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); startSponsorRace(); $('result-sponsor').classList.add('hidden'); $('result-bet').classList.add('hidden'); $('result-mirror').classList.add('hidden'); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2755,7 +2791,7 @@
     }
   }
   function garage() {
-    abandonBet(); resetEpochs(); renderTalentButton(); renderMirror(); renderWeekly();
+    abandonBet(); abandonSponsor(); resetEpochs(); renderTalentButton(); renderMirror(); renderWeekly();
     grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
@@ -2925,7 +2961,7 @@
       if (!bubbleHits) power.bubble = 0;
       showMessage(bubbleHits ? `BUBBLE ABSORBED IT  /  ${bubbleHits} LEFT` : 'BUBBLE POPPED!', .9); return false;
     }
-    breakCombo();
+    breakCombo(); sponsorHit();
     shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) * tourDamage() * partStat('damage') / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
     if (shield === 0 && lastStand()) return false;
@@ -2996,6 +3032,7 @@
     if (tourRun) showTourLine(tourRaceDone(false));
     const wingLine = wingFinish(rank); $('result-wing').textContent = wingLine; $('result-wing').classList.toggle('hidden', !wingLine);
     const mirrorLine = mirrorFinish(rank); $('result-mirror').textContent = mirrorLine; $('result-mirror').classList.toggle('hidden', !mirrorLine);
+    const sponsorLine = settleSponsor(rank); $('result-sponsor').textContent = sponsorLine; $('result-sponsor').classList.toggle('hidden', !sponsorLine);
     const betLine = settleBet(rank); $('result-bet').textContent = betLine; $('result-bet').classList.toggle('hidden', !betLine);
     const bountyLine = claimBounties(rank); $('result-bounty').textContent = bountyLine; $('result-bounty').classList.toggle('hidden', !bountyLine);
     checkDaily();
@@ -4381,6 +4418,68 @@
     ctx.fillStyle = '#ff6a2a'; ctx.globalAlpha = .5 + .3 * Math.sin(time * 9 + s.index); ctx.beginPath(); ctx.arc(to, y - thick * .4, thick * .35, 0, TAU); ctx.fill();
     ctx.restore();
   }
+  // ==== Sponsor contracts (from pilot level 4): sign one sponsor for three races. Every race has to meet the sponsor's
+  // condition (podium, a clean first lap, takedowns, style); each one met pays a bonus, all three pay the signing bonus
+  // and unlock the sponsor's exclusive paint. One miss, a wreck or quitting ends the contract. The logo rides on the wings.
+  const SPONSOR_RACES = 3, SPONSOR_PER_RACE = 150, SPONSOR_BONUS = 600, SPONSOR_LEVEL = 4;
+  const sponsorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const sponsorOf = id => SPONSORS.find(s => s.id === id);
+  const activeSponsor = () => profile.contract ? sponsorOf(profile.contract.id) : null;
+  function sponsorMet(id, rank) {
+    if (id === 'volta') return rank <= 3;
+    if (id === 'orbital') return !raceStats.lap1Hit && rank <= 10;
+    if (id === 'nebula') return raceStats.rivals >= 2;
+    return style >= 1500;
+  }
+  function signSponsor(id) {
+    if (profile.contract || (profile.level || 1) < SPONSOR_LEVEL || !sponsorOf(id)) return;
+    profile.contract = { id, done: 0 }; saveProfile(); playToneSweep(400, 1200, .3, 'triangle', .06);
+    renderSponsors(); renderSponsorButton();
+  }
+  function startSponsorRace() { if (profile.contract && sponsorEligible()) { profile.contract.racing = true; saveProfile(); } }
+  // Damage on the first lap breaks ORBITAL INSURANCE's condition.
+  function sponsorHit() { if (lap === 1 && mode === 'racing') raceStats.lap1Hit = true; }
+  function settleSponsor(rank) {
+    const c = profile.contract; if (!c || !c.racing) return '';
+    const sp = sponsorOf(c.id); c.racing = false;
+    if (!sponsorMet(c.id, rank)) { delete profile.contract; saveProfile(); return `📝 CONTRACT LOST: ${sp.name}  ·  ${sp.rule}`; }
+    c.done++; addCredits(SPONSOR_PER_RACE, sp.name);
+    if (c.done < SPONSOR_RACES) { saveProfile(); return `📝 ${sp.name} ${c.done}/${SPONSOR_RACES}  ·  +${SPONSOR_PER_RACE} CR`; }
+    delete profile.contract; addCredits(SPONSOR_BONUS, 'CONTRACT BONUS');
+    const done = profile.sponsorsDone = profile.sponsorsDone || [];
+    if (!done.includes(sp.id)) done.push(sp.id);
+    unlockAchievement('ambassador'); saveProfile();
+    return `📝 CONTRACT FULFILLED: ${sp.name}  ·  +${SPONSOR_PER_RACE + SPONSOR_BONUS} CR  ·  🎨 ${PAINTS.find(p => p.sponsor === sp.id).name}`;
+  }
+  // Back in the garage in the middle of a contract race (wrecked or quit): the contract is gone.
+  function abandonSponsor() {
+    if (profile.contract && profile.contract.racing) { const sp = activeSponsor(); delete profile.contract; saveProfile(); if (sp) showMessage(`CONTRACT LOST  /  ${sp.name}`, 2); }
+    renderSponsorButton();
+  }
+  function renderSponsors() {
+    const box = $('sponsor-list'); if (!box) return;
+    const c = profile.contract, locked = (profile.level || 1) < SPONSOR_LEVEL;
+    $('sponsor-status').textContent = locked ? `🔒 LEVEL ${SPONSOR_LEVEL}` : c ? `📝 ${sponsorOf(c.id).name}  ·  RACE ${c.done + 1}/${SPONSOR_RACES}` : 'NO CONTRACT';
+    box.innerHTML = SPONSORS.map(s => {
+      const mine = c && c.id === s.id, done = (profile.sponsorsDone || []).includes(s.id), paint = PAINTS.find(p => p.sponsor === s.id);
+      return `<div class="sponsor${mine ? ' signed' : ''}" style="--sc:${s.color}"><span class="sponsor-logo">${s.icon}</span><div><b>${s.name}</b><small>${s.rule}</small>`
+        + `<em>+${SPONSOR_PER_RACE} CR / RACE  ·  +${SPONSOR_BONUS} CR  ·  🎨 ${paint.name}${done ? '  ·  ✓' : ''}</em></div>`
+        + `<button type="button" class="setup-option" data-sponsor="${s.id}"${c || locked ? ' disabled' : ''}>${mine ? `${c.done}/${SPONSOR_RACES}` : 'SIGN'}</button></div>`;
+    }).join('');
+  }
+  function renderSponsorButton() { const b = $('open-sponsors'), sp = activeSponsor(); if (b) b.textContent = sp ? `${sp.icon} ${sp.name} ${profile.contract.done}/${SPONSOR_RACES}` : '📝 SPONSORS'; }
+  // Small sponsor decals on both wings of the player's ship (ship-local coordinates, see drawShip).
+  function drawSponsorLogo() {
+    const sp = activeSponsor(); if (!sp) return;
+    for (const side of [-1, 1]) {
+      ctx.fillStyle = sp.color; ctx.fillRect(side * 54 - 8, -10, 16, 11);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.strokeRect(side * 54 - 8, -10, 16, 11);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText(sp.name[0], side * 54, -1.5);
+    }
+  }
+  $('open-sponsors').addEventListener('click', () => { renderSponsors(); openDialog('sponsor-screen'); });
+  $('sponsor-list').addEventListener('click', e => { const n = /** @type {HTMLElement} */ (e.target).closest?.('[data-sponsor]'); if (n) signSponsor(n.getAttribute('data-sponsor')); });
+  renderSponsorButton();
   // ==== Stunt combos: drifts, close passes, big air, rings, gaps, wall rides, shortcuts and takedowns chain into a combo.
   // Every third stunt raises the multiplier (up to ×5); a quiet spell of 3.2 s banks the combo as style points, a hit
   // loses it. At the finish the style points pay credits and give a grade from C to S.
@@ -7199,7 +7298,7 @@
     polygon([[49, -25], [63, -14], [66, 13], [43, 13]], '#16152c', '#ddf9ff', 1);
     for (const side of [-1, 1]) { line(side * 43, 14, side * 61, 14, '#fff', 3); line(side * 44, 19, side * 60, 19, color, 4); }
     line(0, 1, 0, 18, '#fff', 2);
-    if (player) { drawShipParts(color, dark); ctx.fillStyle = '#142439'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText('07', 0, 11); }
+    if (player) { drawShipParts(color, dark); drawSponsorLogo(); ctx.fillStyle = '#142439'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText('07', 0, 11); }
     ctx.restore();
   }
   function drawLaserBeams() {
@@ -7594,7 +7693,7 @@
   renderLock();
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
-  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen', 'workshop-screen', 'bounty-screen', 'bet-screen', 'talent-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen', 'workshop-screen', 'bounty-screen', 'bet-screen', 'talent-screen', 'sponsor-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
   function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).
@@ -7902,14 +8001,14 @@
     $('paint-list').innerHTML = PAINTS.map(p => {
       const owned = paintOwned(p), active = (profile.paint || 'factory') === p.id;
       const swatch = p.pattern === 'rainbow' ? 'linear-gradient(90deg,#ff4eb8,#ddff46,#4df8ff,#a88aff)' : p.id === 'factory' ? machines[shipIndex].color : `linear-gradient(135deg,${p.color} 55%,${p.accent} 55%)`;
-      const label = active ? 'EQUIPPED' : owned ? 'EQUIP' : p.trophy ? `🏆 ${ACHIEVEMENTS.find(a => a.id === p.trophy).name}` : p.chips ? `💾 ${p.chips} DATA CHIPS` : p.season ? SEASONS[p.season].name : `BUY · ${p.cost} CR`;
-      return `<button class="paint ${active ? 'active' : ''} ${owned ? 'owned' : ''}" data-paint="${p.id}" ${!owned && (p.trophy || p.chips || p.season || profile.credits < p.cost) ? 'disabled' : ''}><i style="background:${swatch}"></i><b>${p.name}</b><small>${label}</small></button>`;
+      const label = active ? 'EQUIPPED' : owned ? 'EQUIP' : p.trophy ? `🏆 ${ACHIEVEMENTS.find(a => a.id === p.trophy).name}` : p.chips ? `💾 ${p.chips} DATA CHIPS` : p.season ? SEASONS[p.season].name : p.sponsor ? `📝 ${SPONSORS.find(x => x.id === p.sponsor).name}` : `BUY · ${p.cost} CR`;
+      return `<button class="paint ${active ? 'active' : ''} ${owned ? 'owned' : ''}" data-paint="${p.id}" ${!owned && (p.trophy || p.chips || p.season || p.sponsor || profile.credits < p.cost) ? 'disabled' : ''}><i style="background:${swatch}"></i><b>${p.name}</b><small>${label}</small></button>`;
     }).join('');
   }
   function choosePaint(id) {
     const p = PAINTS.find(x => x.id === id); if (!p) return false;
     if (p.season && paintOwned(p) && !profile.paints.includes(p.id)) profile.paints.push(p.id);
-    if (!paintOwned(p)) { if (p.trophy || p.chips || p.season || profile.credits < p.cost) return false; profile.credits -= p.cost; profile.paints.push(p.id); playToneSweep(500, 1500, .3, 'square', .05); }
+    if (!paintOwned(p)) { if (p.trophy || p.chips || p.season || p.sponsor || profile.credits < p.cost) return false; profile.credits -= p.cost; profile.paints.push(p.id); playToneSweep(500, 1500, .3, 'square', .05); }
     profile.paint = p.id; saveProfile(); renderShop(); return true;
   }
   if ($('paint-list').addEventListener) $('paint-list').addEventListener('click', event => { const b = event.target && event.target.closest && event.target.closest('[data-paint]'); if (b) choosePaint(b.dataset.paint); });

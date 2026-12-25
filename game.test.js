@@ -1214,8 +1214,8 @@ test('achievements unlock and are listed in the trophy cabinet', () => {
   for (const id of ['first-race', 'podium', 'win', 'flawless']) assert.ok(got.includes(id), id);
   assert.match(el('achievement').innerHTML, /ACHIEVEMENT UNLOCKED/);
   el('garage').fire('click'); el('open-trophies').fire('click');
-  assert.match(el('trophy-count').textContent, /^4 \/ 51$/);
-  assert.match(el('open-trophies').textContent, /4\/51/);
+  assert.match(el('trophy-count').textContent, /^4 \/ 52$/);
+  assert.match(el('open-trophies').textContent, /4\/52/);
 });
 
 test('the boss roster has eight different bosses before any MK II repeat', () => {
@@ -2489,4 +2489,33 @@ test('epochs mutator: every lap is another era, pixel walls hurt in 1985, crysta
   sandbox.__setLap(4); step(.05); assert.equal(sandbox.__epoch().idx, 0);
   assert.ok(JSON.parse(storage.get('morbid-profile-v1')).achievements.chrono, 'TIME TRAVELLER');
   el('pause').fire('click'); el('quit').fire('click'); assert.equal(el('body').classList.contains('era-0'), false);
+});
+
+test('sponsor contracts: three races with a condition each, bonus and paint when fulfilled, lost on a miss or a quit', () => {
+  const { element: el, step, key, sandbox, storage, setRacePosition, eliminateRivals, disableAirRaid, inspect } = harness({ profile: { tutorialDone: true, level: 5, credits: 0 } });
+  const prof = () => JSON.parse(storage.get('morbid-profile-v1'));
+  const sign = id => { el('open-sponsors').fire('click'); el('sponsor-list').fire('click', { target: { closest: () => ({ getAttribute: () => id }) } }); key('Escape'); };
+  const race = (hit) => {
+    el('start').fire('click'); key('ArrowUp'); step(4.2); eliminateRivals(); disableAirRaid(); sandbox.__noCats();
+    if (hit) sandbox.__hit(10);
+    const { LAP_COUNT, LENGTH } = sandbox.__finalLap(); setRacePosition(LAP_COUNT * LENGTH - 2200, 0); sandbox.__setSpeed(10000);
+    for (let i = 0; i < 200 && inspect().mode !== 'finished'; i++) step(.05);
+    assert.equal(inspect().mode, 'finished'); const line = el('result-sponsor').textContent; el('garage').fire('click'); return line;
+  };
+  el('open-sponsors').fire('click');
+  assert.match(el('sponsor-list').innerHTML, /VOLTA COLA[\s\S]*FINISH ON THE PODIUM IN EVERY RACE[\s\S]*ORBITAL INSURANCE[\s\S]*NEBULA NOODLES[\s\S]*PRISM OPTICS/);
+  assert.match(el('sponsor-status').textContent, /^NO CONTRACT$/); key('Escape');
+  sign('volta');
+  assert.deepEqual(prof().contract, { id: 'volta', done: 0 }); assert.match(el('open-sponsors').textContent, /⚡ VOLTA COLA 0\/3/);
+  assert.match(race(), /📝 VOLTA COLA 1\/3  ·  \+150 CR/);
+  assert.match(race(), /📝 VOLTA COLA 2\/3/);
+  assert.match(race(), /CONTRACT FULFILLED: VOLTA COLA  ·  \+750 CR  ·  🎨 VOLTA RED/);
+  let p = prof(); assert.equal(p.contract, undefined); assert.deepEqual(p.sponsorsDone, ['volta']); assert.ok(p.achievements.ambassador);
+  assert.match(el('open-sponsors').textContent, /^📝 SPONSORS$/);
+  // ORBITAL INSURANCE: a hit on lap 1 loses it.
+  sign('orbital'); assert.match(race(true), /CONTRACT LOST: ORBITAL INSURANCE/); assert.equal(prof().contract, undefined);
+  // Quitting a contract race loses it too.
+  sign('nebula'); el('start').fire('click'); key('ArrowUp'); step(4.2);
+  assert.equal(prof().contract.racing, true); key('Escape'); el('quit').fire('click');
+  assert.equal(prof().contract, undefined);
 });

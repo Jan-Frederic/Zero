@@ -784,3 +784,14 @@ body.era-0 #game{filter:grayscale(1) sepia(1) hue-rotate(65deg) saturate(4.5) co
 body.era-0::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,#00000038 0 1px,transparent 1px 3px)}
 body.era-2 #game{filter:saturate(.35) brightness(1.18) contrast(1.12)}
 body.era-2::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;background:linear-gradient(180deg,#7fe9ff40,#3f6bff26 60%,#c9f6ff30)}
+/* Sponsors */
+.result-sponsor{color:#ffd35a!important}
+.dialog-card.sponsor-card{width:min(760px,94vw)}
+.sponsor-list{display:grid;gap:8px;margin:10px 0}
+.sponsor{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 12px;background:#121226;border:1px solid #ffffff1f;border-left:4px solid var(--sc)}
+.sponsor.signed{border-color:var(--sc);box-shadow:0 0 14px color-mix(in srgb,var(--sc) 35%,transparent)}
+.sponsor-logo{display:grid;place-items:center;width:40px;height:40px;background:var(--sc);font-size:20px}
+.sponsor b{display:block;font:800 13px var(--mono);letter-spacing:1px;color:#fff}.sponsor small{display:block;font:11px var(--mono);color:#e4dcf6;margin:2px 0}
+.sponsor em{display:block;font:normal 10px var(--mono);color:#ddff46}
+.sponsor-card #sponsor-status{color:#ffd35a}
+@media (max-width:600px){.sponsor{grid-template-columns:auto 1fr}.sponsor .setup-option{grid-column:1/-1}}

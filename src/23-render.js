@@ -875,7 +875,7 @@
     polygon([[49, -25], [63, -14], [66, 13], [43, 13]], '#16152c', '#ddf9ff', 1);
     for (const side of [-1, 1]) { line(side * 43, 14, side * 61, 14, '#fff', 3); line(side * 44, 19, side * 60, 19, color, 4); }
     line(0, 1, 0, 18, '#fff', 2);
-    if (player) { drawShipParts(color, dark); ctx.fillStyle = '#142439'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText('07', 0, 11); }
+    if (player) { drawShipParts(color, dark); drawSponsorLogo(); ctx.fillStyle = '#142439'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText('07', 0, 11); }
     ctx.restore();
   }
   function drawLaserBeams() {
