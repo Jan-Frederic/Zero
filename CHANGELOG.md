@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.53.0](https://github.com/Jan-Frederic/Zero/compare/v1.52.0...v1.53.0) (2026-12-25)
+
+### Features
+
+* pilot licenses ([7d1c7de](https://github.com/Jan-Frederic/Zero/commit/7d1c7de7ecfcf8f86c459de38d9a35abd5f511d9))
+
 # [1.52.0](https://github.com/Jan-Frederic/Zero/compare/v1.51.0...v1.52.0) (2026-12-25)
 
 ### Features
