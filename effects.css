@@ -661,3 +661,13 @@ body.cp-low #timer{color:#ff456d;animation:ko-pulse .35s ease-in-out infinite al
 .ending-ngplus b{color:#ffd35a;font:15px var(--mono);letter-spacing:2px}.ending-ngplus small{color:#d9cfee;font:12px/1.45 var(--mono)}
 .ending-ngplus.hidden{display:none}
 .ngplus-option{color:#ffd35a}.ngplus-option.hidden{display:none}
+/* Stunt combo meter (left side of the race HUD) and the style line on the results screen */
+.combo{position:absolute;left:clamp(12px,3vw,44px);top:36%;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:8px;min-width:150px;padding:6px 10px 8px;background:#09091ad0;border:1px solid #ff9bf255;border-left:4px solid #ff9bf2;pointer-events:none;z-index:4;animation:radio-in .2s ease-out}
+.combo.hidden{display:none}
+.combo b{font:900 30px/1 var(--display, "Barlow Condensed"),sans-serif;color:#ff9bf2;font-style:italic;text-shadow:0 0 12px #ff9bf2aa}
+.combo span{font:16px var(--mono);color:#fff;text-align:right}
+.combo small{grid-column:1/-1;font:10px var(--mono);letter-spacing:2px;color:#d9cfee}
+.combo i{grid-column:1/-1;display:block;height:3px;margin-top:4px;background:#ffffff1a}.combo em{display:block;height:100%;width:100%;background:#ff9bf2}
+.combo.combo-max{border-color:#ffd35a;border-left-color:#ffd35a}.combo.combo-max b{color:#ffd35a;text-shadow:0 0 14px #ffd35a}.combo.combo-max em{background:#ffd35a}
+@media (max-width:600px){.combo{top:34%;min-width:112px;padding:4px 8px 6px}.combo b{font-size:22px}.combo span{font-size:13px}}
+.result-style{font:12px var(--mono)!important;letter-spacing:1px;color:#ff9bf2!important;margin:6px 0 0!important}

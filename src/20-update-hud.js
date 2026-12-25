@@ -188,7 +188,7 @@
       if (cut && !hitShortcuts.has(id) && jumpHeight < 90) {
         const miss = Math.abs(playerX - cut.lane * track.width);
         if (miss < .1 * track.width) {
-          hitShortcuts.add(id); distance += SHORTCUT_SKIP * SEG; position = mod(distance, LENGTH); raceStats.shortcuts = (raceStats.shortcuts || 0) + 1; mission('shortcut');
+          hitShortcuts.add(id); stunt('SHORTCUT', 120); distance += SHORTCUT_SKIP * SEG; position = mod(distance, LENGTH); raceStats.shortcuts = (raceStats.shortcuts || 0) + 1; mission('shortcut');
           showCallout('⤳ SHORTCUT!', '#ff9b2e'); showMessage('TUNNEL WARP  /  +' + SHORTCUT_SKIP * SEG / 1000 + ' KM AHEAD', 1.2);
           screenFlash = Math.max(screenFlash, .3); playJetBlast(1); playToneSweep(200, 1400, .4, 'sawtooth', .05); buzz([15, 25, 15]);
         } else if (miss < .3 * track.width) {
@@ -204,7 +204,7 @@
       if (pickup && !hitPowerups.has(id) && Math.abs(playerX - pickup.lane * track.width) < .26 * track.width * magnetReach()) { hitPowerups.add(id); collectPowerup(pickup.type); }
       const trampoline = roadSegment.trampoline;
       if (trampoline && !hitRamps.has(id) && jumpHeight < 1 && jumpVelocity <= 0 && Math.abs(playerX - trampoline.lane * track.width) < .27 * track.width) {
-        hitRamps.add(id); jumpHeight = 2; jumpVelocity = 850; jumpBoostTimer = 1.25; playJetBlast(1.25);
+        hitRamps.add(id); stunt('BIG AIR', 80); jumpHeight = 2; jumpVelocity = 850; jumpBoostTimer = 1.25; playJetBlast(1.25);
         speed = Math.min(14900 * machine.top * topSpeed(), speed + 2200); energy = Math.min(100, energy + 24);
         shake = Math.max(shake, .28); screenFlash = Math.max(screenFlash, .12);
         showMessage('TRAMPOLINE!  JUMP + BOOST!', 1.2); playToneSweep(250, 1300, .28, 'sine', .07); playBoostSound(.8);
@@ -294,7 +294,7 @@
     if ((keys.has('KeyX') || keys.has('KeyF') || gesture.fire || gesture.fireQueued) && laserCooldown <= 0) { gesture.fireQueued = false; fireLaser(); }
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
-    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance);
+    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); closePasses(track); updateStunts(dt);
     checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
@@ -385,7 +385,7 @@
         if (k > kf || sky.passed.has(k)) continue;
         sky.passed.add(k);
         if (Math.abs(playerX - SKY_RING_LANES[i % SKY_RING_LANES.length] * w) < .3 * w) {
-          sky.hit++; sky.hitKs.add(k); energy = Math.min(100, energy + 8); boostLocked = false; screenFlash = Math.max(screenFlash, .15);
+          sky.hit++; sky.hitKs.add(k); stunt('RING', 50); energy = Math.min(100, energy + 8); boostLocked = false; screenFlash = Math.max(screenFlash, .15);
           playToneSweep(700 + sky.hit * 90, 1500 + sky.hit * 90, .18, 'sine', .06); showMessage(`RING ${sky.hit}/${sky.total}  +8 BOOST`, .8);
         } else playToneSweep(300, 180, .15, 'square', .03);
       }
@@ -460,7 +460,7 @@
         distance -= u + 24 * SEG; position = mod(distance, LENGTH); speed = 6500; playerX = 0; loopInside = false; raceInvulnUntil = Math.max(raceInvulnUntil, time + 1.2);
       }
     } else if (!inGap && loopGap === 'air') {
-      loopGap = 'cleared'; energy = Math.min(100, energy + 15); showMessage('GAP CLEARED!  +15 BOOST', 1.1); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
+      loopGap = 'cleared'; stunt('LOOP GAP', 150); energy = Math.min(100, energy + 15); showMessage('GAP CLEARED!  +15 BOOST', 1.1); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
     }
     return false;
   }
@@ -468,6 +468,6 @@
   function collectTubeOrb(roadSegment, id, track) {
     const orb = roadSegment.tube && roadSegment.tube.orb;
     if (orb === undefined || hitPowerups.has(id) || jumpHeight >= 105 || Math.abs(mod(playerX / track.width - orb + 2, 4) - 2) >= .34) return;
-    hitPowerups.add(id); energy = Math.min(100, energy + 30); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
+    hitPowerups.add(id); stunt('WALL RIDE', 60); energy = Math.min(100, energy + 30); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
     showMessage(Math.abs(orb) > 1.5 ? 'CEILING BONUS  +30 BOOST' : 'WALL BONUS  +30 BOOST', .9); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
   }

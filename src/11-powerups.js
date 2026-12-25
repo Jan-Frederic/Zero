@@ -108,7 +108,7 @@
     if (slip > .5) {
       energy = Math.min(100, energy + dt * 16);
       if (!boosting) speed = Math.min(12200 * machines[shipIndex].top * topSpeed(), speed + dt * 1600);
-      if (!slipShown) { slipShown = true; mission('slip'); showMessage('SLIPSTREAM  /  BOOST CHARGING', .9); playToneSweep(300, 700, .3, 'sine', .03); }
+      if (!slipShown) { slipShown = true; mission('slip'); stunt('SLIPSTREAM', 60); showMessage('SLIPSTREAM  /  BOOST CHARGING', .9); playToneSweep(300, 700, .3, 'sine', .03); }
     } else if (slip === 0) slipShown = false;
   }
   function drawSlipstream() {
@@ -139,7 +139,7 @@
         const bonus = Math.min(30, Math.round(driftTime * 8));
         energy = Math.min(100, energy + bonus); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
         showMessage(`DRIFT ${driftTime.toFixed(1)} S  /  +${bonus} BOOST`, 1); playToneSweep(400, 1200, .25, 'triangle', .05);
-        raceStats.drifts = (raceStats.drifts || 0) + 1; mission('drift', driftTime); profile.stats.driftSeconds = (profile.stats.driftSeconds || 0) + driftTime;
+        raceStats.drifts = (raceStats.drifts || 0) + 1; stunt('DRIFT', Math.round(40 + driftTime * 40)); mission('drift', driftTime); profile.stats.driftSeconds = (profile.stats.driftSeconds || 0) + driftTime;
       }
       if (drift === 0) driftTime = 0;
     }

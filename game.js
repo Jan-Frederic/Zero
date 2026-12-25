@@ -169,6 +169,8 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'combo5', icon: '🔥', name: 'ON FIRE', info: 'Push a stunt combo to ×5.' },
+    { id: 'stylish', icon: '🕶', name: 'STYLE ICON', info: 'Finish a race with style grade S.' },
     { id: 'tamer', icon: '🐉', name: 'BEAST TAMER', info: 'Defeat the boss of each of the four long circuits.' },
     { id: 'pit', icon: '🔧', name: 'PIT CREW', info: 'Get 50% shield back in one pit stop.' },
     { id: 'weekly', icon: '📅', name: 'TRACK OF THE WEEK', info: 'Win the weekly track.' },
@@ -477,6 +479,19 @@
     "GOLD RANK": "GOLD-RANG",
     "Win every circuit in New Game+.": "Gewinne jede Strecke in New Game+.",
     "GRAND FINALE": "GROSSES FINALE",
+    "COMBO BROKEN": "COMBO VERLOREN",
+    "DRIFT": "DRIFT",
+    "RING": "RING",
+    "BIG AIR": "GROSSER SPRUNG",
+    "TAKEDOWN": "AUSGESCHALTET",
+    "SHORTCUT": "ABKÜRZUNG",
+    "LOOP GAP": "LOOPING-LÜCKE",
+    "WALL RIDE": "WANDFAHRT",
+    "CLOSE PASS": "KNAPP VORBEI",
+    "ON FIRE": "IN FLAMMEN",
+    "Push a stunt combo to ×5.": "Treib eine Stunt-Combo auf ×5.",
+    "STYLE ICON": "STIL-IKONE",
+    "Finish a race with style grade S.": "Beende ein Rennen mit Stilnote S.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -680,6 +695,7 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^COMBO ×(\d)  ·  \+(\d+) STYLE$/, 'COMBO ×$1  ·  +$2 STIL'], [/^STYLE ([SABC])  ·  (\d+) PTS  ·  BEST COMBO ×(\d)$/, 'STILNOTE $1  ·  $2 PKT  ·  BESTE COMBO ×$3'], [/^\+(\d+) CR  STYLE ([SABC])$/, '+$1 CR  STILNOTE $2'],
     [/^👑 GRAND FINALE  ·  (\d+)\/(\d+) WINS$/, '👑 GROSSES FINALE  ·  $1/$2 SIEGE'], [/^👑 GRAND FINALE  ·  🏆$/, '👑 GROSSES FINALE  ·  🏆'], [/^👑 GRAND FINALE · (.+)$/, '👑 GROSSES FINALE · $1'],
     [/^(\d+) LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS (\d+)$/, '$1 RUNDEN · NACH JEDER RUNDE FLIEGT DAS HINTERE FELD RAUS · SIEGE $2'], [/^BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD (\d+) CHECKPOINTS$/, 'GEGEN DIE UHR · JEDES TOR BRINGT ZEIT · REKORD $1 CHECKPOINTS'],
     [/^⛔ (\d+) KNOCKED OUT$/, '⛔ $1 AUSGESCHIEDEN'], [/^(\d+) PILOTS LEFT  ·  NEXT CUT: TOP (\d+)$/, 'NOCH $1 PILOTEN  ·  NÄCHSTER SCHNITT: TOP $2'], [/^FINAL (\d+)  ·  WIN IT!$/, 'DIE LETZTEN $1  ·  HOL DIR DEN SIEG!'],
@@ -1753,7 +1769,7 @@
     if (slip > .5) {
       energy = Math.min(100, energy + dt * 16);
       if (!boosting) speed = Math.min(12200 * machines[shipIndex].top * topSpeed(), speed + dt * 1600);
-      if (!slipShown) { slipShown = true; mission('slip'); showMessage('SLIPSTREAM  /  BOOST CHARGING', .9); playToneSweep(300, 700, .3, 'sine', .03); }
+      if (!slipShown) { slipShown = true; mission('slip'); stunt('SLIPSTREAM', 60); showMessage('SLIPSTREAM  /  BOOST CHARGING', .9); playToneSweep(300, 700, .3, 'sine', .03); }
     } else if (slip === 0) slipShown = false;
   }
   function drawSlipstream() {
@@ -1784,7 +1800,7 @@
         const bonus = Math.min(30, Math.round(driftTime * 8));
         energy = Math.min(100, energy + bonus); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
         showMessage(`DRIFT ${driftTime.toFixed(1)} S  /  +${bonus} BOOST`, 1); playToneSweep(400, 1200, .25, 'triangle', .05);
-        raceStats.drifts = (raceStats.drifts || 0) + 1; mission('drift', driftTime); profile.stats.driftSeconds = (profile.stats.driftSeconds || 0) + driftTime;
+        raceStats.drifts = (raceStats.drifts || 0) + 1; stunt('DRIFT', Math.round(40 + driftTime * 40)); mission('drift', driftTime); profile.stats.driftSeconds = (profile.stats.driftSeconds || 0) + driftTime;
       }
       if (drift === 0) driftTime = 0;
     }
@@ -1879,7 +1895,7 @@
   function shootDownUfo(ufo) {
     mission('ufos');
     if (stat('ufos') >= 25) unlockAchievement('ufo25');
-    if (mode === 'racing') raceStats.ufos++;
+    if (mode === 'racing') { raceStats.ufos++; stunt('UFO DOWN', 120); }
     ufos = ufos.filter(u => u !== ufo);
     const start = ufo.screen && time - ufo.screen.at < .3 ? ufo.screen : { x: W * .5, y: H * .38, size: Math.min(W, H) * .03 };
     const seed = Math.floor(time * 997) + ufo.seed * 31;
@@ -2395,7 +2411,7 @@
     const nemesisPick = grandFinale ? [0, 1, 2, 3] : [0, 1, 2, 3].filter(i => i !== trackIndex % 4).slice(0, 3);
     nemesisPick.forEach((n, k) => { const r = rivals[rivals.length - 1 - k], def = NEMESES[n]; Object.assign(r, { nemesis: def, color: def.color, dark: def.dark, hull: NEMESIS_HULL, speed: r.speed * 1.04, tauntAt: -99 }); });
     if (gameMode() === 'trial') { rivals = []; ufos = []; rank = 1; }
-    armFeud();
+    armFeud(); resetStunts(); $('result-style').classList.add('hidden');
     endlessRun = false; trialRun = gameMode() === 'trial'; survival = gameMode() === 'survival' ? { level: 1 } : null;
     knockout = gameMode() === 'knockout' && !customRun ? { out: 0 } : null; cpRun = gameMode() === 'checkpoint' && !customRun ? { left: CP_START, count: 0 } : null; document.body.classList.remove('ko-danger', 'cp-low');
     $('lap-total').textContent = survival || cpRun ? '∞' : String(LAP_COUNT).padStart(2, '0');
@@ -2498,7 +2514,7 @@
       if (raceStats.nemeses >= 3) unlockAchievement('nemesis');
     }
     if (stat('rivals') >= 50) unlockAchievement('rivals50');
-    if (mode === 'racing') raceStats.rivals++;
+    if (mode === 'racing') { raceStats.rivals++; stunt(rival.nemesis ? 'NEMESIS DOWN' : 'TAKEDOWN', rival.nemesis ? 300 : 150); }
     if (mode === 'racing') addCredits(15, 'RIVAL DOWN');
     rival.alive = false; rival.boosting = false; rival.dying = null;
     const start = rival.screen && time - rival.screen.at < .3 ? rival.screen : { x: W * .5, y: H * .5, size: Math.min(W, H) * .04 };
@@ -2586,6 +2602,7 @@
       if (!bubbleHits) power.bubble = 0;
       showMessage(bubbleHits ? `BUBBLE ABSORBED IT  /  ${bubbleHits} LEFT` : 'BUBBLE POPPED!', .9); return false;
     }
+    breakCombo();
     shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
     if (shield === 0) { destroyPlayer(); return true; }
@@ -2630,6 +2647,7 @@
     if (!customRun && rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
     if ((profile.unlocked || 1) >= tracks.length) unlockAchievement('unlock-all');
     const grandWin = recordTrackWin();
+    $('result-style').textContent = finishStyle(); $('result-style').classList.remove('hidden');
     const feudNote = settleFeuds(); $('result-feud').textContent = feudNote; $('result-feud').classList.toggle('hidden', !feudNote);
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished'; boosting = false; document.body.classList.remove('boosting'); document.body.classList.add('paused');
@@ -3281,6 +3299,72 @@
       ctx.fillText('PIT ▸ REPAIRS', (l + r) / 2, a.y - h * .875); ctx.restore();
     }
   }
+  // ==== Stunt combos: drifts, close passes, big air, rings, gaps, wall rides, shortcuts and takedowns chain into a combo.
+  // Every third stunt raises the multiplier (up to ×5); a quiet spell of 3.2 s banks the combo as style points, a hit
+  // loses it. At the finish the style points pay credits and give a grade from C to S.
+  const COMBO_TIME = 3.2, COMBO_MAX = 5;
+  /** @type {[string, number][]} */
+  const STYLE_GRADES = [['S', 1200], ['A', 700], ['B', 350], ['C', 0]];
+  /** @type {any} */
+  let combo = null;
+  let style = 0, comboBest = 1;
+  function resetStunts() { combo = null; style = 0; comboBest = 1; renderCombo(); }
+  function stunt(name, pts) {
+    if (mode !== 'racing') return;
+    if (!combo) combo = { pts: 0, chain: 0, mult: 1, left: 0, last: '' };
+    combo.chain++; combo.mult = Math.min(COMBO_MAX, 1 + Math.floor(combo.chain / 3));
+    combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME; combo.last = name;
+    if (combo.mult > comboBest) { comboBest = combo.mult; if (comboBest >= COMBO_MAX) unlockAchievement('combo5'); }
+    renderCombo(); soundEffect(520 + Math.min(combo.chain, 15) * 45, .07, 'triangle');
+  }
+  function updateStunts(dt) {
+    if (!combo || mode !== 'racing') return;
+    combo.left -= dt;
+    if (combo.left <= 0) bankCombo(); else $('combo-bar').style.width = `${combo.left / COMBO_TIME * 100}%`;
+  }
+  function bankCombo() {
+    if (!combo) return;
+    style += combo.pts;
+    if (combo.chain >= 3 && mode === 'racing') showMessage(`COMBO ×${combo.mult}  ·  +${combo.pts} STYLE`, 1.2);
+    combo = null; renderCombo();
+  }
+  // A hit loses the running combo (banked style stays).
+  function breakCombo() {
+    if (!combo) return;
+    if (combo.chain >= 2) showCallout('COMBO BROKEN', '#ff456d');
+    combo = null; renderCombo();
+  }
+  function renderCombo() {
+    const box = $('combo'); if (!box) return;
+    box.classList.toggle('hidden', !combo);
+    if (!combo) return;
+    $('combo-mult').textContent = `×${combo.mult}`; $('combo-pts').textContent = String(combo.pts); $('combo-last').textContent = combo.last;
+    $('combo-bar').style.width = '100%'; box.classList.toggle('combo-max', combo.mult >= COMBO_MAX);
+  }
+  // Rivals the player overtakes with little room to spare.
+  function closePasses(track) {
+    const p = distance + 1050, w = track.width;
+    for (const r of rivals) {
+      if (!r.alive) { r.passAhead = undefined; continue; }
+      const ahead = r.distance > p;
+      if (r.passAhead === true && !ahead && r.distance > p - 900 && Math.abs(r.x * w - playerX) < .32 * w && jumpHeight < 40) stunt('CLOSE PASS', 70);
+      r.passAhead = ahead;
+    }
+  }
+  // Style per standard lap distance, so long circuits and short races grade alike.
+  function styleGrade() {
+    const norm = style / Math.max(.5, distance / BASE_LENGTH);
+    return STYLE_GRADES.find(([, min]) => norm >= min)[0];
+  }
+  // Called at the finish: banks the running combo, pays credits and returns the line for the results screen.
+  function finishStyle() {
+    bankCombo();
+    const grade = styleGrade(), pay = Math.floor(style / 40);
+    if (pay) addCredits(pay, `STYLE ${grade}`);
+    const st = profile.stats; st.styleBest = Math.max(st.styleBest || 0, style); saveProfile();
+    if (grade === 'S') unlockAchievement('stylish');
+    return `STYLE ${grade}  ·  ${style} PTS  ·  BEST COMBO ×${comboBest}`;
+  }
   // ==== Track bosses: each of the four long circuits has its own beast. It shows up ahead from the second lap on, marks
   // a lane (a warning on the road), then strikes it and leaves something nasty there: a sand pit, black ice, a lava pool
   // or a comet crater. Every second attack it opens up (mouth, eye, core) — that is the moment to shoot it.
@@ -3783,7 +3867,7 @@
       if (cut && !hitShortcuts.has(id) && jumpHeight < 90) {
         const miss = Math.abs(playerX - cut.lane * track.width);
         if (miss < .1 * track.width) {
-          hitShortcuts.add(id); distance += SHORTCUT_SKIP * SEG; position = mod(distance, LENGTH); raceStats.shortcuts = (raceStats.shortcuts || 0) + 1; mission('shortcut');
+          hitShortcuts.add(id); stunt('SHORTCUT', 120); distance += SHORTCUT_SKIP * SEG; position = mod(distance, LENGTH); raceStats.shortcuts = (raceStats.shortcuts || 0) + 1; mission('shortcut');
           showCallout('⤳ SHORTCUT!', '#ff9b2e'); showMessage('TUNNEL WARP  /  +' + SHORTCUT_SKIP * SEG / 1000 + ' KM AHEAD', 1.2);
           screenFlash = Math.max(screenFlash, .3); playJetBlast(1); playToneSweep(200, 1400, .4, 'sawtooth', .05); buzz([15, 25, 15]);
         } else if (miss < .3 * track.width) {
@@ -3799,7 +3883,7 @@
       if (pickup && !hitPowerups.has(id) && Math.abs(playerX - pickup.lane * track.width) < .26 * track.width * magnetReach()) { hitPowerups.add(id); collectPowerup(pickup.type); }
       const trampoline = roadSegment.trampoline;
       if (trampoline && !hitRamps.has(id) && jumpHeight < 1 && jumpVelocity <= 0 && Math.abs(playerX - trampoline.lane * track.width) < .27 * track.width) {
-        hitRamps.add(id); jumpHeight = 2; jumpVelocity = 850; jumpBoostTimer = 1.25; playJetBlast(1.25);
+        hitRamps.add(id); stunt('BIG AIR', 80); jumpHeight = 2; jumpVelocity = 850; jumpBoostTimer = 1.25; playJetBlast(1.25);
         speed = Math.min(14900 * machine.top * topSpeed(), speed + 2200); energy = Math.min(100, energy + 24);
         shake = Math.max(shake, .28); screenFlash = Math.max(screenFlash, .12);
         showMessage('TRAMPOLINE!  JUMP + BOOST!', 1.2); playToneSweep(250, 1300, .28, 'sine', .07); playBoostSound(.8);
@@ -3889,7 +3973,7 @@
     if ((keys.has('KeyX') || keys.has('KeyF') || gesture.fire || gesture.fireQueued) && laserCooldown <= 0) { gesture.fireQueued = false; fireLaser(); }
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
-    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance);
+    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); closePasses(track); updateStunts(dt);
     checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
@@ -3980,7 +4064,7 @@
         if (k > kf || sky.passed.has(k)) continue;
         sky.passed.add(k);
         if (Math.abs(playerX - SKY_RING_LANES[i % SKY_RING_LANES.length] * w) < .3 * w) {
-          sky.hit++; sky.hitKs.add(k); energy = Math.min(100, energy + 8); boostLocked = false; screenFlash = Math.max(screenFlash, .15);
+          sky.hit++; sky.hitKs.add(k); stunt('RING', 50); energy = Math.min(100, energy + 8); boostLocked = false; screenFlash = Math.max(screenFlash, .15);
           playToneSweep(700 + sky.hit * 90, 1500 + sky.hit * 90, .18, 'sine', .06); showMessage(`RING ${sky.hit}/${sky.total}  +8 BOOST`, .8);
         } else playToneSweep(300, 180, .15, 'square', .03);
       }
@@ -4055,7 +4139,7 @@
         distance -= u + 24 * SEG; position = mod(distance, LENGTH); speed = 6500; playerX = 0; loopInside = false; raceInvulnUntil = Math.max(raceInvulnUntil, time + 1.2);
       }
     } else if (!inGap && loopGap === 'air') {
-      loopGap = 'cleared'; energy = Math.min(100, energy + 15); showMessage('GAP CLEARED!  +15 BOOST', 1.1); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
+      loopGap = 'cleared'; stunt('LOOP GAP', 150); energy = Math.min(100, energy + 15); showMessage('GAP CLEARED!  +15 BOOST', 1.1); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
     }
     return false;
   }
@@ -4063,7 +4147,7 @@
   function collectTubeOrb(roadSegment, id, track) {
     const orb = roadSegment.tube && roadSegment.tube.orb;
     if (orb === undefined || hitPowerups.has(id) || jumpHeight >= 105 || Math.abs(mod(playerX / track.width - orb + 2, 4) - 2) >= .34) return;
-    hitPowerups.add(id); energy = Math.min(100, energy + 30); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
+    hitPowerups.add(id); stunt('WALL RIDE', 60); energy = Math.min(100, energy + 30); speed = Math.min(14900 * machines[shipIndex].top * topSpeed(), speed + 900);
     showMessage(Math.abs(orb) > 1.5 ? 'CEILING BONUS  +30 BOOST' : 'WALL BONUS  +30 BOOST', .9); soundEffect(1568, .12, 'triangle'); soundEffect(2093, .18, 'triangle');
   }
   // ==== Invasion, boss chain, final fight flow and disco.
