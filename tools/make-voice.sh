@@ -85,6 +85,23 @@ say giant-mech "Giant mech incoming!"
 say mech-down "Mech destroyed"
 say zero-g "Zero gravity!"
 say teleport "Choose a portal!"
+say neon-storm "Neon storm!"
+say radio-start-vex "Vex here. Try to keep up, rookie." en-us+female3 70
+say radio-pass-vex "Too slow! See you at the finish." en-us+female3 70
+say radio-passed-vex "Enjoy the lead while it lasts!" en-us+female3 70
+say radio-last-vex "Last lap. Say goodbye to your shield." en-us+female3 70
+say radio-start-kronos "Kronos is on the grid. Tremble." en-us+Mr_Serious 10
+say radio-pass-kronos "Out of my way, insect!" en-us+Mr_Serious 10
+say radio-passed-kronos "Kronos lets you pass. For now." en-us+Mr_Serious 10
+say radio-last-kronos "Final lap. Kronos never loses twice." en-us+Mr_Serious 10
+say radio-start-null9 "Null nine online. Calculating your defeat." en-us+UniversalRobot 5
+say radio-pass-null9 "Overtake complete. Efficiency one hundred percent." en-us+UniversalRobot 5
+say radio-passed-null9 "Error. Recalculating." en-us+UniversalRobot 5
+say radio-last-null9 "Final lap. Probability of your victory: zero." en-us+UniversalRobot 5
+say radio-start-blaze "Cameras on me, baby!" en-us+Andy 60
+say radio-pass-blaze "Woo! Did you see that move?" en-us+Andy 60
+say radio-passed-blaze "Hey! That was my spotlight!" en-us+Andy 60
+say radio-last-blaze "Last lap! Time for the big finale!" en-us+Andy 60
 say tube-ride "Tube ride! Drive on the ceiling!"
 say pink-hi "Oh hey, you here too?" en-us+anikaRobot 75
 say pink-bye "Toodle-oo!" en-us+anikaRobot 75
@@ -131,7 +148,7 @@ OUT=voice/de
 de() { say "$1" "$(node tools/voice-de.js "$1")" "de+${2:-UniversalRobot}" "${3:-18}"; }
 for slug in alien-killer fatality ufo-obliterated abduct-this invasion-cancelled close-encounter saucer-smashed green-men-down probe-denied \
   area-51 toasted-saucer mothership ultra-kill galactic-humiliation no-parking return-to-sender first-place mothership-warning mothership-down \
-  invasion-incoming next-boss black-hole time-tunnel looping tube-ride corkscrew tube-worm sky-jump bridge giant-mech mech-down zero-g teleport; do de "$slug"; done
+  invasion-incoming next-boss black-hole time-tunnel looping tube-ride corkscrew tube-worm sky-jump bridge giant-mech mech-down zero-g teleport neon-storm; do de "$slug"; done
 de hyperdrive-initiated anikaRobot 62
 de pink-hi anikaRobot 75; de pink-bye anikaRobot 75
 de wash-cold UniversalRobot 55; de wash-tickle UniversalRobot 60; de wash-turbo Mr_Serious 8
@@ -163,4 +180,5 @@ de taunt-vex female3 70; de down-vex female3 70
 de taunt-kronos Mr_Serious 10; de down-kronos Mr_Serious 10
 de taunt-null9 UniversalRobot 5; de down-null9 UniversalRobot 5
 de taunt-blaze Andy 60; de down-blaze Andy 60
+de radio-start-vex female3 70; de radio-pass-vex female3 70; de radio-passed-vex female3 70; de radio-last-vex female3 70; de radio-start-kronos Mr_Serious 10; de radio-pass-kronos Mr_Serious 10; de radio-passed-kronos Mr_Serious 10; de radio-last-kronos Mr_Serious 10; de radio-start-null9 UniversalRobot 5; de radio-pass-null9 UniversalRobot 5; de radio-passed-null9 UniversalRobot 5; de radio-last-null9 UniversalRobot 5; de radio-start-blaze Andy 60; de radio-pass-blaze Andy 60; de radio-passed-blaze Andy 60; de radio-last-blaze Andy 60
 fi
