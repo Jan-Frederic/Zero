@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.62.0](https://github.com/Jan-Frederic/Zero/compare/v1.61.0...v1.62.0) (2026-12-25)
+
+### Features
+
+* talent tree ([1d6d013](https://github.com/Jan-Frederic/Zero/commit/1d6d01320f61079b9c1d16f7576b630ccffefc98))
+
 # [1.61.0](https://github.com/Jan-Frederic/Zero/compare/v1.60.0...v1.61.0) (2026-12-25)
 
 ### Features
