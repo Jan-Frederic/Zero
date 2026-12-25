@@ -36,6 +36,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `19-track-bosses.js` | the bosses of the four long circuits (sand worm, ice kraken, lava golem, comet swarm) |
 | `19-data-chips.js` | Data chips: three hidden per story circuit (barrier edge, above a trampoline), lore in the data log, chip paints |
 | `19-feuds.js` | Rival feuds: a nemesis who beats you calls a rematch; beat them to settle it and win their trophy |
+| `19-knockout-checkpoint.js` | Knock-out mode (the back of the field is out after every lap) and checkpoint rush (a countdown; every gate adds time) |
 | `19-tutorial.js` | first-run tutorial |
 | `20-update-hud.js` | per-frame update loop and HUD |
 | `21-finale.js` | invasion, boss chain, final fight flow and disco |
