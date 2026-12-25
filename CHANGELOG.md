@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.48.0](https://github.com/Jan-Frederic/Zero/compare/v1.47.0...v1.48.0) (2026-12-25)
+
+### Features
+
+* data chips with lore and rival feuds with trophies ([88fd91b](https://github.com/Jan-Frederic/Zero/commit/88fd91b1e47a0436a0df06e872f2236fc2ddfd83))
+
 # [1.47.0](https://github.com/Jan-Frederic/Zero/compare/v1.46.0...v1.47.0) (2026-12-25)
 
 ### Features
