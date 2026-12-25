@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.61.0](https://github.com/Jan-Frederic/Zero/compare/v1.60.0...v1.61.0) (2026-12-25)
+
+### Features
+
+* betting office ([01b88c7](https://github.com/Jan-Frederic/Zero/commit/01b88c77f26661fbfb026c868887817411cbe094))
+
 # [1.60.0](https://github.com/Jan-Frederic/Zero/compare/v1.59.0...v1.60.0) (2026-12-25)
 
 ### Features
