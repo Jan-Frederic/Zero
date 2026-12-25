@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.52.0](https://github.com/Jan-Frederic/Zero/compare/v1.51.0...v1.52.0) (2026-12-25)
+
+### Features
+
+* galaxy tour, a roguelike star-map run ([57d280f](https://github.com/Jan-Frederic/Zero/commit/57d280fa0f671d11378af87d5a7f80340de10e70))
+
 # [1.51.0](https://github.com/Jan-Frederic/Zero/compare/v1.50.0...v1.51.0) (2026-12-25)
 
 ### Features
