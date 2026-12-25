@@ -27,14 +27,14 @@
     $('stats-list').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
     $('profile-code').value = ''; $('profile-note').textContent = ''; renderErrorLog();
   }
-  const exportCode = () => 'MR1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ profile, settings, best: Object.fromEntries(tracks.map((_, i) => { try { return [i, localStorage.getItem(`chroma-best-${i}`)]; } catch { return [i, null]; } })) }))));
+  const exportCode = () => 'MR1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ profile, settings, best: Object.fromEntries(tracks.map((_, i) => { try { return [i, localStorage.getItem(trackBestKey(i))]; } catch { return [i, null]; } })) }))));
   function importCode(code) {
     try {
       const data = JSON.parse(decodeURIComponent(escape(atob(String(code).trim().replace(/^MR1-/, '')))));
       if (!data || typeof data.profile !== 'object') throw new Error('bad');
       localStorage.setItem(PROFILE_KEY, JSON.stringify(data.profile));
       if (data.settings) localStorage.setItem(SETTINGS_KEY, JSON.stringify(data.settings));
-      for (const [i, v] of Object.entries(data.best || {})) if (v) localStorage.setItem(`chroma-best-${i}`, v);
+      for (const [i, v] of Object.entries(data.best || {})) if (v) { if (tracks[Number(i)]) localStorage.setItem(trackBestKey(Number(i)), v); }
       return true;
     } catch { return false; }
   }
@@ -180,6 +180,10 @@
     { title: "NO BRAKES", panels: [{ art: "🔴🌪️", text: "Plasma storms. Laser gates. The aliens raise the stakes." }, { art: "💬😎", text: "BLAZE: “Whoever wins here gets the invitation. It's mine.”" }, { art: "🎟️🌌", text: "The invitation: a seat at the final fight above the galaxy." }] },
     { title: "THE LAST LINE", panels: [{ art: "🌀⚫", text: "The singularity. The final, impossible line." }, { art: "👾👾", text: "Win, and the invasion comes for you. Bosses wait in the dark." }, { art: "🪩💃", text: "And if you beat them too… the whole galaxy will dance." }] },
     { title: "THE DEEP", panels: [{ art: "🌊🕳️", text: "Below the singularity, the track dives into an ocean nobody has charted." }, { art: "🪼⚡", text: "Glowing jellyfish drift across the line. One touch and your hull sparks." }, { art: "🫧🏁", text: "The currents pull you sideways. Ride them — and the deep is yours." }] },
+    { title: "GLASS DESERT", panels: [{ art: "🏜️🛸", text: "The deep spits you out into a desert of melted glass. The saucers hide in the dust." }, { art: "🌪️💨", text: "Sandstorms blow across the track. Lean into the wind or it throws you off the line." }, { art: "🌅🏁", text: "Out here the laps are long. Only the patient ones reach the mirage at the end." }] },
+    { title: "POLAR NIGHT", panels: [{ art: "🌌❄️", text: "At the top of the world the sky is on fire — green, violet, silent." }, { art: "🧊😬", text: "Black ice. Your ship slides like a puck. Brake early, steer softly." }, { art: "📡👽", text: "Under the northern lights the aliens are listening. Something big is coming." }] },
+    { title: "THE FORGE", panels: [{ art: "🌋🏭", text: "Deep inside the planet the aliens forge their war fleet in rivers of steel." }, { art: "🔥⚡", text: "Embers rain down, laser gates hum. Every lap is hotter than the last." }, { art: "🛠️💥", text: "Win here and their factory goes cold. They will not forget your name." }] },
+    { title: "STARLINE", panels: [{ art: "🪐🛣️", text: "The last road is not on any planet. It circles the whole system." }, { art: "🌠🏎️", text: "The longest lap ever raced. Thirty pilots, one starline, no way back." }, { art: "👑✨", text: "Finish first and the stars will know who rules the race." }] },
   ];
   let storyChapter = 0;
   const storyUnlocked = () => Math.min(STORY.length, profile.unlocked || 1);

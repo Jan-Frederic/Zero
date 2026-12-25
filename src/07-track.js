@@ -1,14 +1,19 @@
   // ==== Circuits, machines, track building and resizing.
   const tracks = [
     { name: 'NEON HORIZON', type: 'THE ELECTRIC METROPOLIS', feed: 'NIGHT CITY // 2097', sector: 'SECTOR 07 / NIGHTFALL', class: 'HYPER', difficulty: 3, sky: ['#090c32', '#442085', '#ed398f'], fog: '#743190', road: '#151033', edge: '#ff45ca', second: '#40f6ff', sun: '#ffb334', curve: 1, hill: 1, width: 1, grip: 1, bends: [[3, .75], [7, .32]], padEvery: 240, padStart: 155, padLength: 16, recharge: 90, hazards: 0, rivalPace: 1 },
-    { name: 'SOLAR RIOT', type: 'BURN THROUGH THE AFTERGLOW', feed: 'SOLAR FIELDS // 2097', sector: 'SECTOR 12 / SOLAR STORM', class: 'INFERNO', difficulty: 4, sky: ['#23092d', '#9c1b61', '#ff8542'], fog: '#ba3b6a', road: '#291039', edge: '#ffb52e', second: '#eaff4d', sun: '#ffef82', curve: 1.3, hill: 1.3, width: .97, grip: .98, bends: [[2, .55], [5, .34], [9, .16]], padEvery: 260, padStart: 167, padLength: 14, recharge: 82, hazards: 2, hazardTypes: ['mine'], rivalPace: 1.02 },
-    { name: 'ION DREAM', type: 'DIVE INTO THE ULTRAVIOLET', feed: 'ION EXPANSE // 2097', sector: 'SECTOR 03 / ION SQUALL', class: 'PHANTOM', difficulty: 5, sky: ['#070c30', '#153c80', '#30acae'], fog: '#295c88', road: '#101c38', edge: '#ac64ff', second: '#65ffca', sun: '#a29aff', curve: 1.65, hill: 1.6, width: .94, grip: .95, bends: [[3, .56], [6, .3], [11, .15]], padEvery: 280, padStart: 174, padLength: 13, recharge: 75, hazards: 4, hazardTypes: ['mine', 'drone'], rivalPace: 1.04 },
-    { name: 'GLITCH SPIRE', type: 'THREAD THE FRACTURED SKYLINE', feed: 'SPIRE DISTRICT // 2097', sector: 'SECTOR 19 / GLITCH SPIRE', class: 'GLITCH', difficulty: 6, sky: ['#16042b', '#5220a6', '#f44ab7'], fog: '#61309b', road: '#1b1234', edge: '#f43cff', second: '#e6ff54', sun: '#ff65bc', curve: 1.9, hill: 1.75, width: .9, grip: .91, bends: [[2, .5], [6, .3], [11, .18]], padEvery: 300, padStart: 184, padLength: 12, recharge: 68, hazards: 6, hazardTypes: ['mine', 'drone'], rivalPace: 1.06 },
-    { name: 'CRYO CANYON', type: 'LOW GRIP / ZERO MARGIN', feed: 'CRYO DEEP // 2097', sector: 'SECTOR 22 / FROSTBITE', class: 'CRYO', difficulty: 6, sky: ['#04172b', '#126c93', '#6de4e8'], fog: '#297e99', road: '#102a40', edge: '#7cf8ff', second: '#99ffdb', sun: '#e6ffff', curve: 2.05, hill: 2.15, width: .86, grip: .67, bends: [[2, .48], [7, .31], [13, .14]], padEvery: 330, padStart: 202, padLength: 11, recharge: 61, hazards: 8, hazardTypes: ['mine', 'drone'], rivalPace: 1.08, hazardPenalty: .28 },
-    { name: 'VOID CIRCUIT', type: 'RIDE THE GRAVITY SHEAR', feed: 'DARK MATTER // 2097', sector: 'SECTOR 31 / EVENT HORIZON', class: 'VOID', difficulty: 7, sky: ['#07031b', '#23105b', '#5430a6'], fog: '#382365', road: '#12102b', edge: '#ab5bff', second: '#ff4fd8', sun: '#ffb752', curve: 2.3, hill: 2.35, width: .82, grip: .86, bends: [[2, .48], [5, .29], [10, .17], [15, .08]], padEvery: 360, padStart: 228, padLength: 10, recharge: 55, hazards: 10, hazardTypes: ['drone', 'mine'], rivalPace: 1.1, hazardPenalty: .31 },
-    { name: 'PLASMA MAELSTROM', type: 'LASER GATES / NO BRAKES', feed: 'PLASMA BELT // 2097', sector: 'SECTOR 44 / REDLINE', class: 'CHAOS', difficulty: 7, sky: ['#250521', '#76184e', '#ff4c36'], fog: '#b33562', road: '#291026', edge: '#ff364f', second: '#ffdd35', sun: '#ffdf67', curve: 2.5, hill: 2.2, width: .78, grip: .79, bends: [[3, .43], [7, .3], [12, .2], [17, .09]], padEvery: 400, padStart: 257, padLength: 9, recharge: 49, hazards: 12, hazardTypes: ['gate', 'drone'], rivalPace: 1.13, hazardPenalty: .34 },
-    { name: 'SINGULARITY RUN', type: 'THE FINAL IMPOSSIBLE LINE', feed: 'SINGULARITY // 2097', sector: 'SECTOR 99 / POINT OF NO RETURN', class: 'OMEGA', difficulty: 8, sky: ['#030611', '#121a42', '#43227d'], fog: '#311d69', road: '#0e1028', edge: '#f03bff', second: '#54fbff', sun: '#e1ff57', curve: 2.75, hill: 2.8, width: .74, grip: .73, bends: [[2, .47], [5, .3], [9, .19], [14, .1]], padEvery: 480, padStart: 316, padLength: 8, recharge: 43, hazards: 15, hazardTypes: ['gate', 'mine', 'drone'], rivalPace: 1.16, hazardPenalty: .38 },
-    { name: 'ABYSS TUNNEL', type: 'CURRENTS / JELLYFISH / NO SKY', feed: 'DEEP SEA // 2097', sector: 'SECTOR 00 / THE DEEP', class: 'ABYSS', difficulty: 8, sky: ['#010c1c', '#04304f', '#0b6f8a'], fog: '#0a4a66', road: '#061a2c', edge: '#2ef2ff', second: '#7dffb0', sun: '#bff8ff', curve: 2.2, hill: 2, width: .8, grip: .82, bends: [[2, .5], [6, .32], [11, .14]], padEvery: 420, padStart: 280, padLength: 10, recharge: 52, hazards: 13, hazardTypes: ['jelly', 'jelly', 'mine'], rivalPace: 1.12, hazardPenalty: .3, current: .55, underwater: true }
+    { name: 'SOLAR RIOT', segs: 1500, type: 'BURN THROUGH THE AFTERGLOW', feed: 'SOLAR FIELDS // 2097', sector: 'SECTOR 12 / SOLAR STORM', class: 'INFERNO', difficulty: 4, sky: ['#23092d', '#9c1b61', '#ff8542'], fog: '#ba3b6a', road: '#291039', edge: '#ffb52e', second: '#eaff4d', sun: '#ffef82', curve: 1.3, hill: 1.3, width: .97, grip: .98, bends: [[2, .55], [5, .34], [9, .16]], padEvery: 260, padStart: 167, padLength: 14, recharge: 82, hazards: 2, hazardTypes: ['mine'], rivalPace: 1.02 },
+    { name: 'ION DREAM', segs: 1500, type: 'DIVE INTO THE ULTRAVIOLET', feed: 'ION EXPANSE // 2097', sector: 'SECTOR 03 / ION SQUALL', class: 'PHANTOM', difficulty: 5, sky: ['#070c30', '#153c80', '#30acae'], fog: '#295c88', road: '#101c38', edge: '#ac64ff', second: '#65ffca', sun: '#a29aff', curve: 1.65, hill: 1.6, width: .94, grip: .95, bends: [[3, .56], [6, .3], [11, .15]], padEvery: 280, padStart: 174, padLength: 13, recharge: 75, hazards: 4, hazardTypes: ['mine', 'drone'], rivalPace: 1.04 },
+    { name: 'GLITCH SPIRE', segs: 1800, type: 'THREAD THE FRACTURED SKYLINE', feed: 'SPIRE DISTRICT // 2097', sector: 'SECTOR 19 / GLITCH SPIRE', class: 'GLITCH', difficulty: 6, sky: ['#16042b', '#5220a6', '#f44ab7'], fog: '#61309b', road: '#1b1234', edge: '#f43cff', second: '#e6ff54', sun: '#ff65bc', curve: 1.9, hill: 1.75, width: .9, grip: .91, bends: [[2, .5], [6, .3], [11, .18]], padEvery: 300, padStart: 184, padLength: 12, recharge: 68, hazards: 6, hazardTypes: ['mine', 'drone'], rivalPace: 1.06 },
+    { name: 'CRYO CANYON', segs: 1800, type: 'LOW GRIP / ZERO MARGIN', feed: 'CRYO DEEP // 2097', sector: 'SECTOR 22 / FROSTBITE', class: 'CRYO', difficulty: 6, sky: ['#04172b', '#126c93', '#6de4e8'], fog: '#297e99', road: '#102a40', edge: '#7cf8ff', second: '#99ffdb', sun: '#e6ffff', curve: 2.05, hill: 2.15, width: .86, grip: .67, bends: [[2, .48], [7, .31], [13, .14]], padEvery: 330, padStart: 202, padLength: 11, recharge: 61, hazards: 8, hazardTypes: ['mine', 'drone'], rivalPace: 1.08, hazardPenalty: .28 },
+    { name: 'VOID CIRCUIT', segs: 2100, type: 'RIDE THE GRAVITY SHEAR', feed: 'DARK MATTER // 2097', sector: 'SECTOR 31 / EVENT HORIZON', class: 'VOID', difficulty: 7, sky: ['#07031b', '#23105b', '#5430a6'], fog: '#382365', road: '#12102b', edge: '#ab5bff', second: '#ff4fd8', sun: '#ffb752', curve: 2.3, hill: 2.35, width: .82, grip: .86, bends: [[2, .48], [5, .29], [10, .17], [15, .08]], padEvery: 360, padStart: 228, padLength: 10, recharge: 55, hazards: 10, hazardTypes: ['drone', 'mine'], rivalPace: 1.1, hazardPenalty: .31 },
+    { name: 'PLASMA MAELSTROM', segs: 2100, type: 'LASER GATES / NO BRAKES', feed: 'PLASMA BELT // 2097', sector: 'SECTOR 44 / REDLINE', class: 'CHAOS', difficulty: 7, sky: ['#250521', '#76184e', '#ff4c36'], fog: '#b33562', road: '#291026', edge: '#ff364f', second: '#ffdd35', sun: '#ffdf67', curve: 2.5, hill: 2.2, width: .78, grip: .79, bends: [[3, .43], [7, .3], [12, .2], [17, .09]], padEvery: 400, padStart: 257, padLength: 9, recharge: 49, hazards: 12, hazardTypes: ['gate', 'drone'], rivalPace: 1.13, hazardPenalty: .34 },
+    { name: 'SINGULARITY RUN', segs: 2400, type: 'THE FINAL IMPOSSIBLE LINE', feed: 'SINGULARITY // 2097', sector: 'SECTOR 99 / POINT OF NO RETURN', class: 'OMEGA', difficulty: 8, sky: ['#030611', '#121a42', '#43227d'], fog: '#311d69', road: '#0e1028', edge: '#f03bff', second: '#54fbff', sun: '#e1ff57', curve: 2.75, hill: 2.8, width: .74, grip: .73, bends: [[2, .47], [5, .3], [9, .19], [14, .1]], padEvery: 480, padStart: 316, padLength: 8, recharge: 43, hazards: 15, hazardTypes: ['gate', 'mine', 'drone'], rivalPace: 1.16, hazardPenalty: .38 },
+    { name: 'ABYSS TUNNEL', segs: 2400, type: 'CURRENTS / JELLYFISH / NO SKY', feed: 'DEEP SEA // 2097', sector: 'SECTOR 00 / THE DEEP', class: 'ABYSS', difficulty: 8, sky: ['#010c1c', '#04304f', '#0b6f8a'], fog: '#0a4a66', road: '#061a2c', edge: '#2ef2ff', second: '#7dffb0', sun: '#bff8ff', curve: 2.2, hill: 2, width: .8, grip: .82, bends: [[2, .5], [6, .32], [11, .14]], padEvery: 420, padStart: 280, padLength: 10, recharge: 52, hazards: 13, hazardTypes: ['jelly', 'jelly', 'mine'], rivalPace: 1.12, hazardPenalty: .3, current: .55, underwater: true },
+    // The long circuits after the deep: every one brings its own sky and its own trouble.
+    { name: 'CHROME DUNES', segs: 2400, type: 'SANDSTORM / CROSSWIND / MIRAGES', feed: 'GLASS DESERT // 2097', sector: 'SECTOR 51 / MIRAGE', class: 'DUNE', difficulty: 8, sky: ['#1a0a1f', '#7a3426', '#ffae57'], fog: '#a35a37', road: '#2a170f', edge: '#ffc94a', second: '#ff7a3d', sun: '#fff1a8', curve: 2.1, hill: 2.6, width: .8, grip: .84, bends: [[2, .52], [5, .3], [11, .13]], padEvery: 430, padStart: 280, padLength: 10, recharge: 50, hazards: 13, hazardTypes: ['mine', 'drone'], rivalPace: 1.14, hazardPenalty: .3, current: .45, fx: 'sand' },
+    { name: 'AURORA DRIFT', segs: 2700, type: 'NORTHERN LIGHTS / BLACK ICE', feed: 'POLAR NIGHT // 2097', sector: 'SECTOR 66 / AURORA', class: 'POLAR', difficulty: 8, sky: ['#020a1a', '#0b2f4a', '#1c6f6a'], fog: '#164a5e', road: '#0b1d30', edge: '#5dffb0', second: '#b58cff', sun: '#d9fff2', curve: 2.4, hill: 2.2, width: .79, grip: .64, bends: [[2, .5], [6, .32], [13, .12]], padEvery: 440, padStart: 290, padLength: 10, recharge: 48, hazards: 13, hazardTypes: ['drone', 'mine'], rivalPace: 1.15, hazardPenalty: .32, fx: 'aurora' },
+    { name: 'MAGMA FOUNDRY', segs: 2700, type: 'MOLTEN STEEL / EMBER RAIN', feed: 'IRON CORE // 2097', sector: 'SECTOR 77 / THE FORGE', class: 'FORGE', difficulty: 8, sky: ['#170405', '#5e1208', '#ff5a1f'], fog: '#8a2a12', road: '#1f0b08', edge: '#ff6a1a', second: '#ffd23f', sun: '#ffe08a', curve: 2.6, hill: 2.4, width: .76, grip: .8, bends: [[3, .45], [7, .3], [12, .18], [17, .08]], padEvery: 460, padStart: 300, padLength: 9, recharge: 46, hazards: 15, hazardTypes: ['gate', 'mine', 'gate'], rivalPace: 1.17, hazardPenalty: .36, fx: 'embers' },
+    { name: 'STARLINE ORBIT', segs: 3000, type: 'THE LONGEST LAP IN THE SYSTEM', feed: 'HIGH ORBIT // 2097', sector: 'SECTOR ∞ / STARLINE', class: 'ORBIT', difficulty: 8, sky: ['#01020a', '#0a0f33', '#2a1d6b'], fog: '#231a55', road: '#0a0c24', edge: '#7ee8ff', second: '#ff7ad9', sun: '#fff6d6', curve: 2.8, hill: 2.9, width: .72, grip: .74, bends: [[2, .46], [5, .3], [9, .2], [14, .1]], padEvery: 500, padStart: 330, padLength: 8, recharge: 42, hazards: 16, hazardTypes: ['gate', 'drone', 'mine'], rivalPace: 1.2, hazardPenalty: .4, fx: 'planet' }
   ];
   const machines = [
     { color: '#44f7ff', dark: '#09627d', name: 'PHANTOM', info: 'BALANCED / PRECISION HANDLING', handling: 1, top: 1, drain: 22 },
@@ -47,6 +52,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   // Where the tubes sit on every circuit (fraction of the lap) and how long they are, in segments.
+  const EXTRA_BLOCK = 300, EXTRA_PIECES = ['tube', 'bridge', 'twist', 'zerog', 'portal']; // the set pieces of a longer lap
   const TUBE_ZONES = [{ at: .4, len: 240, loop: false }, { at: .82, len: 130, loop: true }]; // loop: the twisted corkscrew tube
   // The looping: a vertical ring of road standing on a straight. LOOP_IN straight segments lead up to it, the ring itself
   // is LOOP_ARC segments of track (its circumference), then LOOP_OUT straight segments (the first LOOP_FLAT of them level).
@@ -62,7 +68,7 @@
   }
   // ---- Track builder: a circuit made of 12 slots of 100 segments. A layout code is a theme digit (whose look, items and
   // difficulty it borrows) plus one character per slot; '-' continues a two-slot piece (looping, fork).
-  const BUILDER_SLOTS = 12, SLOT_LEN = COUNT / BUILDER_SLOTS;
+  const BUILDER_SLOTS = 12, SLOT_LEN = BASE_COUNT / BUILDER_SLOTS;
   const PIECES = [
     { id: '0', name: 'STRAIGHT', icon: '┃' }, { id: '1', name: 'LEFT', icon: '↰', curve: -.55 }, { id: '2', name: 'RIGHT', icon: '↱', curve: .55 },
     { id: '3', name: 'HARD LEFT', icon: '⤺', curve: -1 }, { id: '4', name: 'HARD RIGHT', icon: '⤻', curve: 1 }, { id: '5', name: 'S-BEND', icon: '∿', wave: .8 },
@@ -70,7 +76,9 @@
     { id: '9', name: 'LOOPING', icon: '➰', special: 2, once: true }, { id: 'a', name: 'FORK', icon: 'Y', special: 2 },
     { id: 'b', name: 'BRIDGE', icon: '🌉', special: 1 }, { id: 'c', name: 'ZERO-G', icon: '🪐', special: 1 }, { id: 'd', name: 'PORTALS', icon: '🔮', special: 1 }, { id: 'e', name: 'MECH', icon: '🤖', special: 1 },
   ];
-  const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : `chroma-best-${trackIndex}`;
+  // Best laps are kept per circuit and lap length (a circuit that grew longer starts a fresh record).
+  const trackBestKey = i => `chroma-best-${i}${(tracks[i].segs || BASE_COUNT) === BASE_COUNT ? '' : `-${tracks[i].segs}`}`;
+  const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : trackBestKey(trackIndex);
   const pieceById = id => PIECES.find(p => p.id === id) || PIECES[0];
   let customTrack = null, customRun = false; // customTrack: { theme, slots } with slots a normalised 12-character string
   // Repairs any layout string: the start slot stays plain, two-slot pieces need room and get their '-', one looping only.
@@ -87,15 +95,27 @@
     }
     return out.join('');
   }
-  const encodeTrack = c => `${c.theme}${c.slots}`;
+  const encodeTrack = c => `${c.theme.toString(36)}${c.slots}`;
   function decodeTrack(code) {
-    const m = /^([0-9])([0-9a-e-]{12})$/.exec(String(code || '').trim().toLowerCase());
-    if (!m || Number(m[1]) >= tracks.length) return null;
-    return { theme: Number(m[1]), slots: normaliseSlots(m[2]) };
+    const m = /^([0-9a-z])([0-9a-e-]{12})$/.exec(String(code || '').trim().toLowerCase());
+    if (!m || parseInt(m[1], 36) >= tracks.length) return null;
+    return { theme: parseInt(m[1], 36), slots: normaliseSlots(m[2]) };
   }
   // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
   function trackZones() {
-    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG], mechs: [] };
+    if (!(customRun && customTrack)) {
+      const z = { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * BASE_COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * BASE_COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * BASE_COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG], mechs: [] };
+      // A longer circuit: the first 1200 segments are the classic plan, every extra block of 300 brings one more set piece.
+      for (let b = 0; BASE_COUNT + (b + 1) * EXTRA_BLOCK <= COUNT; b++) {
+        const at = BASE_COUNT + b * EXTRA_BLOCK, kind = EXTRA_PIECES[(b + trackIndex) % EXTRA_PIECES.length];
+        if (kind === 'tube') z.tubes.push({ start: at + 50, len: 200, loop: false });
+        if (kind === 'twist') z.tubes.push({ start: at + 60, len: 150, loop: true });
+        if (kind === 'bridge') z.collapses.push({ start: at + 100, len: COLLAPSE_LEN });
+        if (kind === 'zerog') z.zerog.push({ start: at + 100, len: ZEROG_LEN });
+        if (kind === 'portal') z.teleports.push(at + 150);
+      }
+      return z;
+    }
     const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [], mechs: [] };
     [...customTrack.slots].forEach((id, i) => {
       const at = i * SLOT_LEN;
@@ -128,13 +148,15 @@
   const TUBE_ORB_LANES = [2, 1.2, -1.2, 2, -2, 1, -1], TUBE_EXIT = 40; // the last segments ease the ship back onto the floor
   function buildTrack() {
     const t = tracks[trackIndex];
+    COUNT = customRun && customTrack ? BASE_COUNT : t.segs || BASE_COUNT; LENGTH = SEG * COUNT;
+    const m = COUNT / BASE_COUNT, f = k => Math.max(1, Math.round(k * m)); // longer laps keep the same density of bends and hills
     segments = Array.from({ length: COUNT }, (_, i) => {
       const flip = mutator('reverse'), angle = (flip ? mod(COUNT - i, COUNT) : i) / COUNT * TAU, sign = (flip ? -1 : 1) * (mutator('mirror') ? -1 : 1);
       const intro = Math.min(1, i / 90);
-      const curve = t.bends.reduce((sum, [frequency, amplitude], bend) => sum + Math.sin(angle * frequency + bend * .7) * amplitude, 0);
+      const curve = t.bends.reduce((sum, [frequency, amplitude], bend) => sum + Math.sin(angle * f(frequency) + bend * .7) * amplitude, 0);
       const padPosition = i % t.padEvery;
       return /** @type {any} */ ({ index: i, curve: curve * t.curve * intro * sign,
-        y: (Math.sin(angle * 2) * 1900 + Math.sin(angle * 5) * 700 + Math.sin(angle * 9) * 260) * t.hill,
+        y: (Math.sin(angle * f(2)) * 1900 + Math.sin(angle * f(5)) * 700 + Math.sin(angle * f(9)) * 260) * t.hill,
         pad: padPosition >= t.padStart && padPosition < t.padStart + t.padLength, padLane: Math.floor(i / t.padEvery) % 2 === 0 ? -.48 : .48,
         arch: i % Math.max(90, 150 - trackIndex * 6) === 30, tower: i % 9 === 0, p1: {}, p2: {} });
     });
@@ -193,15 +215,16 @@
     const rawBank = segments.map(s => s.clear ? 0 : clamp((Math.abs(s.curve) / maxCurve - .55) / .3, 0, 1) * Math.sign(s.curve));
     segments.forEach((s, i) => { let sum = 0; for (let j = -10; j <= 10; j++) sum += rawBank[mod(i + j, COUNT)]; s.bank = sum / 21; });
     const placed = [];
-    for (let i = 0; i < (t.hazards || 0); i++) {
-      let index = Math.floor((i + 1) * COUNT / (t.hazards + 1));
+    const hazardCount = Math.round((t.hazards || 0) * m);
+    for (let i = 0; i < hazardCount; i++) {
+      let index = Math.floor((i + 1) * COUNT / (hazardCount + 1));
       for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || placed.some(other => Math.abs(other - index) < 20)); tries++) index = (index + 29) % COUNT;
       placed.push(index);
       const lane = [-.59, 0, .59][Math.floor(random(index + trackIndex * 101 + i) * 3)];
       segments[index].hazard = { type: t.hazardTypes[i % t.hazardTypes.length], lane, phase: random(index + 7) * TAU,
-        radius: .14 + trackIndex * .008, index };
+        radius: .14 + Math.min(trackIndex, 8) * .008, index };
     }
-    const catCount = 2 + Math.floor(trackIndex / 2);
+    const catCount = Math.round((2 + Math.floor(Math.min(trackIndex, 8) / 2)) * m);
     for (let i = 0; i < catCount; i++) {
       let index = Math.floor((i + 1) * COUNT / (catCount + 1));
       for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].hazard || placed.some(other => Math.abs(other - index) < 18)); tries++) index = (index + 29) % COUNT;
@@ -209,7 +232,7 @@
       segments[index].hazard = { type: 'cat', lane: 0, phase: random(index + 500) * TAU, radius: .115, index,
         color: ['#ff9bf2', '#80faff', '#e4ff61'][i % 3] };
     }
-    const trampolineCount = 3 + Math.floor(trackIndex / 3), trampolineLanes = [-.46, .46, 0, .46, -.46];
+    const trampolineCount = Math.round((3 + Math.floor(Math.min(trackIndex, 8) / 3)) * m), trampolineLanes = [-.46, .46, 0, .46, -.46];
     for (let i = 0; i < trampolineCount; i++) {
       let index = Math.floor((i + 1) * COUNT / (trampolineCount + 1)) + 27;
       index = mod(index, COUNT);
@@ -219,18 +242,20 @@
     }
     // Star gates: rare lane-specific portals that trigger the 15-second hyperdrive.
     const gateLanes = [.4, -.4, 0];
-    for (let i = 0; i < 2; i++) {
-      let index = mod(Math.floor((i + .62) * COUNT / 2), COUNT);
+    const gateCount = Math.round(2 * m);
+    for (let i = 0; i < gateCount; i++) {
+      let index = mod(Math.floor((i + .62) * COUNT / gateCount), COUNT);
       for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || placed.some(other => Math.abs(other - index) < 24)); tries++) index = mod(index + 37, COUNT);
       placed.push(index);
       segments[index].stargate = { index, lane: gateLanes[(i + trackIndex) % gateLanes.length] };
     }
     const powerLanes = [-.42, .42, 0, .3, -.3, 0];
-    for (let i = 0; i < 6; i++) {
-      let index = mod(Math.floor((i + .38) * COUNT / 6), COUNT);
+    const powerCount = Math.round(6 * m);
+    for (let i = 0; i < powerCount; i++) {
+      let index = mod(Math.floor((i + .38) * COUNT / powerCount), COUNT);
       for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || segments[index].stargate || placed.some(other => Math.abs(other - index) < 16)); tries++) index = mod(index + 23, COUNT);
       placed.push(index);
-      segments[index].powerup = { index, lane: powerLanes[i], type: POWERUP_ORDER[(i + trackIndex) % POWERUP_ORDER.length] };
+      segments[index].powerup = { index, lane: powerLanes[i % powerLanes.length], type: POWERUP_ORDER[(i + trackIndex) % POWERUP_ORDER.length] };
     }
     // Attack boxes: one of each per lap, in the second half of the field.
     for (let i = 0; i < ATTACK_ORDER.length; i++) {
@@ -257,7 +282,7 @@
     trackIndex = mod(trackIndex + delta, tracks.length); buildTrack();
     const t = tracks[trackIndex];
     $('track-name').textContent = t.name; $('track-type').textContent = t.type;
-    $('track-class').textContent = t.class; $('feed-label').textContent = t.feed;
+    $('track-class').textContent = t.class; $('track-km').textContent = (KM_PER_LAP * (t.segs || BASE_COUNT) / BASE_COUNT).toFixed(1); $('feed-label').textContent = t.feed;
     document.querySelector('.map-caption').textContent = t.sector;
     document.querySelector('.pill').textContent = `${String(trackIndex + 1).padStart(2, '0')} — ${String(tracks.length).padStart(2, '0')}`;
     renderGameMode();

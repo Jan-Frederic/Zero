@@ -35,7 +35,7 @@ function harness(opts = {}) {
   };
   sandbox.window = sandbox;
   const source = fs.readFileSync('game.js', 'utf8').replace('  applyPerf(); applyLanguage(); resize(); buildTrack(); requestAnimationFrame(frame);\n})();',
-    '  applyPerf(); applyLanguage(); resize(); buildTrack(); requestAnimationFrame(frame);\n  window.__testState = () => ({ tutorialStep: tutorial ? tutorial.step : -1,  weather: weather && weather.type, meteors: bombs.filter(b => b.meteor).length,  nemeses: rivals.filter(r => r.nemesis).map(r => ({ name: r.nemesis.name, hull: r.hull, alive: r.alive })),  power: Object.keys(power).filter(k => power[k] > time), slip, missiles: missiles.length, mines: mines.length, rivalsAlive: rivals.filter(r => r.alive).length, empd: rivals.filter(r => r.empUntil > time).length, bubbleHits, powerups: segments.filter(s => s.powerup).map(s => ({ index: s.index, lane: s.powerup.lane, type: s.powerup.type })), lives, raceInvulnUntil, speed,  racerCrashes: crashingUfos.filter(c => c.kind === \'racer\').length, blasts2: megaBlasts.length, ufoKills, boss: boss && { hp: boss.hp, lane: boss.lane, dying: !!boss.dying }, bossAttacks: bossAttacks.length, hyperTime, stargates: segments.filter(s => s.stargate).map(s => ({ index: s.index, lane: s.stargate.lane })), energy, ufoList: ufos.map(u => ({ lane: u.lane, slot: u.slot })), crashing: crashingUfos.length, blasts: megaBlasts.length, confetti: confetti.length, callout: callout && callout.text, dying: rivals.filter(r => r.dying).length, explosions: explosions.length, mode, cup: cup && { round: cup.round, done: !!cup.done, player: cup.player, tracks: cup.tracks.join() }, trackIndex, survival: survival && survival.level, ufoCount: ufos.length, rivalMissiles: rivalMissiles.length, hazardsAt: segments.filter(s => s.hazard && s.hazard.type !== "cat").map(s => ({ index: s.index, lane: s.hazard.lane, type: s.hazard.type })), drift, driftTime, segCurves: segments.map(s => s.curve), curves: [100, 400, 700].map(i => segments[i].curve), credits: profile.credits, jumpHeight, shortcuts: segments.filter(s => s.shortcut).map(s => ({ index: s.index, lane: s.shortcut.lane })), playerX, distance, shield, lap, rank, time, jumpHeight, jumpBoostTimer, laserAmmo, bombs: bombs.length, ufos: ufos.length, enemyShots: enemyShots.length, cats: segments.filter(s => s.hazard && s.hazard.type === \'cat\').map(s => ({ index: s.index, phase: s.hazard.phase })), trampolines: segments.filter(s => s.trampoline).map(s => ({ index: s.index, lane: s.trampoline.lane })), pads: segments.filter(s => s.pad).map(s => ({ index: s.index, lane: s.padLane })) });\n  window.__setReserves = (hull, cells, boost) => { shield = hull; laserAmmo = cells; laserCharge = 0; energy = boost; };\n  window.__setRacePosition = (d, x) => { distance = d; position = mod(d, LENGTH); playerX = x; };\n  window.__setUfoKills = n => { ufoKills = n; };\n  window.__placeSecond = (gap, lane) => { const r = rivals[1]; r.alive = true; r.distance = distance + 1050 + gap; r.lane = lane; r.x = lane; r.speed = speed; r.boostCooldown = 1e6; r.laserCooldown = 1e6; return r; };\n  window.__curves = () => segments.map(s => s.curve);\n  window.__mission = (id, n) => mission(id, n);\n  window.__finaleName = () => finale.cfg.name;\n  window.__wreck = () => { lives = 0; destroyPlayer(); };\n  window.__placeRival = (gap, lane) => { rivals.forEach(r => { r.distance = -1e7; r.speed = 0; r.laserCooldown = 1e6; }); const r = rivals[0]; r.alive = true; r.distance = distance + 1050 + gap; r.lane = lane; r.x = lane; r.speed = speed; r.boostCooldown = 1e6; return r; };\n  window.__setBossHp = n => { if (boss) boss.hp = n; };\n  window.__finaleAim = col => { finale.formVx = 0; finale.boss.v = 0; finale.boss.off = 0; finale.cool = 0; finale.rowSwing = 0; finale.rowPhase = 0; finale.boss.arrive = Math.min(finale.boss.arrive, time - 5); const L = finaleLayout(); finale.shipX = (L.left + (col + .5) * L.cw) / W; };\n  window.__finaleOpen = col => { finale.invaders.forEach(v => { if (v.c === col) v.alive = false; }); finale.boss.hp = 1; };\n  window.__wave = n => { finale.bolts = []; startWave(n); finale.boss.arrive -= 2; finale.nextBossShot = time + .1; };\n  window.__forceDaily = () => { DAILY_GOALS.length = 0; DAILY_GOALS.push({ id: "win", text: t => "WIN " + t, check: () => rank === 1 }); renderDaily(); };\n  window.__weatherNow = () => { nextWeatherAt = time; };\n  window.__say = text => robotSay(text);\n  window.__musicLoading = p => { soundtrackReady = false; soundtrackProgress = p; };\n  window.__musicLoaded = () => { soundtrackReady = true; soundtrackProgress = 1; };\n  window.__finaleKillShip = () => { shield = 0; finale.invulnUntil = 0; finale.bolts = [{ kind: "zap", x: finale.shipX * W, y: finaleLayout().shipY, vx: 0, vy: 0, dmg: 1 }]; };\n  window.__finale = () => finale && { lives: finale.lives, shield, phase: finale.phase, wall: finale.invaders && finale.invaders.filter(v => v.alive).length, hp: finale.boss && finale.boss.hp, wave: finale.wave, waves: finale.waves, kind: finale.cfg && finale.cfg.type.kind, rows: finale.cfg && finale.cfg.rows, attacks: finale.bolts && finale.bolts.filter(b => b.kind !== "zap").map(b => b.kind) };\n  window.__chaos = () => ({ fruitRace, poofs: catPoofs, knock: catKnock, leaps: catLeaps.length, hole: !!blackHole, song: songIndex, songSrc: String(audio.src || ""), maze: maze && { candies: maze.candies.size, scared: maze.cats.filter(c => time < c.scaredUntil).length, gone: maze.cats.filter(c => c.goneUntil).length, eaten: maze.eaten, total: maze.total, hearts: maze.hearts, cleared: !!maze.clearedAt, player: [maze.player.c, maze.player.r], pos: [mazeX(maze.player).toFixed(3), mazeY(maze.player).toFixed(3)].join(), reachable: (() => { const d = mazeDistances(); return [...maze.fruit.keys()].every(i => d[i] >= 0); })() } });\n  window.__catPoof = c => catPoof(c);\n  window.__mazeEatAll = () => { const z = maze; for (const cell of [...z.fruit.keys()]) { z.fruit.delete(cell); z.eaten++; } mazeCleared(); };\n  window.__mazeCatch = () => { maze.readyUntil = 0; maze.invulnUntil = 0; const p = maze.player, c = maze.cats[0]; Object.assign(c, { c: p.c, r: p.r, t: 0, d: null, releaseAt: 0 }); };\n  window.__mazeCandy = () => eatSuperCandy();\n  window.__mazeCatAt = (i, c, r) => { maze.readyUntil = 0; Object.assign(maze.cats[i], { c, r, t: 0, d: null, releaseAt: time + 60 }); };\n  window.__songCount = () => SONGS.length;\n  window.__vol = k => vol(k);\n  window.__sceneShatter = () => !!sceneShatter;\n  window.__cutscene = () => intro && intro.def.id;\n  window.__cutsceneCount = () => CUTSCENES.length;\n  window.__playScene = i => { mode = "menu"; startIntro(i); };\n  window.__setVolume = (k, v) => setVolume(k, v);\n  window.__sayClip = (text, clip) => robotSay(text, clip);\n  window.__eliminateRivals = () => { rivals.forEach(r => { r.distance = -1e7; r.speed = 0; r.laserCooldown = 1e6; }); };\n  window.__tube = () => ({ roll: tubeRoll, blend: tubeBlend, inside: tubeInside, w: tracks[trackIndex].width, segs: segments.filter(s => s.tube).map(s => ({ index: s.index, k: s.tube.k, loop: s.tube.loop, orb: s.tube.orb, items: !!(s.hazard || s.powerup || s.stargate || s.trampoline || s.shortcut || s.shortcutLead !== undefined || s.pad) })) });\n  window.__loop = () => ({ arc: loopArcIndex, len: LOOP_ARC, inside: loopInside, cam: loopCamera(), w: tracks[trackIndex].width, segs: segments.filter(s => s.loop).map(s => ({ index: s.index, k: s.loop.k, y: s.y, curve: s.curve, items: !!(s.hazard || s.powerup || s.stargate || s.trampoline || s.shortcut || s.shortcutLead !== undefined || s.pad) })) });\n  window.__worm = () => worm && { phase: worm.phase, angle: worm.angle };\n  window.__finalLap = () => { laps = Array(LAP_COUNT - 1).fill(30); lap = LAP_COUNT; return { LAP_COUNT, LENGTH }; };\n  window.__photoFinish = () => photoFinish && { crossed: !!photoFinish.crossed, won: photoFinish.won, gap: photoFinish.gap };\n  window.__fork = () => { const s = segments[Math.floor(mod(position + 1050, LENGTH) / SEG)]; return { side: forkSide, alt: skyAlt, inside: tubeInside, k: s.fork ? s.fork.k : null, start: forkStartIndex, lanes: SKY_RING_LANES, w: tracks[trackIndex].width, sky: sky && { hit: sky.hit, total: sky.total, landed: sky.landed } }; };\n  window.__px = x => { playerX = x; };\n  window.__collapse = () => ({ state: collapse && { active: collapse.active, done: !!collapse.done, gap: collapse.front !== undefined ? distance + 1050 - collapse.front : null }, start: segments.findIndex(s => s.collapse && s.collapse.k === 0) });\n  window.__mechNow = () => { startMech(); mech.gap = MECH_AHEAD; mech.phase = "idle"; mech.t = 0; };\n  window.__mech = () => mech && { phase: mech.phase, arms: mech.arms.slice(), dying: !!mech.dying, lane: mech.lane, craters: craters.length };\n  window.__zerog = () => ({ alt: zeroAlt, start: segments.findIndex(s => s.zerog && s.zerog.k === 0), rocks: segments.filter(s => s.zerog && s.zerog.rock).map(s => ({ index: s.index, lane: s.zerog.rock.lane, alt: s.zerog.rock.alt })), broken: zeroG ? zeroG.broken.size : 0, hits: zeroG ? zeroG.hits : 0 });\n  window.__zeroAlt = v => { zeroAlt = v; zeroV = 0; };\n  window.__teleport = () => { const index = segments.findIndex(s => s.teleport && s.teleport.k === 0); return { index, trap: trapSide(index, Math.floor((distance + 1050) / LENGTH)), lanes: TELEPORT_LANES.slice(), warp: WARP_AHEAD, back: TRAP_BACK }; };\n  window.__nemeses = () => rivals.filter(r => r.nemesis);\n  window.__knockOut = r => knockOut(r);\n  window.__strikes = () => strikes.map(s => ({ distance: s.distance, lane: s.lane, at: s.at, hit: s.hit }));\n  window.__zones = () => ({ bridge: segments.filter(s => s.collapse && s.collapse.k === 0).map(s => s.index), zerog: segments.filter(s => s.zerog && s.zerog.k === 0).map(s => s.index), portals: segments.filter(s => s.teleport && s.teleport.k === 0).map(s => s.index), mech: segments.filter(s => s.mechCall).map(s => s.index).slice(0, 1) });\n  window.__mechOn = () => !!mech;\n  window.__noTeleports = () => segments.forEach(s => { delete s.teleport; });\n  window.__openRoad = () => segments.forEach(s => { for (const k of ["teleport", "zerog", "collapse", "tube", "loop", "fork"]) delete s[k]; });\n  window.__setSpeed = v => { speed = v; };\n  window.__forceWeather = type => { weather = { type, started: time, until: time + 9, nextMeteor: time + 99 }; };\n  window.__rolls = () => ({ bank: bankRoll, flip: flipRoll, banks: segments.map(s => s.bank), curves: segments.map(s => s.curve) });\n  window.__clearKey = key => segments.forEach(s => { delete s[key]; });\n  window.__noCats = () => segments.forEach(s => { if (s.hazard && s.hazard.type === "cat") delete s.hazard; });\n  window.__disableAirRaid = () => { ufos = []; bombs = []; enemyShots = []; rivals.forEach(r => { r.laserCooldown = 100000; }); };\n})();');
+    '  applyPerf(); applyLanguage(); resize(); buildTrack(); requestAnimationFrame(frame);\n  window.__testState = () => ({ lapLength: LENGTH, tutorialStep: tutorial ? tutorial.step : -1,  weather: weather && weather.type, meteors: bombs.filter(b => b.meteor).length,  nemeses: rivals.filter(r => r.nemesis).map(r => ({ name: r.nemesis.name, hull: r.hull, alive: r.alive })),  power: Object.keys(power).filter(k => power[k] > time), slip, missiles: missiles.length, mines: mines.length, rivalsAlive: rivals.filter(r => r.alive).length, empd: rivals.filter(r => r.empUntil > time).length, bubbleHits, powerups: segments.filter(s => s.powerup).map(s => ({ index: s.index, lane: s.powerup.lane, type: s.powerup.type })), lives, raceInvulnUntil, speed,  racerCrashes: crashingUfos.filter(c => c.kind === \'racer\').length, blasts2: megaBlasts.length, ufoKills, boss: boss && { hp: boss.hp, lane: boss.lane, dying: !!boss.dying }, bossAttacks: bossAttacks.length, hyperTime, stargates: segments.filter(s => s.stargate).map(s => ({ index: s.index, lane: s.stargate.lane })), energy, ufoList: ufos.map(u => ({ lane: u.lane, slot: u.slot })), crashing: crashingUfos.length, blasts: megaBlasts.length, confetti: confetti.length, callout: callout && callout.text, dying: rivals.filter(r => r.dying).length, explosions: explosions.length, mode, cup: cup && { round: cup.round, done: !!cup.done, player: cup.player, tracks: cup.tracks.join() }, trackIndex, survival: survival && survival.level, ufoCount: ufos.length, rivalMissiles: rivalMissiles.length, hazardsAt: segments.filter(s => s.hazard && s.hazard.type !== "cat").map(s => ({ index: s.index, lane: s.hazard.lane, type: s.hazard.type })), drift, driftTime, segCurves: segments.map(s => s.curve), curves: [100, 400, 700].map(i => segments[i].curve), credits: profile.credits, jumpHeight, shortcuts: segments.filter(s => s.shortcut).map(s => ({ index: s.index, lane: s.shortcut.lane })), playerX, distance, shield, lap, rank, time, jumpHeight, jumpBoostTimer, laserAmmo, bombs: bombs.length, ufos: ufos.length, enemyShots: enemyShots.length, cats: segments.filter(s => s.hazard && s.hazard.type === \'cat\').map(s => ({ index: s.index, phase: s.hazard.phase })), trampolines: segments.filter(s => s.trampoline).map(s => ({ index: s.index, lane: s.trampoline.lane })), pads: segments.filter(s => s.pad).map(s => ({ index: s.index, lane: s.padLane })) });\n  window.__setReserves = (hull, cells, boost) => { shield = hull; laserAmmo = cells; laserCharge = 0; energy = boost; };\n  window.__setRacePosition = (d, x) => { distance = d; position = mod(d, LENGTH); playerX = x; };\n  window.__setUfoKills = n => { ufoKills = n; };\n  window.__placeSecond = (gap, lane) => { const r = rivals[1]; r.alive = true; r.distance = distance + 1050 + gap; r.lane = lane; r.x = lane; r.speed = speed; r.boostCooldown = 1e6; r.laserCooldown = 1e6; return r; };\n  window.__curves = () => segments.map(s => s.curve);\n  window.__mission = (id, n) => mission(id, n);\n  window.__finaleName = () => finale.cfg.name;\n  window.__wreck = () => { lives = 0; destroyPlayer(); };\n  window.__placeRival = (gap, lane) => { rivals.forEach(r => { r.distance = -1e7; r.speed = 0; r.laserCooldown = 1e6; }); const r = rivals[0]; r.alive = true; r.distance = distance + 1050 + gap; r.lane = lane; r.x = lane; r.speed = speed; r.boostCooldown = 1e6; return r; };\n  window.__setBossHp = n => { if (boss) boss.hp = n; };\n  window.__finaleAim = col => { finale.formVx = 0; finale.boss.v = 0; finale.boss.off = 0; finale.cool = 0; finale.rowSwing = 0; finale.rowPhase = 0; finale.boss.arrive = Math.min(finale.boss.arrive, time - 5); const L = finaleLayout(); finale.shipX = (L.left + (col + .5) * L.cw) / W; };\n  window.__finaleOpen = col => { finale.invaders.forEach(v => { if (v.c === col) v.alive = false; }); finale.boss.hp = 1; };\n  window.__wave = n => { finale.bolts = []; startWave(n); finale.boss.arrive -= 2; finale.nextBossShot = time + .1; };\n  window.__forceDaily = () => { DAILY_GOALS.length = 0; DAILY_GOALS.push({ id: "win", text: t => "WIN " + t, check: () => rank === 1 }); renderDaily(); };\n  window.__weatherNow = () => { nextWeatherAt = time; };\n  window.__say = text => robotSay(text);\n  window.__musicLoading = p => { soundtrackReady = false; soundtrackProgress = p; };\n  window.__musicLoaded = () => { soundtrackReady = true; soundtrackProgress = 1; };\n  window.__finaleKillShip = () => { shield = 0; finale.invulnUntil = 0; finale.bolts = [{ kind: "zap", x: finale.shipX * W, y: finaleLayout().shipY, vx: 0, vy: 0, dmg: 1 }]; };\n  window.__finale = () => finale && { lives: finale.lives, shield, phase: finale.phase, wall: finale.invaders && finale.invaders.filter(v => v.alive).length, hp: finale.boss && finale.boss.hp, wave: finale.wave, waves: finale.waves, kind: finale.cfg && finale.cfg.type.kind, rows: finale.cfg && finale.cfg.rows, attacks: finale.bolts && finale.bolts.filter(b => b.kind !== "zap").map(b => b.kind) };\n  window.__chaos = () => ({ fruitRace, poofs: catPoofs, knock: catKnock, leaps: catLeaps.length, hole: !!blackHole, song: songIndex, songSrc: String(audio.src || ""), maze: maze && { candies: maze.candies.size, scared: maze.cats.filter(c => time < c.scaredUntil).length, gone: maze.cats.filter(c => c.goneUntil).length, eaten: maze.eaten, total: maze.total, hearts: maze.hearts, cleared: !!maze.clearedAt, player: [maze.player.c, maze.player.r], pos: [mazeX(maze.player).toFixed(3), mazeY(maze.player).toFixed(3)].join(), reachable: (() => { const d = mazeDistances(); return [...maze.fruit.keys()].every(i => d[i] >= 0); })() } });\n  window.__catPoof = c => catPoof(c);\n  window.__mazeEatAll = () => { const z = maze; for (const cell of [...z.fruit.keys()]) { z.fruit.delete(cell); z.eaten++; } mazeCleared(); };\n  window.__mazeCatch = () => { maze.readyUntil = 0; maze.invulnUntil = 0; const p = maze.player, c = maze.cats[0]; Object.assign(c, { c: p.c, r: p.r, t: 0, d: null, releaseAt: 0 }); };\n  window.__mazeCandy = () => eatSuperCandy();\n  window.__mazeCatAt = (i, c, r) => { maze.readyUntil = 0; Object.assign(maze.cats[i], { c, r, t: 0, d: null, releaseAt: time + 60 }); };\n  window.__songCount = () => SONGS.length;\n  window.__vol = k => vol(k);\n  window.__sceneShatter = () => !!sceneShatter;\n  window.__cutscene = () => intro && intro.def.id;\n  window.__cutsceneCount = () => CUTSCENES.length;\n  window.__playScene = i => { mode = "menu"; startIntro(i); };\n  window.__setVolume = (k, v) => setVolume(k, v);\n  window.__sayClip = (text, clip) => robotSay(text, clip);\n  window.__eliminateRivals = () => { rivals.forEach(r => { r.distance = -1e7; r.speed = 0; r.laserCooldown = 1e6; }); };\n  window.__tube = () => ({ roll: tubeRoll, blend: tubeBlend, inside: tubeInside, w: tracks[trackIndex].width, segs: segments.filter(s => s.tube).map(s => ({ index: s.index, k: s.tube.k, loop: s.tube.loop, orb: s.tube.orb, items: !!(s.hazard || s.powerup || s.stargate || s.trampoline || s.shortcut || s.shortcutLead !== undefined || s.pad) })) });\n  window.__loop = () => ({ arc: loopArcIndex, len: LOOP_ARC, inside: loopInside, cam: loopCamera(), w: tracks[trackIndex].width, segs: segments.filter(s => s.loop).map(s => ({ index: s.index, k: s.loop.k, y: s.y, curve: s.curve, items: !!(s.hazard || s.powerup || s.stargate || s.trampoline || s.shortcut || s.shortcutLead !== undefined || s.pad) })) });\n  window.__worm = () => worm && { phase: worm.phase, angle: worm.angle };\n  window.__finalLap = () => { laps = Array(LAP_COUNT - 1).fill(30); lap = LAP_COUNT; return { LAP_COUNT, LENGTH }; };\n  window.__photoFinish = () => photoFinish && { crossed: !!photoFinish.crossed, won: photoFinish.won, gap: photoFinish.gap };\n  window.__fork = () => { const s = segments[Math.floor(mod(position + 1050, LENGTH) / SEG)]; return { side: forkSide, alt: skyAlt, inside: tubeInside, k: s.fork ? s.fork.k : null, start: forkStartIndex, lanes: SKY_RING_LANES, w: tracks[trackIndex].width, sky: sky && { hit: sky.hit, total: sky.total, landed: sky.landed } }; };\n  window.__px = x => { playerX = x; };\n  window.__collapse = () => ({ state: collapse && { active: collapse.active, done: !!collapse.done, gap: collapse.front !== undefined ? distance + 1050 - collapse.front : null }, start: segments.findIndex(s => s.collapse && s.collapse.k === 0) });\n  window.__mechNow = () => { startMech(); mech.gap = MECH_AHEAD; mech.phase = "idle"; mech.t = 0; };\n  window.__mech = () => mech && { phase: mech.phase, arms: mech.arms.slice(), dying: !!mech.dying, lane: mech.lane, craters: craters.length };\n  window.__zerog = () => ({ alt: zeroAlt, start: segments.findIndex(s => s.zerog && s.zerog.k === 0), rocks: segments.filter(s => s.zerog && s.zerog.rock).map(s => ({ index: s.index, lane: s.zerog.rock.lane, alt: s.zerog.rock.alt })), broken: zeroG ? zeroG.broken.size : 0, hits: zeroG ? zeroG.hits : 0 });\n  window.__zeroAlt = v => { zeroAlt = v; zeroV = 0; };\n  window.__teleport = () => { const index = segments.findIndex(s => s.teleport && s.teleport.k === 0); return { index, trap: trapSide(index, Math.floor((distance + 1050) / LENGTH)), lanes: TELEPORT_LANES.slice(), warp: WARP_AHEAD, back: TRAP_BACK }; };\n  window.__nemeses = () => rivals.filter(r => r.nemesis);\n  window.__knockOut = r => knockOut(r);\n  window.__strikes = () => strikes.map(s => ({ distance: s.distance, lane: s.lane, at: s.at, hit: s.hit }));\n  window.__zones = () => ({ bridge: segments.filter(s => s.collapse && s.collapse.k === 0).map(s => s.index), zerog: segments.filter(s => s.zerog && s.zerog.k === 0).map(s => s.index), portals: segments.filter(s => s.teleport && s.teleport.k === 0).map(s => s.index), mech: segments.filter(s => s.mechCall).map(s => s.index).slice(0, 1) });\n  window.__mechOn = () => !!mech;\n  window.__zoneCount = () => ({ tubes: new Set(segments.filter(s => s.tube).map(s => s.index - s.tube.k)).size, bridges: segments.filter(s => s.collapse && s.collapse.k === 0).length, zerog: segments.filter(s => s.zerog && s.zerog.k === 0).length, portals: segments.filter(s => s.teleport && s.teleport.k === 0).length });\n  window.__noTeleports = () => segments.forEach(s => { delete s.teleport; });\n  window.__openRoad = () => segments.forEach(s => { for (const k of ["teleport", "zerog", "collapse", "tube", "loop", "fork"]) delete s[k]; });\n  window.__setSpeed = v => { speed = v; };\n  window.__forceWeather = type => { weather = { type, started: time, until: time + 9, nextMeteor: time + 99 }; };\n  window.__rolls = () => ({ bank: bankRoll, flip: flipRoll, banks: segments.map(s => s.bank), curves: segments.map(s => s.curve) });\n  window.__clearKey = key => segments.forEach(s => { delete s[key]; });\n  window.__noCats = () => segments.forEach(s => { if (s.hazard && s.hazard.type === "cat") delete s.hazard; });\n  window.__disableAirRaid = () => { ufos = []; bombs = []; enemyShots = []; rivals.forEach(r => { r.laserCooldown = 100000; }); };\n})();');
   vm.runInNewContext(source, sandbox);
   const step = seconds => { for (let i = 0; i < Math.ceil(seconds * 20); i++) { now += 50; frame(now); } };
   const key = (code, type = 'keydown') => (windowEvents[type] || []).forEach(fn => fn({ code, repeat: false, target: element('body'), preventDefault() {} }));
@@ -49,7 +49,7 @@ test('circuit selection, driving, boost, pause, full race, records and restart',
   el('prev-track').fire('click'); assert.equal(el('track-name').textContent, 'NEON HORIZON');
   const laterLevels = ['SOLAR RIOT', 'ION DREAM', 'GLITCH SPIRE', 'CRYO CANYON', 'VOID CIRCUIT', 'PLASMA MAELSTROM', 'SINGULARITY RUN'];
   for (const name of laterLevels) { el('next-track').fire('click'); assert.equal(el('track-name').textContent, name); }
-  assert.equal(el('.pill').textContent, '08 — 09');
+  assert.equal(el('.pill').textContent, '08 — 13');
   assert.equal((el('difficulty').innerHTML.match(/▰/g) || []).length, 8, 'difficulty meter scales through eight ranks');
   for (let i = 0; i < laterLevels.length; i++) el('prev-track').fire('click');
   assert.equal(el('track-name').textContent, 'NEON HORIZON');
@@ -105,13 +105,20 @@ test('circuit selection, driving, boost, pause, full race, records and restart',
   assert.equal(el('hud').classList.contains('hidden'), true);
 });
 
+// Puts the ship on the line of the first laser gate a little before it, at full speed, and drives until it hits.
+function driveIntoGate(inspect, setRacePosition, sandbox, step, el) {
+  const gate = inspect().hazardsAt.find(h => h.type === 'gate');
+  setRacePosition(gate.index * 200 - 1050 - 3000, gate.lane); sandbox.__setSpeed(10700);
+  for (let i = 0; i < 20 && !/LASER GATE HIT/.test(el('race-message').textContent); i++) { sandbox.__px(gate.lane); step(.05); }
+}
+
 test('Singularity Run has live laser hazards with a collision penalty', () => {
-  const { element: el, step, key, disableAirRaid } = harness();
+  const { element: el, step, key, disableAirRaid, inspect, setRacePosition, sandbox } = harness();
   for (let i = 0; i < 7; i++) el('next-track').fire('click');
   assert.equal(el('track-name').textContent, 'SINGULARITY RUN');
   el('start').fire('click'); key('ArrowUp'); step(3.05);
-  disableAirRaid();
-  key('ArrowRight'); step(.9); key('ArrowRight', 'keyup'); step(1.65);
+  disableAirRaid(); sandbox.__eliminateRivals();
+  driveIntoGate(inspect, setRacePosition, sandbox, step, el);
   assert.match(el('race-message').textContent, /LASER GATE HIT/);
   assert.ok(Number.parseInt(el('energy-text').textContent) < 100, 'a gate hit drains boost energy');
   assert.ok(Number.parseInt(el('shield-text').textContent) < 100, 'a gate collision drains hull shields');
@@ -193,14 +200,14 @@ test('laser cells recharge on their own and fill the laser bar', () => {
 });
 
 test('the hull withstands twice as much damage before failing', () => {
-  const { element: el, step, key, disableAirRaid } = harness();
+  const { element: el, step, key, disableAirRaid, inspect, setRacePosition, sandbox } = harness();
   for (let i = 0; i < 7; i++) el('next-track').fire('click');
   el('start').fire('click'); key('ArrowUp'); step(3.05);
-  disableAirRaid();
-  key('ArrowRight'); step(.9); key('ArrowRight', 'keyup'); step(1.65);
+  disableAirRaid(); sandbox.__eliminateRivals();
+  driveIntoGate(inspect, setRacePosition, sandbox, step, el);
   assert.match(el('race-message').textContent, /LASER GATE HIT/);
-  // This run deals ~37 raw damage (barrier scrape + laser gate): 63% with the old hull, 81% with the doubled one.
-  assert.equal(el('shield-text').textContent, '81%');
+  // A gate on Singularity Run deals 27.5 raw damage: 72% with the old hull, 86% with the doubled one.
+  assert.equal(el('shield-text').textContent, '86%');
 });
 
 test('tubes: steer up the wall and over the ceiling – no barrier, the screen turns with the ship, back on the floor at the exit', () => {
@@ -414,7 +421,7 @@ test('track builder: layouts are repaired, raced with their own pieces, shared a
   assert.ok(curves.slice(920, 980).every(c => c < 0) && Math.abs(curves[950]) > Math.abs(curves[150]), 'slot 10 is a hard left');
   // Winning it neither unlocks a circuit nor offers the next one; the lap record is kept for this layout.
   key('ArrowUp'); disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   assert.equal(inspect().mode, 'finished'); assert.equal(el('result-position').textContent, '01');
   assert.equal(JSON.parse(storage.get('morbid-profile-v1')).unlocked, unlocked, 'no circuit unlocked');
   assert.ok(Number(storage.get('chroma-best-custom-00129-7a-8340')) > 0, 'record kept for the layout');
@@ -539,7 +546,7 @@ test('teleporters: one portal warps you far ahead, the other one is a trap that 
   const good = drive(1 - tp.trap);
   assert.match(good.msg, /WARP/); assert.ok(good.jump > tp.warp * 200 * .9, 'far ahead');
   // Next lap: the trap (it may have changed sides).
-  setRacePosition(240000 + (tp.index - 8) * 200 - 1050, 0); sandbox.__setSpeed(10700);
+  setRacePosition(inspect().lapLength + (tp.index - 8) * 200 - 1050, 0); sandbox.__setSpeed(10700);
   const trap = sandbox.__teleport().trap, bad = drive(trap);
   assert.match(bad.msg, /TRAP PORTAL/); assert.ok(bad.jump < -tp.back * 200 * .9, 'thrown back');
   assert.ok(inspect().speed < 7000, 'and slowed down');
@@ -605,19 +612,42 @@ test('track builder: bridge, zero-g, portals and mech pieces put their events wh
   assert.equal(sandbox.__mechOn(), true, 'the mech piece calls the giant mech in');
 });
 
+test('longer circuits: later laps are longer, with extra set pieces, their own records, and four new circuits at the end', () => {
+  const { element: el, step, key, inspect, setRacePosition, disableAirRaid, eliminateRivals, storage, sandbox } = harness({ profile: { unlocked: 13, tutorialDone: true } });
+  assert.equal(inspect().lapLength, 240000, 'the first circuit keeps its classic lap');
+  const z0 = sandbox.__zoneCount();
+  for (let i = 0; i < 7; i++) el('next-track').fire('click');
+  assert.equal(el('track-name').textContent, 'SINGULARITY RUN');
+  assert.equal(inspect().lapLength, 480000, 'twice as long'); assert.equal(el('track-km').textContent, '14.4');
+  const z7 = sandbox.__zoneCount();
+  assert.ok(z7.tubes + z7.bridges + z7.zerog + z7.portals >= z0.tubes + z0.bridges + z0.zerog + z0.portals + 4, 'four extra set pieces on the second half');
+  assert.ok(inspect().hazardsAt.length > 20, 'hazards spread over the whole lap');
+  const names = [];
+  for (let i = 0; i < 5; i++) { el('next-track').fire('click'); names.push(el('track-name').textContent + ' ' + inspect().lapLength / 200); }
+  assert.deepEqual(names, ['ABYSS TUNNEL 2400', 'CHROME DUNES 2400', 'AURORA DRIFT 2700', 'MAGMA FOUNDRY 2700', 'STARLINE ORBIT 3000']);
+  assert.equal(el('track-km').textContent, '18.0');
+  // A full race on the longest lap; the record is kept under the circuit and its length.
+  el('start').fire('click'); key('ArrowUp'); step(3.05); disableAirRaid(); eliminateRivals(); sandbox.__openRoad();
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
+  assert.equal(inspect().mode, 'finished');
+  assert.ok(Number(storage.get('chroma-best-12-3000')) > 0, 'record stored per length'); assert.equal(storage.get('chroma-best-12'), undefined);
+  // The builder can use the new circuits as themes (codes a, b, c).
+  assert.equal(sandbox.morbidBuilder.load('c' + '012345678000'), true); assert.equal(sandbox.morbidBuilder.code()[0], 'c');
+});
+
 test('weekly track: the same generated layout for everyone all week; winning it pays and earns a trophy', () => {
   const { element: el, step, key, inspect, setRacePosition, eliminateRivals, disableAirRaid, storage, sandbox } = harness({ profile: { unlocked: 8, tutorialDone: true } });
   const B = sandbox.morbidBuilder;
   const mon = B.weekly(new Date(2026, 11, 21)), sun = B.weekly(new Date(2026, 11, 27)), next = B.weekly(new Date(2026, 11, 28));
   assert.equal(mon, sun, 'Monday to Sunday: one track'); assert.notEqual(mon, next, 'a new one next week');
-  assert.match(mon, /^[0-9][0-9a-e-]{12}$/); assert.equal(mon[1], '0', 'it starts on a plain piece');
+  assert.match(mon, /^[0-9a-c][0-9a-e-]{12}$/); assert.equal(mon[1], '0', 'it starts on a plain piece');
   assert.match(el('open-weekly').textContent, /^📅 WEEKLY TRACK · WEEK \d+$/);
   el('again').firstElementChild = { textContent: '' };
   el('open-weekly').fire('click'); key('ArrowUp');
   assert.match(el('hud-track').textContent, /^WEEKLY · WEEK \d+ · /);
   step(3.05); disableAirRaid(); eliminateRivals(); sandbox.__openRoad();
   const credits = JSON.parse(storage.get('morbid-profile-v1') || '{}').credits || 0;
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   assert.equal(inspect().mode, 'finished'); assert.equal(el('result-position').textContent, '01');
   const profile = JSON.parse(storage.get('morbid-profile-v1'));
   assert.ok(profile.achievements.weekly, 'TRACK OF THE WEEK'); assert.ok(profile.credits >= credits + 250);
@@ -683,7 +713,7 @@ test('winning a race throws confetti across the screen', () => {
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid(); eliminateRivals();
   for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) {
-    setRacePosition((lap + 1) * 240000 - 60, 0);
+    setRacePosition((lap + 1) * inspect().lapLength - 60, 0);
     step(.5);
   }
   assert.equal(inspect().mode, 'finished');
@@ -779,7 +809,7 @@ test('winning first place, then RACE AGAIN, starts the alien invasion finale', (
   el('again').firstElementChild = { textContent: '' };
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   key('ArrowUp', 'keyup');
   assert.equal(inspect().mode, 'finished'); assert.equal(el('result-position').textContent, '01');
   const next = el('again').firstElementChild.textContent;
@@ -821,7 +851,7 @@ test('not first: the button stays RACE AGAIN, same circuit, no invasion', () => 
   el('again').firstElementChild = { textContent: '' };
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); const r = placeRival(30000, .8); r.speed = 0; step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); const r = placeRival(30000, .8); r.speed = 0; step(.5); }
   key('ArrowUp', 'keyup');
   assert.equal(inspect().mode, 'finished'); assert.notEqual(el('result-position').textContent, '01');
   assert.equal(el('again').firstElementChild.textContent, 'RACE AGAIN');
@@ -834,7 +864,7 @@ test('harder tracks chain more bosses, each different and tougher, behind a new 
   el('next-track').fire('click'); // SOLAR RIOT, difficulty 4 -> two bosses
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   key('ArrowUp', 'keyup');
   assert.equal(el('result-position').textContent, '01');
   el('again').fire('click'); step(11.4);
@@ -995,7 +1025,7 @@ test('credits: earned in races and boss fights, spent on ship upgrades that chan
   const { element: el, step, key, inspect, setRacePosition, disableAirRaid, eliminateRivals, storage, sandbox } = harness();
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   assert.equal(el('result-position').textContent, '01');
   const profile = JSON.parse(storage.get('morbid-profile-v1'));
   assert.equal(profile.credits, 300 + 100 + 150, 'P1 pays placement + podium + win bonus');
@@ -1017,10 +1047,10 @@ test('campaign: later circuits unlock with a podium on the previous one', () => 
   el('prev-track').fire('click');
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   assert.match(el('result-record').textContent, /UNLOCKED: SOLAR RIOT/);
   el('garage').fire('click'); el('next-track').fire('click');
-  assert.match(el('track-lock').textContent, /UNLOCKED: 2\/9/);
+  assert.match(el('track-lock').textContent, /UNLOCKED: 2\/13/);
   el('start').fire('click');
   assert.equal(inspect().mode, 'countdown', 'the unlocked circuit starts');
 });
@@ -1030,7 +1060,7 @@ test('achievements unlock and are listed in the trophy cabinet', () => {
   el('health-accept').fire('click');
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   const got = Object.keys(JSON.parse(storage.get('morbid-profile-v1')).achievements);
   for (const id of ['first-race', 'podium', 'win', 'flawless']) assert.ok(got.includes(id), id);
   assert.match(el('achievement').innerHTML, /ACHIEVEMENT UNLOCKED/);
@@ -1069,7 +1099,7 @@ test('time trial: alone on the track, best time saved, no invasion afterwards', 
   sandbox.morbidSettings.set('gameMode', 'trial');
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   assert.equal(inspect().ufos, 0, 'no UFOs in a time trial');
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   assert.equal(inspect().mode, 'finished');
   assert.match(el('result-title').textContent, /NEW BEST TIME/);
   assert.ok(JSON.parse(storage.get('morbid-profile-v1')).stats.trial[0] > 0);
@@ -1110,7 +1140,7 @@ test('daily challenge: the goal of the day pays a bonus and starts a streak', ()
   sandbox.__forceDaily();
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   assert.match(el('result-record').textContent, /DAILY CHALLENGE COMPLETE/);
   const daily = JSON.parse(storage.get('morbid-profile-v1')).daily;
   assert.equal(daily.streak, 1);
@@ -1176,7 +1206,7 @@ test('gamepad: A starts the race, the stick steers, X fires', () => {
 test('stats are counted and a profile code moves progress to another device', () => {
   const a = harness();
   a.element('start').fire('click'); a.key('ArrowUp'); a.step(3.05); a.disableAirRaid(); a.eliminateRivals();
-  for (let lap = 0; lap < 6 && a.inspect().mode === 'racing'; lap++) { a.setRacePosition((lap + 1) * 240000 - 60, 0); a.step(.5); }
+  for (let lap = 0; lap < 6 && a.inspect().mode === 'racing'; lap++) { a.setRacePosition((lap + 1) * a.inspect().lapLength - 60, 0); a.step(.5); }
   const stats = JSON.parse(a.storage.get('morbid-profile-v1')).stats;
   assert.equal(stats.races, 1); assert.equal(stats.wins, 1); assert.ok(stats.km > 40);
   const code = a.sandbox.morbidProfile.exportCode();
@@ -1261,7 +1291,7 @@ test('championship: four races with F1 points and a ceremony at the end', () => 
     el(race ? 'again' : 'start').fire('click'); key('ArrowUp'); step(3.05);
     circuits.push(inspect().trackIndex);
     disableAirRaid(); eliminateRivals();
-    for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+    for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
     assert.equal(inspect().mode, 'finished');
     assert.equal(inspect().cup.round, race + 1);
     assert.equal(inspect().cup.player, 25 * (race + 1), 'a win scores 25 points');
@@ -1326,14 +1356,14 @@ test('special machines: BLINK teleports, TWIN hits two rivals, both need a troph
 test('story: one comic chapter per unlocked circuit, a new one after unlocking a circuit', () => {
   const { element: el, step, key, inspect, sandbox, setRacePosition, disableAirRaid, eliminateRivals, storage } = harness({ profile: { unlocked: 2, tutorialDone: true } });
   el('open-story').fire('click');
-  assert.match(el('story-chapter').textContent, /CHAPTER 2 \/ 9/);
+  assert.match(el('story-chapter').textContent, /CHAPTER 2 \/ 13/);
   assert.equal(el('story-title').textContent, 'FIRST CONTACT');
   assert.match(el('story-panels').innerHTML, /comic-panel/);
   assert.equal(el('story-next').disabled, true, 'chapter 3 is still locked');
   el('story-prev').fire('click'); assert.equal(el('story-title').textContent, 'THE SIGNAL');
   el('next-track').fire('click');
   el('start').fire('click'); key('ArrowUp'); step(3.05); disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   assert.equal(el('story-new').classList.contains('hidden'), false, 'new chapter offered after unlocking');
   el('story-new').fire('click'); assert.equal(el('story-title').textContent, 'THE MOTHERSHIP');
   assert.deepEqual(JSON.parse(storage.get('morbid-profile-v1')).storySeen.sort(), [0, 1, 2]);
@@ -1385,11 +1415,11 @@ test('highlight clip: the final seconds are recorded and offered after a win', (
   sandbox.Blob = class { constructor(parts, o) { this.parts = parts; this.type = o.type; } };
   el('game').captureStream = () => ({ getVideoTracks: () => [] });
   el('start').fire('click'); key('ArrowUp'); step(3.05); disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 5; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.3); }
+  for (let lap = 0; lap < 5; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.3); }
   assert.equal(recorders.length, 0, 'nothing recorded before the final lap');
-  setRacePosition(6 * 240000 - 60000, 0); step(.1);
+  setRacePosition(6 * inspect().lapLength - 60000, 0); step(.1);
   assert.equal(recorders.length, 1); assert.equal(recorders[0].state, 'recording');
-  setRacePosition(6 * 240000 - 60, 0); step(.3);
+  setRacePosition(6 * inspect().lapLength - 60, 0); step(.3);
   assert.equal(inspect().mode, 'finished');
   step(2);
   assert.equal(recorders[0].state, 'inactive', 'stops shortly after the finish');
@@ -1422,16 +1452,18 @@ test('rival AI: dodges hazards, blocks the player, fires missiles and raises a b
   assert.ok(Math.abs(r.lane - hz.lane) > .2, 'swerved around the hazard');
   // Block: an aggressive rival (seed divisible by 3) cuts across the player's line.
   // Nothing on the road that could shield the player from the missile (star gates, shield bubbles, jumps).
-  for (const k of ['stargate', 'powerup', 'trampoline']) sandbox.__clearKey(k);
+  for (const k of ['stargate', 'powerup', 'trampoline', 'hazard']) sandbox.__clearKey(k);
   setRacePosition(28000, .5); sandbox.__setSpeed(10700); // full speed again after scraping the barrier above
   const b = placeRival(1200, -.5); b.seed = 3; b.baseLane = -.5; b.speed = inspect().speed;
-  step(.8);
+  for (let i = 0; i < 8; i++) { b.distance = inspect().distance + 1200; step(.1); } // it stays just ahead while it moves over
   assert.ok(b.lane > -.2, 'moved over to block');
+  b.distance += 30000; // out of the way of the missile test
   // Missile from behind; staying on the line means getting hit.
   const m = placeRival(-2500, 0); m.seed = 1; m.powerCooldown = 0; m.speed = 0;
   const shield = inspect().shield; step(.05);
   assert.equal(inspect().rivalMissiles, 1); assert.match(el('boost-label').textContent, /MISSILE/);
-  step(2); assert.equal(inspect().rivalMissiles, 0); assert.ok(inspect().shield < shield, 'missile hit');
+  const line = inspect().playerX; for (let i = 0; i < 40; i++) { sandbox.__px(line); step(.05); } // holding the line (no drift in the curve)
+  assert.equal(inspect().rivalMissiles, 0); assert.ok(inspect().shield < shield, 'missile hit');
   // Bubble: a rival ahead absorbs one laser hit.
   const s = placeRival(5000, inspect().playerX); s.seed = 1; s.powerCooldown = 1e6; s.bubbleUntil = inspect().time + 8; s.speed = inspect().speed;
   key('KeyX'); step(.05); key('KeyX', 'keyup');
@@ -1445,7 +1477,7 @@ test('survival: no finish line, a new level every 30 s, the run ends with the sh
   assert.match(el('mode-info').textContent, /ENDLESS TRACK/);
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   assert.equal(el('lap-total').textContent, '∞');
-  for (let lap = 0; lap < 7; lap++) { disableAirRaid(); setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 7; lap++) { disableAirRaid(); setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   assert.equal(inspect().mode, 'racing', 'no finish after six laps');
   disableAirRaid(); step(27); disableAirRaid(); step(2);
   assert.ok(inspect().survival >= 2, 'level up after 30 s');
@@ -1478,7 +1510,7 @@ test('pilot level: credits earned are XP, levels raise the credit bonus, ranks p
   const { element: el, step, key, inspect, setRacePosition, disableAirRaid, eliminateRivals, storage, sandbox } = harness({ profile: { unlocked: 8, tutorialDone: true, level: 4, xp: 3150 } });
   assert.match(el('pilot-chip').innerHTML, /LV 4/); assert.match(el('pilot-chip').innerHTML, /ROOKIE/);
   el('start').fire('click'); key('ArrowUp'); step(3.05); disableAirRaid(); eliminateRivals();
-  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * inspect().lapLength - 60, 0); step(.5); }
   const p = JSON.parse(storage.get('morbid-profile-v1'));
   assert.equal(p.level, 5, 'level 4 needs 3200 XP: the win pays it');
   assert.ok(p.credits >= 550 * 1.03 + 500 - 1, 'win credits with the level bonus, plus the rank bonus: ' + p.credits);

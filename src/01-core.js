@@ -22,7 +22,7 @@
   const ctx = canvas.getContext('2d', { alpha: false });
   const map = $('minimap').getContext('2d');
   const audio = $('soundtrack');
-  const TAU = Math.PI * 2, SEG = 200, COUNT = 1200, LENGTH = SEG * COUNT, ROAD = 1700, DEPTH = .88, PILOT_COUNT = 30, BASE_LASER_CAPACITY = 10;
+  const TAU = Math.PI * 2, SEG = 200, BASE_COUNT = 1200, BASE_LENGTH = SEG * BASE_COUNT, ROAD = 1700, DEPTH = .88, PILOT_COUNT = 30, BASE_LASER_CAPACITY = 10;
   // One laser cell recharges every laserRecharge() seconds; hullStrength() > 1 makes the shield last that many times longer.
   const BASE_LASER_RECHARGE = 2.5, BASE_HULL_STRENGTH = 2;
   const realTime = () => frameClock;
@@ -40,6 +40,9 @@
   let hyperTime = 0, hyperStarted = 0, hitGates = new Set();
   // Mothership boss: appears after every 10 UFO kills. Races run LAP_COUNT laps.
   const SHORTCUT_LEAD = 24, SHORTCUT_SKIP = 40;
+  // One lap: COUNT segments. Every circuit sets its own length when it is built (the later ones are longer).
+  const KM_PER_LAP = 7.2; // a classic 1200-segment lap
+  let COUNT = BASE_COUNT, LENGTH = SEG * COUNT;
   const BOSS_EVERY = 10, BOSS_HP = 40, LAP_COUNT = 6;
   let ufoKills = 0, boss = null, bossAttacks = [];
   let crashingUfos = [], ufoRespawns = [], smoke = [], megaBlasts = [], confetti = [], callout = null;
