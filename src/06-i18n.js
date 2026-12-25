@@ -202,7 +202,7 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],

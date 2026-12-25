@@ -6,7 +6,13 @@
   let endlessRun = false;
   const FINALE_COLS = 11, FINALE_ROWS = 4, FINAL_BOSS_HP = 10, COUNTDOWN_START = 1.2, COUNTDOWN_LEN = 10;
   const CRITTER_COLORS = ['#7dff3a', '#ff4eb8', '#4df8ff', '#ffb347'];
-  function raceAgain() { if (invasionArmed) startInvasion(); else startRace(); }
+  // After a win the main button leads on to the next circuit: first the invasion, then (from its results) the next race.
+  let advanceTrack = false;
+  function raceAgain() {
+    if (invasionArmed) startInvasion();
+    else if (advanceTrack) { advanceTrack = false; selectTrack(1); startRace(); }
+    else startRace();
+  }
   function clearFinale() {
     stopAlarm(); finale = null; invasionArmed = false;
     $('again').classList.remove('alarm'); document.body.classList.remove('final', 'alarm', 'disco');

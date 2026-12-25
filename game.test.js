@@ -494,13 +494,16 @@ test('start-up: loading bar, PRESS START plays the first song, the title races i
 
 test('winning first place, then RACE AGAIN, starts the alien invasion finale', () => {
   const { element: el, step, key, inspect, setRacePosition, disableAirRaid, eliminateRivals, finaleAim, finaleState } = harness();
+  el('again').firstElementChild = { textContent: '' };
   el('start').fire('click'); key('ArrowUp'); step(3.05);
   disableAirRaid(); eliminateRivals();
   for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
   key('ArrowUp', 'keyup');
   assert.equal(inspect().mode, 'finished'); assert.equal(el('result-position').textContent, '01');
+  const next = el('again').firstElementChild.textContent;
+  assert.match(next, /^NEXT TRACK: /, 'the winner moves on to the next circuit');
   el('again').fire('click');
-  assert.equal(inspect().mode, 'invasion', 'no new race: the invasion alarm goes off');
+  assert.equal(inspect().mode, 'invasion', 'but first the invasion alarm goes off');
   assert.equal(el('soundtrack').paused, true, 'music stops');
   assert.equal(el('again').classList.contains('alarm'), true, 'the button turns red');
   step(1.2);
@@ -524,8 +527,24 @@ test('winning first place, then RACE AGAIN, starts the alien invasion finale', (
   step(3.6);
   assert.equal(el('results').classList.contains('hidden'), false, 'the new-race button is back');
   assert.equal(el('result-title').textContent, 'GALAXY SAVED.');
+  assert.equal(el('again').firstElementChild.textContent, next, 'still leading on to the next circuit');
   el('again').fire('click');
-  assert.equal(inspect().mode, 'countdown', 'then a normal new race starts');
+  assert.equal(inspect().mode, 'countdown', 'then the next race starts');
+  assert.equal(inspect().trackIndex, 1, 'on the next circuit');
+  assert.equal(el('again').firstElementChild.textContent, 'RACE AGAIN');
+});
+
+test('not first: the button stays RACE AGAIN, same circuit, no invasion', () => {
+  const { element: el, step, key, inspect, setRacePosition, disableAirRaid, placeRival } = harness();
+  el('again').firstElementChild = { textContent: '' };
+  el('start').fire('click'); key('ArrowUp'); step(3.05);
+  disableAirRaid();
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); const r = placeRival(30000, .8); r.speed = 0; step(.5); }
+  key('ArrowUp', 'keyup');
+  assert.equal(inspect().mode, 'finished'); assert.notEqual(el('result-position').textContent, '01');
+  assert.equal(el('again').firstElementChild.textContent, 'RACE AGAIN');
+  el('again').fire('click');
+  assert.equal(inspect().mode, 'countdown'); assert.equal(inspect().trackIndex, 0, 'the same circuit again');
 });
 
 test('harder tracks chain more bosses, each different and tougher, behind a new wall', () => {

@@ -70,9 +70,9 @@ const HOOKS = "  window.__smoke = { mode: () => mode, win: () => { ufos = []; bo
         await page.evaluate(() => { window.morbidSettings.set('lang', 'de'); });
         await page.waitForTimeout(100);
         const text = await page.textContent('#again');
-        if (!/NOCHMAL FAHREN/.test(text)) throw new Error(`got "${text.trim()}"`);
+        if (!/NÄCHSTE STRECKE: /.test(text)) throw new Error(`got "${text.trim()}"`); // a win leads on to the next track
         await page.evaluate(() => { window.morbidSettings.set('lang', 'en'); });
-        if (!/RACE AGAIN/.test(await page.textContent('#again'))) throw new Error('did not switch back');
+        if (!/NEXT TRACK: /.test(await page.textContent('#again'))) throw new Error('did not switch back');
       });
       if (errors.length) { failures++; lines.push(`  ✗ page errors: ${errors.join(' | ')}`); }
       console.log(`${vp.name}\n${lines.join('\n')}`);
