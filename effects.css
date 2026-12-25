@@ -636,3 +636,4 @@ body.photo .radio{visibility:hidden!important}
 @media (max-height:520px) and (orientation:landscape){.radio{top:4px;width:min(420px,56vw);padding:4px 8px}.radio-body b{font-size:12px}.radio-icon{font-size:16px}}
 @media (max-width:600px) and (orientation:portrait){.radio{top:25%}.radio-body b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.radio,.radio-bars i{animation:none}}
+.home-action-wide.weekly-open{color:#ffd23f;border-color:#ffd23f66}

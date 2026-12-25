@@ -60,7 +60,8 @@
     craters = craters.filter(c => p - c.distance < 3000);
     if (!mech) {
       if (!mechNextAt) mechNextAt = time + 45 + Math.random() * 25;
-      if (time > mechNextAt && !mechBlocked(seg) && laps.length >= 1 && !survival) startMech();
+      if (seg.mechCall && !boss) startMech(); // the builder's MECH piece calls it in
+      else if (time > mechNextAt && !mechBlocked(seg) && laps.length >= 1 && !survival && !customRun) startMech();
       return false;
     }
     const m = mech; m.t += dt;

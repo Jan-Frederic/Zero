@@ -20,7 +20,7 @@
     return c.slots !== before;
   }
   function randomTrack() {
-    const pool = '11223344556677889a', chars = ['0'];
+    const pool = '11223344556677889abcde', chars = ['0'];
     for (let i = 1; i < BUILDER_SLOTS; i++) chars.push(pool[Math.floor(Math.random() * pool.length)]);
     builderTrack().slots = normaliseSlots(chars.join('')); saveBuilder(); renderBuilder(); builderNote('');
   }
@@ -48,8 +48,8 @@
     g.clearRect(0, 0, w, h); g.lineCap = 'round'; g.lineJoin = 'round';
     for (let i = 1; i < pts.length; i++) {
       const id = pts[i][2] === '-' ? c.slots[Math.floor(pts[i][3] / SLOT_LEN) - 1] : pts[i][2], [x0, y0] = P(pts[i - 1]), [x1, y1] = P(pts[i]);
-      const tube = id === '7' || id === '8', fork = id === 'a', loop = id === '9';
-      g.strokeStyle = tube ? (id === '8' ? '#ff4eb8' : '#4df8ff') : fork ? '#ffd23f' : loop ? '#ddff46' : '#e6e0f5'; g.lineWidth = tube ? 9 : 5;
+      const tube = id === '7' || id === '8', fork = id === 'a', loop = id === '9', event = { b: '#ff7a2a', c: '#b9a7d8', d: '#7dfcff', e: '#ff2a6d' }[id];
+      g.strokeStyle = tube ? (id === '8' ? '#ff4eb8' : '#4df8ff') : fork ? '#ffd23f' : loop ? '#ddff46' : event || '#e6e0f5'; g.lineWidth = tube ? 9 : event ? 7 : 5;
       g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
     }
     const at = i => P(pts[Math.floor(i / 3)]);
@@ -59,7 +59,7 @@
     });
     const [sx, sy] = P(pts[0]); g.fillStyle = '#ffffff'; g.fillRect(sx - 8, sy - 3, 16, 6); g.fillStyle = '#16131f'; g.fillRect(sx - 8, sy - 3, 4, 3); g.fillRect(sx, sy - 3, 4, 3); g.fillRect(sx - 4, sy, 4, 3); g.fillRect(sx + 4, sy, 4, 3);
   }
-  function openBuilder(note) { builderTrack(); renderBuilder(); builderNote(note || ''); openDialog('builder-screen'); }
+  function openBuilder(note) { if (customTrack && customTrack.weekly) customTrack = null; builderTrack(); renderBuilder(); builderNote(note || ''); openDialog('builder-screen'); }
   function raceCustom() {
     const c = builderTrack(); closeDialogs();
     customRun = true; trackIndex = c.theme; selectTrack(0); startRace();
@@ -75,6 +75,40 @@
       await navigator.clipboard.writeText(url); builderNote('LINK COPIED — SEND IT TO A FRIEND');
     } catch { builderNote(url); }
   }
+  // ---- Weekly track: every week the same generated layout for everybody (from the ISO week number, no server needed).
+  function isoWeek(d = new Date()) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    const y = t.getUTCFullYear();
+    return { y, w: Math.ceil(((t.getTime() - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7) };
+  }
+  function weeklyTrack(d) {
+    const { y, w } = isoWeek(d);
+    let seed = (y * 53 + w) * 2654435761 % 2147483647 || 1;
+    const rnd = () => { seed = seed * 48271 % 2147483647; return seed / 2147483647; };
+    const pool = '1122334455667789abcde', chars = ['0'];
+    for (let i = 1; i < BUILDER_SLOTS; i++) chars.push(pool[Math.floor(rnd() * pool.length)]);
+    const slots = normaliseSlots(chars.join(''));
+    return { theme: Math.floor(rnd() * tracks.length), slots, weekly: `${y}-${w}`, week: w };
+  }
+  const weeklyBest = () => { try { return Number(localStorage.getItem(`chroma-best-custom-${encodeTrack(weeklyTrack())}`)) || 0; } catch { return 0; } };
+  function renderWeekly() {
+    const b = $('open-weekly'); if (!b) return;
+    const best = weeklyBest(), won = (() => { try { return localStorage.getItem('morbid-weekly-won') === weeklyTrack().weekly; } catch { return false; } })();
+    b.textContent = `📅 WEEKLY TRACK · WEEK ${weeklyTrack().week}${best ? ` · ★ ${formatTime(best)}` : ''}${won ? ' · 🏆' : ''}`;
+  }
+  function raceWeekly() {
+    closeDialogs(); customTrack = weeklyTrack(); customRun = true; trackIndex = customTrack.theme; selectTrack(0); startRace();
+  }
+  // Called when a custom race ends: winning this week's track is worth credits and (once) a trophy.
+  function weeklyFinished(place) {
+    if (!(customRun && customTrack && customTrack.weekly) || place !== 1) return;
+    let first = true; try { first = localStorage.getItem('morbid-weekly-won') !== customTrack.weekly; localStorage.setItem('morbid-weekly-won', customTrack.weekly); } catch { /* private mode */ }
+    if (first) { addCredits(250, 'WEEKLY WIN'); showCallout('WEEKLY TRACK WON!', '#ffd23f'); }
+    unlockAchievement('weekly');
+  }
+  $('open-weekly').addEventListener('click', raceWeekly);
+  renderWeekly();
   $('open-builder').addEventListener('click', () => openBuilder());
   $('builder-slots').addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-slot]') : null; if (b) { paintSlot(Number(b.dataset.slot), builderPick); soundEffect(520, .05); } });
   $('builder-pieces').addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-piece]') : null; if (b) { builderPick = b.dataset.piece; renderBuilder(); soundEffect(760, .04); } });
@@ -100,5 +134,5 @@
     try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
     return true;
   }
-  window.morbidBuilder = { code: () => encodeTrack(builderTrack()), load: code => { const t = decodeTrack(code); if (t) { customTrack = t; saveBuilder(); } return !!t; }, paint: paintSlot, race: raceCustom, open: openBuilder, link: builderLink };
+  window.morbidBuilder = { weekly: d => encodeTrack(weeklyTrack(d)), raceWeekly, code: () => encodeTrack(builderTrack()), load: code => { const t = decodeTrack(code); if (t) { customTrack = t; saveBuilder(); } return !!t; }, paint: paintSlot, race: raceCustom, open: openBuilder, link: builderLink };
   loadSharedTrack();
