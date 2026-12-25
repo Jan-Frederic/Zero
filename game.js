@@ -88,6 +88,9 @@
     { id: 'circuit', name: 'CIRCUIT BOARD', chips: 6, color: '#13804a', dark: '#032612', accent: '#ffd35a', pattern: 'stripes' },
     { id: 'hologram', name: 'HOLOGRAM', chips: 18, color: '#9fe8ff', dark: '#3a2a6a', accent: '#ff9bf2', pattern: 'spots' },
     { id: 'datastream', name: 'DATA STREAM', chips: 39, color: '#11ff9a', dark: '#021a10', accent: '#e8fff4', pattern: 'flames' },
+    { id: 'trainee', name: 'L-PLATES', trophy: 'lic-b', color: '#f4f4f4', dark: '#3a3a44', accent: '#ff3b3b', pattern: 'stripes' },
+    { id: 'ace', name: 'FLIGHT ACE', trophy: 'lic-a', color: '#3d5a2a', dark: '#11200a', accent: '#ffd35a', pattern: 'spots' },
+    { id: 'superstar', name: 'SUPERSTAR', trophy: 'lic-s', color: '#ff2fa8', dark: '#2a0a40', accent: '#ffd35a', pattern: 'flames' },
     { id: 'pumpkin', name: 'PUMPKIN PATCH', season: 'halloween', color: '#ff7a1a', dark: '#2a0e00', accent: '#7dff3a', pattern: 'spots' },
     { id: 'frost', name: 'FROSTBITE', season: 'xmas', color: '#e8f6ff', dark: '#1b4a7a', accent: '#ff3b55', pattern: 'stripes' },
   ];
@@ -170,6 +173,10 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'lic-b', icon: '🎓', name: 'B LICENSE', info: 'Earn the B license.' },
+    { id: 'lic-a', icon: '🎓', name: 'A LICENSE', info: 'Earn the A license.' },
+    { id: 'lic-s', icon: '🎓', name: 'S LICENSE', info: 'Earn the S license.' },
+    { id: 'lic-gold', icon: '🥇', name: 'TOP OF THE CLASS', info: 'Gold in every license test.' },
     { id: 'tour', icon: '🌌', name: 'STAR SAILOR', info: 'Win a galaxy tour.' },
     { id: 'combo5', icon: '🔥', name: 'ON FIRE', info: 'Push a stunt combo to ×5.' },
     { id: 'stylish', icon: '🕶', name: 'STYLE ICON', info: 'Finish a race with style grade S.' },
@@ -522,6 +529,26 @@
     "🌌 BACK TO THE STAR MAP": "🌌 ZURÜCK ZUR STERNENKARTE",
     "STAR SAILOR": "STERNENSEGLER",
     "Win a galaxy tour.": "Gewinne eine Galaxie-Tour.",
+    "FLIGHT SCHOOL / STUNTS AGAINST THE CLOCK": "FLUGSCHULE / STUNTS GEGEN DIE UHR",
+    "PILOT LICENSES": "PILOTENLIZENZEN",
+    "Short tests, each started right in front of the piece of track it needs. 🥇 within half the time limit, 🥈 within three quarters, 🥉 within the limit. A medal in all four tests earns the license: credits, a trophy and a paint job.": "Kurze Prüfungen, jede startet direkt vor dem Streckenteil, das sie braucht. 🥇 in der halben Zeit, 🥈 in drei Vierteln, 🥉 innerhalb des Limits. Eine Medaille in allen vier Prüfungen bringt die Lizenz: Credits, eine Trophäe und eine Lackierung.",
+    "TEST FAILED.": "PRÜFUNG NICHT BESTANDEN.",
+    "RETRY TEST": "PRÜFUNG WIEDERHOLEN",
+    "GOLD MEDAL.": "GOLDMEDAILLE.",
+    "SILVER MEDAL.": "SILBERMEDAILLE.",
+    "BRONZE MEDAL.": "BRONZEMEDAILLE.",
+    "B LICENSE": "B-LIZENZ",
+    "A LICENSE": "A-LIZENZ",
+    "S LICENSE": "S-LIZENZ",
+    "Earn the B license.": "Hol dir die B-Lizenz.",
+    "Earn the A license.": "Hol dir die A-Lizenz.",
+    "Earn the S license.": "Hol dir die S-Lizenz.",
+    "TOP OF THE CLASS": "JAHRGANGSBESTER",
+    "Gold in every license test.": "Gold in jeder Lizenzprüfung.",
+    "L-PLATES": "FAHRSCHULE",
+    "FLIGHT ACE": "FLIEGERASS",
+    "SUPERSTAR": "SUPERSTAR",
+    "✓ EARNED": "✓ ERWORBEN",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -725,6 +752,13 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^🎓 PILOT LICENSES  ·  (\d+)\/(\d+)(.*)$/, '🎓 PILOTENLIZENZEN  ·  $1/$2$3'], [/^NEXT TEST: (\w+)$/, 'NÄCHSTE PRÜFUNG: $1'], [/^🎓 (\w) LICENSE EARNED!$/, '🎓 $1-LIZENZ ERWORBEN!'],
+    [/^(🎓 \w\d(?: · |  ·  ))([A-Z ]+?)( ×\d| \d+\/\d+)(.*)$/, (m, a, g, n, rest) => `${a}${({ DRIFT: 'DRIFT', 'BIG AIR': 'GROSSER SPRUNG', 'UFO DOWN': 'UFO ABGESCHOSSEN', SLIPSTREAM: 'WINDSCHATTEN', 'CLOSE PASS': 'KNAPP VORBEI', TAKEDOWN: 'AUSGESCHALTET', RING: 'RING', 'LOOP GAP': 'LOOPING-LÜCKE', 'WALL RIDE': 'WANDFAHRT', SHORTCUT: 'ABKÜRZUNG', COMBO: 'COMBO', 'NEMESIS DOWN': 'ERZRIVALE AUSGESCHALTET' })[g] || g}${n}${rest.replace('🥇 ≤ ', '🥇 ≤ ').replace(/ S$/, ' S')}`],
+    [/^PILOT LICENSE \/ (\w\d) · ([A-Z ]+?) ×(\d)$/, (m, id, g, n) => `PILOTENLIZENZ / ${id} · ${({ DRIFT: 'DRIFT', 'BIG AIR': 'GROSSER SPRUNG', 'UFO DOWN': 'UFO ABGESCHOSSEN', SLIPSTREAM: 'WINDSCHATTEN', 'CLOSE PASS': 'KNAPP VORBEI', TAKEDOWN: 'AUSGESCHALTET', RING: 'RING', 'LOOP GAP': 'LOOPING-LÜCKE', 'WALL RIDE': 'WANDFAHRT', SHORTCUT: 'ABKÜRZUNG', COMBO: 'COMBO', 'NEMESIS DOWN': 'ERZRIVALE AUSGESCHALTET' })[g] || g} ×${n}`],
+    [/^(\w) LICENSE (.+)$/, (m, id, rest) => `${id}-LIZENZ ${tr(rest)}`], [/^PASS THE (\w) LICENSE FIRST$/, 'ERST DIE $1-LIZENZ BESTEHEN'],
+    [/^✦ NEW BEST: (GOLD|SILVER|BRONZE)$/, (m, a) => `✦ NEUE BESTLEISTUNG: ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[a]}`], [/^BEST: (GOLD|SILVER|BRONZE)$/, (m, a) => `BESTLEISTUNG: ${{ GOLD: 'GOLD', SILVER: 'SILBER', BRONZE: 'BRONZE' }[a]}`],
+    [/^([A-Z ]+?) ×(\d) WITHIN (\d+) S$/, (m, g, n, t) => `${({ DRIFT: 'DRIFT', 'BIG AIR': 'GROSSER SPRUNG', 'UFO DOWN': 'UFO ABGESCHOSSEN', SLIPSTREAM: 'WINDSCHATTEN', 'CLOSE PASS': 'KNAPP VORBEI', TAKEDOWN: 'AUSGESCHALTET', RING: 'RING', 'LOOP GAP': 'LOOPING-LÜCKE', 'WALL RIDE': 'WANDFAHRT', SHORTCUT: 'ABKÜRZUNG', COMBO: 'COMBO', 'NEMESIS DOWN': 'ERZRIVALE AUSGESCHALTET' })[g] || g} ×${n} IN ${t} S`], [/^\+(\d+) CR  (\w) LICENSE$/, '+$1 CR  $2-LIZENZ'],
+    [/^(\w\d)  ·  ([A-Z ]+?) ×(\d)$/, (m, id, g, n) => `${id}  ·  ${({ DRIFT: 'DRIFT', 'BIG AIR': 'GROSSER SPRUNG', 'UFO DOWN': 'UFO ABGESCHOSSEN', SLIPSTREAM: 'WINDSCHATTEN', 'CLOSE PASS': 'KNAPP VORBEI', TAKEDOWN: 'AUSGESCHALTET', RING: 'RING', 'LOOP GAP': 'LOOPING-LÜCKE', 'WALL RIDE': 'WANDFAHRT', SHORTCUT: 'ABKÜRZUNG', COMBO: 'COMBO', 'NEMESIS DOWN': 'ERZRIVALE AUSGESCHALTET' })[g] || g} ×${n}`],
     [/^🌌 GALAXY TOUR  ·  SECTOR (\d)\/(\d)$/, '🌌 GALAXIE-TOUR  ·  SEKTOR $1/$2'], [/^SECTOR (\d)\/(\d)  ·  HULL (\d+)%  ·  LIVES (\d+)  ·  BANK (\d+) CR$/, 'SEKTOR $1/$2  ·  RUMPF $3 %  ·  LEBEN $4  ·  KASSE $5 CR'],
     [/^🌌 SECTOR (\d)\/(\d) · (RACE|ELITE RACE|FLAGSHIP) · (.+)$/, (m, a, b, c, d) => `🌌 SEKTOR ${a}/${b} · ${{ RACE: 'RENNEN', 'ELITE RACE': 'ELITE-RENNEN', FLAGSHIP: 'FLAGGSCHIFF' }[c]} · ${d}`],
     [/^🌌 SECTOR (\d) CLEARED  ·  \+(\d+) CR TO THE TOUR BANK(.*)$/, (m, a, b, c) => `🌌 SEKTOR ${a} GESCHAFFT  ·  +${b} CR IN DIE TOUR-KASSE${c ? '  ·  ' + tr(c.replace(/^  ·  /, '')) : ''}`],
@@ -2436,8 +2470,8 @@
     resetCatChaos();
     if (gameMode() === 'endless' && !customRun) { startEndless(); return; }
     if (gameMode() === 'cup' && !customRun) prepareCupRace(); else cup = null;
-    if (!customRun && trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
-    if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
+    if (!customRun && !licTest && trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
+    if (!licTest && cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; resetTrackBoss(); mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
@@ -2456,14 +2490,14 @@
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
-    $('result-tour').classList.add('hidden');
+    $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    applyTour();
+    applyTour(); applyLicense();
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
     startRaceMusic(); primeSpeech(); calibrateTilt(); applyScreenSetting(true); updateHUD();
-    if (!profile.tutorialDone && gameMode() === 'race') startTutorial(); else { tutorial = null; $('tutorial').classList.remove('visible'); }
+    if (!profile.tutorialDone && gameMode() === 'race' && !licTest) startTutorial(); else { tutorial = null; $('tutorial').classList.remove('visible'); }
     if (window.matchMedia?.('(pointer: coarse)').matches) { hintTime = 6; document.body.classList.add('hinting'); }
   }
   function pauseRace() {
@@ -2476,7 +2510,7 @@
   }
   function garage() {
     renderWeekly();
-    grandFinale = false; tourRun = false;
+    grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; resetTrackBoss(); mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
@@ -2484,7 +2518,7 @@
     explosions = []; laserShots = []; enemyShots = []; bombs = []; ufos = []; particles = []; screenFlash = 0;
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; callout = null; hyperTime = 0; boss = null; bossAttacks = []; document.body.classList.remove('hyper', 'boss');
     $('menu').classList.remove('hidden'); ['hud', 'pause-screen', 'results'].forEach(id => $(id).classList.add('hidden'));
-    document.body.classList.remove('racing', 'paused', 'boosting', 'critical', 'destroyed', 'hinting'); hintTime = 0;
+    document.body.classList.remove('racing', 'paused', 'boosting', 'critical', 'destroyed', 'hinting', 'license-result'); hintTime = 0;
   }
   function fireLaser() {
     if (tutorial) tutorial.fired = true;
@@ -2653,6 +2687,7 @@
     recordRaceStats(false);
     if (survival) { finishSurvival(); return; }
     if (cpRun) { finishCheckpoint(); return; }
+    if (licRun) { finishLicense(false); return; }
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished';
     $('result-eyebrow').textContent = 'CATASTROPHIC FAILURE / SHIELDS OFFLINE';
@@ -3288,6 +3323,112 @@
     }
     ctx.restore();
   }
+  // ==== Pilot licenses: three licenses (B, A, S) of four short tests each. A test is a stunt goal against the clock
+  // ("2 × BIG AIR in 25 s"), started right in front of the piece of track it needs. The time decides the medal: gold
+  // within half the limit, silver within three quarters, bronze within the limit. A license is earned with a medal in
+  // all four tests (credits, a trophy and a paint job); A opens after B, S after A.
+  const LICENSES = [
+    { id: 'B', track: 0, reward: 300, tests: [
+      { id: 'B1', goal: 'DRIFT', n: 2, limit: 40 }, { id: 'B2', goal: 'BIG AIR', n: 2, limit: 25, at: 'trampoline' },
+      { id: 'B3', goal: 'UFO DOWN', n: 2, limit: 40 }, { id: 'B4', goal: 'SLIPSTREAM', n: 2, limit: 40 }] },
+    { id: 'A', track: 1, reward: 500, tests: [
+      { id: 'A1', goal: 'CLOSE PASS', n: 4, limit: 40 }, { id: 'A2', goal: 'TAKEDOWN', n: 3, limit: 45 },
+      { id: 'A3', goal: 'RING', n: 4, limit: 25, at: 'fork' }, { id: 'A4', goal: 'LOOP GAP', n: 1, limit: 20, at: 'loop' }] },
+    { id: 'S', track: 3, reward: 800, tests: [
+      { id: 'S1', goal: 'WALL RIDE', n: 3, limit: 25, at: 'tube' }, { id: 'S2', goal: 'SHORTCUT', n: 1, limit: 20, at: 'shortcut' },
+      { id: 'S3', goal: 'COMBO', n: 3, limit: 45 }, { id: 'S4', goal: 'NEMESIS DOWN', n: 1, limit: 60 }] },
+  ];
+  const MEDALS = ['', '🥉', '🥈', '🥇'], MEDAL_NAMES = ['', 'BRONZE', 'SILVER', 'GOLD'];
+  /** @type {any} */
+  let licTest = null; // the test picked in the license screen, kept for retries
+  /** @type {any} */
+  let licRun = null; // { left, count, t } while a test runs
+  const licTests = () => LICENSES.flatMap(l => l.tests);
+  const licMedal = id => (profile.licenses || {})[id] || 0;
+  const licDone = l => l.tests.every(t => licMedal(t.id) > 0);
+  const licOpen = i => i === 0 || licDone(LICENSES[i - 1]);
+  const licOf = test => LICENSES.find(l => l.tests.includes(test));
+  const goalText = test => test.goal === 'COMBO' ? `COMBO ×${test.n}` : `${test.goal} ×${test.n}`;
+  function startLicense(test) {
+    closeDialogs(); if (gameMode() !== 'race') setSetting('gameMode', 'race');
+    customRun = false; grandFinale = false; tourRun = false; licTest = test;
+    selectTrack(licOf(test).track - trackIndex); startRace();
+  }
+  // Where a test starts: a little before the first piece of track it needs (or on the grid).
+  function licenseStart(at) {
+    const lead = { trampoline: 50, fork: 30, loop: 30, tube: 30, shortcut: SHORTCUT_LEAD + 30 }[at] || 0;
+    const index = !at ? -1 : segments.findIndex(s => at === 'trampoline' ? s.trampoline : at === 'fork' ? s.fork : at === 'loop' ? s.loop : at === 'tube' ? s.tube && s.tube.orb !== undefined : at === 'shortcut' ? s.shortcut : false);
+    return index < 0 ? 0 : Math.max(0, index - lead) * SEG;
+  }
+  // Called by startRace.
+  function applyLicense() {
+    licRun = null; $('lic-goal').classList.add('hidden');
+    if (!licTest) return;
+    const start = licenseStart(licTest.at);
+    distance = start; position = mod(distance, LENGTH); lapStart = 0;
+    rivals.forEach(r => { r.distance += start; }); ufos.forEach(u => { if (typeof u.distance === 'number') u.distance += start; });
+    licRun = { left: licTest.limit, count: 0, t: 0 };
+    $('lap-total').textContent = '∞';
+    $('hud-track').textContent = `🎓 ${licTest.id} · ${goalText(licTest)} · ${tracks[trackIndex].name}`;
+    renderLicenseGoal();
+  }
+  function renderLicenseGoal() {
+    if (!licRun) return;
+    const g = $('lic-goal'); g.classList.remove('hidden');
+    g.textContent = `🎓 ${licTest.id}  ·  ${licTest.goal === 'COMBO' ? `COMBO ×${Math.min(licRun.count, licTest.n)}/${licTest.n}` : `${licTest.goal} ${licRun.count}/${licTest.n}`}  ·  🥇 ≤ ${licTest.limit / 2} S`;
+  }
+  function updateLicense(dt) {
+    if (!licRun || mode !== 'racing') return;
+    licRun.left -= dt; licRun.t += dt;
+    if (licRun.left <= 0) { licRun.left = 0; finishLicense(false); }
+  }
+  // From stunt(): counts the stunts the test asks for (COMBO: the multiplier reached).
+  function licenseStunt(name, mult) {
+    if (!licRun || mode !== 'racing') return;
+    if (licTest.goal === 'COMBO') licRun.count = Math.max(licRun.count, mult);
+    else if (name === licTest.goal) licRun.count++;
+    else return;
+    renderLicenseGoal();
+    if (licRun.count >= licTest.n) finishLicense(true);
+  }
+  function finishLicense(passed) {
+    hideRadio(); recordRaceStats(false);
+    const test = licTest, lic = licOf(test), time = licRun.t;
+    const medal = passed ? time <= test.limit / 2 ? 3 : time <= test.limit * .75 ? 2 : 1 : 0;
+    const before = licMedal(test.id), wasDone = licDone(lic);
+    profile.licenses = profile.licenses || {};
+    if (medal > before) profile.licenses[test.id] = medal;
+    let note = '';
+    if (!wasDone && licDone(lic)) {
+      addCredits(lic.reward, `${lic.id} LICENSE`); unlockAchievement(`lic-${lic.id.toLowerCase()}`);
+      note = `🎓 ${lic.id} LICENSE EARNED!`;
+    }
+    if (licTests().every(t => licMedal(t.id) === 3)) unlockAchievement('lic-gold');
+    saveProfile(); renderLicenses();
+    licRun = null; $('lic-goal').classList.add('hidden');
+    mode = 'finished'; boosting = false; invasionArmed = false; advanceTrack = false;
+    document.body.classList.remove('boosting'); document.body.classList.add('paused');
+    $('result-eyebrow').textContent = `PILOT LICENSE / ${test.id} · ${goalText(test)}`;
+    $('result-title').textContent = passed ? `${MEDAL_NAMES[medal]} MEDAL.` : 'TEST FAILED.';
+    $('result-position').textContent = passed ? MEDALS[medal] : '✕'; document.body.classList.add('license-result');
+    $('result-time').textContent = formatTime(time); $('result-lap').textContent = `🥇 ${test.limit / 2} S  ·  🥈 ${test.limit * .75} S`;
+    $('result-record').textContent = note || (medal > before ? `✦ NEW BEST: ${MEDAL_NAMES[medal]}` : before ? `BEST: ${MEDAL_NAMES[before]}` : `${goalText(test)} WITHIN ${test.limit} S`);
+    $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
+    const tests = lic.tests, next = tests[tests.indexOf(test) + 1];
+    const again = $('again').firstElementChild; if (again) again.textContent = passed && next ? `NEXT TEST: ${next.id}` : 'RETRY TEST';
+    licTest = passed && next ? next : test;
+    $('results').classList.remove('hidden');
+    if (passed) { soundEffect(880, .5); if (medal === 3) playFanfare(); } else robotSay('Time up!', 'time-up');
+  }
+  function renderLicenses() {
+    const total = licTests().filter(t => licMedal(t.id) > 0).length, gold = licTests().filter(t => licMedal(t.id) === 3).length;
+    const b = $('open-licenses'); if (b) b.textContent = `🎓 PILOT LICENSES  ·  ${total}/${licTests().length}${gold ? `  ·  🥇 ${gold}` : ''}`;
+    const list = $('license-list'); if (!list) return;
+    list.innerHTML = LICENSES.map((l, i) => `<div class="license${licOpen(i) ? '' : ' locked'}${licDone(l) ? ' done' : ''}"><h3>${l.id} LICENSE <small>${tracks[l.track].name}  ·  ${licDone(l) ? '✓ EARNED' : `${l.reward} CR`}</small></h3>${licOpen(i) ? '' : `<p>PASS THE ${LICENSES[i - 1].id} LICENSE FIRST</p>`}<div class="license-tests">${l.tests.map(t => `<button type="button" class="license-test" data-test="${t.id}"${licOpen(i) ? '' : ' disabled'}><b>${MEDALS[licMedal(t.id)] || '○'}</b><span>${t.id}  ·  ${goalText(t)}</span><small>${t.limit} S</small></button>`).join('')}</div></div>`).join('');
+  }
+  $('open-licenses').addEventListener('click', () => { renderLicenses(); openDialog('license-screen'); });
+  $('license-list').addEventListener('click', e => { const n = /** @type {HTMLElement} */ (e.target).closest?.('[data-test]'); if (n) { const t = licTests().find(x => x.id === n.getAttribute('data-test')); if (t) startLicense(t); } });
+  renderLicenses();
   // ==== Collapsing bridge and the giant mech.
   // ---- The collapsing bridge: a stretch of road on pillars. As you drive onto it, it starts breaking away right behind
   // you, faster and faster. Keep your speed up (or boost): if the collapse catches the ship, it falls with the road.
@@ -3520,6 +3661,7 @@
     combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME; combo.last = name;
     if (combo.mult > comboBest) { comboBest = combo.mult; if (comboBest >= COMBO_MAX) unlockAchievement('combo5'); }
     renderCombo(); soundEffect(520 + Math.min(combo.chain, 15) * 45, .07, 'triangle');
+    licenseStunt(name, combo.mult);
   }
   function updateStunts(dt) {
     if (!combo || mode !== 'racing') return;
@@ -4177,11 +4319,11 @@
     if ((keys.has('KeyX') || keys.has('KeyF') || gesture.fire || gesture.fireQueued) && laserCooldown <= 0) { gesture.fireQueued = false; fireLaser(); }
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
-    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); closePasses(track); updateStunts(dt);
+    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); updateLicense(dt); closePasses(track); updateStunts(dt);
     checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
-      const endlessLaps = survival || cpRun;
+      const endlessLaps = survival || cpRun || licRun;
       if (laps.length === LAP_COUNT && !endlessLaps) { if (photoFinish) takeFinishPhoto(); else finishRace(); } else if (!knockoutLap()) { lap = laps.length + 1; if (lap === LAP_COUNT && !endlessLaps) rivalRadio(closestNemesis(), 'last', true); if (!endlessLaps && !(knockout && KO_KEEP[laps.length - 1])) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
     }
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 450 * dt; p.life -= dt; }
@@ -4209,8 +4351,8 @@
     $('laser-count').textContent = String(laserAmmo).padStart(2, '0');
     $('laser-fill').style.width = Math.min(100, (laserAmmo + laserCharge) / laserCap() * 100) + '%';
     document.body.classList.toggle('lasers-empty', laserAmmo === 0);
-    $('lap').textContent = String(lap).padStart(2, '0'); $('timer').textContent = formatTime(cpRun ? cpRun.left : elapsed);
-    $('progress').style.width = (cpRun ? Math.min(100, cpRun.left / CP_START * 100) : survival ? mod(elapsed, SURVIVAL_LEVEL_TIME) / SURVIVAL_LEVEL_TIME * 100 : Math.min(100, distance / (LENGTH * LAP_COUNT) * 100)) + '%';
+    $('lap').textContent = String(lap).padStart(2, '0'); $('timer').textContent = formatTime(cpRun ? cpRun.left : licRun ? licRun.left : elapsed);
+    $('progress').style.width = (cpRun ? Math.min(100, cpRun.left / CP_START * 100) : licRun ? licRun.left / licTest.limit * 100 : survival ? mod(elapsed, SURVIVAL_LEVEL_TIME) / SURVIVAL_LEVEL_TIME * 100 : Math.min(100, distance / (LENGTH * LAP_COUNT) * 100)) + '%';
     const laserIncoming = enemyShots.some(shot => !shot.resolved && shot.impactAt - time < .55);
     const missileIncoming = rivalMissiles.length > 0;
     const bombIncoming = bombs.some(bomb => !bomb.exploded && bomb.distance - (distance + 1050) < 4200);
@@ -4308,7 +4450,7 @@
   // the camera swings aside; on the line a photo is taken and shows the gap, then the results come up.
   const PHOTO_HOLD = 1.8;
   function checkPhotoFinish() {
-    if (photoFinish || survival || cpRun || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
+    if (photoFinish || survival || cpRun || licRun || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
     if ((laps.length + 1) * LENGTH - distance > Math.max(2500, speed * .45)) return;
     if (!rivals.some(r => r.alive && Math.abs(r.distance - (distance + 1050)) < 900)) return;
     photoFinish = { started: frameClock, crossed: 0, gap: 0, won: false };
@@ -4366,6 +4508,7 @@
   let advanceTrack = false;
   function raceAgain() {
     if (tourRun) { garage(); openTour(); return; }
+    if (licTest) { startLicense(licTest); return; }
     if (invasionArmed) startInvasion();
     else if (advanceTrack) { advanceTrack = false; selectTrack(1); startRace(); }
     else startRace();
@@ -6484,7 +6627,7 @@
   renderLock();
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
-  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
   function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).

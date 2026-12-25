@@ -10,6 +10,7 @@
   let advanceTrack = false;
   function raceAgain() {
     if (tourRun) { garage(); openTour(); return; }
+    if (licTest) { startLicense(licTest); return; }
     if (invasionArmed) startInvasion();
     else if (advanceTrack) { advanceTrack = false; selectTrack(1); startRace(); }
     else startRace();
