@@ -8,6 +8,7 @@
       if (photoFinish.crossed && frameClock - photoFinish.crossed > PHOTO_HOLD) { photoFinish = null; finishRace(); return; }
       dt *= photoFinish.crossed ? .02 : .22;
     }
+    dt *= focusScale(realDt);
     time += dt; screenFlash = Math.max(0, screenFlash - dt * 2.4);
     updateBoot(); tickAchievement(); updateClip(); if (catLeaps.length) catLeaps = catLeaps.filter(l => time - l.at < CAT_LEAP_TIME);
     if (frameClock - subtitleAt > 2.8 && $('subtitle')) $('subtitle').classList.remove('visible');
@@ -117,7 +118,7 @@
       }
     }
     const seg = segments[Math.floor(mod(position + 1050, LENGTH) / SEG)];
-    playerX += steer * dt * (1.08 + speed / 16000) * machine.handling * partStat('handling') * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
+    playerX += steer * dt * focusSteer() * (1.08 + speed / 16000) * machine.handling * partStat('handling') * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
     if (track.current) playerX += Math.sin(distance / 9000) * dt * track.current * track.width;
     if (weather && weather.type === 'gravity') playerX += Math.sin((time - weather.started) * 1.4) * dt * .55 * track.width;
     playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));

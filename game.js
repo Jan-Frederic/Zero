@@ -206,6 +206,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'zen', icon: '◷', name: 'TIME BENDER', info: 'Use focus five times in one race.' },
     { id: 'grinder', icon: '🛤', name: 'RAIL RIDER', info: 'Grind rails for 4 seconds in one race.' },
     { id: 'hunter', icon: '🎯', name: 'BOUNTY HUNTER', info: 'Claim 5 bounties from the bounty board.' },
     { id: 'groove', icon: '🎵', name: 'IN THE GROOVE', info: 'Boost on the beat four times in a row.' },
@@ -659,6 +660,9 @@
     "RAIL HOP": "SCHIENENSPRUNG",
     "RAIL RIDER": "SCHIENENREITER",
     "Grind rails for 4 seconds in one race.": "Grinde in einem Rennen insgesamt 4 Sekunden auf Schienen.",
+    "FOCUS": "FOKUS",
+    "TIME BENDER": "ZEITBIEGER",
+    "Use focus five times in one race.": "Nutze in einem Rennen fünfmal den Fokus.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -2623,7 +2627,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -3259,6 +3263,43 @@
       const f = feudOf(n.id), state = f.won ? `WON ×${f.won}` : f.open ? 'FEUD OPEN' : 'NO FEUD YET';
       return `<div class="rival-trophy ${f.won ? 'won' : ''}" style="--rival:${n.color}"><i>${f.won ? '🏆' : f.open ? '⚔' : '☠'}</i><b>${n.name}</b><small>${state}</small></div>`;
     }).join('');
+  }
+  // ==== Focus: every stunt (close passes, boosts on the beat, grinds, drifts, takedowns…) fills a focus meter. Hold Q
+  // (touch ◷, gamepad Back) and the world drops into slow motion while the ship stays quick to steer: time to thread a
+  // bomb run or line up a laser shot. It needs a quarter of the meter to start and drains while active.
+  const FOCUS_SCALE = .38, FOCUS_DRAIN = 30, FOCUS_MIN = 25;
+  let focus = 0, focusOn = false, focusUsed = 0;
+  function addFocus(v) { if (mode === 'racing' && !focusOn) focus = Math.min(100, focus + v); }
+  // Called with the real frame time; returns the factor the game's time runs at.
+  function focusScale(realDt) {
+    const want = keys.has('KeyQ') && mode === 'racing' && !photoFinish && !licTest;
+    if (want && !focusOn && focus >= FOCUS_MIN) {
+      focusOn = true; focusUsed++; playToneSweep(900, 160, .5, 'sine', .05); showMessage('FOCUS', .5);
+      if (focusUsed >= 5) unlockAchievement('zen');
+    }
+    if (focusOn && (!want || focus <= 0)) focusOn = false;
+    if (focusOn) focus = Math.max(0, focus - FOCUS_DRAIN * realDt);
+    document.body.classList.toggle('focus', focusOn);
+    if (audio && !audio.paused) { const rate = focusOn ? .8 : 1; if (audio.playbackRate !== rate) audio.playbackRate = rate; }
+    return focusOn ? FOCUS_SCALE : 1;
+  }
+  // Steering is not slowed down by focus (the factor undoes the slow motion for the ship's own controls).
+  const focusSteer = () => focusOn ? .8 / FOCUS_SCALE : 1;
+  function resetFocus() { focus = 0; focusOn = false; focusUsed = 0; document.body.classList.remove('focus'); if (audio) audio.playbackRate = 1; }
+  // A slim meter left of the ship, with a tinted, vignetted screen while focus is on.
+  function drawFocus(x, y, size) {
+    if (focusOn) {
+      const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .25, W / 2, H / 2, Math.max(W, H) * .75);
+      g.addColorStop(0, 'rgba(40,120,255,0)'); g.addColorStop(1, 'rgba(20,60,160,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    if (focus <= 0 && !focusOn) return;
+    const h = size * .9, w = Math.max(4, size * .07), bx = x - size * 1.35, by = y - h * .6;
+    ctx.save(); ctx.globalAlpha = focusOn ? 1 : .8;
+    ctx.fillStyle = '#0a0a20cc'; ctx.fillRect(bx, by, w, h);
+    ctx.fillStyle = focus >= FOCUS_MIN || focusOn ? '#7dc8ff' : '#3a5a80'; ctx.fillRect(bx, by + h * (1 - focus / 100), w, h * focus / 100);
+    ctx.strokeStyle = '#7dc8ff88'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, w, h);
+    ctx.fillStyle = '#7dc8ff'; ctx.font = `700 ${Math.max(10, size * .14)}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('◷', bx + w / 2, by - size * .06);
+    ctx.restore();
   }
   // ==== Galaxy tour: a roguelike run across a star map of six sectors with branching routes.
   // Every sector offers two or three nodes linked to the next sector: races (top 3 to go on), elite races (faster
@@ -4082,6 +4123,7 @@
   function resetStunts() { combo = null; style = 0; comboBest = 1; renderCombo(); }
   function stunt(name, pts) {
     if (mode !== 'racing') return;
+    addFocus(Math.min(18, pts / 8));
     if (!combo) combo = { pts: 0, chain: 0, mult: 1, left: 0, last: '' };
     combo.chain++; combo.mult = Math.min(COMBO_MAX, 1 + Math.floor(combo.chain / 3));
     combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME; combo.last = name;
@@ -4627,6 +4669,7 @@
       if (photoFinish.crossed && frameClock - photoFinish.crossed > PHOTO_HOLD) { photoFinish = null; finishRace(); return; }
       dt *= photoFinish.crossed ? .02 : .22;
     }
+    dt *= focusScale(realDt);
     time += dt; screenFlash = Math.max(0, screenFlash - dt * 2.4);
     updateBoot(); tickAchievement(); updateClip(); if (catLeaps.length) catLeaps = catLeaps.filter(l => time - l.at < CAT_LEAP_TIME);
     if (frameClock - subtitleAt > 2.8 && $('subtitle')) $('subtitle').classList.remove('visible');
@@ -4736,7 +4779,7 @@
       }
     }
     const seg = segments[Math.floor(mod(position + 1050, LENGTH) / SEG)];
-    playerX += steer * dt * (1.08 + speed / 16000) * machine.handling * partStat('handling') * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
+    playerX += steer * dt * focusSteer() * (1.08 + speed / 16000) * machine.handling * partStat('handling') * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
     if (track.current) playerX += Math.sin(distance / 9000) * dt * track.current * track.width;
     if (weather && weather.type === 'gravity') playerX += Math.sin((time - weather.started) * 1.4) * dt * .55 * track.width;
     playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
@@ -6923,7 +6966,7 @@
         ctx.beginPath(); ctx.ellipse(shipX, groundShipY + shipSize * .12, shipSize * (.52 + jumpHeight / 650), shipSize * .12, 0, 0, TAU); ctx.fill(); ctx.restore();
       }
       drawShip(shipX, shipY, shipSize, m.color, m.dark, isMenu ? -.12 : -steerVisual, true, false, jumpHeight > 75);
-      if (mode === 'racing') drawBeatRing(shipX, shipY, shipSize);
+      if (mode === 'racing') { drawBeatRing(shipX, shipY, shipSize); drawFocus(shipX, shipY, shipSize); }
       if (isMenu) menuShipBox = { x: shipX, y: shipY, s: shipSize };
       if (!isMenu) { drawShipDamage(shipX, shipY, shipSize); drawPowerupAura(shipX, shipY, shipSize); drawRepairDrone(shipX, shipY, shipSize); }
     }
@@ -7055,7 +7098,7 @@
   // ==== Gamepad polling.
   // ---- Gamepad (standard mapping): stick/D-pad steer, A/RT accelerate, B/LT brake, X/RB laser, Y/LB boost,
   // START pause; in menus A starts / races again / resumes. Buttons are fed in as virtual keys.
-  const PAD_KEYS = { ArrowUp: [0, 7], ArrowDown: [1, 6], KeyX: [2, 5], Space: [3, 4], KeyC: [10, 11] };
+  const PAD_KEYS = { ArrowUp: [0, 7], ArrowDown: [1, 6], KeyX: [2, 5], Space: [3, 4], KeyC: [10, 11], KeyQ: [8] };
   let padHeld = new Set(), padSteer = 0, padVert = 0, padFire = false, padPrev = {}, padSeen = false;
   function pollGamepad() {
     const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];

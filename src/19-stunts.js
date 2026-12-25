@@ -10,6 +10,7 @@
   function resetStunts() { combo = null; style = 0; comboBest = 1; renderCombo(); }
   function stunt(name, pts) {
     if (mode !== 'racing') return;
+    addFocus(Math.min(18, pts / 8));
     if (!combo) combo = { pts: 0, chain: 0, mult: 1, left: 0, last: '' };
     combo.chain++; combo.mult = Math.min(COMBO_MAX, 1 + Math.floor(combo.chain / 3));
     combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME; combo.last = name;
