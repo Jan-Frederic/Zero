@@ -126,7 +126,30 @@
   };
   const partOf = slot => { const sel = profile.parts && profile.parts[slot]; return PARTS[slot].find(p => p.id === sel) || PARTS[slot][0]; };
   // The product (multipliers) or the sum (additions) of a stat over the four equipped parts.
-  function partStat(stat) { let v = stat === 'laserCap' || stat === 'laserDmg' ? 0 : 1; for (const slot of PART_SLOTS) { const p = partOf(slot); if (p[stat] !== undefined) v = stat === 'laserCap' || stat === 'laserDmg' ? v + p[stat] : v * p[stat]; } return v; }
+  function partStat(stat) { let v = stat === 'laserCap' || stat === 'laserDmg' ? 0 : 1; for (const p of [...PART_SLOTS.map(partOf), ...ALL_TALENTS.filter(x => hasTalent(x.id))]) { if (p[stat] !== undefined) v = stat === 'laserCap' || stat === 'laserDmg' ? v + p[stat] : v * p[stat]; } return v; }
+  // Talent tree data (the tree itself is in 19-talents.js); talent stats fold into partStat like parts.
+  const TALENT_TREE = [
+    { id: 'hunter', name: 'HUNTER', icon: '🎯', color: '#ff4eb8', talents: [
+      { id: 'h1', name: 'EXTRA CELLS', info: '+2 laser cells', laserCap: 2 },
+      { id: 'h2', name: 'LONG SIGHT', info: '+25% laser reach', aim: 1.25 },
+      { id: 'h3', name: 'HOLLOW POINT', info: '+1 laser damage', laserDmg: 1 },
+      { id: 'h4', name: 'SCAVENGER', info: 'Every takedown reloads 3 laser cells' },
+    ] },
+    { id: 'acrobat', name: 'ACROBAT', icon: '🌀', color: '#ddff46', talents: [
+      { id: 'a1', name: 'SLIDE', info: '+30% drift bonus', drift: 1.3 },
+      { id: 'a2', name: 'SHOWBOAT', info: '+20% style points', style: 1.2 },
+      { id: 'a3', name: 'LONG CHAIN', info: 'Combos stay alive 1 s longer' },
+      { id: 'a4', name: 'FLOW STATE', info: 'Focus fills 50% faster', focus: 1.5 },
+    ] },
+    { id: 'survivor', name: 'SURVIVOR', icon: '🛡', color: '#4df8ff', talents: [
+      { id: 's1', name: 'THICK PLATING', info: '-10% damage', damage: .9 },
+      { id: 's2', name: 'NANO MESH', info: 'Shield regenerates 1% per second below half' },
+      { id: 's3', name: 'SALVAGE', info: 'Every takedown repairs 6% shield' },
+      { id: 's4', name: 'LAST STAND', info: 'Once per race a fatal hit leaves 10% shield' },
+    ] },
+  ];
+  const ALL_TALENTS = TALENT_TREE.flatMap(b => b.talents), TALENT_RESET = 200;
+  const hasTalent = id => !!(profile.talents && profile.talents.includes(id));
   // ---- Seasonal events by date: Halloween (15 Oct – 7 Nov) and winter (1 Dec – 6 Jan). ?season=… forces one for testing.
   const SEASONS = { halloween: { name: '🎃 HALLOWEEN EVENT', info: 'PUMPKIN UFOS · GHOST FOG · FREE PAINT: PUMPKIN PATCH' }, xmas: { name: '🎄 WINTER EVENT', info: 'SNOWFALL · SLIPPERY TRACKS · FREE PAINT: FROSTBITE' } };
   let seasonOverride = null;
@@ -180,7 +203,7 @@
       profile.xp -= xpForLevel(profile.level); const before = rankOf(profile.level); profile.level++;
       const rank = rankOf(profile.level);
       if (rank !== before) { profile.credits += RANK_BONUS; showCallout(`★ ${rank}`, '#ffd35a'); showMessage(`NEW RANK  /  +${RANK_BONUS} CR`, 2); }
-      else showCallout(`★ LEVEL ${profile.level}`, '#ffd35a');
+      else { showCallout(`★ LEVEL ${profile.level}`, '#ffd35a'); showMessage('LEVEL UP  /  +1 TALENT POINT', 1.6); }
       playToneSweep(500, 1600, .35, 'triangle', .05); buzz([20, 40, 20]);
     }
     saveProfile(); renderPilot();
@@ -206,6 +229,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'master', icon: '🌳', name: 'MASTER OF ONE', info: 'Learn every talent of one branch.' },
     { id: 'highroller', icon: '🎲', name: 'HIGH ROLLER', info: 'Win a bet with a 500 CR stake.' },
     { id: 'zen', icon: '◷', name: 'TIME BENDER', info: 'Use focus five times in one race.' },
     { id: 'grinder', icon: '🛤', name: 'RAIL RIDER', info: 'Grind rails for 4 seconds in one race.' },
@@ -678,6 +702,46 @@
     "HIGH ROLLER": "HIGHROLLER",
     "Win a bet with a 500 CR stake.": "Gewinne eine Wette mit 500 CR Einsatz.",
     "Betting office": "Wettbüro",
+    "🌳 TALENTS": "🌳 TALENTE",
+    "TALENTS": "TALENTE",
+    "PILOT TRAINING / ONE POINT PER LEVEL": "PILOTENTRAINING / EIN PUNKT PRO LEVEL",
+    "Every pilot level gives a talent point. Talents in a branch unlock from top to bottom.": "Jedes Pilotenlevel bringt einen Talentpunkt. Talente eines Astes werden von oben nach unten freigeschaltet.",
+    "RESET ALL TALENTS · 200 CR": "ALLE TALENTE ZURÜCKSETZEN · 200 CR",
+    "1 TALENT POINT": "1 TALENTPUNKT",
+    "Talent tree": "Talentbaum",
+    "HUNTER": "JÄGER",
+    "ACROBAT": "AKROBAT",
+    "SURVIVOR": "ÜBERLEBENDER",
+    "EXTRA CELLS": "EXTRAZELLEN",
+    "+2 laser cells": "+2 Laserzellen",
+    "LONG SIGHT": "WEITBLICK",
+    "+25% laser reach": "+25 % Laserreichweite",
+    "HOLLOW POINT": "HOHLSPITZE",
+    "+1 laser damage": "+1 Laserschaden",
+    "SCAVENGER": "AASGEIER",
+    "Every takedown reloads 3 laser cells": "Jeder Abschuss lädt 3 Laserzellen nach",
+    "SLIDE": "RUTSCHER",
+    "+30% drift bonus": "+30 % Drift-Bonus",
+    "SHOWBOAT": "ANGEBER",
+    "+20% style points": "+20 % Stilpunkte",
+    "LONG CHAIN": "LANGE KETTE",
+    "Combos stay alive 1 s longer": "Combos halten 1 s länger",
+    "FLOW STATE": "FLOW",
+    "Focus fills 50% faster": "Fokus lädt 50 % schneller",
+    "THICK PLATING": "DICKE PANZERUNG",
+    "-10% damage": "-10 % Schaden",
+    "NANO MESH": "NANO-GEFLECHT",
+    "Shield regenerates 1% per second below half": "Schild regeneriert unter der Hälfte 1 % pro Sekunde",
+    "SALVAGE": "BERGUNG",
+    "Every takedown repairs 6% shield": "Jeder Abschuss repariert 6 % Schild",
+    "LAST STAND": "LETZTES GEFECHT",
+    "Once per race a fatal hit leaves 10% shield": "Einmal pro Rennen lässt ein tödlicher Treffer 10 % Schild übrig",
+    "LAST STAND!": "LETZTES GEFECHT!",
+    "SHIELD 10%": "SCHILD 10 %",
+    "LEVEL UP": "LEVEL AUFGESTIEGEN",
+    "+1 TALENT POINT": "+1 TALENTPUNKT",
+    "MASTER OF ONE": "MEISTER EINES FACHS",
+    "Learn every talent of one branch.": "Lerne alle Talente eines Astes.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -881,6 +945,8 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^🌳 TALENTS · (\d+) PTS$/, '🌳 TALENTE · $1 PKT'],
+    [/^(\d+) TALENT POINTS$/, '$1 TALENTPUNKTE'],
     [/^FINISH AHEAD OF (\S+)$/, 'VOR $1 INS ZIEL'],
     [/^🎲 BET: (.+)$/, (m, t) => `🎲 WETTE: ${tr(t)}`],
     [/^🎲 ON THE BOOKS: (.+?)  ·  (\d+) CR$/, (m, t, n) => `🎲 GEBUCHT: ${tr(t)}  ·  ${n} CR`],
@@ -2648,7 +2714,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); lastStandUsed = false; $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2665,7 +2731,7 @@
     }
   }
   function garage() {
-    abandonBet(); renderWeekly();
+    abandonBet(); renderTalentButton(); renderWeekly();
     grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
@@ -2740,6 +2806,7 @@
     knockOut(r); return true;
   }
   function knockOut(rival) {
+    talentTakedown();
     if (rival.nemesis) {
       raceStats.nemeses = (raceStats.nemeses || 0) + 1; (raceStats.nemIds = raceStats.nemIds || []).push(rival.nemesis.id); mission('nemesis'); showCallout(`${rival.nemesis.name} IS OUT!`, rival.nemesis.color);
       rivalRadio(rival, 'down', true); if (mode === 'racing') addCredits(100, 'NEMESIS DOWN');
@@ -2837,6 +2904,7 @@
     breakCombo();
     shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) * tourDamage() * partStat('damage') / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
+    if (shield === 0 && lastStand()) return false;
     if (shield === 0) { destroyPlayer(); return true; }
     return false;
   }
@@ -4203,10 +4271,10 @@
   function resetStunts() { combo = null; style = 0; comboBest = 1; renderCombo(); }
   function stunt(name, pts) {
     if (mode !== 'racing') return;
-    addFocus(Math.min(18, pts / 8));
+    pts *= partStat('style'); addFocus(Math.min(18, pts / 8) * partStat('focus'));
     if (!combo) combo = { pts: 0, chain: 0, mult: 1, left: 0, last: '' };
     combo.chain++; combo.mult = Math.min(COMBO_MAX, 1 + Math.floor(combo.chain / 3));
-    combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME; combo.last = name;
+    combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME + (hasTalent('a3') ? 1 : 0); combo.last = name;
     if (combo.mult > comboBest) { comboBest = combo.mult; if (comboBest >= COMBO_MAX) unlockAchievement('combo5'); }
     renderCombo(); soundEffect(520 + Math.min(combo.chain, 15) * 45, .07, 'triangle');
     licenseStunt(name, combo.mult);
@@ -4214,7 +4282,7 @@
   function updateStunts(dt) {
     if (!combo || mode !== 'racing') return;
     combo.left -= dt;
-    if (combo.left <= 0) bankCombo(); else $('combo-bar').style.width = `${combo.left / COMBO_TIME * 100}%`;
+    if (combo.left <= 0) bankCombo(); else $('combo-bar').style.width = `${Math.min(100, combo.left / COMBO_TIME * 100)}%`;
   }
   function bankCombo() {
     if (!combo) return;
@@ -4259,6 +4327,52 @@
     if (grade === 'S') unlockAchievement('stylish');
     return `STYLE ${grade}  ·  ${style} PTS  ·  BEST COMBO ×${comboBest}`;
   }
+  // ==== Talent tree: every pilot level after the first gives a talent point. Three branches of four talents each,
+  // bought in order: HUNTER (lasers, takedowns), ACROBAT (stunts, drifts, combos), SURVIVOR (shield, repairs). Talent
+  // stats fold into partStat() like workshop parts; the rest are hooks (takedown reloads, shield regen, last stand).
+  // A reset gives every point back for a fee.
+  let lastStandUsed = false;
+  const ownedTalents = () => ALL_TALENTS.filter(t => hasTalent(t.id));
+  const talentPoints = () => Math.max(0, (profile.level || 1) - 1 - (profile.talents || []).length);
+  function buyTalent(id) {
+    const branch = TALENT_TREE.find(b => b.talents.some(t => t.id === id)); if (!branch || hasTalent(id)) return;
+    const k = branch.talents.findIndex(t => t.id === id);
+    if (talentPoints() < 1 || (k > 0 && !hasTalent(branch.talents[k - 1].id))) { playToneSweep(220, 120, .2, 'square', .04); return; }
+    (profile.talents = profile.talents || []).push(id); playToneSweep(500, 1300, .25, 'triangle', .06);
+    if (branch.talents.every(t => hasTalent(t.id))) unlockAchievement('master');
+    saveProfile(); renderTalents(); renderTalentButton();
+  }
+  function resetTalents() {
+    if (!(profile.talents || []).length || profile.credits < TALENT_RESET) return;
+    profile.credits -= TALENT_RESET; profile.talents = []; saveProfile(); renderTalents(); renderTalentButton(); if (typeof renderShop === 'function') renderShop();
+  }
+  // Takedowns: SCAVENGER reloads lasers, SALVAGE repairs the shield.
+  function talentTakedown() {
+    if (mode !== 'racing') return;
+    if (hasTalent('h4')) laserAmmo = Math.min(laserCap(), laserAmmo + 3);
+    if (hasTalent('s3') && shield > 0) shield = Math.min(100, shield + 6);
+  }
+  function updateTalents(dt) { if (hasTalent('s2') && shield > 0 && shield < 50) shield = Math.min(50, shield + dt); }
+  // LAST STAND: the first hit that would wreck the ship in a race leaves 10% instead.
+  function lastStand() {
+    if (!hasTalent('s4') || lastStandUsed) return false;
+    lastStandUsed = true; shield = 10; screenFlash = Math.max(screenFlash, .4); showMessage('LAST STAND!  /  SHIELD 10%', 1.2); playToneSweep(200, 900, .4, 'sawtooth', .06);
+    return true;
+  }
+  function renderTalents() {
+    const tree = $('talent-tree'); if (!tree) return;
+    tree.innerHTML = TALENT_TREE.map(b => `<div class="talent-branch" style="--tc:${b.color}"><h3>${b.icon} <span>${b.name}</span></h3>${b.talents.map((t, k) => {
+      const owned = hasTalent(t.id), open = !owned && (k === 0 || hasTalent(b.talents[k - 1].id)), can = open && talentPoints() > 0;
+      return `<button type="button" class="talent${owned ? ' owned' : can ? ' open' : ''}" data-talent="${t.id}"${owned || !can ? ' disabled' : ''}><b>${t.name}</b><small>${t.info}</small><em>${owned ? '✓' : open ? '1 PT' : '🔒'}</em></button>`;
+    }).join('<i class="talent-link"></i>')}</div>`).join('');
+    const pts = talentPoints(); $('talent-points').textContent = pts === 1 ? '1 TALENT POINT' : `${pts} TALENT POINTS`;
+    const reset = /** @type {HTMLButtonElement} */ ($('talent-reset')); reset.disabled = !(profile.talents || []).length || profile.credits < TALENT_RESET;
+  }
+  function renderTalentButton() { const pts = talentPoints(), btn = $('open-talents'); if (btn) btn.textContent = pts ? `🌳 TALENTS · ${pts} PTS` : '🌳 TALENTS'; btn.classList.toggle('has-points', pts > 0); }
+  $('open-talents').addEventListener('click', () => { renderTalents(); openDialog('talent-screen'); });
+  $('talent-tree').addEventListener('click', e => { const n = /** @type {HTMLElement} */ (e.target).closest?.('[data-talent]'); if (n) buyTalent(n.getAttribute('data-talent')); });
+  $('talent-reset').addEventListener('click', resetTalents);
+  renderTalentButton();
   // ==== Track bosses: each of the four long circuits has its own beast. It shows up ahead from the second lap on, marks
   // a lane (a warning on the road), then strikes it and leaves something nasty there: a sand pit, black ice, a lava pool
   // or a comet crater. Every second attack it opens up (mouth, eye, core) — that is the moment to shoot it.
@@ -4871,7 +4985,7 @@
     if (updateLoop(seg, track)) { updateHUD(); return; }
     updatePit(dt, seg, track); updateRepairDrone(dt);
     if (updateTrackBoss(dt, seg, track) || updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
-    updateGrind(dt, seg, track, steer);
+    updateGrind(dt, seg, track, steer); updateTalents(dt);
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
     else if (!fseg.tube && !floatingAt(seg) && Math.abs(playerX) > edgeLimit) {
@@ -7356,7 +7470,7 @@
   renderLock();
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
-  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen', 'workshop-screen', 'bounty-screen', 'bet-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen', 'workshop-screen', 'bounty-screen', 'bet-screen', 'talent-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
   function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).

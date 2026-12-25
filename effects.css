@@ -756,3 +756,17 @@ body.focus .hud{filter:saturate(.6) hue-rotate(-12deg)}
 .bet-stake.selected{border-color:#ff4eb8;color:#ff9bd6}.bet-stake:disabled{opacity:.4;cursor:default}
 .bet-current{font:12px var(--mono);color:#7dffb0;min-height:1em;margin:4px 0}
 @media (max-width:600px){.bet-options{grid-template-columns:1fr 1fr}}
+/* Talent tree */
+.home-action.has-points{color:#ddff46;border-color:#ddff4688;box-shadow:0 0 12px #ddff4630}
+.dialog-card.talent-card{width:min(860px,94vw)}
+.talent-tree{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 12px}
+.talent-branch{display:flex;flex-direction:column;align-items:stretch}
+.talent-branch h3{margin:0 0 8px;font:800 14px var(--mono);letter-spacing:2px;color:var(--tc)}
+.talent{position:relative;display:grid;gap:3px;padding:9px 10px;background:#121226;border:1px solid #ffffff1f;color:#8a84a0;font-family:var(--mono);text-align:left}
+.talent b{font-size:11px;letter-spacing:1px}.talent small{font-size:10px;line-height:1.35;opacity:.85}
+.talent em{position:absolute;right:8px;top:8px;font-style:normal;font-size:10px}
+.talent.open{color:#e4dcf6;border-color:var(--tc);cursor:pointer;box-shadow:0 0 10px color-mix(in srgb,var(--tc) 30%,transparent)}
+.talent.owned{color:#0a0a18;background:var(--tc);border-color:var(--tc)}
+.talent-link{display:block;width:2px;height:8px;margin:0 auto;background:#ffffff2a}
+.talent-card #talent-points{color:#ddff46}
+@media (max-width:600px){.talent-tree{grid-template-columns:1fr}}
