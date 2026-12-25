@@ -741,3 +741,6 @@ body.license-result #result-position+span{visibility:hidden}
 .bounty-face[style]{font-size:12px;letter-spacing:1px}
 .bounty-card b{font-size:12px;line-height:1.4;letter-spacing:1px}.bounty-card em{font-style:normal;font-size:20px;font-weight:800;color:#ddff46}.bounty-card small{font-size:11px;color:#c9b98f}
 @media (max-width:600px){.bounty-list{grid-template-columns:1fr}.bounty-card{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:12px}.bounty-face{grid-row:1/5;width:54px;height:54px}}
+/* Focus: slow-motion button and a cooler, calmer HUD while it runs */
+.touch-controls .focus-button{border-color:#7dc8ff;color:#a8dcff;text-shadow:0 0 10px #7dc8ff}
+body.focus .hud{filter:saturate(.6) hue-rotate(-12deg)}

@@ -11,6 +11,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'zen', icon: '◷', name: 'TIME BENDER', info: 'Use focus five times in one race.' },
     { id: 'grinder', icon: '🛤', name: 'RAIL RIDER', info: 'Grind rails for 4 seconds in one race.' },
     { id: 'hunter', icon: '🎯', name: 'BOUNTY HUNTER', info: 'Claim 5 bounties from the bounty board.' },
     { id: 'groove', icon: '🎵', name: 'IN THE GROOVE', info: 'Boost on the beat four times in a row.' },
