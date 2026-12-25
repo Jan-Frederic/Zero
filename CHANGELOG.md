@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.56.0](https://github.com/Jan-Frederic/Zero/compare/v1.55.0...v1.56.0) (2026-12-25)
+
+### Features
+
+* destructible scenery ([2630b08](https://github.com/Jan-Frederic/Zero/commit/2630b08a6482d4d41173a471830b2394d9231c42))
+
 # [1.55.0](https://github.com/Jan-Frederic/Zero/compare/v1.54.0...v1.55.0) (2026-12-25)
 
 ### Features
