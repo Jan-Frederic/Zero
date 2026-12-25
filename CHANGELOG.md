@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.50.0](https://github.com/Jan-Frederic/Zero/compare/v1.49.0...v1.50.0) (2026-12-25)
+
+### Features
+
+* grand finale and New Game+ ([495a13a](https://github.com/Jan-Frederic/Zero/commit/495a13a72a10b497cc8cb6bbf46a5b596ee87551))
+
 # [1.49.0](https://github.com/Jan-Frederic/Zero/compare/v1.48.0...v1.49.0) (2026-12-25)
 
 ### Features
