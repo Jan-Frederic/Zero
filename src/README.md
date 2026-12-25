@@ -41,6 +41,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `19-bounties.js` | Bounty board: three rotating contracts with a reward and a real-time deadline, checked at every finish |
 | `19-grind-rails.js` | Grind rails along the road edge: lock on, grind faster with sparks, hop across between double rails |
 | `19-focus.js` | Focus: stunts fill a meter; hold Q for slow motion while the ship stays quick to steer |
+| `19-betting.js` | Betting office: stake credits on the next race (top 10, podium, win, duel with a nemesis) at odds by circuit and difficulty |
 | `19-data-chips.js` | Data chips: three hidden per story circuit (barrier edge, above a trampoline), lore in the data log, chip paints |
 | `19-feuds.js` | Rival feuds: a nemesis who beats you calls a rematch; beat them to settle it and win their trophy |
 | `19-galaxy-tour.js` | Galaxy tour: a roguelike star-map run of six sectors (races, elite races, repair, black-market perks, events) where hull and lives carry over |

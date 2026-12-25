@@ -206,6 +206,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'highroller', icon: '🎲', name: 'HIGH ROLLER', info: 'Win a bet with a 500 CR stake.' },
     { id: 'zen', icon: '◷', name: 'TIME BENDER', info: 'Use focus five times in one race.' },
     { id: 'grinder', icon: '🛤', name: 'RAIL RIDER', info: 'Grind rails for 4 seconds in one race.' },
     { id: 'hunter', icon: '🎯', name: 'BOUNTY HUNTER', info: 'Claim 5 bounties from the bounty board.' },
@@ -663,6 +664,20 @@
     "FOCUS": "FOKUS",
     "TIME BENDER": "ZEITBIEGER",
     "Use focus five times in one race.": "Nutze in einem Rennen fünfmal den Fokus.",
+    "🎲 BETTING OFFICE": "🎲 WETTBÜRO",
+    "BETTING OFFICE": "WETTBÜRO",
+    "SECTOR BOOKMAKER / NEXT RACE": "SEKTOR-BUCHMACHER / NÄCHSTES RENNEN",
+    "Pick a bet and a stake for your next race on": "Wähle Wette und Einsatz für dein nächstes Rennen auf",
+    ". The stake is paid now; win the bet and the finish pays stake × odds. Wreck out or quit and it is gone.": ". Der Einsatz wird sofort bezahlt; gewinnst du die Wette, zahlt das Ziel Einsatz × Quote. Bei Totalschaden oder Abbruch ist er weg.",
+    "CANCEL BET (REFUND)": "WETTE ZURÜCKZIEHEN (ERSTATTUNG)",
+    "PLACE BET": "WETTE PLATZIEREN",
+    "TOP 10 FINISH": "TOP-10-PLATZ",
+    "WIN THE RACE": "GEWINNE DAS RENNEN",
+    "BET REFUNDED": "WETTE ERSTATTET",
+    "RIVAL NOT ON THE GRID": "RIVALE NICHT IM FELD",
+    "HIGH ROLLER": "HIGHROLLER",
+    "Win a bet with a 500 CR stake.": "Gewinne eine Wette mit 500 CR Einsatz.",
+    "Betting office": "Wettbüro",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -866,6 +881,12 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^FINISH AHEAD OF (\S+)$/, 'VOR $1 INS ZIEL'],
+    [/^🎲 BET: (.+)$/, (m, t) => `🎲 WETTE: ${tr(t)}`],
+    [/^🎲 ON THE BOOKS: (.+?)  ·  (\d+) CR$/, (m, t, n) => `🎲 GEBUCHT: ${tr(t)}  ·  ${n} CR`],
+    [/^PLACE BET  ·  (\d+) CR → (\d+) CR$/, 'WETTE PLATZIEREN  ·  $1 CR → $2 CR'],
+    [/^🎲 BET WON: (.+?)  ·  \+(\d+) CR$/, (m, t, n) => `🎲 WETTE GEWONNEN: ${tr(t)}  ·  +${n} CR`],
+    [/^🎲 BET LOST: (.+?)  ·  -(\d+) CR$/, (m, t, n) => `🎲 WETTE VERLOREN: ${tr(t)}  ·  -${n} CR`],
     [/^🎯 BOUNTIES (\d+)$/, '🎯 KOPFGELDER $1'],
     [/^🎯 BOUNTIES 🔒 LEVEL (\d+)$/, '🎯 KOPFGELDER 🔒 LEVEL $1'],
     [/^⏱ (?:(\d+)H )?(\d+)M LEFT$/, (m, h, mm) => `⏱ NOCH ${h ? h + ' STD ' : ''}${mm} MIN`],
@@ -2627,7 +2648,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; resetFocus(); $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); startBet(); $('result-bet').classList.add('hidden'); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2644,7 +2665,7 @@
     }
   }
   function garage() {
-    renderWeekly();
+    abandonBet(); renderWeekly();
     grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
@@ -2882,6 +2903,7 @@
     if (grandWin !== undefined) showEnding(grandWin);
     if (tourRun) showTourLine(tourRaceDone(false));
     const wingLine = wingFinish(rank); $('result-wing').textContent = wingLine; $('result-wing').classList.toggle('hidden', !wingLine);
+    const betLine = settleBet(rank); $('result-bet').textContent = betLine; $('result-bet').classList.toggle('hidden', !betLine);
     const bountyLine = claimBounties(rank); $('result-bounty').textContent = bountyLine; $('result-bounty').classList.toggle('hidden', !bountyLine);
     checkDaily();
   }
@@ -3087,6 +3109,64 @@
     if (beatStreak > 1) { ctx.globalAlpha = .6 + .4 * hit; ctx.fillStyle = '#ddff46'; ctx.font = `800 ${Math.max(10, size * .16)}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(`♪×${beatStreak}`, x + size * .95, y + size * .45); }
     ctx.restore();
   }
+  // ==== Betting office: before a race, put credits on how it ends: a top-10 finish, the podium, the win, or a duel
+  // against one of the nemeses on the grid. The stake is paid when the bet is placed; at the finish a won bet pays
+  // stake × odds (harder circuits and difficulties pay more). Wrecking out or quitting loses it. Only normal races, cups
+  // and knock-outs take bets; the bet waits in the garage until one starts.
+  const BET_BASE = { top10: 1.4, podium: 2, win: 3, duel: 2.2 }, BET_STAKES = [50, 100, 250, 500];
+  let betPick = { type: 'podium', nem: '' }, betStake = 100;
+  const betEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const nemesesOn = t => (grandFinale ? [0, 1, 2, 3] : [0, 1, 2, 3].filter(i => i !== t % 4)).map(i => NEMESES[i]);
+  function betOdds(type, t = trackIndex) {
+    const d = { easy: .8, normal: 1, hard: 1.3 }[settings.difficulty] || 1;
+    return Math.round(BET_BASE[type] * d * (1 + ((tracks[t].difficulty || 3) - 3) * .05) * 10) / 10;
+  }
+  const betLabel = b => b.type === 'duel' ? `FINISH AHEAD OF ${(NEMESES.find(n => n.id === b.nem) || NEMESES[0]).name}` : { top10: 'TOP 10 FINISH', podium: 'PODIUM FINISH', win: 'WIN THE RACE' }[b.type];
+  function placeBet() {
+    if (profile.bet || profile.credits < betStake) { playToneSweep(220, 120, .2, 'square', .04); return; }
+    profile.credits -= betStake; profile.bet = { type: betPick.type, nem: betPick.nem, stake: betStake };
+    saveProfile(); playToneSweep(400, 900, .2, 'triangle', .05); renderBet(); renderBetButton(); if (typeof renderShop === 'function') renderShop();
+  }
+  function cancelBet() {
+    if (!profile.bet || profile.bet.active) return;
+    profile.credits += profile.bet.stake; delete profile.bet; saveProfile(); renderBet(); renderBetButton(); if (typeof renderShop === 'function') renderShop();
+  }
+  // At the start: lock the bet to this race (odds from this circuit). A duel against a nemesis who is not here is refunded.
+  function startBet() {
+    const b = profile.bet; if (!b || !betEligible()) return;
+    if (b.type === 'duel' && !nemesesOn(trackIndex).some(n => n.id === b.nem)) { profile.credits += b.stake; delete profile.bet; saveProfile(); showMessage('BET REFUNDED  /  RIVAL NOT ON THE GRID', 1.4); return; }
+    b.active = true; b.odds = betOdds(b.type); saveProfile();
+  }
+  function settleBet(rank) {
+    const b = profile.bet; if (!b || !b.active) return '';
+    let won = b.type === 'top10' ? rank <= 10 : b.type === 'podium' ? rank <= 3 : b.type === 'win' ? rank === 1 : false;
+    if (b.type === 'duel') { const r = rivals.find(x => x.nemesis && x.nemesis.id === b.nem); won = !r || !r.alive || r.distance < distance + 1050; }
+    delete profile.bet;
+    if (!won) { saveProfile(); return `🎲 BET LOST: ${betLabel(b)}  ·  -${b.stake} CR`; }
+    const pay = Math.round(b.stake * b.odds); addCredits(pay, 'BET'); profile.stats.betsWon = (profile.stats.betsWon || 0) + 1;
+    if (b.stake >= 500) unlockAchievement('highroller');
+    saveProfile(); return `🎲 BET WON: ${betLabel(b)}  ·  +${pay} CR`;
+  }
+  // Back in the garage with the bet still running (wrecked or quit): it is lost.
+  function abandonBet() { if (profile.bet && profile.bet.active) { delete profile.bet; saveProfile(); } renderBetButton(); }
+  function renderBet() {
+    const box = $('bet-options'); if (!box) return;
+    const opts = [{ type: 'top10', nem: '' }, { type: 'podium', nem: '' }, { type: 'win', nem: '' }, ...nemesesOn(trackIndex).map(n => ({ type: 'duel', nem: n.id }))];
+    box.innerHTML = opts.map(o => `<button type="button" class="bet-option${betPick.type === o.type && betPick.nem === o.nem ? ' selected' : ''}" data-bet="${o.type}" data-nem="${o.nem}"><b>${betLabel(o)}</b><em>×${betOdds(o.type).toFixed(1)}</em></button>`).join('');
+    $('bet-stakes').innerHTML = BET_STAKES.map(s => `<button type="button" class="bet-stake${s === betStake ? ' selected' : ''}" data-stake="${s}"${profile.credits < s ? ' disabled' : ''}>${s} CR</button>`).join('');
+    const b = profile.bet, place = /** @type {HTMLButtonElement} */ ($('bet-place'));
+    place.disabled = !!b || profile.credits < betStake;
+    $('bet-place-label').textContent = `PLACE BET  ·  ${betStake} CR → ${Math.round(betStake * betOdds(betPick.type))} CR`;
+    $('bet-current').textContent = b ? `🎲 ON THE BOOKS: ${betLabel(b)}  ·  ${b.stake} CR` : '';
+    $('bet-cancel').classList.toggle('hidden', !b);
+    $('bet-track').textContent = tracks[trackIndex].name;
+  }
+  function renderBetButton() { const btn = $('open-bet'); if (btn) btn.textContent = profile.bet ? `🎲 BET: ${betLabel(profile.bet)}` : '🎲 BETTING OFFICE'; }
+  $('open-bet').addEventListener('click', () => { renderBet(); openDialog('bet-screen'); });
+  $('bet-options').addEventListener('click', e => { const n = /** @type {HTMLElement} */ (e.target).closest?.('[data-bet]'); if (n) { betPick = { type: n.getAttribute('data-bet'), nem: n.getAttribute('data-nem') || '' }; renderBet(); } });
+  $('bet-stakes').addEventListener('click', e => { const n = /** @type {HTMLElement} */ (e.target).closest?.('[data-stake]'); if (n) { betStake = Number(n.getAttribute('data-stake')); renderBet(); } });
+  $('bet-place').addEventListener('click', placeBet); $('bet-cancel').addEventListener('click', cancelBet);
+  renderBetButton();
   // ==== Bounty board: three bounties are posted at a time, each with a reward and a real-time deadline (12, 24 or 48 h;
   // the short ones pay more). They are checked at every finish; a claimed or expired bounty is replaced by a new one once
   // its deadline has passed (claimed ones right away). Targets: a named nemesis on a circuit, a win on a circuit, or a
@@ -7276,7 +7356,7 @@
   renderLock();
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
-  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen', 'workshop-screen', 'bounty-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen', 'ending-screen', 'tour-screen', 'license-screen', 'workshop-screen', 'bounty-screen', 'bet-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Before a cutscene or the club plays, nothing may stay open over it: dialogs, results, pause menu, cup table.
   function closeForVideo() { closeDialogs(); ['results', 'pause-screen', 'cup-standings', 'story-new'].forEach(id => { const e = $(id); if (e) e.classList.add('hidden'); }); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).

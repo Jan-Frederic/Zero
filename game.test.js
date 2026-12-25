@@ -1214,8 +1214,8 @@ test('achievements unlock and are listed in the trophy cabinet', () => {
   for (const id of ['first-race', 'podium', 'win', 'flawless']) assert.ok(got.includes(id), id);
   assert.match(el('achievement').innerHTML, /ACHIEVEMENT UNLOCKED/);
   el('garage').fire('click'); el('open-trophies').fire('click');
-  assert.match(el('trophy-count').textContent, /^4 \/ 47$/);
-  assert.match(el('open-trophies').textContent, /4\/47/);
+  assert.match(el('trophy-count').textContent, /^4 \/ 48$/);
+  assert.match(el('open-trophies').textContent, /4\/48/);
 });
 
 test('the boss roster has eight different bosses before any MK II repeat', () => {
@@ -2372,4 +2372,43 @@ test('focus: stunts fill the meter, holding Q slows the world down until the met
   for (let n = 0; n < 4; n++) { sandbox.__stunt('TAKEDOWN', 300); sandbox.__stunt('TAKEDOWN', 300); key('KeyQ'); step(.05); key('KeyQ', 'keyup'); step(.05); }
   assert.equal(sandbox.__focus().used, 5);
   assert.ok(JSON.parse(storage.get('morbid-profile-v1')).achievements.zen, 'TIME BENDER');
+});
+
+test('betting office: the stake is paid up front, a won bet pays stake × odds at the finish, wrecking or quitting loses it', () => {
+  const { element: el, step, key, sandbox, storage, setRacePosition, eliminateRivals, disableAirRaid, inspect } = harness({ profile: { tutorialDone: true, credits: 1000 } });
+  assert.match(el('open-bet').textContent, /BETTING OFFICE/);
+  el('open-bet').fire('click'); assert.equal(el('bet-screen').classList.contains('hidden'), false);
+  assert.match(el('bet-options').innerHTML, /TOP 10 FINISH<\/b><em>×[\d.]+[\s\S]*PODIUM FINISH[\s\S]*WIN THE RACE[\s\S]*FINISH AHEAD OF/);
+  // A podium bet with 500 CR.
+  el('bet-options').fire('click', { target: { closest: () => ({ getAttribute: k => k === 'data-bet' ? 'win' : '' }) } });
+  el('bet-stakes').fire('click', { target: { closest: () => ({ getAttribute: () => '500' }) } });
+  assert.match(el('bet-place-label').textContent, /PLACE BET  ·  500 CR → \d+ CR/);
+  const payout = Number(el('bet-place-label').textContent.match(/→ (\d+) CR/)[1]);
+  el('bet-place').fire('click');
+  let profile = JSON.parse(storage.get('morbid-profile-v1'));
+  assert.equal(profile.credits, 500); assert.deepEqual([profile.bet.type, profile.bet.stake], ['win', 500]);
+  assert.match(el('bet-current').textContent, /ON THE BOOKS: WIN THE RACE  ·  500 CR/);
+  // Cancelling in the garage refunds; placing again books it again.
+  el('bet-cancel').fire('click'); assert.equal(JSON.parse(storage.get('morbid-profile-v1')).credits, 1000);
+  el('bet-place').fire('click'); key('Escape');
+  assert.match(el('open-bet').textContent, /BET: WIN THE RACE/);
+  // Win the race: stake × odds is paid.
+  el('start').fire('click'); key('ArrowUp'); step(4.2); eliminateRivals(); disableAirRaid(); sandbox.__noCats();
+  const before = JSON.parse(storage.get('morbid-profile-v1')).credits;
+  const { LAP_COUNT, LENGTH } = sandbox.__finalLap(); setRacePosition(LAP_COUNT * LENGTH - 2200, 0); sandbox.__setSpeed(10000);
+  for (let i = 0; i < 200 && inspect().mode !== 'finished'; i++) step(.05);
+  assert.equal(inspect().mode, 'finished');
+  assert.match(el('result-bet').textContent, new RegExp(`BET WON: WIN THE RACE  ·  \\+${payout} CR`));
+  profile = JSON.parse(storage.get('morbid-profile-v1'));
+  assert.equal(profile.bet, undefined); assert.ok(profile.credits >= before + payout); assert.ok(profile.achievements.highroller, 'HIGH ROLLER');
+  // A bet that is running when the player goes back to the garage (wrecked or quit) is lost.
+  el('garage').fire('click'); el('open-bet').fire('click');
+  el('bet-stakes').fire('click', { target: { closest: () => ({ getAttribute: () => '100' }) } }); el('bet-place').fire('click'); key('Escape');
+  const left = JSON.parse(storage.get('morbid-profile-v1')).credits;
+  el('start').fire('click'); key('ArrowUp'); step(4.2);
+  assert.equal(JSON.parse(storage.get('morbid-profile-v1')).bet.active, true);
+  key('Escape'); el('quit').fire('click');
+  profile = JSON.parse(storage.get('morbid-profile-v1'));
+  assert.equal(profile.bet, undefined); assert.equal(profile.credits, left);
+  assert.match(el('open-bet').textContent, /BETTING OFFICE/);
 });
