@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.65.0](https://github.com/Jan-Frederic/Zero/compare/v1.64.0...v1.65.0) (2026-12-25)
+
+### Features
+
+* sponsor contracts ([b1f3ac7](https://github.com/Jan-Frederic/Zero/commit/b1f3ac74a585cef6ca7c73b8e5b3bfee7509995d))
+
 # [1.64.0](https://github.com/Jan-Frederic/Zero/compare/v1.63.0...v1.64.0) (2026-12-25)
 
 ### Features
