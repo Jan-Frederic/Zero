@@ -60,6 +60,61 @@
     const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
     return k < 0 ? FORK_SEP * smooth((k + FORK_LEAD) / FORK_LEAD) : k < len ? FORK_SEP : FORK_SEP * (1 - smooth((k - len) / FORK_MERGE));
   }
+  // ---- Track builder: a circuit made of 12 slots of 100 segments. A layout code is a theme digit (whose look, items and
+  // difficulty it borrows) plus one character per slot; '-' continues a two-slot piece (looping, fork).
+  const BUILDER_SLOTS = 12, SLOT_LEN = COUNT / BUILDER_SLOTS;
+  const PIECES = [
+    { id: '0', name: 'STRAIGHT', icon: '┃' }, { id: '1', name: 'LEFT', icon: '↰', curve: -.55 }, { id: '2', name: 'RIGHT', icon: '↱', curve: .55 },
+    { id: '3', name: 'HARD LEFT', icon: '⤺', curve: -1 }, { id: '4', name: 'HARD RIGHT', icon: '⤻', curve: 1 }, { id: '5', name: 'S-BEND', icon: '∿', wave: .8 },
+    { id: '6', name: 'HILLS', icon: '⛰', hills: true }, { id: '7', name: 'TUBE', icon: '◎', special: 1 }, { id: '8', name: 'CORKSCREW', icon: '🌀', special: 1 },
+    { id: '9', name: 'LOOPING', icon: '➰', special: 2, once: true }, { id: 'a', name: 'FORK', icon: 'Y', special: 2 },
+  ];
+  const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : `chroma-best-${trackIndex}`;
+  const pieceById = id => PIECES.find(p => p.id === id) || PIECES[0];
+  let customTrack = null, customRun = false; // customTrack: { theme, slots } with slots a normalised 12-character string
+  // Repairs any layout string: the start slot stays plain, two-slot pieces need room and get their '-', one looping only.
+  function normaliseSlots(raw) {
+    const out = [], chars = String(raw || '').slice(0, BUILDER_SLOTS).padEnd(BUILDER_SLOTS, '0').split('');
+    let looping = false;
+    for (let i = 0; i < BUILDER_SLOTS; i++) {
+      let p = PIECES.find(x => x.id === chars[i]) ? pieceById(chars[i]) : PIECES[0];
+      if (i === 0 && p.special) p = PIECES[0];
+      if (p.special === 2 && (i + 1 >= BUILDER_SLOTS || (p.once && looping))) p = PIECES[0];
+      if (p.once) looping = true;
+      out.push(p.id);
+      if (p.special === 2) { out.push('-'); i++; }
+    }
+    return out.join('');
+  }
+  const encodeTrack = c => `${c.theme}${c.slots}`;
+  function decodeTrack(code) {
+    const m = /^([0-9])([0-9a-]{12})$/.exec(String(code || '').trim().toLowerCase());
+    if (!m || Number(m[1]) >= tracks.length) return null;
+    return { theme: Number(m[1]), slots: normaliseSlots(m[2]) };
+  }
+  // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
+  function trackZones() {
+    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1] };
+    const z = { tubes: [], loopStart: -1, forks: [] };
+    [...customTrack.slots].forEach((id, i) => {
+      const at = i * SLOT_LEN;
+      if (id === '7' || id === '8') z.tubes.push({ start: at, len: SLOT_LEN, loop: id === '8' });
+      if (id === '9') z.loopStart = at;
+      if (id === 'a') { z.forks.push(z.tubes.length); z.tubes.push({ start: at + FORK_LEAD, len: 2 * SLOT_LEN - FORK_LEAD - FORK_MERGE, loop: true }); }
+    });
+    return z;
+  }
+  // Curves and hills of a custom layout, smoothed so the pieces flow into each other.
+  function customShape(slots, maxCurve, hill) {
+    const curve = [], y = [];
+    for (let i = 0; i < COUNT; i++) {
+      const p = pieceById(slots[Math.floor(i / SLOT_LEN)]), k = i % SLOT_LEN / SLOT_LEN;
+      curve.push(p.curve ? p.curve * maxCurve : p.wave ? Math.sin(k * TAU) * p.wave * maxCurve : 0);
+      y.push(p.hills ? (1 - Math.cos(k * TAU * 2)) / 2 * 1500 * hill : 0);
+    }
+    const smooth = (a, r) => a.map((_, i) => { let sum = 0; for (let j = -r; j <= r; j++) sum += a[mod(i + j, COUNT)]; return sum / (2 * r + 1); });
+    return { curve: smooth(curve, 14), y: smooth(y, 8) };
+  }
   const skyAltAt = (k, len) => k > 0 && k < len ? 4 * SKY_ALT * (k / len) * (1 - k / len) : 0; // the segment where the ring starts climbing
   // The gap at the top of the ring (radians round it) and the speed it takes to jump it.
   const LOOP_GAP = .5, LOOP_GAP_SPEED = 9000;
@@ -77,11 +132,16 @@
         pad: padPosition >= t.padStart && padPosition < t.padStart + t.padLength, padLane: Math.floor(i / t.padEvery) % 2 === 0 ? -.48 : .48,
         arch: i % Math.max(90, 150 - trackIndex * 6) === 30, tower: i % 9 === 0, p1: {}, p2: {} });
     });
+    if (customRun && customTrack) {
+      const shape = customShape(customTrack.slots, Math.max(...segments.map(s => Math.abs(s.curve))), Math.max(.8, t.hill));
+      segments.forEach((s, i) => { s.curve = shape.curve[i] * Math.min(1, i / 90); s.y = shape.y[i]; });
+    }
+    const zones = trackZones();
     driftCurve = Math.max(...segments.map(s => Math.abs(s.curve))) * .55;
     // Tubes and loopings: the road closes into a pipe you can drive all the way round (the screen turns with you).
     // In a looping the pipe twists once and carries you over the ceiling. Glowing boost orbs float on the walls and ceiling.
-    for (const zone of TUBE_ZONES) {
-      const start = Math.floor(zone.at * COUNT), y0 = segments[start].y, y1 = segments[mod(start + zone.len, COUNT)].y;
+    for (const zone of zones.tubes) {
+      const start = zone.start, y0 = segments[start].y, y1 = segments[mod(start + zone.len, COUNT)].y;
       for (let k = 0; k < zone.len; k++) {
         const s = segments[mod(start + k, COUNT)], orbSlot = !zone.loop && k > 20 && k < zone.len - TUBE_EXIT - 4 && k % 14 === 5;
         s.y = lerp(y0, y1, k / zone.len); s.pad = false; s.arch = false; s.tower = false; s.clear = true;
@@ -89,8 +149,9 @@
       }
     }
     // The looping zone is straight and level, so the ring stands on flat ground.
-    {
-      const start = Math.floor(LOOP_AT * COUNT), len = LOOP_IN + LOOP_ARC + LOOP_OUT, y0 = segments[start].y, y1 = segments[mod(start + len, COUNT)].y;
+    loopArcIndex = -1;
+    if (zones.loopStart >= 0) {
+      const start = zones.loopStart, len = LOOP_IN + LOOP_ARC + LOOP_OUT, y0 = segments[start].y, y1 = segments[mod(start + len, COUNT)].y;
       loopArcIndex = mod(start + LOOP_IN, COUNT);
       for (let k = 0; k < len; k++) {
         const s = segments[mod(start + k, COUNT)], ramp = k - LOOP_IN - LOOP_ARC - LOOP_FLAT;
@@ -100,9 +161,9 @@
         s.loop = { k: k - LOOP_IN }; // < 0 on the run-up, 0 … LOOP_ARC - 1 on the ring, beyond on the way out
       }
     }
-    {
-      const zone = TUBE_ZONES[1], start = Math.floor(zone.at * COUNT);
-      forkStartIndex = mod(start - FORK_LEAD, COUNT);
+    for (const [n, f] of zones.forks.entries()) {
+      const zone = zones.tubes[f], start = zone.start;
+      if (n === 0) forkStartIndex = mod(start - FORK_LEAD, COUNT);
       for (let k = -FORK_LEAD; k < zone.len + FORK_MERGE; k++) {
         const s = segments[mod(start + k, COUNT)], ring = k >= 14 && k < zone.len - 30 && (k - 14) % 12 === 0;
         s.arch = false; s.tower = false; // items and pads are stripped after placement (so the rest of the circuit keeps its layout)
@@ -172,7 +233,7 @@
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
     for (const s of segments) if (s.fork) { s.bank = 0; s.pad = false; s.clear = true; }
     for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
-    try { bestLap = Number(localStorage.getItem(`chroma-best-${trackIndex}`)) || 0; } catch { bestLap = 0; }
+    try { bestLap = Number(localStorage.getItem(bestKey())) || 0; } catch { bestLap = 0; }
   }
   function selectTrack(delta) {
     trackIndex = mod(trackIndex + delta, tracks.length); buildTrack();

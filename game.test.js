@@ -384,6 +384,46 @@ test('fork, left branch: into the corkscrew tube, no flight', () => {
   assert.match(el('race-message').textContent, /CORKSCREW/);
 });
 
+test('track builder: layouts are repaired, raced with their own pieces, shared as a link, and leave the campaign alone', () => {
+  const { element: el, step, key, inspect, setRacePosition, disableAirRaid, eliminateRivals, storage, sandbox } = harness();
+  const B = sandbox.morbidBuilder;
+  // Repairs: the start stays plain, two-slot pieces get their continuation, only one looping, bad codes are refused.
+  assert.equal(B.load('09a2'), false, 'too short');
+  assert.equal(B.load('0' + '9a2000000000'), true); assert.equal(B.code(), '0' + '0a-000000000');
+  assert.equal(B.load('0' + '09-9-0000000'), true); assert.equal(B.code(), '0' + '09-000000000', 'one looping only');
+  assert.equal(B.load('0' + '00000000000a'), true); assert.equal(B.code(), '0' + '000000000000', 'no room for a fork at the end');
+  // Painting.
+  B.load('0' + '0129-7a-8340');
+  B.paint(0, '7'); assert.equal(B.code()[1], '0', 'the start needs a plain piece');
+  B.paint(10, '9'); assert.equal(B.code(), '0' + '01200' + '7a-839-', 'the looping moves (only one)');
+  B.paint(11, '6'); assert.equal(B.code(), '0' + '01200' + '7a-8360', 'painting over a two-slot piece replaces it');
+  B.load('0' + '0129-7a-8340');
+  assert.match(B.link(), /#track=00129-7a-8340$/);
+  assert.equal(storage.get('morbid-custom-track'), '00129-7a-8340', 'remembered');
+  // Racing it: the circuit is built from the pieces.
+  const unlocked = JSON.parse(storage.get('morbid-profile-v1') || '{}').unlocked;
+  B.race(); step(3.05);
+  assert.equal(inspect().mode, 'racing'); assert.equal(el('hud-track').textContent, 'CUSTOM · NEON HORIZON');
+  assert.equal(sandbox.__loop().arc, 3 * 100 + 30, 'the looping sits in slot 4');
+  const tubes = sandbox.__tube().segs;
+  assert.equal(tubes.filter(t => t.index >= 500 && t.index < 600 && !t.loop).length, 100, 'slot 6 is a tube');
+  assert.equal(tubes.filter(t => t.index >= 800 && t.index < 900 && t.loop).length, 100, 'slot 9 is a corkscrew');
+  assert.equal(sandbox.__fork().start, 600, 'the fork starts with slot 7');
+  const curves = inspect().segCurves;
+  assert.ok(curves.slice(120, 180).every(c => c < 0), 'slot 2 bends left'); assert.ok(curves.slice(220, 280).every(c => c > 0), 'slot 3 bends right');
+  assert.ok(curves.slice(920, 980).every(c => c < 0) && Math.abs(curves[950]) > Math.abs(curves[150]), 'slot 10 is a hard left');
+  // Winning it neither unlocks a circuit nor offers the next one; the lap record is kept for this layout.
+  key('ArrowUp'); disableAirRaid(); eliminateRivals();
+  for (let lap = 0; lap < 6 && inspect().mode === 'racing'; lap++) { setRacePosition((lap + 1) * 240000 - 60, 0); step(.5); }
+  assert.equal(inspect().mode, 'finished'); assert.equal(el('result-position').textContent, '01');
+  assert.equal(JSON.parse(storage.get('morbid-profile-v1')).unlocked, unlocked, 'no circuit unlocked');
+  assert.ok(Number(storage.get('chroma-best-custom-00129-7a-8340')) > 0, 'record kept for the layout');
+  assert.equal(storage.get('chroma-best-0'), undefined, 'not as the record of the circuit');
+  // Back in the garage the real circuit returns.
+  el('garage').fire('click');
+  assert.equal(sandbox.__loop().arc, 780, 'the circuit has its own looping again');
+});
+
 test('cyan pads recharge boost, shield and laser cells', () => {
   const { element: el, step, key, inspect, setRacePosition, disableAirRaid, setReserves } = harness();
   el('start').fire('click'); key('ArrowUp'); step(3.05);

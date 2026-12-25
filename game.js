@@ -390,7 +390,11 @@
     'HALL OF FAME': 'RUHMESHALLE', 'TROPHIES': 'TROPHÄEN', 'UNLOCKED': 'FREIGESCHALTET', 'ACHIEVEMENT UNLOCKED': 'ERFOLG FREIGESCHALTET',
     'Finish your first race.': 'Beende dein erstes Rennen.', 'Fly through every ring of the sky jump.': 'Flieg bei der Schanze durch alle Ringe.',
     'FORK AHEAD  /  LEFT: CORKSCREW  ·  RIGHT: SKY JUMP': 'GABELUNG  /  LINKS: KORKENZIEHER  ·  RECHTS: SCHANZE', 'SKY JUMP!  HIT THE RAMP AT FULL SPEED': 'SCHANZE!  VOLLGAS AUF DIE RAMPE',
-    'SKY JUMP!  FLY THROUGH THE RINGS': 'SCHANZE!  FLIEG DURCH DIE RINGE', 'ALL RINGS!  +20 BOOST': 'ALLE RINGE!  +20 BOOST', 'CORKSCREW': 'KORKENZIEHER', 'SKY JUMP': 'SCHANZE', 'Finish in the top 3.': 'Komm unter die Top 3.', 'Win a race.': 'Gewinne ein Rennen.',
+    'SKY JUMP!  FLY THROUGH THE RINGS': 'SCHANZE!  FLIEG DURCH DIE RINGE', 'ALL RINGS!  +20 BOOST': 'ALLE RINGE!  +20 BOOST', 'CORKSCREW': 'KORKENZIEHER', 'SKY JUMP': 'SCHANZE',
+    '🧱 TRACK BUILDER': '🧱 STRECKEN-BAUKASTEN', 'TRACK BUILDER': 'STRECKEN-BAUKASTEN', 'BUILD · RACE · SHARE': 'BAUEN · FAHREN · TEILEN', 'PICK A PIECE, THEN TAP A SLOT': 'BAUTEIL WÄHLEN, DANN EIN FELD ANTIPPEN',
+    '🎲 RANDOM': '🎲 ZUFALL', '⌫ CLEAR': '⌫ LEEREN', '🔗 SHARE LINK': '🔗 LINK TEILEN', 'RACE THIS TRACK': 'DIESE STRECKE FAHREN', 'STRAIGHT': 'GERADE', 'LEFT': 'LINKS', 'RIGHT': 'RECHTS', 'HARD LEFT': 'SCHARF LINKS', 'HARD RIGHT': 'SCHARF RECHTS',
+    'S-BEND': 'S-KURVE', 'HILLS': 'HÜGEL', 'TUBE': 'RÖHRE', 'FORK': 'GABELUNG', 'THE START NEEDS A PLAIN PIECE': 'DER START BRAUCHT EIN EINFACHES TEIL', 'NO ROOM FOR THAT PIECE HERE': 'HIER IST KEIN PLATZ FÜR DIESES TEIL',
+    'LINK COPIED — SEND IT TO A FRIEND': 'LINK KOPIERT — SCHICK IHN EINEM FREUND', 'TRACK SHARED': 'STRECKE GETEILT', 'SHARED TRACK LOADED — RACE IT!': 'GETEILTE STRECKE GELADEN — FAHR SIE!', 'Finish in the top 3.': 'Komm unter die Top 3.', 'Win a race.': 'Gewinne ein Rennen.',
     'Win a race without losing a life.': 'Gewinne ein Rennen, ohne ein Leben zu verlieren.', 'Pixel-poof 10 cats.': 'Pixel-poffe 10 Katzen.', 'Shoot down 25 UFOs.': 'Schieß 25 UFOs ab.',
     'Destroy 50 rivals.': 'Zerstöre 50 Rivalen.', 'Destroy a mothership.': 'Zerstöre ein Mutterschiff.', 'Fly through a star gate.': 'Flieg durch ein Sternentor.',
     'Collect all four power-up types.': 'Sammle alle vier Power-up-Arten.', 'Defeat the final boss and reach the disco.': 'Besiege den Endboss und erreiche die Disco.',
@@ -552,7 +556,7 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],
@@ -686,6 +690,61 @@
     const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
     return k < 0 ? FORK_SEP * smooth((k + FORK_LEAD) / FORK_LEAD) : k < len ? FORK_SEP : FORK_SEP * (1 - smooth((k - len) / FORK_MERGE));
   }
+  // ---- Track builder: a circuit made of 12 slots of 100 segments. A layout code is a theme digit (whose look, items and
+  // difficulty it borrows) plus one character per slot; '-' continues a two-slot piece (looping, fork).
+  const BUILDER_SLOTS = 12, SLOT_LEN = COUNT / BUILDER_SLOTS;
+  const PIECES = [
+    { id: '0', name: 'STRAIGHT', icon: '┃' }, { id: '1', name: 'LEFT', icon: '↰', curve: -.55 }, { id: '2', name: 'RIGHT', icon: '↱', curve: .55 },
+    { id: '3', name: 'HARD LEFT', icon: '⤺', curve: -1 }, { id: '4', name: 'HARD RIGHT', icon: '⤻', curve: 1 }, { id: '5', name: 'S-BEND', icon: '∿', wave: .8 },
+    { id: '6', name: 'HILLS', icon: '⛰', hills: true }, { id: '7', name: 'TUBE', icon: '◎', special: 1 }, { id: '8', name: 'CORKSCREW', icon: '🌀', special: 1 },
+    { id: '9', name: 'LOOPING', icon: '➰', special: 2, once: true }, { id: 'a', name: 'FORK', icon: 'Y', special: 2 },
+  ];
+  const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : `chroma-best-${trackIndex}`;
+  const pieceById = id => PIECES.find(p => p.id === id) || PIECES[0];
+  let customTrack = null, customRun = false; // customTrack: { theme, slots } with slots a normalised 12-character string
+  // Repairs any layout string: the start slot stays plain, two-slot pieces need room and get their '-', one looping only.
+  function normaliseSlots(raw) {
+    const out = [], chars = String(raw || '').slice(0, BUILDER_SLOTS).padEnd(BUILDER_SLOTS, '0').split('');
+    let looping = false;
+    for (let i = 0; i < BUILDER_SLOTS; i++) {
+      let p = PIECES.find(x => x.id === chars[i]) ? pieceById(chars[i]) : PIECES[0];
+      if (i === 0 && p.special) p = PIECES[0];
+      if (p.special === 2 && (i + 1 >= BUILDER_SLOTS || (p.once && looping))) p = PIECES[0];
+      if (p.once) looping = true;
+      out.push(p.id);
+      if (p.special === 2) { out.push('-'); i++; }
+    }
+    return out.join('');
+  }
+  const encodeTrack = c => `${c.theme}${c.slots}`;
+  function decodeTrack(code) {
+    const m = /^([0-9])([0-9a-]{12})$/.exec(String(code || '').trim().toLowerCase());
+    if (!m || Number(m[1]) >= tracks.length) return null;
+    return { theme: Number(m[1]), slots: normaliseSlots(m[2]) };
+  }
+  // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
+  function trackZones() {
+    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1] };
+    const z = { tubes: [], loopStart: -1, forks: [] };
+    [...customTrack.slots].forEach((id, i) => {
+      const at = i * SLOT_LEN;
+      if (id === '7' || id === '8') z.tubes.push({ start: at, len: SLOT_LEN, loop: id === '8' });
+      if (id === '9') z.loopStart = at;
+      if (id === 'a') { z.forks.push(z.tubes.length); z.tubes.push({ start: at + FORK_LEAD, len: 2 * SLOT_LEN - FORK_LEAD - FORK_MERGE, loop: true }); }
+    });
+    return z;
+  }
+  // Curves and hills of a custom layout, smoothed so the pieces flow into each other.
+  function customShape(slots, maxCurve, hill) {
+    const curve = [], y = [];
+    for (let i = 0; i < COUNT; i++) {
+      const p = pieceById(slots[Math.floor(i / SLOT_LEN)]), k = i % SLOT_LEN / SLOT_LEN;
+      curve.push(p.curve ? p.curve * maxCurve : p.wave ? Math.sin(k * TAU) * p.wave * maxCurve : 0);
+      y.push(p.hills ? (1 - Math.cos(k * TAU * 2)) / 2 * 1500 * hill : 0);
+    }
+    const smooth = (a, r) => a.map((_, i) => { let sum = 0; for (let j = -r; j <= r; j++) sum += a[mod(i + j, COUNT)]; return sum / (2 * r + 1); });
+    return { curve: smooth(curve, 14), y: smooth(y, 8) };
+  }
   const skyAltAt = (k, len) => k > 0 && k < len ? 4 * SKY_ALT * (k / len) * (1 - k / len) : 0; // the segment where the ring starts climbing
   // The gap at the top of the ring (radians round it) and the speed it takes to jump it.
   const LOOP_GAP = .5, LOOP_GAP_SPEED = 9000;
@@ -703,11 +762,16 @@
         pad: padPosition >= t.padStart && padPosition < t.padStart + t.padLength, padLane: Math.floor(i / t.padEvery) % 2 === 0 ? -.48 : .48,
         arch: i % Math.max(90, 150 - trackIndex * 6) === 30, tower: i % 9 === 0, p1: {}, p2: {} });
     });
+    if (customRun && customTrack) {
+      const shape = customShape(customTrack.slots, Math.max(...segments.map(s => Math.abs(s.curve))), Math.max(.8, t.hill));
+      segments.forEach((s, i) => { s.curve = shape.curve[i] * Math.min(1, i / 90); s.y = shape.y[i]; });
+    }
+    const zones = trackZones();
     driftCurve = Math.max(...segments.map(s => Math.abs(s.curve))) * .55;
     // Tubes and loopings: the road closes into a pipe you can drive all the way round (the screen turns with you).
     // In a looping the pipe twists once and carries you over the ceiling. Glowing boost orbs float on the walls and ceiling.
-    for (const zone of TUBE_ZONES) {
-      const start = Math.floor(zone.at * COUNT), y0 = segments[start].y, y1 = segments[mod(start + zone.len, COUNT)].y;
+    for (const zone of zones.tubes) {
+      const start = zone.start, y0 = segments[start].y, y1 = segments[mod(start + zone.len, COUNT)].y;
       for (let k = 0; k < zone.len; k++) {
         const s = segments[mod(start + k, COUNT)], orbSlot = !zone.loop && k > 20 && k < zone.len - TUBE_EXIT - 4 && k % 14 === 5;
         s.y = lerp(y0, y1, k / zone.len); s.pad = false; s.arch = false; s.tower = false; s.clear = true;
@@ -715,8 +779,9 @@
       }
     }
     // The looping zone is straight and level, so the ring stands on flat ground.
-    {
-      const start = Math.floor(LOOP_AT * COUNT), len = LOOP_IN + LOOP_ARC + LOOP_OUT, y0 = segments[start].y, y1 = segments[mod(start + len, COUNT)].y;
+    loopArcIndex = -1;
+    if (zones.loopStart >= 0) {
+      const start = zones.loopStart, len = LOOP_IN + LOOP_ARC + LOOP_OUT, y0 = segments[start].y, y1 = segments[mod(start + len, COUNT)].y;
       loopArcIndex = mod(start + LOOP_IN, COUNT);
       for (let k = 0; k < len; k++) {
         const s = segments[mod(start + k, COUNT)], ramp = k - LOOP_IN - LOOP_ARC - LOOP_FLAT;
@@ -726,9 +791,9 @@
         s.loop = { k: k - LOOP_IN }; // < 0 on the run-up, 0 … LOOP_ARC - 1 on the ring, beyond on the way out
       }
     }
-    {
-      const zone = TUBE_ZONES[1], start = Math.floor(zone.at * COUNT);
-      forkStartIndex = mod(start - FORK_LEAD, COUNT);
+    for (const [n, f] of zones.forks.entries()) {
+      const zone = zones.tubes[f], start = zone.start;
+      if (n === 0) forkStartIndex = mod(start - FORK_LEAD, COUNT);
       for (let k = -FORK_LEAD; k < zone.len + FORK_MERGE; k++) {
         const s = segments[mod(start + k, COUNT)], ring = k >= 14 && k < zone.len - 30 && (k - 14) % 12 === 0;
         s.arch = false; s.tower = false; // items and pads are stripped after placement (so the rest of the circuit keeps its layout)
@@ -798,7 +863,7 @@
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
     for (const s of segments) if (s.fork) { s.bank = 0; s.pad = false; s.clear = true; }
     for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
-    try { bestLap = Number(localStorage.getItem(`chroma-best-${trackIndex}`)) || 0; } catch { bestLap = 0; }
+    try { bestLap = Number(localStorage.getItem(bestKey())) || 0; } catch { bestLap = 0; }
   }
   function selectTrack(delta) {
     trackIndex = mod(trackIndex + delta, tracks.length); buildTrack();
@@ -2067,9 +2132,9 @@
   function startRace() {
     if (!downloadsReady()) return; // Enter key or gamepad while the start button still waits for the downloads
     resetCatChaos();
-    if (gameMode() === 'endless') { startEndless(); return; }
-    if (gameMode() === 'cup') prepareCupRace(); else cup = null;
-    if (trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
+    if (gameMode() === 'endless' && !customRun) { startEndless(); return; }
+    if (gameMode() === 'cup' && !customRun) prepareCupRace(); else cup = null;
+    if (!customRun && trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null;
@@ -2087,7 +2152,7 @@
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
-    $('hud-track').textContent = tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
+    $('hud-track').textContent = customRun ? `CUSTOM · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2104,6 +2169,7 @@
     }
   }
   function garage() {
+    if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
@@ -2291,7 +2357,7 @@
     const best = profile.stats.trial[trackIndex], record = !best || elapsed < best;
     if (record) profile.stats.trial[trackIndex] = elapsed;
     saveProfile(); addCredits(80, 'TIME TRIAL');
-    const fastest = Math.min(...laps); if (!bestLap || fastest < bestLap) { bestLap = fastest; try { localStorage.setItem(`chroma-best-${trackIndex}`, String(bestLap)); } catch {} }
+    const fastest = Math.min(...laps); if (!bestLap || fastest < bestLap) { bestLap = fastest; try { localStorage.setItem(bestKey(), String(bestLap)); } catch {} }
     $('result-eyebrow').textContent = `TIME TRIAL / ${tracks[trackIndex].name}`; $('result-title').textContent = record ? 'NEW BEST TIME!' : 'TIME TRIAL DONE.';
     $('result-position').textContent = '⏱'; $('result-time').textContent = formatTime(elapsed); $('result-lap').textContent = formatTime(fastest);
     $('result-record').textContent = record ? (best ? `✦ ${formatTime(best - elapsed)} faster than your old best` : '✦ First time set — now beat it!') : `Best: ${formatTime(best)}  ·  +${formatTime(elapsed - best)} behind`;
@@ -2305,7 +2371,7 @@
     addCredits(Math.max(0, (PILOT_COUNT + 1 - rank) * 10) + (rank <= 3 ? 100 : 0) + (rank === 1 ? 150 : 0), `P${rank} FINISH`);
     unlockAchievement('first-race'); if (rank <= 3) { unlockAchievement('podium'); mission('podium'); } if (rank === 1) { unlockAchievement('win'); if (!lostLifeThisRace) unlockAchievement('flawless'); }
     let unlockedNow = '';
-    if (rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
+    if (!customRun && rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
     if ((profile.unlocked || 1) >= tracks.length) unlockAchievement('unlock-all');
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished'; boosting = false; document.body.classList.remove('boosting'); document.body.classList.add('paused');
@@ -2317,10 +2383,10 @@
     $('result-record').textContent = record ? '✦ NEW CIRCUIT LAP RECORD' : 'Chase the perfect line. The next podium is yours.';
     if (unlockedNow) $('result-record').textContent = `🔓 NEW CIRCUIT UNLOCKED: ${unlockedNow}!` + (record ? '  ·  ✦ NEW LAP RECORD' : '');
     $('story-new').classList.toggle('hidden', !unlockedNow); if (unlockedNow) renderStoryButton();
-    if (record) { bestLap = fastest; try { localStorage.setItem(`chroma-best-${trackIndex}`, String(bestLap)); } catch {} }
+    if (record) { bestLap = fastest; try { localStorage.setItem(bestKey(), String(bestLap)); } catch {} }
     soundEffect(880, .6);
     invasionArmed = rank === 1;
-    advanceTrack = rank === 1 && !cup && trackIndex + 1 < tracks.length && !trackLocked(trackIndex + 1);
+    advanceTrack = rank === 1 && !cup && !customRun && trackIndex + 1 < tracks.length && !trackLocked(trackIndex + 1);
     if (advanceTrack && $('again').firstElementChild) $('again').firstElementChild.textContent = `NEXT TRACK: ${tracks[trackIndex + 1].name}`;
     if (cup) showCupResults();
     else if (rank === 1) { launchConfetti(); playFanfare(); robotSay('First place. Flawless victory', 'first-place'); }
@@ -4030,7 +4096,7 @@
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
     // beside the entry (the ring is drawn on its own). pull: how far the later segments move forward.
-    const footAhead = mod(loopArcIndex - base, COUNT) < 185 && !(segments[base].loop && segments[base].loop.k >= 0);
+    const footAhead = loopArcIndex >= 0 && mod(loopArcIndex - base, COUNT) < 185 && !(segments[base].loop && segments[base].loop.k >= 0);
     let pull = 0;
     for (let n = 0; n < 185 + (footAhead ? LOOP_ARC : 0); n++) {
       const index = mod(base + n, COUNT), s = segments[index], next = segments[mod(index + 1, COUNT)];
@@ -4635,7 +4701,7 @@
     frameClock = now / 1000; pollGamepad();
     const dt = previousTime ? Math.min((now - previousTime) / 1000, .05) : 1 / 60; previousTime = now;
     // One broken frame must not freeze the game: log the error and keep the loop running.
-    try { measureFps(dt); update(dt); render(); updateConfetti(dt); } catch (err) { recordError(err && err.message, `frame (${mode})`, err && err.stack); }
+    try { measureFps(dt); update(dt); render(); updateConfetti(dt); if (sharedPending) checkSharedTrack(); } catch (err) { recordError(err && err.message, `frame (${mode})`, err && err.stack); }
     requestAnimationFrame(frame);
   }
   // ==== Gamepad polling.
@@ -4817,7 +4883,7 @@
   renderLock();
   // ---- Home screen dialogs: settings and changelog.
   function openDialog(id) { $(id).classList.remove('hidden'); document.body.classList.add('dialog-open'); }
-  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
+  function closeDialogs() { ['settings-screen', 'mixer-screen', 'changelog-screen', 'shop-screen', 'trophy-screen', 'stats-screen', 'story-screen', 'missions-screen', 'builder-screen'].forEach(id => $(id).classList.add('hidden')); if ($('health-screen').classList.contains('hidden')) document.body.classList.remove('dialog-open'); }
   // Health warning: shown on every visit (not again after an in-app update reload within the same session).
   let healthSeen = false;
   try { healthSeen = sessionStorage.getItem('morbid-health-ok') === '1'; } catch { /* show it */ }
@@ -4966,6 +5032,110 @@
   });
   $('error-clear').addEventListener('click', () => { try { localStorage.removeItem(ERROR_KEY); } catch { /* ignore */ } $('error-report').classList.add('hidden'); renderErrorLog(); });
   renderErrorLog(); window.morbidErrors = { report: errorReport, list: readErrors };
+  // ==== Track builder: paint pieces into 12 slots, see the shape, race it, share it as a link (the layout is in the link).
+  let builderPick = '1';
+  const CUSTOM_KEY = 'morbid-custom-track';
+  function builderTrack() {
+    if (!customTrack) { try { customTrack = decodeTrack(localStorage.getItem(CUSTOM_KEY)); } catch { customTrack = null; } }
+    if (!customTrack) customTrack = { theme: Math.max(0, Math.min(trackIndex, (profile.unlocked || 1) - 1)), slots: normaliseSlots('0120375a-640') };
+    return customTrack;
+  }
+  function saveBuilder() { try { localStorage.setItem(CUSTOM_KEY, encodeTrack(builderTrack())); } catch { /* private mode */ } }
+  function paintSlot(i, id) {
+    const c = builderTrack(), chars = c.slots.split('');
+    if (i < 0 || i >= BUILDER_SLOTS) return false;
+    if (chars[i] === '-') i--; // painting over the second half of a two-slot piece replaces the whole piece
+    if (pieceById(chars[i]).special === 2) chars[i + 1] = '0';
+    if (pieceById(id).special === 2 && chars[i + 1] && pieceById(chars[i + 1]).special === 2) chars[i + 2] = '0';
+    if (pieceById(id).once) chars.forEach((x, j) => { if (x === id) { chars[j] = '0'; if (chars[j + 1] === '-') chars[j + 1] = '0'; } });
+    chars[i] = id; if (pieceById(id).special === 2 && i + 1 < BUILDER_SLOTS) chars[i + 1] = '-';
+    const before = c.slots; c.slots = normaliseSlots(chars.join('')); saveBuilder(); renderBuilder();
+    if (c.slots[i] !== id) builderNote(i === 0 ? 'THE START NEEDS A PLAIN PIECE' : 'NO ROOM FOR THAT PIECE HERE');
+    return c.slots !== before;
+  }
+  function randomTrack() {
+    const pool = '11223344556677889a', chars = ['0'];
+    for (let i = 1; i < BUILDER_SLOTS; i++) chars.push(pool[Math.floor(Math.random() * pool.length)]);
+    builderTrack().slots = normaliseSlots(chars.join('')); saveBuilder(); renderBuilder(); builderNote('');
+  }
+  function builderNote(text) { $('builder-note').textContent = text; }
+  function renderBuilder() {
+    const c = builderTrack(), slots = c.slots.split('');
+    $('builder-theme').textContent = tracks[c.theme].name;
+    $('builder-slots').innerHTML = slots.map((id, i) => {
+      const p = pieceById(id === '-' ? slots[i - 1] : id), cont = id === '-';
+      return `<button class="builder-slot${p.special ? ' special' : ''}${cont ? ' cont' : ''}" type="button" data-slot="${i}"><small>${i + 1}</small><i>${cont ? '↳' : p.icon}</i><span>${p.name}</span></button>`;
+    }).join('');
+    $('builder-pieces').innerHTML = PIECES.map(p => `<button class="builder-piece${p.id === builderPick ? ' selected' : ''}" type="button" data-piece="${p.id}"><i>${p.icon}</i><span>${p.name}</span></button>`).join('');
+    drawBuilderMap();
+  }
+  // The preview: the circuit seen from above (heading integrated along the curves); tubes, looping and forks marked.
+  function drawBuilderMap() {
+    const cv = $('builder-map'); if (!cv || typeof cv.getContext !== 'function') return;
+    const g = cv.getContext('2d'); if (!g || typeof g.beginPath !== 'function') return;
+    const c = builderTrack(), shape = customShape(c.slots, 1, 1), pts = [];
+    let x = 0, y = 0, a = -Math.PI / 2;
+    for (let i = 0; i < COUNT; i += 3) { pts.push([x, y, c.slots[Math.floor(i / SLOT_LEN)], i]); a += shape.curve[i] * 3 * TAU * .6 / SLOT_LEN; x += Math.cos(a); y += Math.sin(a); }
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), w = cv.width, h = cv.height;
+    const sc = Math.min((w - 40) / Math.max(1, Math.max(...xs) - Math.min(...xs)), (h - 40) / Math.max(1, Math.max(...ys) - Math.min(...ys)));
+    const ox = w / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * sc, oy = h / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * sc, P = p => [ox + p[0] * sc, oy + p[1] * sc];
+    g.clearRect(0, 0, w, h); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      const id = pts[i][2] === '-' ? c.slots[Math.floor(pts[i][3] / SLOT_LEN) - 1] : pts[i][2], [x0, y0] = P(pts[i - 1]), [x1, y1] = P(pts[i]);
+      const tube = id === '7' || id === '8', fork = id === 'a', loop = id === '9';
+      g.strokeStyle = tube ? (id === '8' ? '#ff4eb8' : '#4df8ff') : fork ? '#ffd23f' : loop ? '#ddff46' : '#e6e0f5'; g.lineWidth = tube ? 9 : 5;
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    }
+    const at = i => P(pts[Math.floor(i / 3)]);
+    [...c.slots].forEach((id, i) => {
+      if (id === '9') { const [lx, ly] = at(i * SLOT_LEN + 60); g.strokeStyle = '#ddff46'; g.lineWidth = 4; g.beginPath(); g.arc(lx, ly, 12, 0, TAU); g.stroke(); }
+      if (id === 'a') { const [fx, fy] = at(i * SLOT_LEN + 100); g.fillStyle = '#ffd23f'; g.font = 'bold 16px monospace'; g.fillText('Y', fx + 8, fy - 8); }
+    });
+    const [sx, sy] = P(pts[0]); g.fillStyle = '#ffffff'; g.fillRect(sx - 8, sy - 3, 16, 6); g.fillStyle = '#16131f'; g.fillRect(sx - 8, sy - 3, 4, 3); g.fillRect(sx, sy - 3, 4, 3); g.fillRect(sx - 4, sy, 4, 3); g.fillRect(sx + 4, sy, 4, 3);
+  }
+  function openBuilder(note) { builderTrack(); renderBuilder(); builderNote(note || ''); openDialog('builder-screen'); }
+  function raceCustom() {
+    const c = builderTrack(); closeDialogs();
+    customRun = true; trackIndex = c.theme; selectTrack(0); startRace();
+  }
+  function builderLink() {
+    const base = typeof location === 'object' && location ? `${location.origin}${location.pathname}` : '';
+    return `${base}#track=${encodeTrack(builderTrack())}`;
+  }
+  async function shareTrack() {
+    const url = builderLink();
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Morbid Racers track', text: 'Race my track!', url }); builderNote('TRACK SHARED'); return; }
+      await navigator.clipboard.writeText(url); builderNote('LINK COPIED — SEND IT TO A FRIEND');
+    } catch { builderNote(url); }
+  }
+  $('open-builder').addEventListener('click', () => openBuilder());
+  $('builder-slots').addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-slot]') : null; if (b) { paintSlot(Number(b.dataset.slot), builderPick); soundEffect(520, .05); } });
+  $('builder-pieces').addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-piece]') : null; if (b) { builderPick = b.dataset.piece; renderBuilder(); soundEffect(760, .04); } });
+  $('builder-prev').addEventListener('click', () => { const c = builderTrack(); c.theme = mod(c.theme - 1, Math.max(1, Math.min(tracks.length, profile.unlocked || 1))); saveBuilder(); renderBuilder(); });
+  $('builder-next').addEventListener('click', () => { const c = builderTrack(); c.theme = mod(c.theme + 1, Math.max(1, Math.min(tracks.length, profile.unlocked || 1))); saveBuilder(); renderBuilder(); });
+  $('builder-random').addEventListener('click', randomTrack);
+  $('builder-clear').addEventListener('click', () => { builderTrack().slots = normaliseSlots(''); saveBuilder(); renderBuilder(); builderNote(''); });
+  $('builder-share').addEventListener('click', shareTrack);
+  $('builder-race').addEventListener('click', raceCustom);
+  // A shared link (…#track=CODE) opens the builder with that track, ready to race, once the garage is free (after the
+  // health note and the start-up splash).
+  let sharedPending = false;
+  function checkSharedTrack() {
+    const b = document.body.classList;
+    if (mode !== 'menu' || b.contains('dialog-open') || b.contains('welcoming') || b.contains('splash-open')) return;
+    sharedPending = false; openBuilder('SHARED TRACK LOADED — RACE IT!');
+  }
+  function loadSharedTrack() {
+    const m = typeof location === 'object' && location && /[#&]track=([0-9a-z-]+)/i.exec(location.hash || '');
+    const shared = m && decodeTrack(m[1]);
+    if (!shared) return false;
+    customTrack = shared; saveBuilder(); sharedPending = true;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
+    return true;
+  }
+  window.morbidBuilder = { code: () => encodeTrack(builderTrack()), load: code => { const t = decodeTrack(code); if (t) { customTrack = t; saveBuilder(); } return !!t; }, paint: paintSlot, race: raceCustom, open: openBuilder, link: builderLink };
+  loadSharedTrack();
   // ==== Upgrade and paint shop.
   // ---- Upgrade shop in the garage.
   function renderShop() {
