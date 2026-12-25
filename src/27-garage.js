@@ -1,7 +1,7 @@
   // ==== Upgrade and paint shop.
   // ---- Upgrade shop in the garage.
   function renderShop() {
-    renderWorkshop();
+    renderWorkshop(); renderBountyButton();
     $('shop-credits').textContent = `${profile.credits} CR`;
     $('open-shop').textContent = `🛠 UPGRADES · ${profile.credits} CR`;
     $('shop-list').innerHTML = Object.entries(UPGRADES).map(([key, u]) => {

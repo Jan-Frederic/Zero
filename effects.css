@@ -729,3 +729,15 @@ body.license-result #result-position+span{visibility:hidden}
 .workshop-part b{font-size:11px;letter-spacing:1px}.workshop-part small{font-size:10px;line-height:1.35;color:#a9a0c4}.workshop-part em{font-style:normal;font-size:10px;color:#ddff46;letter-spacing:1px}
 .workshop-part.selected{border-color:#ddff46;background:#ddff4614}.workshop-part.locked em{color:#ffd35a}.workshop-part:disabled{opacity:.5;cursor:default}
 @media (max-width:600px){.workshop-top{grid-template-columns:1fr}.workshop-preview{width:100%;height:auto;aspect-ratio:300/252}.workshop-parts{grid-template-columns:1fr 1fr}}
+/* Bounty board: wanted posters with reward and deadline */
+.result-bounty{color:#ffd35a!important;white-space:pre-line}
+.dialog-card.bounty-card-wrap{width:min(820px,94vw)}
+.bounty-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.bounty-card{display:grid;gap:6px;justify-items:center;text-align:center;padding:12px 10px;background:linear-gradient(#2a1f0e,#160f06);border:1px solid #ffd35a55;font-family:var(--mono);color:#f4e6c4}
+.bounty-card.hot{border-color:#ff5a3c;box-shadow:0 0 18px #ff5a3c33}
+.bounty-card.claimed{opacity:.55;filter:grayscale(.6)}
+.bounty-wanted{font:800 13px/1 var(--display,sans-serif);letter-spacing:4px;color:#ffd35a}.bounty-card.hot .bounty-wanted{color:#ff7a5c}
+.bounty-face{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0c0a1a;border:2px solid var(--c,#ffd35a);color:var(--c,#ffd35a);font:800 12px/1 var(--mono);font-style:normal;font-size:26px}
+.bounty-face[style]{font-size:12px;letter-spacing:1px}
+.bounty-card b{font-size:12px;line-height:1.4;letter-spacing:1px}.bounty-card em{font-style:normal;font-size:20px;font-weight:800;color:#ddff46}.bounty-card small{font-size:11px;color:#c9b98f}
+@media (max-width:600px){.bounty-list{grid-template-columns:1fr}.bounty-card{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:12px}.bounty-face{grid-row:1/5;width:54px;height:54px}}

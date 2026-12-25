@@ -11,6 +11,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'hunter', icon: '🎯', name: 'BOUNTY HUNTER', info: 'Claim 5 bounties from the bounty board.' },
     { id: 'groove', icon: '🎵', name: 'IN THE GROOVE', info: 'Boost on the beat four times in a row.' },
     { id: 'demolition', icon: '🏗', name: 'DEMOLITION CREW', info: 'Crush 10 rivals under falling scenery.' },
     { id: 'gearhead', icon: '🔧', name: 'GEARHEAD', info: 'Fit a new part in all four workshop slots.' },
