@@ -11,6 +11,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'master', icon: '🌳', name: 'MASTER OF ONE', info: 'Learn every talent of one branch.' },
     { id: 'highroller', icon: '🎲', name: 'HIGH ROLLER', info: 'Win a bet with a 500 CR stake.' },
     { id: 'zen', icon: '◷', name: 'TIME BENDER', info: 'Use focus five times in one race.' },
     { id: 'grinder', icon: '🛤', name: 'RAIL RIDER', info: 'Grind rails for 4 seconds in one race.' },

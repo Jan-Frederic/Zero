@@ -65,7 +65,30 @@
   };
   const partOf = slot => { const sel = profile.parts && profile.parts[slot]; return PARTS[slot].find(p => p.id === sel) || PARTS[slot][0]; };
   // The product (multipliers) or the sum (additions) of a stat over the four equipped parts.
-  function partStat(stat) { let v = stat === 'laserCap' || stat === 'laserDmg' ? 0 : 1; for (const slot of PART_SLOTS) { const p = partOf(slot); if (p[stat] !== undefined) v = stat === 'laserCap' || stat === 'laserDmg' ? v + p[stat] : v * p[stat]; } return v; }
+  function partStat(stat) { let v = stat === 'laserCap' || stat === 'laserDmg' ? 0 : 1; for (const p of [...PART_SLOTS.map(partOf), ...ALL_TALENTS.filter(x => hasTalent(x.id))]) { if (p[stat] !== undefined) v = stat === 'laserCap' || stat === 'laserDmg' ? v + p[stat] : v * p[stat]; } return v; }
+  // Talent tree data (the tree itself is in 19-talents.js); talent stats fold into partStat like parts.
+  const TALENT_TREE = [
+    { id: 'hunter', name: 'HUNTER', icon: '🎯', color: '#ff4eb8', talents: [
+      { id: 'h1', name: 'EXTRA CELLS', info: '+2 laser cells', laserCap: 2 },
+      { id: 'h2', name: 'LONG SIGHT', info: '+25% laser reach', aim: 1.25 },
+      { id: 'h3', name: 'HOLLOW POINT', info: '+1 laser damage', laserDmg: 1 },
+      { id: 'h4', name: 'SCAVENGER', info: 'Every takedown reloads 3 laser cells' },
+    ] },
+    { id: 'acrobat', name: 'ACROBAT', icon: '🌀', color: '#ddff46', talents: [
+      { id: 'a1', name: 'SLIDE', info: '+30% drift bonus', drift: 1.3 },
+      { id: 'a2', name: 'SHOWBOAT', info: '+20% style points', style: 1.2 },
+      { id: 'a3', name: 'LONG CHAIN', info: 'Combos stay alive 1 s longer' },
+      { id: 'a4', name: 'FLOW STATE', info: 'Focus fills 50% faster', focus: 1.5 },
+    ] },
+    { id: 'survivor', name: 'SURVIVOR', icon: '🛡', color: '#4df8ff', talents: [
+      { id: 's1', name: 'THICK PLATING', info: '-10% damage', damage: .9 },
+      { id: 's2', name: 'NANO MESH', info: 'Shield regenerates 1% per second below half' },
+      { id: 's3', name: 'SALVAGE', info: 'Every takedown repairs 6% shield' },
+      { id: 's4', name: 'LAST STAND', info: 'Once per race a fatal hit leaves 10% shield' },
+    ] },
+  ];
+  const ALL_TALENTS = TALENT_TREE.flatMap(b => b.talents), TALENT_RESET = 200;
+  const hasTalent = id => !!(profile.talents && profile.talents.includes(id));
   // ---- Seasonal events by date: Halloween (15 Oct – 7 Nov) and winter (1 Dec – 6 Jan). ?season=… forces one for testing.
   const SEASONS = { halloween: { name: '🎃 HALLOWEEN EVENT', info: 'PUMPKIN UFOS · GHOST FOG · FREE PAINT: PUMPKIN PATCH' }, xmas: { name: '🎄 WINTER EVENT', info: 'SNOWFALL · SLIPPERY TRACKS · FREE PAINT: FROSTBITE' } };
   let seasonOverride = null;
@@ -119,7 +142,7 @@
       profile.xp -= xpForLevel(profile.level); const before = rankOf(profile.level); profile.level++;
       const rank = rankOf(profile.level);
       if (rank !== before) { profile.credits += RANK_BONUS; showCallout(`★ ${rank}`, '#ffd35a'); showMessage(`NEW RANK  /  +${RANK_BONUS} CR`, 2); }
-      else showCallout(`★ LEVEL ${profile.level}`, '#ffd35a');
+      else { showCallout(`★ LEVEL ${profile.level}`, '#ffd35a'); showMessage('LEVEL UP  /  +1 TALENT POINT', 1.6); }
       playToneSweep(500, 1600, .35, 'triangle', .05); buzz([20, 40, 20]);
     }
     saveProfile(); renderPilot();

@@ -10,10 +10,10 @@
   function resetStunts() { combo = null; style = 0; comboBest = 1; renderCombo(); }
   function stunt(name, pts) {
     if (mode !== 'racing') return;
-    addFocus(Math.min(18, pts / 8));
+    pts *= partStat('style'); addFocus(Math.min(18, pts / 8) * partStat('focus'));
     if (!combo) combo = { pts: 0, chain: 0, mult: 1, left: 0, last: '' };
     combo.chain++; combo.mult = Math.min(COMBO_MAX, 1 + Math.floor(combo.chain / 3));
-    combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME; combo.last = name;
+    combo.pts += Math.round(pts * combo.mult); combo.left = COMBO_TIME + (hasTalent('a3') ? 1 : 0); combo.last = name;
     if (combo.mult > comboBest) { comboBest = combo.mult; if (comboBest >= COMBO_MAX) unlockAchievement('combo5'); }
     renderCombo(); soundEffect(520 + Math.min(combo.chain, 15) * 45, .07, 'triangle');
     licenseStunt(name, combo.mult);
@@ -21,7 +21,7 @@
   function updateStunts(dt) {
     if (!combo || mode !== 'racing') return;
     combo.left -= dt;
-    if (combo.left <= 0) bankCombo(); else $('combo-bar').style.width = `${combo.left / COMBO_TIME * 100}%`;
+    if (combo.left <= 0) bankCombo(); else $('combo-bar').style.width = `${Math.min(100, combo.left / COMBO_TIME * 100)}%`;
   }
   function bankCombo() {
     if (!combo) return;
