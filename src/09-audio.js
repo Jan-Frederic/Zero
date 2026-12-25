@@ -7,6 +7,9 @@
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
   const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  // Clips for rarer moments (nemesis radio, track events) are not part of the first download: they load once sound is on.
+  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport']);
+  const VOICE_BOOT = VOICE_CLIPS.filter(clip => !VOICE_LATE.has(clip));
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
   const VOICE_DE = {
@@ -341,8 +344,8 @@
   let voicesLoaded = 0;
   // Downloads the announcer clips of the current language (counted for the start button).
   function prefetchVoices() {
-    if (typeof fetch !== 'function') { voicesLoaded = VOICE_CLIPS.length; return; }
-    for (const clip of VOICE_CLIPS) { const key = voiceKey(clip); fetchVoice(key).then(data => { voiceData.set(key, data); }).catch(() => {}).finally(() => { voicesLoaded++; }); }
+    if (typeof fetch !== 'function') { voicesLoaded = VOICE_BOOT.length; return; }
+    for (const clip of VOICE_BOOT) { const key = voiceKey(clip); fetchVoice(key).then(data => { voiceData.set(key, data); }).catch(() => {}).finally(() => { voicesLoaded++; }); }
   }
   // Language switched: fetch (and, with sound on, decode) the other set of clips in the background.
   function voiceLanguageChanged() {
@@ -351,13 +354,13 @@
     for (const clip of VOICE_CLIPS) { const key = voiceKey(clip); if (!voiceData.has(key)) fetchVoice(key).then(data => { voiceData.set(key, data); }).catch(() => {}); }
   }
   // ---- Download progress (soundtrack 85 %, voices 15 %) and the start button that waits for it.
-  const bootProgress = () => clamp(soundtrackProgress * .85 + voicesLoaded / VOICE_CLIPS.length * .15, 0, 1);
+  const bootProgress = () => clamp(soundtrackProgress * .85 + voicesLoaded / VOICE_BOOT.length * .15, 0, 1);
   // The start button waits until the soundtrack and all voice clips are on the device, so the music starts inside the
   // player's tap (Safari only allows that) and never stutters. A download that makes no progress for 25 s does not
   // lock the game: the button opens and the music streams instead.
   const DOWNLOAD_STALL = 25;
   let lastProgress = -1, lastProgressAt = 0, downloadsStalled = false;
-  const downloadsDone = () => soundtrackReady && voicesLoaded >= VOICE_CLIPS.length;
+  const downloadsDone = () => soundtrackReady && voicesLoaded >= VOICE_BOOT.length;
   const downloadsReady = () => downloadsDone() || downloadsStalled;
   function watchDownloads(now) {
     if (downloadsReady()) return;
