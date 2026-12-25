@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.46.0](https://github.com/Jan-Frederic/Zero/compare/v1.45.0...v1.46.0) (2026-12-25)
+
+### Features
+
+* pit lane, repair drone and visible ship damage ([3711105](https://github.com/Jan-Frederic/Zero/commit/3711105690ec0a5bd437ae6516d9f9c7fbaf9d1e))
+
 # [1.45.0](https://github.com/Jan-Frederic/Zero/compare/v1.44.0...v1.45.0) (2026-12-25)
 
 ### Features
