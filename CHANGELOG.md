@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.42.0](https://github.com/Jan-Frederic/Zero/compare/v1.41.0...v1.42.0) (2026-12-25)
+
+### Features
+
+* zero-g zone and teleporters; close dialogs before cutscenes ([314b71c](https://github.com/Jan-Frederic/Zero/commit/314b71ceb81a12ba4d7375e03f86b3368fc3f448))
+
 # [1.41.0](https://github.com/Jan-Frederic/Zero/compare/v1.40.0...v1.41.0) (2026-12-25)
 
 ### Features
