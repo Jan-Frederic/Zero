@@ -32,6 +32,18 @@
     { id: 'superstar', name: 'SUPERSTAR', trophy: 'lic-s', color: '#ff2fa8', dark: '#2a0a40', accent: '#ffd35a', pattern: 'flames' },
     { id: 'pumpkin', name: 'PUMPKIN PATCH', season: 'halloween', color: '#ff7a1a', dark: '#2a0e00', accent: '#7dff3a', pattern: 'spots' },
     { id: 'frost', name: 'FROSTBITE', season: 'xmas', color: '#e8f6ff', dark: '#1b4a7a', accent: '#ff3b55', pattern: 'stripes' },
+    { id: 'volta', name: 'VOLTA RED', sponsor: 'volta', color: '#e8141e', dark: '#3a0204', accent: '#ffffff', pattern: 'stripes' },
+    { id: 'orbital', name: 'ORBITAL BLUE', sponsor: 'orbital', color: '#1aa8ff', dark: '#04203a', accent: '#e8f8ff', pattern: 'spots' },
+    { id: 'noodle', name: 'NOODLE GOLD', sponsor: 'nebula', color: '#ffc21a', dark: '#4a2a00', accent: '#ff3b3b', pattern: 'flames' },
+    { id: 'prism', name: 'PRISMATIC', sponsor: 'prism', color: '#c77dff', dark: '#24083a', accent: '#7dffe8', pattern: 'spots' },
+  ];
+  // Sponsors (19-sponsors.js): a contract runs three races with one condition per race; fulfilled it pays a bonus and
+  // unlocks the sponsor's paint, broken it is gone.
+  const SPONSORS = [
+    { id: 'volta', name: 'VOLTA COLA', icon: '⚡', color: '#e8141e', rule: 'FINISH ON THE PODIUM IN EVERY RACE' },
+    { id: 'orbital', name: 'ORBITAL INSURANCE', icon: '🛡', color: '#1aa8ff', rule: 'NO DAMAGE ON LAP 1, TOP 10 FINISH' },
+    { id: 'nebula', name: 'NEBULA NOODLES', icon: '🍜', color: '#ffc21a', rule: 'TAKE DOWN 2 RIVALS IN EVERY RACE' },
+    { id: 'prism', name: 'PRISM OPTICS', icon: '🔺', color: '#c77dff', rule: 'SCORE 1500 STYLE IN EVERY RACE' },
   ];
   // ---- Workshop parts (19-workshop.js): four slots, each part changes the look of the ship and some stats.
   // Multipliers (top, handling, drain, damage, magnet, aim, drift) and additions (laserCap, laserDmg).
@@ -102,7 +114,7 @@
   }
   profile.paints = profile.paints || ['factory']; profile.chips = profile.chips || {}; profile.feuds = profile.feuds || {};
   const chipTotal = () => Object.values(profile.chips).reduce((sum, bits) => sum + (bits & 1) + (bits >> 1 & 1) + (bits >> 2 & 1), 0);
-  const paintOwned = p => p.cost === 0 || (p.season && p.season === season()) || profile.paints.includes(p.id) || (p.trophy && profile.achievements && profile.achievements[p.trophy]) || (p.chips && chipTotal() >= p.chips);
+  const paintOwned = p => p.cost === 0 || (p.season && p.season === season()) || profile.paints.includes(p.id) || (p.trophy && profile.achievements && profile.achievements[p.trophy]) || (p.chips && chipTotal() >= p.chips) || (p.sponsor && (profile.sponsorsDone || []).includes(p.sponsor));
   // drawShip appends alpha digits to colours ('#rrggbb' + '60'), so paints must be 6-digit hex.
   function hslHex(h, sat, l) {
     const k = n => (n + h / 30) % 12, a = sat * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
