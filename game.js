@@ -206,6 +206,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'grinder', icon: '🛤', name: 'RAIL RIDER', info: 'Grind rails for 4 seconds in one race.' },
     { id: 'hunter', icon: '🎯', name: 'BOUNTY HUNTER', info: 'Claim 5 bounties from the bounty board.' },
     { id: 'groove', icon: '🎵', name: 'IN THE GROOVE', info: 'Boost on the beat four times in a row.' },
     { id: 'demolition', icon: '🏗', name: 'DEMOLITION CREW', info: 'Crush 10 rivals under falling scenery.' },
@@ -653,6 +654,11 @@
     "Claim 5 bounties from the bounty board.": "Kassiere 5 Kopfgelder vom Kopfgeld-Board.",
     "TAKE DOWN A RIVAL IN ONE RACE": "SCHALTE IN EINEM RENNEN EINEN RIVALEN AUS",
     "CRUSH A RIVAL UNDER SCENERY": "BEGRAB EINEN RIVALEN UNTER DER KULISSE",
+    "GRINDING!": "GRINDEN!",
+    "GRIND": "GRIND",
+    "RAIL HOP": "SCHIENENSPRUNG",
+    "RAIL RIDER": "SCHIENENREITER",
+    "Grind rails for 4 seconds in one race.": "Grinde in einem Rennen insgesamt 4 Sekunden auf Schienen.",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -1278,7 +1284,7 @@
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
     for (const s of segments) if (s.fork) { s.bank = 0; s.pad = false; s.clear = true; }
     for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
-    placeDataChips(); placeProps();
+    placeDataChips(); placeProps(); placeRails();
     try { bestLap = Number(localStorage.getItem(bestKey())) || 0; } catch { bestLap = 0; }
   }
   // The circuit counter in the garage, with the gold rank once the circuit is won in New Game+.
@@ -2617,7 +2623,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; grind = null; grindCooldown = 0; grindTotal = 0; $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -3465,6 +3471,81 @@
   $('open-grand').addEventListener('click', raceGrandFinale);
   renderGrand();
   $('ending-close').addEventListener('click', () => { $('ending-screen').classList.add('hidden'); document.body.classList.remove('dialog-open'); });
+  // ==== Grind rails: glowing rails run along the road edge in stretches (some on both sides). Steer onto one and the
+  // ship locks on and grinds: faster, throwing sparks, and the grind time pays a GRIND stunt when you leave. Steering
+  // away jumps off; where rails run on both sides it hops across to the other rail instead (RAIL HOP).
+  const RAIL_LANE = .84, RAIL_LEN = 44, RAIL_MIN = 20, RAIL_HOP = .3;
+  let grind = null, grindCooldown = 0, grindTotal = 0;
+  function placeRails() {
+    for (const s of segments) delete s.rail;
+    if (customRun && customTrack) return;
+    // Structures (tubes, loops, forks, zones) and edge items rule a rail out; items in the middle of the road do not.
+    const inner = o => !o || Math.abs(o.lane) + (o.radius || .1) < RAIL_LANE - .1;
+    const free = s => !s.clear && !s.fork && !s.tube && !s.loop && !s.collapse && !s.zerog && !s.teleport && !s.pit && !s.chip && !s.prop && !s.shortcut && s.shortcutLead === undefined
+      && inner(s.hazard) && inner(s.trampoline) && inner(s.stargate) && inner(s.powerup);
+    let n = 0;
+    for (let i = START_GRID + 20; i < COUNT - RAIL_MIN - 4;) {
+      let run = 0; while (i + run < COUNT - 2 && run < RAIL_LEN + 4 && free(segments[i + run])) run++;
+      if (run < RAIL_MIN + 4) { i += run + 1; continue; }
+      const len = run - 4, sides = n % 2 === 1 ? [-1, 1] : [(n + trackIndex) % 2 ? 1 : -1];
+      for (let j = 0; j < len; j++) segments[i + 2 + j].rail = { sides, k: j, len };
+      n++; i += len + 90;
+    }
+  }
+  function endGrind(track) {
+    if (!grind) return;
+    const secs = time - grind.started;
+    if (secs > .3) stunt('GRIND', Math.round(30 + secs * 55));
+    grindTotal += secs; if (grindTotal >= 4) unlockAchievement('grinder');
+    playerX = grind.side * (RAIL_LANE - .1) * track.width; grind = null; grindCooldown = .5;
+  }
+  // Returns nothing: it moves the ship along the rail (and keeps its speed up) while grinding.
+  function updateGrind(dt, seg, track, steer) {
+    grindCooldown = Math.max(0, grindCooldown - dt);
+    const r = seg.rail;
+    if (grind && grind.hop) {
+      const h = grind.hop; h.t = Math.min(1, h.t + dt / RAIL_HOP);
+      playerX = lerp(h.from, h.to, h.t * h.t * (3 - 2 * h.t)) * track.width; jumpHeight = Math.max(jumpHeight, Math.sin(h.t * Math.PI) * 70);
+      if (h.t >= 1) { grind.side = -grind.side; grind.hop = null; grind.away = 0; stunt('RAIL HOP', 90); playToneSweep(900, 1800, .12, 'triangle', .04); }
+      return;
+    }
+    if (grind) {
+      if (!r || !r.sides.includes(grind.side) || mode !== 'racing') { endGrind(track); return; }
+      if (steer * grind.side < -.45) {
+        grind.away += dt;
+        if (grind.away > .16) {
+          if (r.sides.includes(-grind.side) && r.k < r.len - 4) grind.hop = { t: 0, from: grind.side * RAIL_LANE, to: -grind.side * RAIL_LANE };
+          else endGrind(track);
+          return;
+        }
+      } else grind.away = 0;
+      playerX = grind.side * RAIL_LANE * track.width;
+      if (!boosting) speed = Math.min(Math.max(speed, speed + 2600 * dt), 12400 * machines[shipIndex].top * topSpeed());
+      energy = Math.min(100, energy + dt * 6);
+      if (random(time * 97) < .7) particles.push({ x: W * .5 + grind.side * 42, y: H * .8, vx: -grind.side * random(time * 51) * 320 - 60 * grind.side, vy: -random(time * 71) * 380, life: .35, color: random(time * 33) > .5 ? '#ffd35a' : '#ffffff' });
+      return;
+    }
+    if (!r || grindCooldown > 0 || jumpHeight > 30 || mode !== 'racing') return;
+    for (const side of r.sides) {
+      if (Math.abs(playerX - side * RAIL_LANE * track.width) < .07 * track.width) {
+        grind = { side, started: time, away: 0, hop: null }; playerX = side * RAIL_LANE * track.width;
+        playToneSweep(300, 700, .18, 'sawtooth', .04); showMessage('GRINDING!', .6); buzz([15]);
+        return;
+      }
+    }
+  }
+  // The rail: a glowing bar on short posts along the road edge.
+  function drawRail(s, a, b, t) {
+    if (a.w < 2) return;
+    const h = k => k.w * .035;
+    for (const side of s.rail.sides) {
+      const ax = a.x + a.w * side * RAIL_LANE, bx = b.x + b.w * side * RAIL_LANE, color = grind && grind.side === side ? '#ffd35a' : t.second;
+      if (s.rail.k % 3 === 0) line(ax, a.y, ax, a.y - h(a), '#8a8ab0', Math.max(1, a.w * .012));
+      line(ax, a.y - h(a), bx, b.y - h(b), color + '55', Math.max(2, a.w * .045));
+      line(ax, a.y - h(a), bx, b.y - h(b), color, Math.max(1, a.w * .018));
+      if (s.rail.k === 0 || s.rail.k === s.rail.len - 1) { ctx.fillStyle = color; ctx.fillRect(ax - a.w * .012, a.y - h(a) - a.w * .012, a.w * .024, a.w * .024); }
+    }
+  }
   // ==== Two race modes: knock-out and checkpoint rush.
   // ---- Knock-out: six laps; each time the player crosses the line the back of the field is out, until four are left.
   const KO_KEEP = [24, 18, 12, 8, 4];
@@ -4667,6 +4748,7 @@
     if (updateLoop(seg, track)) { updateHUD(); return; }
     updatePit(dt, seg, track); updateRepairDrone(dt);
     if (updateTrackBoss(dt, seg, track) || updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
+    updateGrind(dt, seg, track, steer);
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
     else if (!fseg.tube && !floatingAt(seg) && Math.abs(playerX) > edgeLimit) {
@@ -6148,6 +6230,7 @@
           roadStrip(a, b, s.padLane - .29, s.padLane + .29, s.index % 3 === 0 || bp > .6 ? '#d1ffff' : '#15bccc');
           if (s.index % 3 === 1) { const cx = b.x + b.w * s.padLane; polygon([[cx - b.w * .18, a.y], [cx, b.y], [cx + b.w * .18, a.y], [cx, lerp(a.y, b.y, .5)]], '#a5ffff'); }
         }
+        if (s.rail) drawRail(s, a, b, t);
         if (s.shortcutLead !== undefined && mode !== 'menu') drawShortcutLead(s);
         if (s.shortcut && mode !== 'menu' && s.depth > 3) drawShortcut(s);
         if (side > 0 && s.fork.k >= -8 && s.fork.k < 3) drawSkyRamp(s, a, b);
