@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.51.0](https://github.com/Jan-Frederic/Zero/compare/v1.50.0...v1.51.0) (2026-12-25)
+
+### Features
+
+* stunt combos and style grades ([8a0bdd5](https://github.com/Jan-Frederic/Zero/commit/8a0bdd50dde6fb9b153321cdcf1126670ef22b20))
+
 # [1.50.0](https://github.com/Jan-Frederic/Zero/compare/v1.49.0...v1.50.0) (2026-12-25)
 
 ### Features
