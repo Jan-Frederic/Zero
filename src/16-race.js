@@ -2,9 +2,9 @@
   function startRace() {
     if (!downloadsReady()) return; // Enter key or gamepad while the start button still waits for the downloads
     resetCatChaos();
-    if (gameMode() === 'endless') { startEndless(); return; }
-    if (gameMode() === 'cup') prepareCupRace(); else cup = null;
-    if (trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
+    if (gameMode() === 'endless' && !customRun) { startEndless(); return; }
+    if (gameMode() === 'cup' && !customRun) prepareCupRace(); else cup = null;
+    if (!customRun && trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null;
@@ -22,7 +22,7 @@
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
-    $('hud-track').textContent = tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
+    $('hud-track').textContent = customRun ? `CUSTOM · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -39,6 +39,7 @@
     }
   }
   function garage() {
+    if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
@@ -226,7 +227,7 @@
     const best = profile.stats.trial[trackIndex], record = !best || elapsed < best;
     if (record) profile.stats.trial[trackIndex] = elapsed;
     saveProfile(); addCredits(80, 'TIME TRIAL');
-    const fastest = Math.min(...laps); if (!bestLap || fastest < bestLap) { bestLap = fastest; try { localStorage.setItem(`chroma-best-${trackIndex}`, String(bestLap)); } catch {} }
+    const fastest = Math.min(...laps); if (!bestLap || fastest < bestLap) { bestLap = fastest; try { localStorage.setItem(bestKey(), String(bestLap)); } catch {} }
     $('result-eyebrow').textContent = `TIME TRIAL / ${tracks[trackIndex].name}`; $('result-title').textContent = record ? 'NEW BEST TIME!' : 'TIME TRIAL DONE.';
     $('result-position').textContent = '⏱'; $('result-time').textContent = formatTime(elapsed); $('result-lap').textContent = formatTime(fastest);
     $('result-record').textContent = record ? (best ? `✦ ${formatTime(best - elapsed)} faster than your old best` : '✦ First time set — now beat it!') : `Best: ${formatTime(best)}  ·  +${formatTime(elapsed - best)} behind`;
@@ -240,7 +241,7 @@
     addCredits(Math.max(0, (PILOT_COUNT + 1 - rank) * 10) + (rank <= 3 ? 100 : 0) + (rank === 1 ? 150 : 0), `P${rank} FINISH`);
     unlockAchievement('first-race'); if (rank <= 3) { unlockAchievement('podium'); mission('podium'); } if (rank === 1) { unlockAchievement('win'); if (!lostLifeThisRace) unlockAchievement('flawless'); }
     let unlockedNow = '';
-    if (rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
+    if (!customRun && rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
     if ((profile.unlocked || 1) >= tracks.length) unlockAchievement('unlock-all');
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished'; boosting = false; document.body.classList.remove('boosting'); document.body.classList.add('paused');
@@ -252,10 +253,10 @@
     $('result-record').textContent = record ? '✦ NEW CIRCUIT LAP RECORD' : 'Chase the perfect line. The next podium is yours.';
     if (unlockedNow) $('result-record').textContent = `🔓 NEW CIRCUIT UNLOCKED: ${unlockedNow}!` + (record ? '  ·  ✦ NEW LAP RECORD' : '');
     $('story-new').classList.toggle('hidden', !unlockedNow); if (unlockedNow) renderStoryButton();
-    if (record) { bestLap = fastest; try { localStorage.setItem(`chroma-best-${trackIndex}`, String(bestLap)); } catch {} }
+    if (record) { bestLap = fastest; try { localStorage.setItem(bestKey(), String(bestLap)); } catch {} }
     soundEffect(880, .6);
     invasionArmed = rank === 1;
-    advanceTrack = rank === 1 && !cup && trackIndex + 1 < tracks.length && !trackLocked(trackIndex + 1);
+    advanceTrack = rank === 1 && !cup && !customRun && trackIndex + 1 < tracks.length && !trackLocked(trackIndex + 1);
     if (advanceTrack && $('again').firstElementChild) $('again').firstElementChild.textContent = `NEXT TRACK: ${tracks[trackIndex + 1].name}`;
     if (cup) showCupResults();
     else if (rank === 1) { launchConfetti(); playFanfare(); robotSay('First place. Flawless victory', 'first-place'); }

@@ -38,6 +38,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `24-gamepad.js` | gamepad polling |
 | `25-input.js` | keyboard, buttons and touch gestures |
 | `26-dialogs.js` | settings wiring, stats/profile transfer, health warning, changelog, easter egg |
+| `26-track-builder.js` | track builder: 12 slots of pieces, top-down preview, race a custom layout, share it as a `#track=` link |
 | `27-garage.js` | upgrade and paint shop |
 | `28-share.js` | share card |
 | `29-cat-chaos.js` | cats leaping at the screen, the black hole and the maze with the terminator cats |

@@ -210,7 +210,7 @@
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
     // beside the entry (the ring is drawn on its own). pull: how far the later segments move forward.
-    const footAhead = mod(loopArcIndex - base, COUNT) < 185 && !(segments[base].loop && segments[base].loop.k >= 0);
+    const footAhead = loopArcIndex >= 0 && mod(loopArcIndex - base, COUNT) < 185 && !(segments[base].loop && segments[base].loop.k >= 0);
     let pull = 0;
     for (let n = 0; n < 185 + (footAhead ? LOOP_ARC : 0); n++) {
       const index = mod(base + n, COUNT), s = segments[index], next = segments[mod(index + 1, COUNT)];
@@ -815,6 +815,6 @@
     frameClock = now / 1000; pollGamepad();
     const dt = previousTime ? Math.min((now - previousTime) / 1000, .05) : 1 / 60; previousTime = now;
     // One broken frame must not freeze the game: log the error and keep the loop running.
-    try { measureFps(dt); update(dt); render(); updateConfetti(dt); } catch (err) { recordError(err && err.message, `frame (${mode})`, err && err.stack); }
+    try { measureFps(dt); update(dt); render(); updateConfetti(dt); if (sharedPending) checkSharedTrack(); } catch (err) { recordError(err && err.message, `frame (${mode})`, err && err.stack); }
     requestAnimationFrame(frame);
   }

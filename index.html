@@ -63,7 +63,7 @@
       <div class="circuit-heading"><div><span id="track-type" class="small-label pink">THE ELECTRIC METROPOLIS</span><h2 id="track-name">NEON HORIZON</h2></div><div class="track-arrows"><button id="prev-track" aria-label="Previous circuit">←</button><button id="next-track" aria-label="Next circuit">→</button></div></div>
       <div id="track-lock" class="track-lock"></div>
       <div id="daily" class="daily"><span class="small-label">📅 DAILY CHALLENGE</span><b id="daily-text">—</b><small id="daily-meta"></small><button id="daily-go" class="setup-option daily-go" type="button">GO ›</button></div><button id="open-missions" class="missions-button" type="button">🎯 WEEKLY MISSIONS 0/3 ›</button><div class="track-stats"><div><span>CLASS</span><strong id="track-class">HYPER</strong></div><div><span>DISTANCE</span><strong>7.2 <small>KM</small></strong></div><div><span>DIFFICULTY</span><strong id="difficulty" class="difficulty">▰▰▰<em>▰▰▰▰▰</em></strong></div></div>
-      <div class="home-actions"><button id="open-shop" class="home-action" type="button">🛠 UPGRADES</button><button id="open-story" class="home-action home-action-story" type="button">📖 STORY</button><button id="open-trophies" class="home-action home-action-trophy" type="button">🏆 TROPHIES</button><button id="open-stats" class="home-action" type="button">📊 STATS</button><button id="open-settings" class="home-action" type="button">⚙ SETTINGS</button><button id="open-changelog" class="home-action" type="button">☰ CHANGELOG</button></div>
+      <div class="home-actions"><button id="open-shop" class="home-action" type="button">🛠 UPGRADES</button><button id="open-story" class="home-action home-action-story" type="button">📖 STORY</button><button id="open-trophies" class="home-action home-action-trophy" type="button">🏆 TROPHIES</button><button id="open-builder" class="home-action home-action-wide builder-open" type="button">🧱 TRACK BUILDER</button><button id="open-stats" class="home-action" type="button">📊 STATS</button><button id="open-settings" class="home-action" type="button">⚙ SETTINGS</button><button id="open-changelog" class="home-action" type="button">☰ CHANGELOG</button></div>
     </aside>
     <div class="scene-label"><span class="live-dot"></span> LIVE CIRCUIT FEED <b id="feed-label">NIGHT CITY // 2097</b></div>
   </main>
@@ -110,6 +110,16 @@
   <section id="missions-screen" class="modal hidden" role="dialog" aria-label="Weekly missions"><div class="modal-card dialog-card"><span id="missions-week" class="eyebrow">WEEK</span><h2>MISSIONS</h2>
       <div id="missions-list" class="missions-list"></div>
       <button class="start-button" type="button" data-close-dialog><span>BACK TO THE GARAGE</span><b>✓</b></button></div></section>
+  <section id="builder-screen" class="modal hidden" role="dialog" aria-label="Track builder"><div class="modal-card dialog-card builder-card"><span class="eyebrow">BUILD · RACE · SHARE</span><h2>TRACK BUILDER</h2>
+      <div class="builder-theme"><button id="builder-prev" class="setup-option" type="button" aria-label="Previous look">‹</button><b id="builder-theme">NEON HORIZON</b><button id="builder-next" class="setup-option" type="button" aria-label="Next look">›</button></div>
+      <canvas id="builder-map" class="builder-map" width="640" height="240"></canvas>
+      <div id="builder-slots" class="builder-slots"></div>
+      <span class="small-label builder-hint">PICK A PIECE, THEN TAP A SLOT</span>
+      <div id="builder-pieces" class="builder-pieces"></div>
+      <div class="builder-actions"><button id="builder-random" class="setup-option" type="button">🎲 RANDOM</button><button id="builder-clear" class="setup-option" type="button">⌫ CLEAR</button><button id="builder-share" class="setup-option" type="button">🔗 SHARE LINK</button></div>
+      <div id="builder-note" class="setup-note"></div>
+      <button id="builder-race" class="start-button" type="button"><span>RACE THIS TRACK</span><b>↗</b></button>
+      <button class="text-button" type="button" data-close-dialog>BACK TO THE GARAGE</button></div></section>
   <section id="stats-screen" class="modal hidden" role="dialog" aria-label="Statistics"><div class="modal-card dialog-card"><span class="eyebrow">PILOT RECORD</span><h2>STATS</h2>
       <div id="stats-list" class="stats-list"></div>
       <div class="shop-balance paint-head">MOVE YOUR PROGRESS<small>Export a code on this device and import it on another one — credits, upgrades, paints, trophies, circuits, records and settings come along.</small></div>

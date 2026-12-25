@@ -3,6 +3,7 @@ interface Window {
   webkitAudioContext: typeof AudioContext;
   morbidBusy: () => boolean;
   morbidSettings: { set(key: string, value: string): void; get(key: string): unknown };
+  morbidBuilder: { code(): string; load(code: string): boolean; paint(slot: number, piece: string): boolean; race(): void; open(note?: string): void; link(): string };
   morbidShop: unknown; morbidProfile: unknown; morbidI18n: unknown; morbidMutators: unknown;
   morbidShips: unknown; morbidStory: unknown; morbidSeason: unknown; morbidPhoto: unknown; morbidMissions: unknown; morbidErrors: unknown;
 }
