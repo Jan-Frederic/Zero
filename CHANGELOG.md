@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.44.0](https://github.com/Jan-Frederic/Zero/compare/v1.43.0...v1.44.0) (2026-12-25)
+
+### Features
+
+* bridge, zero-g, portal and mech builder pieces plus a weekly track ([846ce44](https://github.com/Jan-Frederic/Zero/commit/846ce447177f1361d496cd94498f28fddb92532b))
+
 # [1.43.0](https://github.com/Jan-Frederic/Zero/compare/v1.42.0...v1.43.0) (2026-12-25)
 
 ### Features
