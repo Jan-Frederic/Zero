@@ -20,7 +20,7 @@
     armFeud(); resetStunts(); $('result-style').classList.add('hidden');
     endlessRun = false; trialRun = gameMode() === 'trial'; survival = gameMode() === 'survival' ? { level: 1 } : null;
     knockout = gameMode() === 'knockout' && !customRun ? { out: 0 } : null; cpRun = gameMode() === 'checkpoint' && !customRun ? { left: CP_START, count: 0 } : null; document.body.classList.remove('ko-danger', 'cp-low');
-    $('lap-total').textContent = survival || cpRun ? '∞' : String(LAP_COUNT).padStart(2, '0');
+    startEscape(); $('lap-total').textContent = survival || cpRun || escapeRun ? '∞' : String(LAP_COUNT).padStart(2, '0');
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
@@ -43,7 +43,7 @@
     }
   }
   function garage() {
-    abandonBet(); abandonSponsor(); resetEpochs(); renderTalentButton(); renderMirror(); renderWeekly();
+    abandonBet(); abandonSponsor(); resetEpochs(); escapeRun = null; curveWarp = 1; document.body.classList.remove('hole-near'); renderGameMode(); renderTalentButton(); renderMirror(); renderWeekly();
     grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
@@ -225,6 +225,7 @@
     recordRaceStats(false);
     if (survival) { finishSurvival(); return; }
     if (cpRun) { finishCheckpoint(); return; }
+    if (escapeRun) { finishEscape(); return; }
     if (licRun) { finishLicense(false); return; }
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished';

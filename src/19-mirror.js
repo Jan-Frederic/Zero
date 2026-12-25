@@ -3,7 +3,7 @@
   // shows the medal and record under the circuit and switches between the two with one tap.
   const MIRROR_MEDALS = ['', '🥉', '🥈', '🥇'], MIRROR_NAMES = ['', 'BRONZE', 'SILVER', 'GOLD'];
   const mirrored = () => mutator('mirror') || mutator('ngplus');
-  const mirrorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const mirrorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun && !escapeRun;
   const mirrorMedal = i => (profile.mirror && profile.mirror[i]) || 0;
   function mirrorBest(i) { try { return Number(localStorage.getItem(trackBestKey(i) + '-mirror')) || 0; } catch { return 0; } }
   // At the finish of a mirrored race: the medal for the rank (kept if better than before).

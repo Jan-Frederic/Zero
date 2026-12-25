@@ -208,7 +208,7 @@
     const pd = mod(position + 1050, LENGTH), pf = segments[Math.floor(pd / SEG)].fork;
     const forkCam = forkSide && pf ? forkSide * forkSep(pf.k + pd % SEG / SEG, pf.len) * t.width : 0;
     const cameraY = elevation + 1030 + skyAlt + zeroAlt + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + forkCam + (photo ? photo.x : 0) + finishPan;
-    let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
+    let x = 0, dx = -segments[base].curve * curveWarp * percent, clipY = H + 500, ring = null;
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
     // beside the entry (the ring is drawn on its own). pull: how far the later segments move forward.
@@ -228,7 +228,7 @@
         f.on = sa > 0 || sb > 0;
         if (f.on) for (const side of [-1, 1]) { const q = f.q[side > 0 ? 1 : 0]; project(q.p1, x - camX * ROAD + side * sa, s.y, z, cameraY); project(q.p2, x + dx - camX * ROAD + side * sb, next.y, z + SEG, cameraY); }
       }
-      x += dx; dx += s.curve;
+      x += dx; dx += s.curve * curveWarp;
       s.clip = clipY; s.depth = n - pull / SEG;
       if (z <= DEPTH || s.p2.y >= s.p1.y || s.p2.y >= clipY) continue;
       visible.push(s); clipY = s.p2.y;
@@ -951,6 +951,7 @@
     const groundShipY = isMenu ? H * .73 : H * .79 + (photo ? photo.h * H * .12 : 0), shipY = groundShipY - jumpHeight;
     const shipSize = Math.min(W * (isMenu ? .085 : .074), isMenu ? 130 : 110);
     if (mutator('night') && !isMenu) drawNight(shipX, shipY);
+    if (mode === 'racing') drawEscapeHole();
     if (mode === 'wrecked' && wreckBurst) drawExplosion(shipX, shipY, shipSize * .9, wreckBurst);
     else if (mode === 'respawning' || mode === 'blackhole' || (photo && photo.hideShip) || (time < raceInvulnUntil && Math.sin(time * 40) < 0)) { /* exploded / blinking / hidden for a photo */ }
     else {

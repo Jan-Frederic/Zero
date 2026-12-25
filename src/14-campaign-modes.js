@@ -18,12 +18,12 @@
     if (finished && !trialRun) { if (rank === 1) st.wins = (st.wins || 0) + 1; if (rank <= 3) st.podiums = (st.podiums || 0) + 1; }
     saveProfile();
   }
-  const GAME_MODES = { race: 'GRAND PRIX', cup: 'CHAMPIONSHIP', trial: 'TIME TRIAL', survival: 'SURVIVAL', endless: 'ENDLESS BOSSES', knockout: 'KNOCK-OUT', checkpoint: 'CHECKPOINT RUSH' };
+  const GAME_MODES = { race: 'GRAND PRIX', cup: 'CHAMPIONSHIP', trial: 'TIME TRIAL', survival: 'SURVIVAL', endless: 'ENDLESS BOSSES', knockout: 'KNOCK-OUT', checkpoint: 'CHECKPOINT RUSH', escape: 'BLACK HOLE ESCAPE' };
   const gameMode = () => GAME_MODES[settings.gameMode] ? settings.gameMode : 'race';
   function renderGameMode() {
     document.body.classList.toggle('mode-cup', gameMode() === 'cup'); document.body.classList.toggle('mode-trial', gameMode() === 'trial'); document.body.classList.toggle('mode-endless', gameMode() === 'endless');
     const best = profile.stats.trial && profile.stats.trial[trackIndex];
-    if ($('mode-info')) $('mode-info').textContent = gameMode() === 'trial' ? `NO RIVALS, NO UFOS · BEST ${best ? formatTime(best) : '— —:—'}` : gameMode() === 'endless' ? `BOSS AFTER BOSS UNTIL YOU FALL · RECORD ${profile.stats.endlessBest || 0} WAVES` : gameMode() === 'survival' ? `ENDLESS TRACK, FASTER EVERY 30 S · RECORD ${(profile.stats.survivalBest || 0).toFixed(1)} KM` : gameMode() === 'knockout' ? `${LAP_COUNT} LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS ${profile.stats.koWins || 0}` : gameMode() === 'checkpoint' ? `BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD ${(profile.stats.cpBest || {})[trackIndex] || 0} CHECKPOINTS` : gameMode() === 'cup' ? `4 RACES · F1 POINTS · ${cupTracks().map(i => tracks[i].name).join(' → ')}` : `${PILOT_COUNT} PILOTS · ${LAP_COUNT} LAPS · WIN TO FACE THE INVASION`;
+    if ($('mode-info')) $('mode-info').textContent = gameMode() === 'trial' ? `NO RIVALS, NO UFOS · BEST ${best ? formatTime(best) : '— —:—'}` : gameMode() === 'endless' ? `BOSS AFTER BOSS UNTIL YOU FALL · RECORD ${profile.stats.endlessBest || 0} WAVES` : gameMode() === 'survival' ? `ENDLESS TRACK, FASTER EVERY 30 S · RECORD ${(profile.stats.survivalBest || 0).toFixed(1)} KM` : gameMode() === 'knockout' ? `${LAP_COUNT} LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS ${profile.stats.koWins || 0}` : gameMode() === 'checkpoint' ? `BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD ${(profile.stats.cpBest || {})[trackIndex] || 0} CHECKPOINTS` : gameMode() === 'escape' ? `OUTRUN THE BLACK HOLE · THE TRACK GETS WILDER · RECORD ${(profile.stats.escapeBest || 0).toFixed(1)} KM` : gameMode() === 'cup' ? `4 RACES · F1 POINTS · ${cupTracks().map(i => tracks[i].name).join(' → ')}` : `${PILOT_COUNT} PILOTS · ${LAP_COUNT} LAPS · WIN TO FACE THE INVASION`;
     renderLock();
   }
   // ---- Championship: four circuits in a row, F1 points for every pilot, standings after each race, a ceremony at the end.

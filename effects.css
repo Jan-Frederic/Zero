@@ -795,3 +795,6 @@ body.era-2::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
 .sponsor em{display:block;font:normal 10px var(--mono);color:#ddff46}
 .sponsor-card #sponsor-status{color:#ffd35a}
 @media (max-width:600px){.sponsor{grid-template-columns:auto 1fr}.sponsor .setup-option{grid-column:1/-1}}
+/* Black hole escape: a pulsing purple warning frame when the hole is close */
+body.hole-near::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 120px 30px #6a1aff88;animation:hole-pulse .6s ease-in-out infinite alternate}
+@keyframes hole-pulse{from{opacity:.55}to{opacity:1}}

@@ -241,6 +241,7 @@
     { id: 'clock', icon: '⏳', name: 'BEAT THE CLOCK', info: 'Pass 30 checkpoints in one checkpoint rush.' },
     { id: 'grand', icon: '👑', name: 'ZERO POINT', info: 'Win the grand finale.' },
     { id: 'gold', icon: '🥇', name: 'GOLD RANK', info: 'Win every circuit in New Game+.' },
+    { id: 'horizon', icon: '🌀', name: 'SPAGHETTIFIED', info: 'Outrun the black hole for 10 km in one escape.' },
     { id: 'ambassador', icon: '📝', name: 'BRAND AMBASSADOR', info: 'Fulfil a sponsor contract.' },
     { id: 'chrono', icon: '⌛', name: 'TIME TRAVELLER', info: 'Race through four eras in one epoch race.' },
     { id: 'glass', icon: '⇋', name: 'LOOKING GLASS', info: 'Win gold mirror medals on three circuits.' },
@@ -793,6 +794,14 @@
     "BRAND AMBASSADOR": "MARKENBOTSCHAFTER",
     "Fulfil a sponsor contract.": "Erfülle einen Sponsorenvertrag.",
     "CONTRACT LOST": "VERTRAG VERLOREN",
+    "🕳 ESCAPE": "🕳 FLUCHT",
+    "BLACK HOLE ESCAPE": "FLUCHT VORM SCHWARZEN LOCH",
+    "SWALLOWED.": "VERSCHLUCKT.",
+    "SWALLOWED BY THE BLACK HOLE": "VOM SCHWARZEN LOCH VERSCHLUCKT",
+    "Outrun the black hole for 10 km in one escape.": "Entkomme dem Schwarzen Loch in einer Flucht 10 km weit.",
+    "SPAGHETTIFIED": "SPAGHETTIFIZIERT",
+    "TIME SURVIVED": "ÜBERLEBT",
+    "TRACK WARP": "STRECKEN-WARP",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -996,6 +1005,14 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^OUTRUN THE BLACK HOLE · THE TRACK GETS WILDER · RECORD ([\d.]+) KM$/, 'ENTKOMM DEM SCHWARZEN LOCH · DIE STRECKE WIRD IMMER WILDER · REKORD $1 KM'],
+    [/^THE TRACK TWISTS  \/  CURVES ×([\d.]+)$/, 'DIE STRECKE VERDREHT SICH  /  KURVEN ×$1'],
+    [/^🕳 WARP (\d+)$/, '🕳 WARP $1'],
+    [/^BLACK HOLE ESCAPE \/ (.+)$/, (m, t) => `FLUCHT VORM SCHWARZEN LOCH / ${t}`],
+    [/^WARP (\d+)  ·  (\d+) RIVALS SWALLOWED$/, 'WARP $1  ·  $2 RIVALEN VERSCHLUCKT'],
+    [/^([\d.]+) KM ESCAPED$/, '$1 KM ENTKOMMEN'],
+    [/^✦ ([\d.]+) KM — NEW RECORD$/, '✦ $1 KM — NEUER REKORD'],
+    [/^([\d.]+) KM  ·  RECORD ([\d.]+) KM$/, '$1 KM  ·  REKORD $2 KM'],
     [/^📝 CONTRACT LOST: (.+?)  ·  (.+)$/, (m, n, r) => `📝 VERTRAG VERLOREN: ${n}  ·  ${tr(r)}`],
     [/^📝 CONTRACT FULFILLED: (.+?)  ·  \+(\d+) CR  ·  🎨 (.+)$/, (m, n, c, p) => `📝 VERTRAG ERFÜLLT: ${n}  ·  +${c} CR  ·  🎨 ${tr(p)}`],
     [/^📝 (.+?) (\d)\/3  ·  RACE (\d)\/3$/, '📝 $1 $2/3  ·  RENNEN $3/3'],
@@ -2569,12 +2586,12 @@
     if (finished && !trialRun) { if (rank === 1) st.wins = (st.wins || 0) + 1; if (rank <= 3) st.podiums = (st.podiums || 0) + 1; }
     saveProfile();
   }
-  const GAME_MODES = { race: 'GRAND PRIX', cup: 'CHAMPIONSHIP', trial: 'TIME TRIAL', survival: 'SURVIVAL', endless: 'ENDLESS BOSSES', knockout: 'KNOCK-OUT', checkpoint: 'CHECKPOINT RUSH' };
+  const GAME_MODES = { race: 'GRAND PRIX', cup: 'CHAMPIONSHIP', trial: 'TIME TRIAL', survival: 'SURVIVAL', endless: 'ENDLESS BOSSES', knockout: 'KNOCK-OUT', checkpoint: 'CHECKPOINT RUSH', escape: 'BLACK HOLE ESCAPE' };
   const gameMode = () => GAME_MODES[settings.gameMode] ? settings.gameMode : 'race';
   function renderGameMode() {
     document.body.classList.toggle('mode-cup', gameMode() === 'cup'); document.body.classList.toggle('mode-trial', gameMode() === 'trial'); document.body.classList.toggle('mode-endless', gameMode() === 'endless');
     const best = profile.stats.trial && profile.stats.trial[trackIndex];
-    if ($('mode-info')) $('mode-info').textContent = gameMode() === 'trial' ? `NO RIVALS, NO UFOS · BEST ${best ? formatTime(best) : '— —:—'}` : gameMode() === 'endless' ? `BOSS AFTER BOSS UNTIL YOU FALL · RECORD ${profile.stats.endlessBest || 0} WAVES` : gameMode() === 'survival' ? `ENDLESS TRACK, FASTER EVERY 30 S · RECORD ${(profile.stats.survivalBest || 0).toFixed(1)} KM` : gameMode() === 'knockout' ? `${LAP_COUNT} LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS ${profile.stats.koWins || 0}` : gameMode() === 'checkpoint' ? `BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD ${(profile.stats.cpBest || {})[trackIndex] || 0} CHECKPOINTS` : gameMode() === 'cup' ? `4 RACES · F1 POINTS · ${cupTracks().map(i => tracks[i].name).join(' → ')}` : `${PILOT_COUNT} PILOTS · ${LAP_COUNT} LAPS · WIN TO FACE THE INVASION`;
+    if ($('mode-info')) $('mode-info').textContent = gameMode() === 'trial' ? `NO RIVALS, NO UFOS · BEST ${best ? formatTime(best) : '— —:—'}` : gameMode() === 'endless' ? `BOSS AFTER BOSS UNTIL YOU FALL · RECORD ${profile.stats.endlessBest || 0} WAVES` : gameMode() === 'survival' ? `ENDLESS TRACK, FASTER EVERY 30 S · RECORD ${(profile.stats.survivalBest || 0).toFixed(1)} KM` : gameMode() === 'knockout' ? `${LAP_COUNT} LAPS · THE BACK OF THE FIELD IS OUT AFTER EVERY LAP · WINS ${profile.stats.koWins || 0}` : gameMode() === 'checkpoint' ? `BEAT THE CLOCK · EVERY GATE ADDS TIME · RECORD ${(profile.stats.cpBest || {})[trackIndex] || 0} CHECKPOINTS` : gameMode() === 'escape' ? `OUTRUN THE BLACK HOLE · THE TRACK GETS WILDER · RECORD ${(profile.stats.escapeBest || 0).toFixed(1)} KM` : gameMode() === 'cup' ? `4 RACES · F1 POINTS · ${cupTracks().map(i => tracks[i].name).join(' → ')}` : `${PILOT_COUNT} PILOTS · ${LAP_COUNT} LAPS · WIN TO FACE THE INVASION`;
     renderLock();
   }
   // ---- Championship: four circuits in a row, F1 points for every pilot, standings after each race, a ceremony at the end.
@@ -2768,7 +2785,7 @@
     armFeud(); resetStunts(); $('result-style').classList.add('hidden');
     endlessRun = false; trialRun = gameMode() === 'trial'; survival = gameMode() === 'survival' ? { level: 1 } : null;
     knockout = gameMode() === 'knockout' && !customRun ? { out: 0 } : null; cpRun = gameMode() === 'checkpoint' && !customRun ? { left: CP_START, count: 0 } : null; document.body.classList.remove('ko-danger', 'cp-low');
-    $('lap-total').textContent = survival || cpRun ? '∞' : String(LAP_COUNT).padStart(2, '0');
+    startEscape(); $('lap-total').textContent = survival || cpRun || escapeRun ? '∞' : String(LAP_COUNT).padStart(2, '0');
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
@@ -2791,7 +2808,7 @@
     }
   }
   function garage() {
-    abandonBet(); abandonSponsor(); resetEpochs(); renderTalentButton(); renderMirror(); renderWeekly();
+    abandonBet(); abandonSponsor(); resetEpochs(); escapeRun = null; curveWarp = 1; document.body.classList.remove('hole-near'); renderGameMode(); renderTalentButton(); renderMirror(); renderWeekly();
     grandFinale = false; tourRun = false; licTest = null; licRun = null; $('lic-goal').classList.add('hidden'); wing = null; $('wing-order').classList.add('hidden');
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
@@ -2973,6 +2990,7 @@
     recordRaceStats(false);
     if (survival) { finishSurvival(); return; }
     if (cpRun) { finishCheckpoint(); return; }
+    if (escapeRun) { finishEscape(); return; }
     if (licRun) { finishLicense(false); return; }
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished';
@@ -3245,7 +3263,7 @@
   // and knock-outs take bets; the bet waits in the garage until one starts.
   const BET_BASE = { top10: 1.4, podium: 2, win: 3, duel: 2.2 }, BET_STAKES = [50, 100, 250, 500];
   let betPick = { type: 'podium', nem: '' }, betStake = 100;
-  const betEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const betEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun && !escapeRun;
   const nemesesOn = t => (grandFinale ? [0, 1, 2, 3] : [0, 1, 2, 3].filter(i => i !== t % 4)).map(i => NEMESES[i]);
   function betOdds(type, t = trackIndex) {
     const d = { easy: .8, normal: 1, hard: 1.3 }[settings.difficulty] || 1;
@@ -3510,6 +3528,81 @@
         ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx - r * .32, y); ctx.lineTo(bx + lean, top); ctx.lineTo(bx + r * .32, y); ctx.closePath(); ctx.fill();
       }
       ctx.shadowBlur = 0; ctx.strokeStyle = '#ffffffaa'; ctx.lineWidth = Math.max(1, r * .05); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 2.3 * r); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // ==== Black hole escape (game mode): a black hole swallows the circuit behind the ship. It starts slower than the ship
+  // and speeds up every second; it never falls more than ESC_MAX_GAP behind. Every ESC_LEVEL_KM the track warps wilder
+  // (stronger curves). The score is the distance before the hole catches up. Rivals it reaches are swallowed.
+  const ESC_START_GAP = 6000, ESC_MAX_GAP = 9000, ESC_SPEED = 10000, ESC_ACCEL = 50, ESC_LEVEL_KM = 1.2, ESC_COLOR = '#b06bff';
+  /** @type {any} */
+  let escapeRun = null;
+  let curveWarp = 1;
+  const escapeKm = () => distance / BASE_LENGTH * KM_PER_LAP;
+  // The result card speaks in kilometres for an escape; every other race gets its usual labels back.
+  const ESC_LABELS = ['result-of', 'result-time-label', 'result-lap-label'];
+  /** @type {string[] | null} */
+  let resultLabels = null;
+  function escapeLabels(on) {
+    resultLabels = resultLabels || ESC_LABELS.map(id => $(id).textContent);
+    const text = on ? ['KM', 'TIME SURVIVED', 'TRACK WARP'] : resultLabels;
+    ESC_LABELS.forEach((id, i) => { $(id).textContent = text[i]; });
+  }
+  function startEscape() {
+    escapeLabels(false); curveWarp = 1; document.body.classList.remove('hole-near');
+    escapeRun = gameMode() === 'escape' && !customRun ? { hole: null, last: 0, t: 0, level: 0, swallowed: 0 } : null;
+  }
+  function updateEscape(dt) {
+    if (!escapeRun || mode !== 'racing') return;
+    const e = escapeRun; e.t += dt;
+    // Placed on the first racing frame: startRace resets the distance after the mode is set up.
+    if (e.hole === null) e.hole = distance - ESC_START_GAP;
+    // Set back by a fall (loop gap, collapsed bridge)? The hole is set back just as far: no instant swallow.
+    if (distance < e.last) e.hole -= e.last - distance;
+    e.last = distance;
+    // It winds up over the first four seconds, so a standing start is not swallowed.
+    e.hole = Math.max(e.hole + (ESC_SPEED + e.t * ESC_ACCEL) * Math.min(1, e.t / 4) * dt, distance - ESC_MAX_GAP);
+    const gap = distance - e.hole;
+    document.body.classList.toggle('hole-near', gap < 2500);
+    if (gap < 2500) shake = Math.max(shake, (2500 - gap) / 2500 * .5);
+    for (const r of rivals) if (r.alive && r.distance - 1050 < e.hole) { r.alive = false; e.swallowed++; }
+    const level = Math.floor(escapeKm() / ESC_LEVEL_KM);
+    if (level > e.level) {
+      e.level = level; curveWarp = Math.min(2.6, 1 + level * .2);
+      showCallout(`🕳 WARP ${level}`, ESC_COLOR); showMessage(`THE TRACK TWISTS  /  CURVES ×${curveWarp.toFixed(1)}`, 1.6);
+      playToneSweep(180, 60, .7, 'sawtooth', .07); screenFlash = Math.max(screenFlash, .3);
+    }
+    if (escapeKm() >= 10) unlockAchievement('horizon');
+    if (gap <= 0) { showMessage('SWALLOWED BY THE BLACK HOLE', 2); playExplosionSound(1.4); finishEscape(); }
+  }
+  function finishEscape() {
+    hideRadio(); recordRaceStats(false);
+    const km = escapeKm(), best = profile.stats.escapeBest || 0, record = km > best;
+    if (record) profile.stats.escapeBest = km;
+    saveProfile(); addCredits(Math.round(km * 40), `${km.toFixed(1)} KM ESCAPED`);
+    mode = 'finished'; boosting = false; invasionArmed = false; advanceTrack = false; curveWarp = 1;
+    document.body.classList.remove('boosting', 'hole-near'); document.body.classList.add('paused');
+    $('result-eyebrow').textContent = `BLACK HOLE ESCAPE / ${tracks[trackIndex].name}`; $('result-title').textContent = record ? 'NEW RECORD!' : 'SWALLOWED.';
+    $('result-position').textContent = km.toFixed(1); $('result-time').textContent = formatTime(elapsed);
+    $('result-lap').textContent = `WARP ${escapeRun.level}  ·  ${escapeRun.swallowed} RIVALS SWALLOWED`;
+    $('result-record').textContent = record ? `✦ ${km.toFixed(1)} KM — NEW RECORD` : `${km.toFixed(1)} KM  ·  RECORD ${best.toFixed(1)} KM`;
+    $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
+    escapeLabels(true); $('results').classList.remove('hidden');
+    soundEffect(220, .8); if (record) playFanfare();
+  }
+  // The hole rises from the bottom of the screen as it closes in: a black core, a spinning purple accretion ring.
+  function drawEscapeHole() {
+    if (!escapeRun || escapeRun.hole === null) return;
+    const gap = Math.max(0, distance - escapeRun.hole), near = 1 - Math.min(1, gap / ESC_MAX_GAP);
+    const r = Math.max(W, H) * (.12 + near * .55), cx = W / 2, cy = H + r * (.75 - near * .45);
+    ctx.save();
+    const g = ctx.createRadialGradient(cx, cy, r * .2, cx, cy, r);
+    g.addColorStop(0, '#000000'); g.addColorStop(.55, '#05000c'); g.addColorStop(.8, '#3a0a6acc'); g.addColorStop(1, '#b06bff00');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill();
+    ctx.lineWidth = Math.max(2, r * .03);
+    for (let k = 0; k < 6; k++) {
+      const a0 = time * (1.6 + k * .2) + k * 1.05;
+      ctx.strokeStyle = k % 2 ? '#ff4eb8aa' : '#b06bffcc'; ctx.beginPath(); ctx.arc(cx, cy, r * (.62 + k * .045), a0, a0 + .9); ctx.stroke();
     }
     ctx.restore();
   }
@@ -4175,7 +4268,7 @@
   // shows the medal and record under the circuit and switches between the two with one tap.
   const MIRROR_MEDALS = ['', '🥉', '🥈', '🥇'], MIRROR_NAMES = ['', 'BRONZE', 'SILVER', 'GOLD'];
   const mirrored = () => mutator('mirror') || mutator('ngplus');
-  const mirrorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const mirrorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun && !escapeRun;
   const mirrorMedal = i => (profile.mirror && profile.mirror[i]) || 0;
   function mirrorBest(i) { try { return Number(localStorage.getItem(trackBestKey(i) + '-mirror')) || 0; } catch { return 0; } }
   // At the finish of a mirrored race: the medal for the rank (kept if better than before).
@@ -4422,7 +4515,7 @@
   // condition (podium, a clean first lap, takedowns, style); each one met pays a bonus, all three pay the signing bonus
   // and unlock the sponsor's exclusive paint. One miss, a wreck or quitting ends the contract. The logo rides on the wings.
   const SPONSOR_RACES = 3, SPONSOR_PER_RACE = 150, SPONSOR_BONUS = 600, SPONSOR_LEVEL = 4;
-  const sponsorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const sponsorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun && !escapeRun;
   const sponsorOf = id => SPONSORS.find(s => s.id === id);
   const activeSponsor = () => profile.contract ? sponsorOf(profile.contract.id) : null;
   function sponsorMet(id, rank) {
@@ -5197,7 +5290,7 @@
     playerX += steer * dt * focusSteer() * (1.08 + speed / 16000) * machine.handling * partStat('handling') * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
     if (track.current) playerX += Math.sin(distance / 9000) * dt * track.current * track.width;
     if (weather && weather.type === 'gravity') playerX += Math.sin((time - weather.started) * 1.4) * dt * .55 * track.width;
-    playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
+    playerX -= seg.curve * curveWarp * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
     const fseg = updateFork(seg, track);
@@ -5373,11 +5466,11 @@
     if ((keys.has('KeyX') || keys.has('KeyF') || gesture.fire || gesture.fireQueued) && laserCooldown <= 0) { gesture.fireQueued = false; fireLaser(); }
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
-    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); updateProps(track); updateLicense(dt); closePasses(track); updateStunts(dt); updateWing(dt, track);
+    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); updateEscape(dt); updateProps(track); updateLicense(dt); closePasses(track); updateStunts(dt); updateWing(dt, track);
     checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
-      const endlessLaps = survival || cpRun || licRun;
+      const endlessLaps = survival || cpRun || licRun || escapeRun;
       if (laps.length === LAP_COUNT && !endlessLaps) { if (photoFinish) takeFinishPhoto(); else finishRace(); } else if (!knockoutLap()) { lap = laps.length + 1; if (lap === LAP_COUNT && !endlessLaps) rivalRadio(closestNemesis(), 'last', true); if (!endlessLaps && !(knockout && KO_KEEP[laps.length - 1])) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
     }
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 450 * dt; p.life -= dt; }
@@ -5504,7 +5597,7 @@
   // the camera swings aside; on the line a photo is taken and shows the gap, then the results come up.
   const PHOTO_HOLD = 1.8;
   function checkPhotoFinish() {
-    if (photoFinish || survival || cpRun || licRun || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
+    if (photoFinish || survival || cpRun || escapeRun || licRun || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
     if ((laps.length + 1) * LENGTH - distance > Math.max(2500, speed * .45)) return;
     if (!rivals.some(r => r.alive && Math.abs(r.distance - (distance + 1050)) < 900)) return;
     photoFinish = { started: frameClock, crossed: 0, gap: 0, won: false };
@@ -6631,7 +6724,7 @@
     const pd = mod(position + 1050, LENGTH), pf = segments[Math.floor(pd / SEG)].fork;
     const forkCam = forkSide && pf ? forkSide * forkSep(pf.k + pd % SEG / SEG, pf.len) * t.width : 0;
     const cameraY = elevation + 1030 + skyAlt + zeroAlt + (photo ? photo.h * 900 : 0), camX = playerX * (1 - tubeBlend) + forkCam + (photo ? photo.x : 0) + finishPan;
-    let x = 0, dx = -segments[base].curve * percent, clipY = H + 500, ring = null;
+    let x = 0, dx = -segments[base].curve * curveWarp * percent, clipY = H + 500, ring = null;
     const visible = [];
     // With the looping ahead, its ring segments are not road on the ground: the circuit after it starts at the ring's foot,
     // beside the entry (the ring is drawn on its own). pull: how far the later segments move forward.
@@ -6651,7 +6744,7 @@
         f.on = sa > 0 || sb > 0;
         if (f.on) for (const side of [-1, 1]) { const q = f.q[side > 0 ? 1 : 0]; project(q.p1, x - camX * ROAD + side * sa, s.y, z, cameraY); project(q.p2, x + dx - camX * ROAD + side * sb, next.y, z + SEG, cameraY); }
       }
-      x += dx; dx += s.curve;
+      x += dx; dx += s.curve * curveWarp;
       s.clip = clipY; s.depth = n - pull / SEG;
       if (z <= DEPTH || s.p2.y >= s.p1.y || s.p2.y >= clipY) continue;
       visible.push(s); clipY = s.p2.y;
@@ -7374,6 +7467,7 @@
     const groundShipY = isMenu ? H * .73 : H * .79 + (photo ? photo.h * H * .12 : 0), shipY = groundShipY - jumpHeight;
     const shipSize = Math.min(W * (isMenu ? .085 : .074), isMenu ? 130 : 110);
     if (mutator('night') && !isMenu) drawNight(shipX, shipY);
+    if (mode === 'racing') drawEscapeHole();
     if (mode === 'wrecked' && wreckBurst) drawExplosion(shipX, shipY, shipSize * .9, wreckBurst);
     else if (mode === 'respawning' || mode === 'blackhole' || (photo && photo.hideShip) || (time < raceInvulnUntil && Math.sin(time * 40) < 0)) { /* exploded / blinking / hidden for a photo */ }
     else {

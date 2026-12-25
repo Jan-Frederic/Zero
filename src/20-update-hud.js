@@ -121,7 +121,7 @@
     playerX += steer * dt * focusSteer() * (1.08 + speed / 16000) * machine.handling * partStat('handling') * track.grip * (weather && weather.type === 'snow' ? .62 : 1);
     if (track.current) playerX += Math.sin(distance / 9000) * dt * track.current * track.width;
     if (weather && weather.type === 'gravity') playerX += Math.sin((time - weather.started) * 1.4) * dt * .55 * track.width;
-    playerX -= seg.curve * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
+    playerX -= seg.curve * curveWarp * dt * speed / 10700 * .62 * (1 - .55 * Math.abs(seg.bank || 0));
     updateDrift(dt, steer, seg);
     steerVisual = lerp(steerVisual, steer * (1 + drift * .6), Math.min(1, dt * 9));
     const fseg = updateFork(seg, track);
@@ -297,11 +297,11 @@
     if ((keys.has('KeyX') || keys.has('KeyF') || gesture.fire || gesture.fireQueued) && laserCooldown <= 0) { gesture.fireQueued = false; fireLaser(); }
     laserShots = laserShots.filter(shot => time - shot.started < shot.duration);
     explosions = explosions.filter(explosion => time - explosion.started < explosion.duration);
-    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); updateProps(track); updateLicense(dt); closePasses(track); updateStunts(dt); updateWing(dt, track);
+    rank = 1 + rivals.filter(r => r.alive && r.distance > distance + 1050).length; radioOvertakes(); updateRadio(); updateKnockout(); updateCheckpoints(dt, prevDistance); updateEscape(dt); updateProps(track); updateLicense(dt); closePasses(track); updateStunts(dt); updateWing(dt, track);
     checkPhotoFinish();
     if (Math.floor(distance / LENGTH) > Math.floor(prevDistance / LENGTH)) {
       laps.push(elapsed - lapStart); lapStart = elapsed;
-      const endlessLaps = survival || cpRun || licRun;
+      const endlessLaps = survival || cpRun || licRun || escapeRun;
       if (laps.length === LAP_COUNT && !endlessLaps) { if (photoFinish) takeFinishPhoto(); else finishRace(); } else if (!knockoutLap()) { lap = laps.length + 1; if (lap === LAP_COUNT && !endlessLaps) rivalRadio(closestNemesis(), 'last', true); if (!endlessLaps && !(knockout && KO_KEEP[laps.length - 1])) showMessage(lap === LAP_COUNT ? 'FINAL LAP — MAKE IT COUNT' : `LAP ${String(lap).padStart(2, '0')} / ${String(LAP_COUNT).padStart(2, '0')} — KEEP PUSHING`, 2.2); soundEffect(660, .4); }
     }
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 450 * dt; p.life -= dt; }
@@ -428,7 +428,7 @@
   // the camera swings aside; on the line a photo is taken and shows the gap, then the results come up.
   const PHOTO_HOLD = 1.8;
   function checkPhotoFinish() {
-    if (photoFinish || survival || cpRun || licRun || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
+    if (photoFinish || survival || cpRun || escapeRun || licRun || trialRun || mode !== 'racing' || laps.length !== LAP_COUNT - 1) return;
     if ((laps.length + 1) * LENGTH - distance > Math.max(2500, speed * .45)) return;
     if (!rivals.some(r => r.alive && Math.abs(r.distance - (distance + 1050)) < 900)) return;
     photoFinish = { started: frameClock, crossed: 0, gap: 0, won: false };
