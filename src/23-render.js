@@ -284,6 +284,7 @@
           polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
           line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
         }
+        if (s.pit && mode !== 'menu') drawPitLane(s, a, b, t);
         if (s.collapse && s.collapse.k >= 0) drawBridge(s, a, b, t);
         if (s.zerog && s.zerog.k < 0 && s.zerog.k >= -3) roadStrip(a, b, -1, 1, s.index % 2 ? '#ffd23f' : '#1a1530');
         if (s.teleport && s.teleport.k === 0 && s.depth > 2) drawPortals(s, a, b);
@@ -947,7 +948,7 @@
         ctx.beginPath(); ctx.ellipse(shipX, groundShipY + shipSize * .12, shipSize * (.52 + jumpHeight / 650), shipSize * .12, 0, 0, TAU); ctx.fill(); ctx.restore();
       }
       drawShip(shipX, shipY, shipSize, m.color, m.dark, isMenu ? -.12 : -steerVisual, true, false, jumpHeight > 75);
-      if (!isMenu) drawPowerupAura(shipX, shipY, shipSize);
+      if (!isMenu) { drawShipDamage(shipX, shipY, shipSize); drawPowerupAura(shipX, shipY, shipSize); drawRepairDrone(shipX, shipY, shipSize); }
     }
     if (boosting && mode === 'racing') {
       for (let i = 0; i < 45; i++) {

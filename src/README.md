@@ -32,6 +32,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `18-weather.js` | weather and track events |
 | `19-mech-bridge.js` | collapsing bridge and the giant mech |
 | `19-zerog-teleport.js` | zero-g zone and teleporters |
+| `19-pit-drone.js` | pit lane, repair drone and visible ship damage |
 | `19-tutorial.js` | first-run tutorial |
 | `20-update-hud.js` | per-frame update loop and HUD |
 | `21-finale.js` | invasion, boss chain, final fight flow and disco |

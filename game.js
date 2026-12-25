@@ -159,6 +159,7 @@
     { id: 'podium', icon: '🥉', name: 'PODIUM PILOT', info: 'Finish in the top 3.' },
     { id: 'win', icon: '🏆', name: 'PURE OVERDRIVE', info: 'Win a race.' },
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
+    { id: 'pit', icon: '🔧', name: 'PIT CREW', info: 'Get 50% shield back in one pit stop.' },
     { id: 'weekly', icon: '📅', name: 'TRACK OF THE WEEK', info: 'Win the weekly track.' },
     { id: 'storm', icon: '⚡', name: 'LIGHTNING ROD', info: 'Get charged by lightning three times in one race.' },
     { id: 'zerog', icon: '🪐', name: 'SPACE WALKER', info: 'Float through a zero-g zone without touching an asteroid.' },
@@ -369,6 +370,8 @@
     'LASER GATES / NO BRAKES': 'LASERTORE / KEINE BREMSEN', 'THE FINAL IMPOSSIBLE LINE': 'DIE LETZTE UNMÖGLICHE LINIE',
     'SANDSTORM / CROSSWIND / MIRAGES': 'SANDSTURM / SEITENWIND / FATA MORGANA', 'NORTHERN LIGHTS / BLACK ICE': 'NORDLICHTER / BLITZEIS', 'MOLTEN STEEL / EMBER RAIN': 'FLÜSSIGER STAHL / GLUTREGEN',
     'THE LONGEST LAP IN THE SYSTEM': 'DIE LÄNGSTE RUNDE IM SYSTEM', 'CROSSWIND ≫': 'SEITENWIND ≫', '≪ CROSSWIND': '≪ SEITENWIND',
+    'PIT LANE AHEAD  /  KEEP RIGHT FOR REPAIRS': 'BOXENGASSE VORAUS  /  RECHTS HALTEN ZUM REPARIEREN', 'REPAIR DRONE': 'REPARATURDROHNE', 'FLIES ALONGSIDE AND PATCHES YOUR HULL': 'FLIEGT NEBEN DIR UND FLICKT DEINE HÜLLE',
+    'PIT CREW': 'BOXENCREW', 'Get 50% shield back in one pit stop.': 'Hol dir bei einem Boxenstopp 50% Schild zurück.', 'PIT ▸ REPAIRS': 'BOX ▸ REPARATUR', 'PIT': 'BOX',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
     'Sandstorms blow across the track. Lean into the wind or it throws you off the line.': 'Sandstürme fegen über die Strecke. Lehn dich in den Wind, sonst wirft er dich von der Linie.',
@@ -588,7 +591,7 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^THE BRIDGE COLLAPSED!  (.+)$/, (m, a) => `DIE BRÜCKE IST EINGESTÜRZT!  ${tr(a)}`], [/^LIGHTNING STRIKE!  (.+)$/, (m, a) => `BLITZEINSCHLAG!  ${tr(a)}`], [/^☠ (.+)  ·  (.+)$/, (m, a, b) => `☠ ${a}  ·  ${tr(b)}`], [/^📅 WEEKLY TRACK · WEEK (\d+)(.*)$/, '📅 WOCHENSTRECKE · KW $1$2'], [/^WEEKLY · WEEK (\d+) · (.+)$/, (m, w, t) => `WOCHE · KW ${w} · ${tr(t)}`], [/^ASTEROID!  (.+)$/, (m, a) => `ASTEROID!  ${tr(a)}`], [/^CRATER!  (.+)$/, (m, a) => `KRATER!  ${tr(a)}`], [/^MECH ARM HIT  (▮*)$/, 'MECH-ARM GETROFFEN  $1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^THE BRIDGE COLLAPSED!  (.+)$/, (m, a) => `DIE BRÜCKE IST EINGESTÜRZT!  ${tr(a)}`], [/^LIGHTNING STRIKE!  (.+)$/, (m, a) => `BLITZEINSCHLAG!  ${tr(a)}`], [/^☠ (.+)  ·  (.+)$/, (m, a, b) => `☠ ${a}  ·  ${tr(b)}`], [/^📅 WEEKLY TRACK · WEEK (\d+)(.*)$/, '📅 WOCHENSTRECKE · KW $1$2'], [/^WEEKLY · WEEK (\d+) · (.+)$/, (m, w, t) => `WOCHE · KW ${w} · ${tr(t)}`], [/^PIT STOP  ·  REPAIRING (\d+)%$/, 'BOXENSTOPP  ·  REPARATUR $1%'], [/^PIT STOP DONE  \+(\d+)% SHIELD$/, 'BOXENSTOPP FERTIG  +$1% SCHILD'], [/^ASTEROID!  (.+)$/, (m, a) => `ASTEROID!  ${tr(a)}`], [/^CRATER!  (.+)$/, (m, a) => `KRATER!  ${tr(a)}`], [/^MECH ARM HIT  (▮*)$/, 'MECH-ARM GETROFFEN  $1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],
@@ -766,19 +769,20 @@
   // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
   function trackZones() {
     if (!(customRun && customTrack)) {
-      const z = { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * BASE_COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * BASE_COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * BASE_COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG], mechs: [] };
-      // A longer circuit: the first 1200 segments are the classic plan, every extra block of 300 brings one more set piece.
+      const z = { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * BASE_COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * BASE_COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * BASE_COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG], mechs: [], pits: COUNT > BASE_COUNT ? [{ start: PIT_START, len: PIT_LEN }] : [] };
+      // A longer circuit: the first 1200 segments are the classic plan, every extra block of 300 brings one more set piece
+      // (each one starts 90 segments into its block: the first block opens with the pit lane).
       for (let b = 0; BASE_COUNT + (b + 1) * EXTRA_BLOCK <= COUNT; b++) {
         const at = BASE_COUNT + b * EXTRA_BLOCK, kind = EXTRA_PIECES[(b + trackIndex) % EXTRA_PIECES.length];
-        if (kind === 'tube') z.tubes.push({ start: at + 50, len: 200, loop: false });
-        if (kind === 'twist') z.tubes.push({ start: at + 60, len: 150, loop: true });
-        if (kind === 'bridge') z.collapses.push({ start: at + 100, len: COLLAPSE_LEN });
-        if (kind === 'zerog') z.zerog.push({ start: at + 100, len: ZEROG_LEN });
-        if (kind === 'portal') z.teleports.push(at + 150);
+        if (kind === 'tube') z.tubes.push({ start: at + 90, len: 200, loop: false });
+        if (kind === 'twist') z.tubes.push({ start: at + 100, len: 150, loop: true });
+        if (kind === 'bridge') z.collapses.push({ start: at + 140, len: COLLAPSE_LEN - 10 });
+        if (kind === 'zerog') z.zerog.push({ start: at + 140, len: ZEROG_LEN });
+        if (kind === 'portal') z.teleports.push(at + 190);
       }
       return z;
     }
-    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [], mechs: [] };
+    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [], mechs: [], pits: [] };
     [...customTrack.slots].forEach((id, i) => {
       const at = i * SLOT_LEN;
       if (id === '7' || id === '8') z.tubes.push({ start: at, len: SLOT_LEN, loop: id === '8' });
@@ -869,6 +873,8 @@
       if (k >= 0 && k < zone.len) { s.tower = false; s.arch = false; }
       if (k >= -4) { s.pad = false; s.clear = true; }
     }
+    // Pit lane: a warning stretch, then the lane itself (kept clear of items and banking).
+    for (const zone of zones.pits) for (let k = -PIT_WARN; k < zone.len; k++) { const s = segments[mod(zone.start + k, COUNT)]; s.pit = { k, len: zone.len }; if (k >= -6) { s.pad = false; s.clear = true; s.arch = false; } }
     // Teleporters: two portals side by side; one warps you ahead, the other one is a trap.
     for (const index of zones.mechs) for (let k = 0; k < 4; k++) segments[mod(index + k, COUNT)].mechCall = true; // a few segments, so a fast ship cannot skip it
     for (const index of zones.teleports) for (let k = -4; k <= 4; k++) { const s = segments[mod(index + k, COUNT)]; s.teleport = { k, index }; s.pad = false; s.clear = true; }
@@ -925,6 +931,12 @@
       for (let tries = 0; tries < COUNT && ((tries > 0 && index < START_GRID) || segments[index].pad || segments[index].clear || segments[index].fork || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup || placed.some(other => Math.abs(other - index) < 14)); tries++) index = mod(index + 19, COUNT);
       placed.push(index);
       segments[index].powerup = { index, lane: [.35, -.35, 0][(i + trackIndex) % 3], type: ATTACK_ORDER[(i + trackIndex) % ATTACK_ORDER.length] };
+    }
+    // Repair drones: on a long circuit one in every second extra block, just before its set piece.
+    for (let b = 1; BASE_COUNT + (b + 1) * EXTRA_BLOCK <= COUNT && !(customRun && customTrack); b += 2) {
+      let index = BASE_COUNT + b * EXTRA_BLOCK + 40;
+      for (let tries = 0; tries < 40 && (segments[index].clear || segments[index].hazard || segments[index].trampoline || segments[index].stargate || segments[index].powerup); tries++) index = mod(index + 3, COUNT);
+      segments[index].powerup = { index, lane: 0, type: 'drone' };
     }
     // Shortcuts: a narrow tunnel portal at the road edge, announced by chevrons. Hit it dead centre to warp ahead.
     for (let i = 0; i < 2; i++) {
@@ -1013,9 +1025,9 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // Clips for rarer moments (nemesis radio, track events) are not part of the first download: they load once sound is on.
-  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport']);
+  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone']);
   const VOICE_BOOT = VOICE_CLIPS.filter(clip => !VOICE_LATE.has(clip));
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
@@ -1029,7 +1041,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
     'radio-start-vex': 'Hier ist Vex. Versuch mitzuhalten, Anfänger.', 'radio-pass-vex': 'Zu langsam! Wir sehen uns im Ziel.', 'radio-passed-vex': 'Genieß die Führung, solange sie hält!', 'radio-last-vex': 'Letzte Runde. Verabschiede dich von deinem Schild.', 'radio-start-kronos': 'Kronos steht am Start. Zittere.', 'radio-pass-kronos': 'Aus dem Weg, Insekt!', 'radio-passed-kronos': 'Kronos lässt dich vorbei. Vorerst.', 'radio-last-kronos': 'Letzte Runde. Kronos verliert nie zweimal.', 'radio-start-null9': 'Null Neun online. Berechne deine Niederlage.', 'radio-pass-null9': 'Überholen abgeschlossen. Effizienz hundert Prozent.', 'radio-passed-null9': 'Fehler. Neuberechnung.', 'radio-last-null9': 'Letzte Runde. Wahrscheinlichkeit deines Sieges: null.', 'radio-start-blaze': 'Kameras auf mich, Baby!', 'radio-pass-blaze': 'Juhu! Hast du den Move gesehen?', 'radio-passed-blaze': 'Hey! Das war mein Scheinwerferlicht!', 'radio-last-blaze': 'Letzte Runde! Zeit für das große Finale!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
@@ -1516,6 +1528,7 @@
     bubble: { name: 'SHIELD BUBBLE', icon: '◯', color: '#4df8ff', time: 15, info: 'ABSORBS THE NEXT 3 HITS' },
     warp: { name: 'TIME WARP', icon: '⧗', color: '#a88aff', time: 7, info: 'EVERYONE ELSE MOVES IN SLOW MOTION' },
     multi: { name: 'MULTI-LASER', icon: '⁂', color: '#ff4eb8', time: 10, info: 'EVERY SHOT HITS UP TO 3 TARGETS' },
+    drone: { name: 'REPAIR DRONE', icon: '🔧', color: '#7dffb0', time: 14, info: 'FLIES ALONGSIDE AND PATCHES YOUR HULL' },
     // Attack items fire at once when picked up.
     missile: { name: 'HOMING MISSILE', icon: '🚀', color: '#ff8a2e', attack: true, info: 'LOCKS ON TO THE NEXT RIVAL AHEAD' },
     mine: { name: 'MINE LAYER', icon: '✹', color: '#ffe600', attack: true, info: 'THREE MINES DROPPED BEHIND YOU' },
@@ -1533,7 +1546,7 @@
     if (p.attack) { launchAttack(type); return; }
     if (!profile.stats.powerTypes.includes(type)) { profile.stats.powerTypes.push(type); saveProfile(); }
     if (POWERUP_ORDER.every(t => profile.stats.powerTypes.includes(t))) unlockAchievement('collector');
-    power[type] = time + p.time; if (type === 'bubble') bubbleHits = 3;
+    power[type] = time + p.time; if (type === 'bubble') bubbleHits = 3; if (type === 'drone') robotSay('Repair drone!', 'repair-drone');
     showCallout(`${p.icon} ${p.name}!`, p.color); showMessage(p.info, 1.6);
     playToneSweep(600, 1800, .25, 'square', .05); playToneSweep(900, 2400, .3, 'sine', .05); buzz([20, 30, 20]);
     screenFlash = Math.max(screenFlash, .2);
@@ -2250,7 +2263,7 @@
     if (!customRun && trackLocked(trackIndex)) { renderLock(); playToneSweep(220, 120, .25, 'square', .05); showLockedHint(); return; }
     if (cutsceneDue()) { startIntro(); return; } // a cutscene before each of the first races (see 30-dj-mofi.js)
     mode = 'countdown'; position = 0; distance = 0; playerX = 0; speed = 0; energy = 100; elapsed = 0; lap = 1; lapStart = 0;
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
     laps = []; countdown = 3; rank = PILOT_COUNT; shield = 100; collisionCooldown = 0; wallCooldown = 0; lastPad = -1; hitHazards = new Set(); hitRamps = new Set(); particles = []; explosions = []; laserShots = []; enemyShots = []; bombs = []; laserAmmo = laserCap(); laserCharge = 0; laserCooldown = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; screenFlash = 0; wreckBurst = null; shake = 0; boosting = false; boostLocked = false; launchGoTime = 0;
     const track = tracks[trackIndex];
     const lanes = [-.6, -.3, 0, .3, .6], colors = ['#ff46bc', '#ffda46', '#9d6aff', '#3dffa6', '#ff774b', '#66aaff', '#e3ff6c', '#ff795e', '#a7ff54', '#61baff', '#e874ff', '#ffcb4d', '#73f1ed', '#fc69a7', '#a2ff72', '#d0a3ff', '#ff8756', '#59d8ff', '#f4f067'];
@@ -2285,7 +2298,7 @@
     renderWeekly();
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
-    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
+    tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; pit = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
     clearFinale(); cancelClip(); resetCatChaos(); mode = 'menu'; keys.clear(); resetGesture(); speed = 0; playerX = 0; jumpHeight = 0; jumpVelocity = 0; jumpBoostTimer = 0; boosting = false;
     explosions = []; laserShots = []; enemyShots = []; bombs = []; ufos = []; particles = []; screenFlash = 0;
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; callout = null; hyperTime = 0; boss = null; bossAttacks = []; document.body.classList.remove('hyper', 'boss');
@@ -2775,6 +2788,117 @@
     m.dying = time; showMessage('MECH DOWN!', 1.6); showCallout('MECH DOWN', '#ffd23f'); addCredits(150, 'MECH DOWN'); unlockAchievement('mech');
     robotSay('Mech destroyed', 'mech-down'); return true;
   }
+  // ==== Pit lane (long circuits) and the repair drone.
+  // The pit lane runs along the right half of the road just before the long second half of a lap. Keep right inside it:
+  // the speed limiter kicks in and the crew refills shield, boost and laser cells while you roll through.
+  const PIT_START = BASE_COUNT - 10, PIT_LEN = 85, PIT_LANE = .45, PIT_SPEED = 5200, PIT_WARN = 25;
+  let pit = null; // { inside, gain, ammo, done } while the player is in or before a pit lane
+  const inPitLane = (seg, x) => !!(seg.pit && seg.pit.k >= 0 && seg.pit.k < seg.pit.len && x / tracks[trackIndex].width > PIT_LANE);
+  function updatePit(dt, seg, track) {
+    const z = seg.pit;
+    if (!z) { pit = null; return false; }
+    if (!pit) {
+      pit = { inside: false, gain: 0, ammo: 0, done: false };
+      if (z.k < 0) { showMessage('PIT LANE AHEAD  /  KEEP RIGHT FOR REPAIRS', 1.6); robotSay('Pit lane ahead', 'pit-lane'); }
+    }
+    if (inPitLane(seg, playerX) && !pit.done) {
+      if (!pit.inside) { pit.inside = true; playToneSweep(300, 180, .3, 'square', .05); }
+      if (speed > PIT_SPEED) speed = Math.max(PIT_SPEED, speed - 26000 * dt);
+      const before = shield; shield = Math.min(100, shield + 55 * dt); pit.gain += shield - before;
+      energy = Math.min(100, energy + 70 * dt);
+      pit.ammo += dt; if (pit.ammo > .35) { pit.ammo = 0; laserAmmo = Math.min(laserCap(), laserAmmo + 1); }
+      showMessage(`PIT STOP  ·  REPAIRING ${Math.round(shield)}%`, .3);
+      if (Math.random() < dt * 8) playToneSweep(1400 + Math.random() * 600, 900, .05, 'square', .02); // the crew's wrenches
+    }
+    if (pit.inside && !pit.done && (z.k >= z.len - 2 || !inPitLane(seg, playerX))) {
+      pit.done = true; playToneSweep(500, 1300, .35, 'sine', .06);
+      showMessage(`PIT STOP DONE  +${Math.round(pit.gain)}% SHIELD`, 1.8);
+      raceStats.pits = (raceStats.pits || 0) + 1;
+      if (pit.gain >= 50) unlockAchievement('pit');
+    }
+    return false;
+  }
+  // The repair drone: a power-up on the long circuits. It flies beside the ship and patches the hull for a while.
+  const DRONE_REPAIR = 4.5;
+  function updateRepairDrone(dt) {
+    if (powerOn('drone') && shield < 100) shield = Math.min(100, shield + DRONE_REPAIR * dt);
+  }
+  function drawRepairDrone(x, y, size) {
+    if (!powerOn('drone')) return;
+    const dx = x + size * .95 + Math.sin(time * 1.7) * size * .08, dy = y - size * .55 + Math.sin(time * 3.1) * size * .1, r = size * .16;
+    ctx.save();
+    // The repair beam to the hull, while there is something to repair.
+    if (shield < 100) {
+      ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(125,255,176,${.45 + .3 * Math.sin(time * 20)})`; ctx.lineWidth = Math.max(1.5, r * .25);
+      ctx.beginPath(); ctx.moveTo(dx, dy + r * .6); ctx.lineTo(x + size * .2 + Math.sin(time * 9) * size * .15, y - size * .05); ctx.stroke();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    ctx.translate(dx, dy);
+    ctx.fillStyle = '#12302a'; ctx.strokeStyle = '#7dffb0'; ctx.lineWidth = Math.max(1, r * .15);
+    ctx.beginPath(); ctx.ellipse(0, 0, r, r * .55, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    for (const s of [-1, 1]) { // spinning rotors
+      ctx.save(); ctx.translate(s * r * 1.2, -r * .45); ctx.scale(Math.abs(Math.sin(time * 30 + s)), 1);
+      ctx.fillStyle = '#c8ffe2a0'; ctx.beginPath(); ctx.ellipse(0, 0, r * .7, r * .12, 0, 0, TAU); ctx.fill(); ctx.restore();
+      line(s * r * .7, -r * .2, s * r * 1.2, -r * .45, '#7dffb0', Math.max(1, r * .1));
+    }
+    ctx.fillStyle = Math.sin(time * 8) > 0 ? '#7dffb0' : '#1f5a43'; ctx.beginPath(); ctx.arc(0, r * .05, r * .22, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  // Visible damage: cracks below 60% shield, sparks below 40%, a smoke trail below 25%.
+  function drawShipDamage(x, y, size) {
+    if (mode !== 'racing' || shield >= 60) return;
+    const k = size / 100, hurt = 1 - shield / 60;
+    ctx.save();
+    if (shield < 25) {
+      for (let i = 0; i < 10; i++) { // smoke puffs drift back towards the camera and grow
+        const p = mod(time * 1.4 + i / 10, 1), side = i % 2 ? 1 : -1;
+        ctx.fillStyle = `rgba(${60 + i * 4},${55 + i * 3},${70 + i * 3},${.5 * (1 - p)})`;
+        ctx.beginPath(); ctx.arc(x + side * 30 * k + Math.sin(i * 7 + time) * 12 * k * p, y + (20 + p * 140) * k, (8 + p * 34) * k, 0, TAU); ctx.fill();
+      }
+    }
+    ctx.translate(x, y); ctx.scale(k, k);
+    ctx.strokeStyle = `rgba(20,10,25,${.5 + hurt * .4})`; ctx.lineWidth = 2.2;
+    const cracks = [[[-70, 4], [-58, -2], [-62, 10], [-48, 6]], [[20, -40], [12, -28], [18, -18], [8, -8]], [[60, 2], [72, 12], [66, 16]], [[-18, -52], [-8, -40], [-14, -30]]];
+    cracks.slice(0, 1 + Math.floor(hurt * 3.99)).forEach(c => { ctx.beginPath(); c.forEach(([cx, cy], i) => i ? ctx.lineTo(cx, cy) : ctx.moveTo(cx, cy)); ctx.stroke(); });
+    if (shield < 40 && !lowFx()) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 6; i++) {
+        if (random(Math.floor(time * 14) * 7 + i) > .45) continue;
+        const sx = (random(i + Math.floor(time * 14)) - .5) * 150, sy = (random(i * 3 + Math.floor(time * 14)) - .5) * 60;
+        line(sx, sy, sx + (random(i + 9) - .5) * 30, sy + random(i + 5) * 24, i % 2 ? '#ffe46b' : '#ff9a3d', 2.5);
+      }
+    }
+    ctx.restore();
+  }
+  // Drawn on the road: the pit lane on the right half, the entry gantry, PIT markings and the garages beside the road.
+  function drawPitLane(s, a, b, t) {
+    const z = s.pit;
+    if (z.k < 0) {
+      if (z.k % 6 === 0 && s.depth > 3) for (const off of [0, .18]) polygon([[a.x + a.w * (.55 + off), a.y], [b.x + b.w * (.67 + off), lerp(a.y, b.y, .5)], [a.x + a.w * (.55 + off), b.y], [a.x + a.w * (.6 + off), lerp(a.y, b.y, .5)]], '#ffd23fc0');
+      return;
+    }
+    roadStrip(a, b, PIT_LANE, 1, z.k % 2 ? '#1d1a24' : '#24202c');
+    if (z.k % 4 < 2) roadStrip(a, b, PIT_LANE - .008, PIT_LANE + .008, '#ffffffc0');
+    roadStrip(a, b, .95, 1, z.k % 2 ? '#ff3b4e' : '#ffffff');
+    if (z.k % 12 === 6 && s.depth > 3 && s.depth < 70) {
+      const w = lerp(a.w, b.w, .5); ctx.save(); ctx.fillStyle = '#ffd23f'; ctx.font = `bold ${Math.max(6, w * .14)}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center';
+      ctx.translate(lerp(a.x, b.x, .5) + w * .72, lerp(a.y, b.y, .5)); ctx.scale(1, .45); ctx.fillText('PIT', 0, 0); ctx.restore();
+    }
+    // Garages along the right side, every few segments, with the crew's light on.
+    if (z.k % 8 === 2 && s.depth > 4 && s.depth < 110) {
+      const x0 = a.x + a.w * 1.22, x1 = a.x + a.w * 1.7, h = a.w * .32;
+      polygon([[x0, a.y], [x1, a.y], [x1, a.y - h], [x0, a.y - h]], '#1a1630', t.second + '80', 1);
+      polygon([[x0 + (x1 - x0) * .15, a.y], [x1 - (x1 - x0) * .15, a.y], [x1 - (x1 - x0) * .15, a.y - h * .7], [x0 + (x1 - x0) * .15, a.y - h * .7]], z.k % 16 === 2 ? '#ffd23f90' : '#7dffb070');
+    }
+    // The entry gantry: two posts and a sign over the pit lane.
+    if (z.k === 0 && s.depth > 2) {
+      const h = a.w * .55, l = a.x + a.w * (PIT_LANE - .03), r = a.x + a.w * 1.08;
+      line(l, a.y, l, a.y - h, '#c9c2e0', Math.max(1, a.w * .012)); line(r, a.y, r, a.y - h, '#c9c2e0', Math.max(1, a.w * .012));
+      polygon([[l, a.y - h], [r, a.y - h], [r, a.y - h * .75], [l, a.y - h * .75]], '#ffd23f', '#1a1630', 2);
+      ctx.save(); ctx.fillStyle = '#1a1630'; ctx.font = `bold ${Math.max(6, h * .2)}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('PIT ▸ REPAIRS', (l + r) / 2, a.y - h * .875); ctx.restore();
+    }
+  }
   // ==== First-run tutorial.
   // ---- First-run tutorial: short prompts during the first race that advance when you do the thing.
   const touchUI = () => !!window.matchMedia?.('(pointer: coarse)').matches;
@@ -3014,6 +3138,7 @@
     if (updateTube(dt, fseg, track)) { updateHUD(); return; }
     bankRoll = lerp(bankRoll, -(seg.bank || 0) * .3, Math.min(1, dt * 4));
     if (updateLoop(seg, track)) { updateHUD(); return; }
+    updatePit(dt, seg, track); updateRepairDrone(dt);
     if (updateCollapse(dt, seg, track) || updateMech(dt, seg, track) || updateZeroG(dt, seg, track, Number(upHeld) - Number(downHeld)) || updateTeleport(seg, track)) { updateHUD(); return; }
     const edgeLimit = (.93 + (seg.fork && !forkSide ? forkSep(seg.fork.k, seg.fork.len) : 0)) * track.width;
     if (skyAlt > 0) playerX = clamp(playerX, -edgeLimit, edgeLimit);
@@ -4512,6 +4637,7 @@
           polygon([[a.x + a.w * side * 1.06, a.y], [b.x + b.w * side * 1.06, b.y], [b.x + b.w * side * 1.06, b.y - railB], [a.x + a.w * side * 1.06, a.y - railA]], alt ? t.edge + 'a0' : t.second + '80');
           line(a.x + a.w * side * 1.06, a.y - railA, b.x + b.w * side * 1.06, b.y - railB, side === -1 ? t.edge : t.second, Math.max(1, a.w * .003));
         }
+        if (s.pit && mode !== 'menu') drawPitLane(s, a, b, t);
         if (s.collapse && s.collapse.k >= 0) drawBridge(s, a, b, t);
         if (s.zerog && s.zerog.k < 0 && s.zerog.k >= -3) roadStrip(a, b, -1, 1, s.index % 2 ? '#ffd23f' : '#1a1530');
         if (s.teleport && s.teleport.k === 0 && s.depth > 2) drawPortals(s, a, b);
@@ -5175,7 +5301,7 @@
         ctx.beginPath(); ctx.ellipse(shipX, groundShipY + shipSize * .12, shipSize * (.52 + jumpHeight / 650), shipSize * .12, 0, 0, TAU); ctx.fill(); ctx.restore();
       }
       drawShip(shipX, shipY, shipSize, m.color, m.dark, isMenu ? -.12 : -steerVisual, true, false, jumpHeight > 75);
-      if (!isMenu) drawPowerupAura(shipX, shipY, shipSize);
+      if (!isMenu) { drawShipDamage(shipX, shipY, shipSize); drawPowerupAura(shipX, shipY, shipSize); drawRepairDrone(shipX, shipY, shipSize); }
     }
     if (boosting && mode === 'racing') {
       for (let i = 0; i < 45; i++) {

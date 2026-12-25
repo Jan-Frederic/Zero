@@ -84,6 +84,8 @@ say bridge "Unstable bridge!"
 say giant-mech "Giant mech incoming!"
 say mech-down "Mech destroyed"
 say zero-g "Zero gravity!"
+say pit-lane "Pit lane ahead!"
+say repair-drone "Repair drone!"
 say teleport "Choose a portal!"
 say neon-storm "Neon storm!"
 say radio-start-vex "Vex here. Try to keep up, rookie." en-us+female3 70
@@ -148,7 +150,7 @@ OUT=voice/de
 de() { say "$1" "$(node tools/voice-de.js "$1")" "de+${2:-UniversalRobot}" "${3:-18}"; }
 for slug in alien-killer fatality ufo-obliterated abduct-this invasion-cancelled close-encounter saucer-smashed green-men-down probe-denied \
   area-51 toasted-saucer mothership ultra-kill galactic-humiliation no-parking return-to-sender first-place mothership-warning mothership-down \
-  invasion-incoming next-boss black-hole time-tunnel looping tube-ride corkscrew tube-worm sky-jump bridge giant-mech mech-down zero-g teleport neon-storm; do de "$slug"; done
+  invasion-incoming next-boss black-hole time-tunnel looping tube-ride corkscrew tube-worm sky-jump bridge giant-mech mech-down zero-g teleport neon-storm pit-lane repair-drone; do de "$slug"; done
 de hyperdrive-initiated anikaRobot 62
 de pink-hi anikaRobot 75; de pink-bye anikaRobot 75
 de wash-cold UniversalRobot 55; de wash-tickle UniversalRobot 60; de wash-turbo Mr_Serious 8

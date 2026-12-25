@@ -5,6 +5,7 @@
     bubble: { name: 'SHIELD BUBBLE', icon: '◯', color: '#4df8ff', time: 15, info: 'ABSORBS THE NEXT 3 HITS' },
     warp: { name: 'TIME WARP', icon: '⧗', color: '#a88aff', time: 7, info: 'EVERYONE ELSE MOVES IN SLOW MOTION' },
     multi: { name: 'MULTI-LASER', icon: '⁂', color: '#ff4eb8', time: 10, info: 'EVERY SHOT HITS UP TO 3 TARGETS' },
+    drone: { name: 'REPAIR DRONE', icon: '🔧', color: '#7dffb0', time: 14, info: 'FLIES ALONGSIDE AND PATCHES YOUR HULL' },
     // Attack items fire at once when picked up.
     missile: { name: 'HOMING MISSILE', icon: '🚀', color: '#ff8a2e', attack: true, info: 'LOCKS ON TO THE NEXT RIVAL AHEAD' },
     mine: { name: 'MINE LAYER', icon: '✹', color: '#ffe600', attack: true, info: 'THREE MINES DROPPED BEHIND YOU' },
@@ -22,7 +23,7 @@
     if (p.attack) { launchAttack(type); return; }
     if (!profile.stats.powerTypes.includes(type)) { profile.stats.powerTypes.push(type); saveProfile(); }
     if (POWERUP_ORDER.every(t => profile.stats.powerTypes.includes(t))) unlockAchievement('collector');
-    power[type] = time + p.time; if (type === 'bubble') bubbleHits = 3;
+    power[type] = time + p.time; if (type === 'bubble') bubbleHits = 3; if (type === 'drone') robotSay('Repair drone!', 'repair-drone');
     showCallout(`${p.icon} ${p.name}!`, p.color); showMessage(p.info, 1.6);
     playToneSweep(600, 1800, .25, 'square', .05); playToneSweep(900, 2400, .3, 'sine', .05); buzz([20, 30, 20]);
     screenFlash = Math.max(screenFlash, .2);
