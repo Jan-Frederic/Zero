@@ -53,6 +53,7 @@
       }
       if (crushed) {
         showCallout(crushed > 1 ? `${crushed} RIVALS CRUSHED!` : 'RIVAL CRUSHED!', '#ffb347');
+        raceStats.crushed = (raceStats.crushed || 0) + crushed;
         const st = profile.stats; st.propKills = (st.propKills || 0) + crushed; saveProfile();
         if (st.propKills >= 10) unlockAchievement('demolition');
       }

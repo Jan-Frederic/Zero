@@ -20,7 +20,7 @@
     } else if (time - beatAt >= BEAT_FALLBACK) { beatPeriod = BEAT_FALLBACK; beatAt = time - mod(time, BEAT_FALLBACK); }
     if (boostHeld && !boostWas && mode === 'racing' && energy > 5 && !boostLocked) {
       if (onBeat()) {
-        beatStreak = Math.min(4, beatStreak + 1); beatHitAt = time;
+        beatStreak = Math.min(4, beatStreak + 1); beatHitAt = time; raceStats.onBeat = (raceStats.onBeat || 0) + 1;
         speed += 500 + beatStreak * 250; energy = Math.min(100, energy + 3);
         stunt('ON BEAT', 30 * beatStreak); showMessage(beatStreak > 1 ? `ON BEAT ×${beatStreak}  /  EXTRA THRUST` : 'ON BEAT  /  EXTRA THRUST', .7);
         playToneSweep(660 + beatStreak * 110, 1320 + beatStreak * 220, .12, 'triangle', .035);

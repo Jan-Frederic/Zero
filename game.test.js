@@ -1214,8 +1214,8 @@ test('achievements unlock and are listed in the trophy cabinet', () => {
   for (const id of ['first-race', 'podium', 'win', 'flawless']) assert.ok(got.includes(id), id);
   assert.match(el('achievement').innerHTML, /ACHIEVEMENT UNLOCKED/);
   el('garage').fire('click'); el('open-trophies').fire('click');
-  assert.match(el('trophy-count').textContent, /^4 \/ 44$/);
-  assert.match(el('open-trophies').textContent, /4\/44/);
+  assert.match(el('trophy-count').textContent, /^4 \/ 45$/);
+  assert.match(el('open-trophies').textContent, /4\/45/);
 });
 
 test('the boss roster has eight different bosses before any MK II repeat', () => {
@@ -2301,4 +2301,38 @@ test('beat sync: a boost on the beat gives extra thrust, a streak of four earns 
   // Off the beat: the streak resets.
   toBeat(); step(.25); assert.equal(sandbox.__beat().onBeat, false);
   key('Space'); step(.01); assert.equal(sandbox.__beat().streak, 0); key('Space', 'keyup');
+});
+
+test('bounty board: three contracts with deadlines, expired ones are replaced, a met target pays at the finish', () => {
+  const now = Date.now();
+  const bounties = [
+    { id: 'a', type: 'takedowns', n: 1, reward: 300, hours: 24, until: now + 5 * 3600e3 },
+    { id: 'b', type: 'win', track: 3, reward: 500, hours: 12, until: now + 3600e3 },
+    { id: 'c', type: 'ufos', n: 3, reward: 240, hours: 48, until: now - 1000 },
+  ];
+  const { element: el, step, key, sandbox, storage, setRacePosition, eliminateRivals, disableAirRaid, inspect } = harness({ profile: { tutorialDone: true, credits: 0, level: 3, bounties } });
+  let profile = JSON.parse(storage.get('morbid-profile-v1'));
+  assert.equal(profile.bounties.length, 3); assert.ok(!profile.bounties.some(b => b.id === 'c'), 'the expired bounty is replaced');
+  assert.ok(profile.bounties.every(b => b.until > now && b.reward > 0));
+  assert.match(el('open-bounties').textContent, /BOUNTIES 3/);
+  el('open-bounties').fire('click'); assert.equal(el('bounty-screen').classList.contains('hidden'), false);
+  assert.match(el('bounty-list').innerHTML, /TAKE DOWN A RIVAL IN ONE RACE<\/b><em>300 CR<\/em><small>⏱ 4H 59M LEFT/);
+  assert.match(el('bounty-list').innerHTML, /WANTED · HOT[\s\S]*WIN ON GLITCH SPIRE<\/b><em>500 CR/);
+  key('Escape');
+  // One takedown in a race, then the finish: the takedown bounty pays, the win bounty (other circuit) does not.
+  el('start').fire('click'); key('ArrowUp'); step(4.2);
+  sandbox.__knockOut(sandbox.__rivalAt(3000)); eliminateRivals(); disableAirRaid(); sandbox.__noCats();
+  const { LAP_COUNT, LENGTH } = sandbox.__finalLap(); setRacePosition(LAP_COUNT * LENGTH - 2200, 0); sandbox.__setSpeed(10000);
+  for (let i = 0; i < 200 && inspect().mode !== 'finished'; i++) step(.05);
+  assert.equal(inspect().mode, 'finished');
+  profile = JSON.parse(storage.get('morbid-profile-v1'));
+  assert.ok(profile.bounties.find(b => b.id === 'a').claimed); assert.ok(!profile.bounties.find(b => b.id === 'b').claimed);
+  assert.match(el('result-bounty').textContent, /BOUNTY CLAIMED: TAKE DOWN A RIVAL IN ONE RACE  ·  \+300 CR/);
+  assert.equal(profile.stats.bounties, 1);
+  // The claimed contract shows as paid on the board once, then it is replaced.
+  el('garage').fire('click'); el('open-bounties').fire('click');
+  assert.match(el('bounty-list').innerHTML, /CLAIMED[\s\S]*TAKE DOWN A RIVAL IN ONE RACE[\s\S]*✓ PAID/);
+  key('Escape'); el('open-bounties').fire('click');
+  profile = JSON.parse(storage.get('morbid-profile-v1'));
+  assert.equal(profile.bounties.length, 3); assert.ok(!profile.bounties.some(b => b.id === 'a'));
 });

@@ -26,7 +26,7 @@
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
     $('result-tour').classList.add('hidden'); document.body.classList.remove('license-result');
     $('hud-track').textContent = grandFinale ? `👑 GRAND FINALE · ${tracks[trackIndex].name}` : customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
-    resetProps(); beatStreak = 0; applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
+    resetProps(); beatStreak = 0; $('result-bounty').classList.add('hidden'); applyTour(); applyLicense(); spawnWing(); $('result-wing').classList.add('hidden');
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('result-feud').classList.add('hidden'); $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -119,7 +119,7 @@
   }
   function knockOut(rival) {
     if (rival.nemesis) {
-      raceStats.nemeses = (raceStats.nemeses || 0) + 1; mission('nemesis'); showCallout(`${rival.nemesis.name} IS OUT!`, rival.nemesis.color);
+      raceStats.nemeses = (raceStats.nemeses || 0) + 1; (raceStats.nemIds = raceStats.nemIds || []).push(rival.nemesis.id); mission('nemesis'); showCallout(`${rival.nemesis.name} IS OUT!`, rival.nemesis.color);
       rivalRadio(rival, 'down', true); if (mode === 'racing') addCredits(100, 'NEMESIS DOWN');
       if (raceStats.nemeses >= 3) unlockAchievement('nemesis');
     }
@@ -281,6 +281,7 @@
     if (grandWin !== undefined) showEnding(grandWin);
     if (tourRun) showTourLine(tourRaceDone(false));
     const wingLine = wingFinish(rank); $('result-wing').textContent = wingLine; $('result-wing').classList.toggle('hidden', !wingLine);
+    const bountyLine = claimBounties(rank); $('result-bounty').textContent = bountyLine; $('result-bounty').classList.toggle('hidden', !bountyLine);
     checkDaily();
   }
   // ---- Rival AI: dodge hazards ahead, block the player (aggressive pilots), and use power-ups of their own.
