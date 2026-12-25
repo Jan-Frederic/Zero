@@ -13,7 +13,7 @@
   // ---- Lifetime statistics.
   function recordRaceStats(finished) {
     const st = profile.stats;
-    st.races = (st.races || 0) + 1; st.km = (st.km || 0) + distance / LENGTH * 7.2; mission('km', distance / LENGTH * 7.2);
+    st.races = (st.races || 0) + 1; st.km = (st.km || 0) + distance / BASE_LENGTH * KM_PER_LAP; mission('km', distance / BASE_LENGTH * KM_PER_LAP);
     st.perTrack = st.perTrack || {}; st.perTrack[trackIndex] = (st.perTrack[trackIndex] || 0) + 1;
     if (finished && !trialRun) { if (rank === 1) st.wins = (st.wins || 0) + 1; if (rank <= 3) st.podiums = (st.podiums || 0) + 1; }
     saveProfile();
@@ -75,7 +75,7 @@
   }
   // ---- Survival: no finish line, a new level every 30 s (faster rivals, more UFOs, higher top speed) until the ship is gone.
   let survival = null;
-  const SURVIVAL_LEVEL_TIME = 30, KM_PER_LAP = 7.2;
+  const SURVIVAL_LEVEL_TIME = 30;
   function updateSurvival(track) {
     if (!survival || mode !== 'racing') return;
     if (elapsed >= survival.level * SURVIVAL_LEVEL_TIME) {
@@ -89,7 +89,7 @@
     for (const r of rivals) if (!r.alive && !r.dying && random(Math.floor(time * 2) + r.seed) < .002) { Object.assign(r, { alive: true, distance: distance + 20000, hull: rivalHullMax(r) }); }
   }
   function finishSurvival() {
-    const km = distance / LENGTH * KM_PER_LAP, best = profile.stats.survivalBest || 0, record = km > best;
+    const km = distance / BASE_LENGTH * KM_PER_LAP, best = profile.stats.survivalBest || 0, record = km > best;
     if (record) profile.stats.survivalBest = km;
     saveProfile(); addCredits(survival.level * 25, `SURVIVAL LEVEL ${survival.level}`);
     mode = 'finished'; invasionArmed = false;

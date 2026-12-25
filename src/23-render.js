@@ -23,6 +23,7 @@
     for (let i = 0; i < 9; i++) { const y = sy + i * radius * .12; ctx.fillStyle = t.sky[1]; ctx.fillRect(sx - radius, y, radius * 2, 1 + i * .9); }
     ctx.restore();
     ctx.save(); ctx.translate(sx, sy); ctx.rotate(-.35); ctx.scale(1, .34); ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.6, radius * 1.6, 0, Math.PI * .05, Math.PI * .98); ctx.strokeStyle = '#ff80e29a'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    if (t.fx) drawSkyFx(t);
     // Layered mountain silhouettes behind the megacity.
     for (let layer = 0; layer < 2; layer++) {
       const pts = [[0, H * .64]];
@@ -959,7 +960,7 @@
       const glow = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .7); glow.addColorStop(0, '#6d29ff00'); glow.addColorStop(1, '#7644ff40'); ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
     }
     for (const p of particles) { ctx.globalAlpha = Math.min(1, p.life * 3); line(p.x, p.y, p.x - p.vx * .03, p.y - p.vy * .03, p.color, 2); } ctx.globalAlpha = 1;
-    drawWeather(); drawSlipstream(); if (tracks[trackIndex].underwater && mode !== 'menu') drawUnderwater();
+    drawWeather(); drawSlipstream(); if (tracks[trackIndex].underwater && mode !== 'menu') drawUnderwater(); if (tracks[trackIndex].fx && mode !== 'menu') drawTrackFx();
     if (hyperTime > 0 && mode !== 'menu') drawWarpOverlay();
     if (mode !== 'menu') drawCrashLayer();
     if (flashAmount(screenFlash) > .015) {
@@ -979,6 +980,65 @@
     ctx.restore();
   }
   // Underwater circuit: light shafts from the surface, drifting bubbles that show the current, a blue tint.
+  // The skies of the long circuits: northern lights, a ringed planet, a molten glow or a dust haze.
+  function drawSkyFx(t) {
+    ctx.save();
+    if (t.fx === 'aurora') {
+      ctx.globalCompositeOperation = 'lighter';
+      ['90,255,170', '150,120,255', '80,220,255'].forEach((rgb, band) => {
+        const top = i => H * (.06 + band * .055) + Math.sin(i * .33 + time * (.35 + band * .12) + band * 2) * H * .035 - playerX * 6;
+        ctx.beginPath();
+        for (let i = 0; i <= 32; i++) { const x = i / 32 * W; if (i) ctx.lineTo(x, top(i)); else ctx.moveTo(x, top(i)); }
+        for (let i = 32; i >= 0; i--) ctx.lineTo(i / 32 * W, top(i) + H * (.08 + .035 * Math.sin(i * .21 + time * .3 + band)));
+        const g = ctx.createLinearGradient(0, H * .03, 0, H * .34); g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(.45, `rgba(${rgb},.26)`); g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g; ctx.fill();
+      });
+    }
+    if (t.fx === 'planet') {
+      const px = W * .24 - playerX * 20, py = H * .19, r = Math.min(W * .09, H * .14);
+      const ring = (from, to) => { ctx.save(); ctx.translate(px, py); ctx.rotate(-.3); ctx.scale(1, .28); ctx.beginPath(); ctx.ellipse(0, 0, r * 1.9, r * 1.9, 0, from, to); ctx.strokeStyle = '#ffd9f4aa'; ctx.lineWidth = r * .5; ctx.stroke(); ctx.restore(); };
+      ring(Math.PI, TAU);
+      const g = ctx.createRadialGradient(px - r * .4, py - r * .4, r * .1, px, py, r); g.addColorStop(0, '#a8e6ff'); g.addColorStop(.55, '#4058c8'); g.addColorStop(1, '#140c3c');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill();
+      ring(0, Math.PI);
+    }
+    if (t.fx === 'embers' || t.fx === 'sand') {
+      const g = ctx.createLinearGradient(0, H * .3, 0, H * .55), c = t.fx === 'embers' ? '255,90,20' : '255,190,120';
+      g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(1, `rgba(${c},${t.fx === 'embers' ? .35 : .22})`); ctx.fillStyle = g; ctx.fillRect(0, H * .3, W, H * .25);
+    }
+    ctx.restore();
+  }
+  // In front of the race: sand blown across the screen (with the crosswind warning) or embers rising from the forge.
+  function drawTrackFx() {
+    const t = tracks[trackIndex], n = lowFx() ? 18 : 46;
+    ctx.save();
+    if (t.fx === 'sand') {
+      const push = Math.sin(distance / 9000);
+      ctx.strokeStyle = 'rgba(255,214,160,.35)'; ctx.lineWidth = 1.5;
+      for (let i = 0; i < n; i++) {
+        const k = mod(time * (.6 + random(i) * .6) + random(i + 9), 1), x = mod(random(i + 20) * W + push * k * W * .8, W), y = H * (.15 + random(i + 40) * .8), len = 20 + random(i + 60) * 40;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.sign(push || 1) * len, y + len * .08); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(160,90,40,.1)'; ctx.fillRect(0, 0, W, H);
+      if (Math.abs(push) > .5 && mode === 'racing') { ctx.fillStyle = t.edge; ctx.font = `bold ${Math.max(14, W * .022)}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 6); ctx.fillText(push > 0 ? 'CROSSWIND ≫' : '≪ CROSSWIND', W / 2, H * .64); }
+    }
+    if (t.fx === 'embers') {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < n; i++) {
+        const k = mod(time * (.12 + random(i) * .18) + random(i + 3), 1), x = mod(random(i + 50) * W + Math.sin(time * 1.3 + i) * 14 - playerX * 30, W), y = H * (1.05 - k * 1.1);
+        ctx.fillStyle = i % 3 ? `rgba(255,${120 + Math.floor(random(i + 5) * 100)},40,${.8 * (1 - k)})` : `rgba(255,230,120,${.9 * (1 - k)})`;
+        ctx.beginPath(); ctx.arc(x, y, 1.2 + random(i + 7) * 2.4, 0, TAU); ctx.fill();
+      }
+    }
+    if (t.fx === 'aurora' || t.fx === 'planet') {
+      ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = t.fx === 'aurora' ? 'rgba(200,255,240,.5)' : 'rgba(220,230,255,.55)';
+      for (let i = 0; i < n / 2; i++) {
+        const k = mod(time * (.2 + random(i) * .3) + random(i + 3), 1), x = mod(random(i + 70) * W - playerX * 40 + (t.fx === 'aurora' ? Math.sin(time + i) * 10 : 0), W), y = t.fx === 'aurora' ? H * k : H * (.1 + random(i + 90) * .4);
+        if (t.fx === 'aurora') { ctx.beginPath(); ctx.arc(x, y, 1 + random(i + 7) * 2, 0, TAU); ctx.fill(); } else { ctx.globalAlpha = .3 + .7 * Math.abs(Math.sin(time * 2 + i)); ctx.fillRect(x, y, 2, 2); }
+      }
+    }
+    ctx.restore();
+  }
   function drawUnderwater() {
     const t = tracks[trackIndex];
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
