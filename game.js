@@ -84,6 +84,9 @@
     { id: 'gold', name: '24K GOLD', trophy: 'win', color: '#ffd35a', dark: '#6a4a08', accent: '#fff6c8' },
     { id: 'kitty', name: 'NEON KITTY', trophy: 'cats10', color: '#ff9bf2', dark: '#4a1a46', accent: '#80faff', pattern: 'spots' },
     { id: 'rainbow', name: 'HYPER RAINBOW', trophy: 'galaxy', pattern: 'rainbow', accent: '#ffffff' },
+    { id: 'circuit', name: 'CIRCUIT BOARD', chips: 6, color: '#13804a', dark: '#032612', accent: '#ffd35a', pattern: 'stripes' },
+    { id: 'hologram', name: 'HOLOGRAM', chips: 18, color: '#9fe8ff', dark: '#3a2a6a', accent: '#ff9bf2', pattern: 'spots' },
+    { id: 'datastream', name: 'DATA STREAM', chips: 39, color: '#11ff9a', dark: '#021a10', accent: '#e8fff4', pattern: 'flames' },
     { id: 'pumpkin', name: 'PUMPKIN PATCH', season: 'halloween', color: '#ff7a1a', dark: '#2a0e00', accent: '#7dff3a', pattern: 'spots' },
     { id: 'frost', name: 'FROSTBITE', season: 'xmas', color: '#e8f6ff', dark: '#1b4a7a', accent: '#ff3b55', pattern: 'stripes' },
   ];
@@ -98,8 +101,9 @@
     if (m === 12 || (m === 1 && d <= 6)) return 'xmas';
     return null;
   }
-  profile.paints = profile.paints || ['factory'];
-  const paintOwned = p => p.cost === 0 || (p.season && p.season === season()) || profile.paints.includes(p.id) || (p.trophy && profile.achievements && profile.achievements[p.trophy]);
+  profile.paints = profile.paints || ['factory']; profile.chips = profile.chips || {}; profile.feuds = profile.feuds || {};
+  const chipTotal = () => Object.values(profile.chips).reduce((sum, bits) => sum + (bits & 1) + (bits >> 1 & 1) + (bits >> 2 & 1), 0);
+  const paintOwned = p => p.cost === 0 || (p.season && p.season === season()) || profile.paints.includes(p.id) || (p.trophy && profile.achievements && profile.achievements[p.trophy]) || (p.chips && chipTotal() >= p.chips);
   // drawShip appends alpha digits to colours ('#rrggbb' + '60'), so paints must be 6-digit hex.
   function hslHex(h, sat, l) {
     const k = n => (n + h / 30) % 12, a = sat * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
@@ -159,6 +163,8 @@
     { id: 'podium', icon: '🥉', name: 'PODIUM PILOT', info: 'Finish in the top 3.' },
     { id: 'win', icon: '🏆', name: 'PURE OVERDRIVE', info: 'Win a race.' },
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
+    { id: 'archivist', icon: '💾', name: 'DATA HOARDER', info: 'Find all 39 data chips.' },
+    { id: 'vendetta', icon: '⚔', name: 'VENDETTA', info: 'Settle a feud with each of the four nemeses.' },
     { id: 'tamer', icon: '🐉', name: 'BEAST TAMER', info: 'Defeat the boss of each of the four long circuits.' },
     { id: 'pit', icon: '🔧', name: 'PIT CREW', info: 'Get 50% shield back in one pit stop.' },
     { id: 'weekly', icon: '📅', name: 'TRACK OF THE WEEK', info: 'Win the weekly track.' },
@@ -378,6 +384,68 @@
     'LAVA GOLEM!  DODGE THE BOULDERS  /  SHOOT ITS CORE': 'LAVA-GOLEM!  WEICH DEN BROCKEN AUS  /  SCHIESS AUF SEINEN KERN',
     'COMET SWARM!  DODGE THE IMPACTS  /  SHOOT THE CORE COMET': 'KOMETENSCHWARM!  WEICH DEN EINSCHLÄGEN AUS  /  SCHIESS AUF DEN KERNKOMETEN',
     'SAND WORM': 'SANDWURM', 'ICE KRAKEN': 'EIS-KRAKE', 'LAVA GOLEM': 'LAVA-GOLEM', 'COMET SWARM': 'KOMETENSCHWARM',
+    "LOG 01: THE FIRST ANTI-GRAVITY LAP WAS RUN HERE IN 2091. NOBODY FINISHED.": "LOG 01: HIER WURDE 2091 DIE ERSTE ANTI-GRAVITATIONS-RUNDE GEFAHREN. NIEMAND KAM INS ZIEL.",
+    "LOG 02: THE NEON CITY NEVER SLEEPS. IT JUST DIMS ITS LIGHTS FOR RACERS.": "LOG 02: DIE NEONSTADT SCHLÄFT NIE. SIE DIMMT NUR DAS LICHT FÜR DIE RENNFAHRER.",
+    "LOG 03: THE UFOS FIRST SHOWED UP AT A SUNSET RACE. THEY CAME TO WATCH.": "LOG 03: DIE UFOS TAUCHTEN ZUERST BEI EINEM RENNEN IM SONNENUNTERGANG AUF. SIE WOLLTEN ZUSCHAUEN.",
+    "LOG 04: SOLAR RIOT IS BUILT ON AN OLD SUN FARM. THE PANELS STILL HUM.": "LOG 04: SOLAR RIOT STEHT AUF EINER ALTEN SONNENFARM. DIE PANELE SUMMEN NOCH.",
+    "LOG 05: THE TRAMPOLINES WERE MAINTENANCE PADS. RACERS FOUND A BETTER USE.": "LOG 05: DIE TRAMPOLINE WAREN WARTUNGSPLATTFORMEN. DIE PILOTEN FANDEN EINE BESSERE VERWENDUNG.",
+    "LOG 06: VEX WON HER FIRST RACE HERE WITH A HULL HELD TOGETHER BY TAPE.": "LOG 06: VEX GEWANN HIER IHR ERSTES RENNEN MIT EINEM RUMPF AUS KLEBEBAND.",
+    "LOG 07: ION STORMS SCRAMBLE THE TIMERS. EVERY RECORD HERE IS CHECKED TWICE.": "LOG 07: IONENSTÜRME BRINGEN DIE ZEITMESSUNG DURCHEINANDER. JEDER REKORD WIRD ZWEIMAL GEPRÜFT.",
+    "LOG 08: THE PIXEL CATS ARE A HOLOGRAM GLITCH. NOBODY FIXED IT. NOBODY WANTS TO.": "LOG 08: DIE PIXELKATZEN SIND EIN HOLOGRAMMFEHLER. KEINER HAT IHN BEHOBEN. KEINER WILL ES.",
+    "LOG 09: KRONOS HAULED CARGO BEFORE HE RACED. HE STILL DRIVES LIKE IT.": "LOG 09: KRONOS FUHR FRACHT, BEVOR ER RENNEN FUHR. MAN MERKT ES NOCH.",
+    "LOG 10: THE SPIRE WAS AN AI DATA CENTRE. SOMETHING IN IT STILL WATCHES THE RACES.": "LOG 10: DER TURM WAR EIN KI-RECHENZENTRUM. ETWAS DARIN SCHAUT DEN RENNEN IMMER NOCH ZU.",
+    "LOG 11: NULL-9 WAS BORN IN THE SPIRE SERVERS. IT LEARNED TO DRIVE FROM REPLAYS.": "LOG 11: NULL-9 ENTSTAND IN DEN SERVERN DES TURMS. ES LERNTE DAS FAHREN AUS WIEDERHOLUNGEN.",
+    "LOG 12: THE SHORTCUT TUNNELS WERE COOLING SHAFTS. MIND THE WALLS.": "LOG 12: DIE ABKÜRZUNGSTUNNEL WAREN KÜHLSCHÄCHTE. VORSICHT AN DEN WÄNDEN.",
+    "LOG 13: THE CANYON ICE IS OLDER THAN THE CITY. THE ROAD FLOATS SO IT WILL NOT MELT IT.": "LOG 13: DAS EIS DES CANYONS IST ÄLTER ALS DIE STADT. DIE STRASSE SCHWEBT, DAMIT SIE ES NICHT SCHMILZT.",
+    "LOG 14: BLAZE CRASHED HERE ON LIVE TV. THE VIEWERS LOVED IT. SO DID BLAZE.": "LOG 14: BLAZE CRASHTE HIER LIVE IM FERNSEHEN. DIE ZUSCHAUER LIEBTEN ES. BLAZE AUCH.",
+    "LOG 15: THE MOTHERSHIP WAS FIRST SEEN ABOVE THE CANYON. IT TOOK NOTES.": "LOG 15: DAS MUTTERSCHIFF WURDE ZUERST ÜBER DEM CANYON GESICHTET. ES MACHTE SICH NOTIZEN.",
+    "LOG 16: GRAVITY IS ONLY A SUGGESTION IN THE VOID. RACERS IGNORE IT ALL THE TIME.": "LOG 16: SCHWERKRAFT IST IN DER LEERE NUR EIN VORSCHLAG. DIE PILOTEN IGNORIEREN IHN STÄNDIG.",
+    "LOG 17: THE BLACK HOLE IS MAN-MADE. NOBODY REMEMBERS WHO SWITCHED IT ON.": "LOG 17: DAS SCHWARZE LOCH IST KÜNSTLICH. KEINER WEISS MEHR, WER ES EINGESCHALTET HAT.",
+    "LOG 18: THE INVADERS HATE THE VOID. THEIR SAUCERS SPIN THE WRONG WAY HERE.": "LOG 18: DIE INVASOREN HASSEN DIE LEERE. IHRE UNTERTASSEN DREHEN SICH HIER FALSCHHERUM.",
+    "LOG 19: THE LASER GATES WERE A SAFETY FEATURE. THE ORGANISERS LIKED THE SPARKS.": "LOG 19: DIE LASERTORE WAREN EINE SICHERHEITSFUNKTION. DEN VERANSTALTERN GEFIELEN DIE FUNKEN.",
+    "LOG 20: PLASMA BELT WORKERS BET THEIR WAGES ON EVERY RACE. THE BOOKIES ALWAYS LOSE.": "LOG 20: DIE ARBEITER DES PLASMAGÜRTELS WETTEN IHREN LOHN AUF JEDES RENNEN. DIE BUCHMACHER VERLIEREN IMMER.",
+    "LOG 21: THE MECHS WERE BUILT TO GUARD THE TRACK. NOBODY TOLD THEM FROM WHOM.": "LOG 21: DIE MECHS WURDEN GEBAUT, UM DIE STRECKE ZU BEWACHEN. NIEMAND SAGTE IHNEN, VOR WEM.",
+    "LOG 22: TIME SLOWS DOWN NEAR THE SINGULARITY. YOUR LAP TIMES DO NOT.": "LOG 22: NAHE DER SINGULARITÄT VERGEHT DIE ZEIT LANGSAMER. DEINE RUNDENZEITEN NICHT.",
+    "LOG 23: THE ALIEN FLEET HOME SIGNAL WAS TRACED TO THIS SECTOR.": "LOG 23: DAS HEIMATSIGNAL DER ALIENFLOTTE WURDE BIS IN DIESEN SEKTOR VERFOLGT.",
+    "LOG 24: NO PILOT HAS EVER WON HERE TWICE IN A ROW. YET.": "LOG 24: KEIN PILOT HAT HIER JE ZWEIMAL IN FOLGE GEWONNEN. NOCH NICHT.",
+    "LOG 25: THE TUNNEL WAS DUG TO HIDE FROM THE INVADERS. THEN SOMEONE ADDED A FINISH LINE.": "LOG 25: DER TUNNEL WURDE GEGRABEN, UM SICH VOR DEN INVASOREN ZU VERSTECKEN. DANN BAUTE JEMAND EINE ZIELLINIE EIN.",
+    "LOG 26: THE JELLYFISH GLOW BECAUSE THEY EAT THE ROAD LIGHTS.": "LOG 26: DIE QUALLEN LEUCHTEN, WEIL SIE DIE STRASSENLICHTER FRESSEN.",
+    "LOG 27: SOMETHING LONG LIVES IN THE DEEP TUBES. IT ONLY COMES OUT FOR FAST SHIPS.": "LOG 27: IN DEN TIEFEN RÖHREN LEBT ETWAS LANGES. ES KOMMT NUR FÜR SCHNELLE SCHIFFE HERAUS.",
+    "LOG 28: THE DUNES ARE GROUND GLASS FROM A CITY THAT RACED TOO HARD.": "LOG 28: DIE DÜNEN SIND ZERMAHLENES GLAS EINER STADT, DIE ZU HART GEFAHREN IST.",
+    "LOG 29: THE SAND WORM SWALLOWED THREE TRACK SURVEYORS. THEY SAY THE ACOUSTICS ARE GOOD.": "LOG 29: DER SANDWURM HAT DREI STRECKENVERMESSER VERSCHLUCKT. DIE AKUSTIK SOLL GUT SEIN.",
+    "LOG 30: THE MIRAGES HERE SHOW YOUR BEST LAP. TRY NOT TO CHASE THEM.": "LOG 30: DIE LUFTSPIEGELUNGEN HIER ZEIGEN DEINE BESTE RUNDE. JAG IHNEN NICHT NACH.",
+    "LOG 31: THE AURORA IS A SIGNAL. NOBODY HAS DECODED IT. THE KRAKEN SEEMS TO UNDERSTAND.": "LOG 31: DIE POLARLICHTER SIND EIN SIGNAL. KEINER HAT ES ENTSCHLÜSSELT. DIE KRAKE SCHEINT ES ZU VERSTEHEN.",
+    "LOG 32: BLACK ICE FORMS WHERE THE KRAKEN SLEEPS. DO NOT WAKE IT. YOU WILL.": "LOG 32: BLITZEIS BILDET SICH, WO DIE KRAKE SCHLÄFT. WECK SIE NICHT. DU WIRST ES TROTZDEM.",
+    "LOG 33: POLAR NIGHT LASTS SIX MONTHS. A RACE LASTS SIX LAPS. CHOOSE WISELY.": "LOG 33: DIE POLARNACHT DAUERT SECHS MONATE. EIN RENNEN SECHS RUNDEN. WÄHLE WEISE.",
+    "LOG 34: THE FOUNDRY FORGED EVERY RACE HULL. YOURS TOO.": "LOG 34: DIE GIESSEREI HAT JEDEN RENNRUMPF GESCHMIEDET. DEINEN AUCH.",
+    "LOG 35: THE GOLEM IS MADE OF SCRAPPED HULLS. IT REMEMBERS EVERY CRASH.": "LOG 35: DER GOLEM BESTEHT AUS VERSCHROTTETEN RÜMPFEN. ER ERINNERT SICH AN JEDEN CRASH.",
+    "LOG 36: PIT CREWS HERE WEAR TWO HEAT SUITS. ONE FOR THE LAVA, ONE FOR KRONOS.": "LOG 36: DIE BOXENCREWS HIER TRAGEN ZWEI HITZEANZÜGE. EINEN FÜR DIE LAVA, EINEN FÜR KRONOS.",
+    "LOG 37: THE STARLINE CIRCLES THE PLANET ONCE PER LAP. THE VIEW IS THE PRIZE.": "LOG 37: DIE STARLINE UMRUNDET DEN PLANETEN EINMAL PRO RUNDE. DIE AUSSICHT IST DER PREIS.",
+    "LOG 38: THE COMETS ARE ALIEN SCOUTS IN DISGUISE. BAD DISGUISES.": "LOG 38: DIE KOMETEN SIND GETARNTE ALIEN-SPÄHER. SCHLECHT GETARNT.",
+    "LOG 39: THE LAST FILE IS ENCRYPTED: WHEN ALL THIRTEEN FALL, THE REAL RACE BEGINS.": "LOG 39: DIE LETZTE DATEI IST VERSCHLÜSSELT: WENN ALLE DREIZEHN FALLEN, BEGINNT DAS WAHRE RENNEN.",
+    "DATA CHIPS": "DATENCHIPS",
+    "FEUDS SETTLED": "FEHDEN BEIGELEGT",
+    "RIVAL TROPHIES": "RIVALEN-TROPHÄEN",
+    "DATA LOG": "DATENARCHIV",
+    "Beat a nemesis who beat you to settle the feud and win their trophy.": "Schlag einen Erzrivalen, der dich geschlagen hat, um die Fehde beizulegen und seine Trophäe zu gewinnen.",
+    "▒▒▒ ENCRYPTED ▒▒▒": "▒▒▒ VERSCHLÜSSELT ▒▒▒",
+    "FEUD OPEN": "FEHDE OFFEN",
+    "NO FEUD YET": "NOCH KEINE FEHDE",
+    "DATA CHIP": "DATENCHIP",
+    "FEUD SETTLED": "FEHDE BEIGELEGT",
+    "💾 DATA CHIP!": "💾 DATENCHIP!",
+    "💾 ARCHIVE COMPLETE!": "💾 ARCHIV KOMPLETT!",
+    "DATA HOARDER": "DATENSAMMLER",
+    "Find all 39 data chips.": "Finde alle 39 Datenchips.",
+    "VENDETTA": "VENDETTA",
+    "Settle a feud with each of the four nemeses.": "Lege mit jedem der vier Erzrivalen eine Fehde bei.",
+    "CIRCUIT BOARD": "PLATINE",
+    "HOLOGRAM": "HOLOGRAMM",
+    "DATA STREAM": "DATENSTROM",
+    "YOU AGAIN? THIS TIME IT IS PERSONAL.": "DU SCHON WIEDER? DIESMAL IST ES PERSÖNLICH.",
+    "KRONOS REMEMBERS. KRONOS REPAYS.": "KRONOS VERGISST NICHT. KRONOS ZAHLT HEIM.",
+    "GRUDGE PROTOCOL LOADED. TARGET: YOU.": "GROLLPROTOKOLL GELADEN. ZIEL: DU.",
+    "REMATCH! THE CAMERAS WANT A REMATCH!": "REVANCHE! DIE KAMERAS WOLLEN EINE REVANCHE!",
     'BEAST TAMER': 'BESTIENBÄNDIGER', 'Defeat the boss of each of the four long circuits.': 'Besiege den Boss jeder der vier langen Strecken.',
     'GLASS DESERT': 'GLASWÜSTE', 'POLAR NIGHT': 'POLARNACHT', 'THE FORGE': 'DIE SCHMIEDE', 'STARLINE': 'STERNENBAHN',
     'The deep spits you out into a desert of melted glass. The saucers hide in the dust.': 'Die Tiefe spuckt dich in eine Wüste aus geschmolzenem Glas. Die Untertassen verstecken sich im Staub.',
@@ -581,6 +649,9 @@
     'MAGGOT SQUASHED!': 'MADE ZERQUETSCHT!', 'ROBOT SCRAPPED!': 'ROBOTER VERSCHROTTET!', 'CYCLOPS POPPED!': 'ZYKLOP GEPLATZT!',
   };
   const DE_RULES = [
+    [/^(\d+)\/(\d+) CHIPS FOUND$/, '$1/$2 CHIPS GEFUNDEN'], [/^WON ×(\d+)$/, 'GEWONNEN ×$1'], [/^💾 DATA CHIP (\d)\/3  ·  (.+)$/, (m, n, t) => `💾 DATENCHIP ${n}/3  ·  ${tr(t)}`],
+    [/^🎨 NEW PAINT: (.+)$/, (m, p) => `🎨 NEUE LACKIERUNG: ${tr(p)}`], [/^💾 (\d+) DATA CHIPS$/, '💾 $1 DATENCHIPS'], [/^⚔ FEUD: BEAT (.+)$/, '⚔ FEHDE: SCHLAG $1'], [/^⚔ FEUD  ·  (.+)$/, '⚔ FEHDE  ·  $1'],
+    [/^⚔ (.+) STILL HAS THE UPPER HAND$/, '⚔ $1 BEHÄLT DIE OBERHAND'], [/^🏆 FEUD WITH (.+) SETTLED  ·  \+(\d+) CR$/, '🏆 FEHDE MIT $1 BEIGELEGT  ·  +$2 CR'], [/^⚔ (.+) WANTS A REMATCH$/, '⚔ $1 WILL EINE REVANCHE'],
     [/^(\d+) LAPS · (\d+) PILOTS · NO LIMITS$/, '$1 RUNDEN · $2 PILOTEN · OHNE LIMIT'],
     [/^(\d+) PILOTS · (\d+) LAPS · WIN TO FACE THE INVASION$/, '$1 PILOTEN · $2 RUNDEN · GEWINNE UND STELL DICH DER INVASION'],
     [/^CIRCUITS UNLOCKED: (.+)$/, 'STRECKEN FREI: $1'], [/^REWARD (\d+) CR$/, 'BELOHNUNG $1 CR'], [/^🔥 STREAK (\d+)$/, '🔥 SERIE $1'],
@@ -961,6 +1032,7 @@
     // On a crowded circuit something may still have landed in a tube: tubes stay clear.
     for (const s of segments) if (s.fork) { s.bank = 0; s.pad = false; s.clear = true; }
     for (const s of segments) if (s.clear) { for (const key of ['hazard', 'trampoline', 'stargate', 'powerup', 'shortcutLead']) delete s[key]; if (s.shortcut) delete s.shortcut; }
+    placeDataChips();
     try { bestLap = Number(localStorage.getItem(bestKey())) || 0; } catch { bestLap = 0; }
   }
   function selectTrack(delta) {
@@ -992,12 +1064,12 @@
   // ---- Rival radio: the nemeses talk to you over the radio (a panel with their name and a voice line): at the start,
   // when they overtake you or you overtake them, on the final lap, when they hit you and a last curse when they go down.
   const RADIO_LINES = {
-    vex: { start: 'Vex here. Try to keep up, rookie.', pass: 'Too slow! See you at the finish.', passed: 'Enjoy the lead while it lasts!', last: 'Last lap. Say goodbye to your shield.', taunt: 'Vex here. You are going down, rookie!', down: 'Impossible! Vex is out!' },
-    kronos: { start: 'Kronos is on the grid. Tremble.', pass: 'Out of my way, insect!', passed: 'Kronos lets you pass. For now.', last: 'Final lap. Kronos never loses twice.', taunt: 'Kronos owns this track!', down: 'Kronos will return!' },
-    null9: { start: 'Null nine online. Calculating your defeat.', pass: 'Overtake complete. Efficiency one hundred percent.', passed: 'Error. Recalculating.', last: 'Final lap. Probability of your victory: zero.', taunt: 'Null nine. Target acquired.', down: 'Null nine. Offline.' },
-    blaze: { start: 'Cameras on me, baby!', pass: 'Woo! Did you see that move?', passed: 'Hey! That was my spotlight!', last: 'Last lap! Time for the big finale!', taunt: 'Ha! Eat my exhaust!', down: 'Noooo, my beautiful ship!' },
+    vex: { feud: 'You again? This time it is personal.', start: 'Vex here. Try to keep up, rookie.', pass: 'Too slow! See you at the finish.', passed: 'Enjoy the lead while it lasts!', last: 'Last lap. Say goodbye to your shield.', taunt: 'Vex here. You are going down, rookie!', down: 'Impossible! Vex is out!' },
+    kronos: { feud: 'Kronos remembers. Kronos repays.', start: 'Kronos is on the grid. Tremble.', pass: 'Out of my way, insect!', passed: 'Kronos lets you pass. For now.', last: 'Final lap. Kronos never loses twice.', taunt: 'Kronos owns this track!', down: 'Kronos will return!' },
+    null9: { feud: 'Grudge protocol loaded. Target: you.', start: 'Null nine online. Calculating your defeat.', pass: 'Overtake complete. Efficiency one hundred percent.', passed: 'Error. Recalculating.', last: 'Final lap. Probability of your victory: zero.', taunt: 'Null nine. Target acquired.', down: 'Null nine. Offline.' },
+    blaze: { feud: 'Rematch! The cameras want a rematch!', start: 'Cameras on me, baby!', pass: 'Woo! Did you see that move?', passed: 'Hey! That was my spotlight!', last: 'Last lap! Time for the big finale!', taunt: 'Ha! Eat my exhaust!', down: 'Noooo, my beautiful ship!' },
   };
-  const RADIO_KINDS = ['start', 'pass', 'passed', 'last'];
+  const RADIO_KINDS = ['start', 'pass', 'passed', 'last', 'feud'];
   let radioUntil = 0, radioAt = -99;
   function rivalRadio(r, kind, force = false) {
     const n = r && r.nemesis, line = n && RADIO_LINES[n.id][kind];
@@ -1005,7 +1077,7 @@
     radioAt = time; radioUntil = time + 3.6;
     const box = $('radio');
     if (box) {
-      if (box.style && box.style.setProperty) box.style.setProperty('--radio', n.color); $('radio-name').textContent = `☠ ${n.name}  ·  ${n.title}`; $('radio-text').textContent = line.toUpperCase();
+      if (box.style && box.style.setProperty) box.style.setProperty('--radio', n.color); $('radio-icon').textContent = kind === 'feud' ? '⚔' : '📻'; $('radio-name').textContent = kind === 'feud' ? `⚔ FEUD  ·  ${n.name}` : `☠ ${n.name}  ·  ${n.title}`; $('radio-text').textContent = line.toUpperCase();
       box.classList.remove('hidden'); box.classList.toggle('radio-down', kind === 'down');
     }
     playNoiseBurst(.18, .05, 2400, 800); robotSay(line, kind === 'taunt' || kind === 'down' ? `${kind}-${n.id}` : `radio-${kind}-${n.id}`);
@@ -1036,9 +1108,9 @@
     ['GREEN MEN DOWN!', 'green-men-down'], ['PROBE DENIED!', 'probe-denied'], ['AREA 51 SAYS THANK YOU!', 'area-51'], ['TOASTED SAUCER!', 'toasted-saucer'],
     ['MOTHERSHIP WILL HEAR ABOUT THIS!', 'mothership'], ['ULTRA KILL!', 'ultra-kill'], ['GALACTIC HUMILIATION!', 'galactic-humiliation'],
     ['NO PARKING IN MY SKY!', 'no-parking'], ['RETURN TO SENDER!', 'return-to-sender']];
-  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
+  const VOICE_CLIPS = [...KILL_CALLS.map(call => call[1]), 'hyperdrive-initiated', 'first-place', 'mothership-warning', 'mothership-down', 'invasion-incoming', 'congratulations', 'next-boss', 'scream-overlord', 'scream-cyclops', 'scream-maggot', 'scream-robot', 'title', 'black-hole', 'time-tunnel', 'pink-hi', 'pink-bye', 'dj-mofi', 'wash-cold', 'wash-tickle', 'wash-turbo', 'bday-sing', 'bday-wish', 'bday-trick', 'red-come-on', 'red-seriously', 'hic-water', 'hic-boo', 'zen-om', 'zen-calm', 'gas-fill', 'gas-what', 'test-park', 'test-failed', 'sneeze-ah', 'sneeze-gone', 'gym-more', 'gym-light', 'chili-spicy', 'chili-mild', 'chili-water', 'photo-cheese', 'photo-again', 'dance-move', 'dance-faster', 'lib-shh', 'lib-shh2', 'lib-sorry', 'bowl-gutter', 'bowl-myself', 'ice-yum', 'ice-freeze', 'looping', 'tube-ride', 'corkscrew', 'tube-worm', 'sky-jump', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'neon-storm', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won', ...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), ...NEMESES.flatMap(n => [`taunt-${n.id}`, `down-${n.id}`])];
   // Clips for rarer moments (nemesis radio, track events) are not part of the first download: they load once sound is on.
-  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down']);
+  const VOICE_LATE = new Set([...NEMESES.flatMap(n => RADIO_KINDS.map(k => `radio-${k}-${n.id}`)), 'neon-storm', 'bridge', 'giant-mech', 'mech-down', 'zero-g', 'teleport', 'pit-lane', 'repair-drone', 'sand-worm', 'ice-kraken', 'lava-golem', 'comet-swarm', 'beast-down', 'feud-won']);
   const VOICE_BOOT = VOICE_CLIPS.filter(clip => !VOICE_LATE.has(clip));
   // German announcer: voice/de/<clip> is rendered from these lines by tools/make-voice.sh (which reads this table).
   // Clips without a German line (the wordless boss screams) use the English file in both languages.
@@ -1052,7 +1124,7 @@
     'mothership-down': 'Mutterschiff zerstört. Du bist eine Legende!', 'invasion-incoming': 'Warnung! Invasion im Anmarsch!', 'congratulations': 'Herzlichen Glückwunsch, Erdling!',
     'next-boss': 'Warnung! Nächster Boss im Anflug!', 'scream-robot': 'Fehler. Fehler. Systemausfall. Abschaaaltung',
     'black-hole': 'Uiuiui! Krasses Schwarzes Loch. Terminator-Katzen greifen an!!!', 'time-tunnel': 'Zeitsprung! Alle Gegner sind jetzt Früchte!', 'pink-hi': 'Na, auch hier?', 'pink-bye': 'Tschüsselchen!', 'wash-cold': 'Brrr! Kalt!', 'wash-tickle': 'Hihi! Das kitzelt!', 'wash-turbo': 'Turbo-Wachs aktiviert.',
-    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
+    'bday-sing': 'Alles Gute zum Geburtstag!', 'bday-wish': 'Wünsch dir was!', 'bday-trick': 'Scherzkerzen?!', 'red-come-on': 'Na los... na los!', 'red-seriously': 'Echt jetzt?!', 'hic-water': 'Hicks! Wasser... hicks!', 'hic-boo': 'BUH!', 'zen-om': 'Ommm...', 'zen-calm': 'Ommm... ruhig... ommm...', 'gas-fill': 'Volltanken, bitte!', 'gas-what': 'Wie viel?!', 'test-park': 'Bitte zwischen den Hütchen einparken.', 'test-failed': 'Durchgefallen!', 'sneeze-ah': 'Ha... ha...', 'sneeze-gone': 'Puh. Weg.', 'gym-more': 'Noch eine!', 'gym-light': 'Leichtgewicht...', 'chili-spicy': 'Ist das scharf?', 'chili-mild': 'Ach was, ganz mild!', 'chili-water': 'WASSER!', 'photo-cheese': 'Bitte lächeln!', 'photo-again': 'Noch eins! Und noch eins!', 'dance-move': 'Du bist dran!', 'dance-faster': 'Schneller? Schneller!', 'lib-shh': 'Psst! Ruhe bitte!', 'lib-shh2': 'PSSST!', 'lib-sorry': 'Tschuldigung! Tschuldigung!', 'bowl-gutter': 'Rinne!', 'bowl-myself': 'Na gut. Dann mach ich es selbst!', 'ice-yum': 'Mmm, Eis!', 'ice-freeze': 'Hirn... friert... ein...', 'looping': 'Looooping!', 'tube-ride': 'Röhre! Fahr an der Decke!', 'corkscrew': 'Korkenzieher!', 'tube-worm': 'Röhrenwurm!', 'sky-jump': 'Schanze!', 'bridge': 'Brücke instabil!', 'giant-mech': 'Riesen-Mech im Anmarsch!', 'mech-down': 'Mech zerstört', 'zero-g': 'Schwerelosigkeit!', 'pit-lane': 'Boxengasse voraus!', 'repair-drone': 'Reparaturdrohne!', 'sand-worm': 'Sandwurm im Anmarsch!', 'feud-won': 'Fehde beigelegt!', 'radio-feud-vex': 'Du schon wieder? Diesmal ist es persönlich.', 'radio-feud-kronos': 'Kronos vergisst nicht. Kronos zahlt heim.', 'radio-feud-null9': 'Grollprotokoll geladen. Ziel: du.', 'radio-feud-blaze': 'Revanche! Die Kameras wollen eine Revanche!', 'ice-kraken': 'Eis-Krake im Anmarsch!', 'lava-golem': 'Lava-Golem im Anmarsch!', 'comet-swarm': 'Kometenschwarm im Anmarsch!', 'beast-down': 'Bestie besiegt!', 'teleport': 'Wähle ein Portal!', 'neon-storm': 'Neon-Sturm!',
     'radio-start-vex': 'Hier ist Vex. Versuch mitzuhalten, Anfänger.', 'radio-pass-vex': 'Zu langsam! Wir sehen uns im Ziel.', 'radio-passed-vex': 'Genieß die Führung, solange sie hält!', 'radio-last-vex': 'Letzte Runde. Verabschiede dich von deinem Schild.', 'radio-start-kronos': 'Kronos steht am Start. Zittere.', 'radio-pass-kronos': 'Aus dem Weg, Insekt!', 'radio-passed-kronos': 'Kronos lässt dich vorbei. Vorerst.', 'radio-last-kronos': 'Letzte Runde. Kronos verliert nie zweimal.', 'radio-start-null9': 'Null Neun online. Berechne deine Niederlage.', 'radio-pass-null9': 'Überholen abgeschlossen. Effizienz hundert Prozent.', 'radio-passed-null9': 'Fehler. Neuberechnung.', 'radio-last-null9': 'Letzte Runde. Wahrscheinlichkeit deines Sieges: null.', 'radio-start-blaze': 'Kameras auf mich, Baby!', 'radio-pass-blaze': 'Juhu! Hast du den Move gesehen?', 'radio-passed-blaze': 'Hey! Das war mein Scheinwerferlicht!', 'radio-last-blaze': 'Letzte Runde! Zeit für das große Finale!', 'dj-mofi': 'Ey yo! DJ MoFi ist am Start! Party!',
     'taunt-vex': 'Hier ist Vex. Du gehst unter, Anfänger!', 'down-vex': 'Unmöglich! Vex ist raus!',
     'taunt-kronos': 'Kronos beherrscht diese Strecke!', 'down-kronos': 'Kronos wird zurückkehren!',
@@ -2284,6 +2356,7 @@
     const nemesisPick = [0, 1, 2, 3].filter(i => i !== trackIndex % 4).slice(0, 3);
     nemesisPick.forEach((n, k) => { const r = rivals[rivals.length - 1 - k], def = NEMESES[n]; Object.assign(r, { nemesis: def, color: def.color, dark: def.dark, hull: NEMESIS_HULL, speed: r.speed * 1.04, tauntAt: -99 }); });
     if (gameMode() === 'trial') { rivals = []; ufos = []; rank = 1; }
+    armFeud();
     endlessRun = false; trialRun = gameMode() === 'trial'; survival = gameMode() === 'survival' ? { level: 1 } : null;
     $('lap-total').textContent = survival ? '∞' : String(LAP_COUNT).padStart(2, '0');
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
@@ -2514,6 +2587,7 @@
     let unlockedNow = '';
     if (!customRun && rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
     if ((profile.unlocked || 1) >= tracks.length) unlockAchievement('unlock-all');
+    const feudNote = settleFeuds(); $('result-feud').textContent = feudNote; $('result-feud').classList.toggle('hidden', !feudNote);
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished'; boosting = false; document.body.classList.remove('boosting'); document.body.classList.add('paused');
     $('results').classList.remove('hidden'); $('result-position').textContent = String(rank).padStart(2, '0');
@@ -2694,6 +2768,119 @@
       for (let i = 0; i < 10; i++) { const ph = mod(time * .7 + random(i + 70), 1), x = W * (.1 + random(i + 80) * .8) - ph * W * .25, y = -40 + ph * H * .6; ctx.globalAlpha = k * (1 - ph); line(x, y, x + 60, y - 90, '#ffb347', 3); ctx.fillStyle = '#fff1c2'; ctx.beginPath(); ctx.arc(x, y, 4, 0, TAU); ctx.fill(); }
     }
     ctx.restore();
+  }
+  // ==== Data chips: three hidden on every story circuit. Two hug the barrier, the third floats above a trampoline and
+  // is only reachable in the air. Each one unlocks a line of lore in the data log; chip totals unlock paints.
+  const CHIP_TOTAL = 39, CHIP_CREDITS = 50, CHIP_COLOR = '#4dffd2';
+  const DATA_LORE = [
+    ['LOG 01: THE FIRST ANTI-GRAVITY LAP WAS RUN HERE IN 2091. NOBODY FINISHED.', 'LOG 02: THE NEON CITY NEVER SLEEPS. IT JUST DIMS ITS LIGHTS FOR RACERS.', 'LOG 03: THE UFOS FIRST SHOWED UP AT A SUNSET RACE. THEY CAME TO WATCH.'],
+    ['LOG 04: SOLAR RIOT IS BUILT ON AN OLD SUN FARM. THE PANELS STILL HUM.', 'LOG 05: THE TRAMPOLINES WERE MAINTENANCE PADS. RACERS FOUND A BETTER USE.', 'LOG 06: VEX WON HER FIRST RACE HERE WITH A HULL HELD TOGETHER BY TAPE.'],
+    ['LOG 07: ION STORMS SCRAMBLE THE TIMERS. EVERY RECORD HERE IS CHECKED TWICE.', 'LOG 08: THE PIXEL CATS ARE A HOLOGRAM GLITCH. NOBODY FIXED IT. NOBODY WANTS TO.', 'LOG 09: KRONOS HAULED CARGO BEFORE HE RACED. HE STILL DRIVES LIKE IT.'],
+    ['LOG 10: THE SPIRE WAS AN AI DATA CENTRE. SOMETHING IN IT STILL WATCHES THE RACES.', 'LOG 11: NULL-9 WAS BORN IN THE SPIRE SERVERS. IT LEARNED TO DRIVE FROM REPLAYS.', 'LOG 12: THE SHORTCUT TUNNELS WERE COOLING SHAFTS. MIND THE WALLS.'],
+    ['LOG 13: THE CANYON ICE IS OLDER THAN THE CITY. THE ROAD FLOATS SO IT WILL NOT MELT IT.', 'LOG 14: BLAZE CRASHED HERE ON LIVE TV. THE VIEWERS LOVED IT. SO DID BLAZE.', 'LOG 15: THE MOTHERSHIP WAS FIRST SEEN ABOVE THE CANYON. IT TOOK NOTES.'],
+    ['LOG 16: GRAVITY IS ONLY A SUGGESTION IN THE VOID. RACERS IGNORE IT ALL THE TIME.', 'LOG 17: THE BLACK HOLE IS MAN-MADE. NOBODY REMEMBERS WHO SWITCHED IT ON.', 'LOG 18: THE INVADERS HATE THE VOID. THEIR SAUCERS SPIN THE WRONG WAY HERE.'],
+    ['LOG 19: THE LASER GATES WERE A SAFETY FEATURE. THE ORGANISERS LIKED THE SPARKS.', 'LOG 20: PLASMA BELT WORKERS BET THEIR WAGES ON EVERY RACE. THE BOOKIES ALWAYS LOSE.', 'LOG 21: THE MECHS WERE BUILT TO GUARD THE TRACK. NOBODY TOLD THEM FROM WHOM.'],
+    ['LOG 22: TIME SLOWS DOWN NEAR THE SINGULARITY. YOUR LAP TIMES DO NOT.', 'LOG 23: THE ALIEN FLEET HOME SIGNAL WAS TRACED TO THIS SECTOR.', 'LOG 24: NO PILOT HAS EVER WON HERE TWICE IN A ROW. YET.'],
+    ['LOG 25: THE TUNNEL WAS DUG TO HIDE FROM THE INVADERS. THEN SOMEONE ADDED A FINISH LINE.', 'LOG 26: THE JELLYFISH GLOW BECAUSE THEY EAT THE ROAD LIGHTS.', 'LOG 27: SOMETHING LONG LIVES IN THE DEEP TUBES. IT ONLY COMES OUT FOR FAST SHIPS.'],
+    ['LOG 28: THE DUNES ARE GROUND GLASS FROM A CITY THAT RACED TOO HARD.', 'LOG 29: THE SAND WORM SWALLOWED THREE TRACK SURVEYORS. THEY SAY THE ACOUSTICS ARE GOOD.', 'LOG 30: THE MIRAGES HERE SHOW YOUR BEST LAP. TRY NOT TO CHASE THEM.'],
+    ['LOG 31: THE AURORA IS A SIGNAL. NOBODY HAS DECODED IT. THE KRAKEN SEEMS TO UNDERSTAND.', 'LOG 32: BLACK ICE FORMS WHERE THE KRAKEN SLEEPS. DO NOT WAKE IT. YOU WILL.', 'LOG 33: POLAR NIGHT LASTS SIX MONTHS. A RACE LASTS SIX LAPS. CHOOSE WISELY.'],
+    ['LOG 34: THE FOUNDRY FORGED EVERY RACE HULL. YOURS TOO.', 'LOG 35: THE GOLEM IS MADE OF SCRAPPED HULLS. IT REMEMBERS EVERY CRASH.', 'LOG 36: PIT CREWS HERE WEAR TWO HEAT SUITS. ONE FOR THE LAVA, ONE FOR KRONOS.'],
+    ['LOG 37: THE STARLINE CIRCLES THE PLANET ONCE PER LAP. THE VIEW IS THE PRIZE.', 'LOG 38: THE COMETS ARE ALIEN SCOUTS IN DISGUISE. BAD DISGUISES.', 'LOG 39: THE LAST FILE IS ENCRYPTED: WHEN ALL THIRTEEN FALL, THE REAL RACE BEGINS.'],
+  ];
+  const chipHas = (i, n) => ((profile.chips[i] || 0) >> n & 1) === 1;
+  // Placed by buildTrack once the circuit is laid out (story circuits only).
+  function placeDataChips() {
+    for (const s of segments) delete s.chip;
+    if (customRun && customTrack) return;
+    const free = s => !s.clear && !s.fork && !s.pad && !s.hazard && !s.trampoline && !s.stargate && !s.powerup && !s.shortcut && s.shortcutLead === undefined && !s.pit;
+    [.27, .61].forEach((f, n) => {
+      let i = mod(Math.floor(COUNT * f) + trackIndex * 13, COUNT);
+      for (let tries = 0; tries < 400 && !free(segments[i]); tries++) i = mod(i + 7, COUNT);
+      segments[i].chip = { n, lane: (n + trackIndex) % 2 ? .82 : -.82, high: false };
+    });
+    const ramps = segments.filter(s => s.trampoline && s.index > START_GRID && !segments[mod(s.index + 6, COUNT)].clear);
+    const ramp = ramps[trackIndex * 5 % Math.max(1, ramps.length)];
+    if (ramp) segments[mod(ramp.index + 6, COUNT)].chip = { n: 2, lane: ramp.trampoline.lane, high: true };
+    else { let i = mod(Math.floor(COUNT * .86), COUNT); for (let tries = 0; tries < 400 && !free(segments[i]); tries++) i = mod(i + 7, COUNT); segments[i].chip = { n: 2, lane: 0, high: false }; }
+  }
+  function collectDataChip(roadSegment, track) {
+    const c = roadSegment.chip;
+    if (!c || mode !== 'racing' || chipHas(trackIndex, c.n)) return false;
+    if (c.high ? jumpHeight < 40 : jumpHeight > 60) return false;
+    if (Math.abs(playerX - c.lane * track.width) > (c.high ? .22 : .12) * track.width) return false;
+    const before = chipTotal();
+    profile.chips[trackIndex] = (profile.chips[trackIndex] || 0) | 1 << c.n;
+    const found = [0, 1, 2].filter(n => chipHas(trackIndex, n)).length;
+    addCredits(CHIP_CREDITS, 'DATA CHIP'); saveProfile(); raceStats.chips = (raceStats.chips || 0) + 1;
+    showCallout(found === 3 ? '💾 ARCHIVE COMPLETE!' : '💾 DATA CHIP!', CHIP_COLOR); screenFlash = Math.max(screenFlash, .15);
+    playToneSweep(900, 2400, .25, 'square', .04); soundEffect(1760, .14, 'triangle'); buzz(25);
+    dataRadio(`💾 DATA CHIP ${found}/3  ·  ${tracks[trackIndex].name}`, DATA_LORE[trackIndex][c.n]);
+    const paint = PAINTS.find(p => p.chips && before < p.chips && chipTotal() >= p.chips);
+    if (paint) showMessage(`🎨 NEW PAINT: ${paint.name}`, 2);
+    if (chipTotal() >= CHIP_TOTAL) unlockAchievement('archivist');
+    return true;
+  }
+  // The lore shows up in the radio panel, so nemesis chatter waits until it has been read.
+  function dataRadio(title, text) {
+    radioAt = time + 2; radioUntil = time + 5.5;
+    const box = $('radio'); if (!box) return;
+    if (box.style && box.style.setProperty) box.style.setProperty('--radio', CHIP_COLOR);
+    $('radio-icon').textContent = '💾'; $('radio-name').textContent = title; $('radio-text').textContent = text;
+    box.classList.remove('hidden', 'radio-down');
+  }
+  // A spinning circuit chip; the high one floats on a light beam above the road.
+  function drawDataChip(s) {
+    const a = s.p1, b = s.p2, c = s.chip, width = lerp(a.w, b.w, .5), x = lerp(a.x, b.x, .5) + width * c.lane, y = lerp(a.y, b.y, .5);
+    const r = width * .1; if (r < 2) return;
+    const lift = c.high ? r * 6 : r * 1.8, cy = y - lift - Math.sin(time * 3 + c.n) * r * .3;
+    ctx.save();
+    ctx.globalAlpha = .3; ctx.fillStyle = CHIP_COLOR; ctx.beginPath(); ctx.ellipse(x, y, r * 1.2, r * .3, 0, 0, TAU); ctx.fill();
+    if (c.high) { ctx.globalAlpha = .3; ctx.fillRect(x - r * .3, cy, r * .6, y - cy); }
+    ctx.globalAlpha = 1; ctx.translate(x, cy); ctx.scale(.45 + .55 * Math.abs(Math.cos(time * 2.4 + c.n)), 1);
+    ctx.shadowColor = CHIP_COLOR; ctx.shadowBlur = 28; ctx.fillStyle = '#062a24'; ctx.strokeStyle = CHIP_COLOR; ctx.lineWidth = Math.max(1.2, r * .12);
+    ctx.fillRect(-r, -r, r * 2, r * 2); ctx.strokeRect(-r, -r, r * 2, r * 2); ctx.shadowBlur = 0;
+    ctx.fillStyle = CHIP_COLOR;
+    for (let i = -1; i <= 1; i++) { ctx.fillRect(i * r * .55 - r * .1, -r * 1.35, r * .2, r * .3); ctx.fillRect(i * r * .55 - r * .1, r * 1.05, r * .2, r * .3); ctx.fillRect(-r * 1.35, i * r * .55 - r * .1, r * .3, r * .2); ctx.fillRect(r * 1.05, i * r * .55 - r * .1, r * .3, r * .2); }
+    ctx.fillRect(-r * .45, -r * .45, r * .9, r * .9); ctx.fillStyle = '#062a24'; ctx.fillRect(-r * .2, -r * .2, r * .4, r * .4);
+    ctx.restore();
+  }
+  // Stats screen: the data log (lore per circuit, missing chips stay encrypted).
+  function renderDataLog() {
+    $('data-count').textContent = `${chipTotal()}/${CHIP_TOTAL} CHIPS FOUND`;
+    $('data-log').innerHTML = DATA_LORE.map((lines, i) => `<div class="data-track"><b>${tracks[i].name} <i>${[0, 1, 2].map(n => chipHas(i, n) ? '◆' : '◇').join('')}</i></b>${lines.map((l, n) => chipHas(i, n) ? `<p>${l}</p>` : '<p class="locked">▒▒▒ ENCRYPTED ▒▒▒</p>').join('')}</div>`).join('');
+  }
+  // ==== Rival feuds: a nemesis who finishes ahead of you calls for a rematch. The next time they are on the grid they
+  // race a little harder and open on the radio; finish ahead of them to settle it and win their trophy.
+  const FEUD_REWARD = 250;
+  const feudOf = id => (profile.feuds[id] = profile.feuds[id] || { open: false, won: 0, lost: 0 });
+  function armFeud() {
+    const r = rivals.find(x => x.nemesis && feudOf(x.nemesis.id).open);
+    if (r) { r.feud = true; r.speed *= 1.03; }
+    return r;
+  }
+  // Called once at the finish; returns a line for the results screen.
+  function settleFeuds() {
+    const feud = rivals.find(r => r.feud), ahead = r => r.alive && r.distance > distance + 1050;
+    if (feud) {
+      const f = feudOf(feud.nemesis.id), name = feud.nemesis.name;
+      if (ahead(feud)) { f.lost++; saveProfile(); return `⚔ ${name} STILL HAS THE UPPER HAND`; }
+      f.open = false; f.won++; addCredits(FEUD_REWARD, 'FEUD SETTLED'); saveProfile();
+      robotSay('Feud settled', 'feud-won');
+      if (NEMESES.every(n => feudOf(n.id).won > 0)) unlockAchievement('vendetta');
+      return `🏆 FEUD WITH ${name} SETTLED  ·  +${FEUD_REWARD} CR`;
+    }
+    if (NEMESES.some(n => feudOf(n.id).open)) return '';
+    const winner = rivals.filter(r => r.nemesis && ahead(r)).sort((a, b) => b.distance - a.distance)[0];
+    if (!winner) return '';
+    feudOf(winner.nemesis.id).open = true; saveProfile();
+    return `⚔ ${winner.nemesis.name} WANTS A REMATCH`;
+  }
+  // Stats screen: one trophy per nemesis.
+  function renderRivalTrophies() {
+    $('rival-trophies').innerHTML = NEMESES.map(n => {
+      const f = feudOf(n.id), state = f.won ? `WON ×${f.won}` : f.open ? 'FEUD OPEN' : 'NO FEUD YET';
+      return `<div class="rival-trophy ${f.won ? 'won' : ''}" style="--rival:${n.color}"><i>${f.won ? '🏆' : f.open ? '⚔' : '☠'}</i><b>${n.name}</b><small>${state}</small></div>`;
+    }).join('');
   }
   // ==== Collapsing bridge and the giant mech.
   // ---- The collapsing bridge: a stretch of road on pillars. As you drive onto it, it starts breaking away right behind
@@ -3260,7 +3447,7 @@
       const old = Math.ceil(countdown); countdown -= dt;
       $('countdown').textContent = countdown > 0 ? String(Math.ceil(countdown)) : 'GO!';
       if (Math.ceil(countdown) !== old && countdown > 0) soundEffect(440, .13);
-      if (countdown <= 0) { mode = 'racing'; launchGoTime = .8; soundEffect(880, .35); calibrateTilt(); const n = rivals.filter(r => r.nemesis); if (n.length) rivalRadio(n[Math.floor(Math.random() * n.length)], 'start', true); }
+      if (countdown <= 0) { mode = 'racing'; launchGoTime = .8; soundEffect(880, .35); calibrateTilt(); const n = rivals.filter(r => r.nemesis), feud = n.find(r => r.feud); if (feud) { rivalRadio(feud, 'feud', true); showCallout(`⚔ FEUD: BEAT ${feud.nemesis.name}`, feud.nemesis.color); } else if (n.length) rivalRadio(n[Math.floor(Math.random() * n.length)], 'start', true); }
       updateHUD(); return;
     }
     if (mode === 'respawning') {
@@ -3416,7 +3603,7 @@
       }
       const gate = roadSegment.stargate;
       if (gate && !hitGates.has(id) && Math.abs(playerX - gate.lane * track.width) < .3 * track.width * magnetReach()) { hitGates.add(id); activateHyper(); }
-      collectTubeOrb(roadSegment, id, track);
+      collectTubeOrb(roadSegment, id, track); collectDataChip(roadSegment, track);
       const pickup = roadSegment.powerup;
       if (pickup && !hitPowerups.has(id) && Math.abs(playerX - pickup.lane * track.width) < .26 * track.width * magnetReach()) { hitPowerups.add(id); collectPowerup(pickup.type); }
       const trampoline = roadSegment.trampoline;
@@ -4828,6 +5015,7 @@
         if (s.trampoline) drawTrampoline(s, t);
         if (s.stargate && mode !== 'menu' && s.depth > 3) drawStarGate(s, t);
         if (s.powerup && mode !== 'menu' && s.depth > 3 && !hitPowerups.has(Math.floor((distance + (s.index * SEG < mod(distance, LENGTH) ? LENGTH : 0)) / LENGTH) * COUNT + s.index)) drawPowerupPickup(s);
+        if (s.chip && mode !== 'menu' && s.depth > 3 && !chipHas(trackIndex, s.chip.n)) drawDataChip(s);
         if (s.hazard) drawHazard(s, t);
         for (const bomb of bombs) {
           const worldPosition = mod(bomb.distance, LENGTH);
@@ -4873,7 +5061,7 @@
                 if (r.bubbleUntil > time) { ctx.save(); ctx.strokeStyle = '#4df8ff'; ctx.globalAlpha = .55 + .25 * Math.sin(time * 8); ctx.lineWidth = Math.max(1.5, rw * .006); ctx.beginPath(); ctx.ellipse(rx, ry - rw * .03, rw * .16, rw * .1, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
                 if (r.nemesis && rw * .115 > 26) {
                   const fs = Math.max(11, Math.min(15, rw * .03)); ctx.save(); ctx.font = `${fs}px 'Share Tech Mono', monospace`; ctx.textAlign = 'center';
-                  const label = `☠ ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
+                  const label = `${r.feud ? '⚔' : '☠'} ${r.nemesis.name}  ${'▮'.repeat(Math.max(0, r.hull))}`; const w = ((ctx.measureText(label) || {}).width || label.length * fs * .6) + 12, ty = ry - rw * .115 * .95;
                   ctx.fillStyle = '#09091acc'; ctx.fillRect(rx - w / 2, ty - fs, w, fs + 6); ctx.fillStyle = r.nemesis.color; ctx.fillText(label, rx, ty); ctx.restore();
                 }
               }
@@ -5762,9 +5950,11 @@
       ['RIVALS DESTROYED', s.rivals || 0], ['UFOs SHOT DOWN', s.ufos || 0], ['CATS POPPED', s.cats || 0], ['BOSSES DEFEATED', s.bosses || 0],
       ['ENDLESS RECORD', `${s.endlessBest || 0} WAVES`], ['DAILY STREAK', `${profile.daily.streak || 0} DAYS`],
       ['PILOT LEVEL', `${profile.level || 1} · ${rankOf(profile.level || 1)}`], ['CREDIT BONUS', `+${Math.round((levelBonus() - 1) * 100)} %`],
+      ['DATA CHIPS', `${chipTotal()}/${CHIP_TOTAL}`], ['FEUDS SETTLED', NEMESES.reduce((sum, n) => sum + feudOf(n.id).won, 0)],
       ['TROPHIES', `${Object.keys(profile.achievements).length}/${ACHIEVEMENTS.length}`], ['CREDITS', `${profile.credits} CR`],
     ];
     $('stats-list').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+    renderRivalTrophies(); renderDataLog();
     $('profile-code').value = ''; $('profile-note').textContent = ''; renderErrorLog();
   }
   const exportCode = () => 'MR1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ profile, settings, best: Object.fromEntries(tracks.map((_, i) => { try { return [i, localStorage.getItem(trackBestKey(i))]; } catch { return [i, null]; } })) }))));
@@ -6119,14 +6309,14 @@
     $('paint-list').innerHTML = PAINTS.map(p => {
       const owned = paintOwned(p), active = (profile.paint || 'factory') === p.id;
       const swatch = p.pattern === 'rainbow' ? 'linear-gradient(90deg,#ff4eb8,#ddff46,#4df8ff,#a88aff)' : p.id === 'factory' ? machines[shipIndex].color : `linear-gradient(135deg,${p.color} 55%,${p.accent} 55%)`;
-      const label = active ? 'EQUIPPED' : owned ? 'EQUIP' : p.trophy ? `🏆 ${ACHIEVEMENTS.find(a => a.id === p.trophy).name}` : p.season ? SEASONS[p.season].name : `BUY · ${p.cost} CR`;
-      return `<button class="paint ${active ? 'active' : ''} ${owned ? 'owned' : ''}" data-paint="${p.id}" ${!owned && (p.trophy || p.season || profile.credits < p.cost) ? 'disabled' : ''}><i style="background:${swatch}"></i><b>${p.name}</b><small>${label}</small></button>`;
+      const label = active ? 'EQUIPPED' : owned ? 'EQUIP' : p.trophy ? `🏆 ${ACHIEVEMENTS.find(a => a.id === p.trophy).name}` : p.chips ? `💾 ${p.chips} DATA CHIPS` : p.season ? SEASONS[p.season].name : `BUY · ${p.cost} CR`;
+      return `<button class="paint ${active ? 'active' : ''} ${owned ? 'owned' : ''}" data-paint="${p.id}" ${!owned && (p.trophy || p.chips || p.season || profile.credits < p.cost) ? 'disabled' : ''}><i style="background:${swatch}"></i><b>${p.name}</b><small>${label}</small></button>`;
     }).join('');
   }
   function choosePaint(id) {
     const p = PAINTS.find(x => x.id === id); if (!p) return false;
     if (p.season && paintOwned(p) && !profile.paints.includes(p.id)) profile.paints.push(p.id);
-    if (!paintOwned(p)) { if (p.trophy || p.season || profile.credits < p.cost) return false; profile.credits -= p.cost; profile.paints.push(p.id); playToneSweep(500, 1500, .3, 'square', .05); }
+    if (!paintOwned(p)) { if (p.trophy || p.chips || p.season || profile.credits < p.cost) return false; profile.credits -= p.cost; profile.paints.push(p.id); playToneSweep(500, 1500, .3, 'square', .05); }
     profile.paint = p.id; saveProfile(); renderShop(); return true;
   }
   if ($('paint-list').addEventListener) $('paint-list').addEventListener('click', event => { const b = event.target && event.target.closest && event.target.closest('[data-paint]'); if (b) choosePaint(b.dataset.paint); });

@@ -12,14 +12,14 @@
     $('paint-list').innerHTML = PAINTS.map(p => {
       const owned = paintOwned(p), active = (profile.paint || 'factory') === p.id;
       const swatch = p.pattern === 'rainbow' ? 'linear-gradient(90deg,#ff4eb8,#ddff46,#4df8ff,#a88aff)' : p.id === 'factory' ? machines[shipIndex].color : `linear-gradient(135deg,${p.color} 55%,${p.accent} 55%)`;
-      const label = active ? 'EQUIPPED' : owned ? 'EQUIP' : p.trophy ? `🏆 ${ACHIEVEMENTS.find(a => a.id === p.trophy).name}` : p.season ? SEASONS[p.season].name : `BUY · ${p.cost} CR`;
-      return `<button class="paint ${active ? 'active' : ''} ${owned ? 'owned' : ''}" data-paint="${p.id}" ${!owned && (p.trophy || p.season || profile.credits < p.cost) ? 'disabled' : ''}><i style="background:${swatch}"></i><b>${p.name}</b><small>${label}</small></button>`;
+      const label = active ? 'EQUIPPED' : owned ? 'EQUIP' : p.trophy ? `🏆 ${ACHIEVEMENTS.find(a => a.id === p.trophy).name}` : p.chips ? `💾 ${p.chips} DATA CHIPS` : p.season ? SEASONS[p.season].name : `BUY · ${p.cost} CR`;
+      return `<button class="paint ${active ? 'active' : ''} ${owned ? 'owned' : ''}" data-paint="${p.id}" ${!owned && (p.trophy || p.chips || p.season || profile.credits < p.cost) ? 'disabled' : ''}><i style="background:${swatch}"></i><b>${p.name}</b><small>${label}</small></button>`;
     }).join('');
   }
   function choosePaint(id) {
     const p = PAINTS.find(x => x.id === id); if (!p) return false;
     if (p.season && paintOwned(p) && !profile.paints.includes(p.id)) profile.paints.push(p.id);
-    if (!paintOwned(p)) { if (p.trophy || p.season || profile.credits < p.cost) return false; profile.credits -= p.cost; profile.paints.push(p.id); playToneSweep(500, 1500, .3, 'square', .05); }
+    if (!paintOwned(p)) { if (p.trophy || p.chips || p.season || profile.credits < p.cost) return false; profile.credits -= p.cost; profile.paints.push(p.id); playToneSweep(500, 1500, .3, 'square', .05); }
     profile.paint = p.id; saveProfile(); renderShop(); return true;
   }
   if ($('paint-list').addEventListener) $('paint-list').addEventListener('click', event => { const b = event.target && event.target.closest && event.target.closest('[data-paint]'); if (b) choosePaint(b.dataset.paint); });

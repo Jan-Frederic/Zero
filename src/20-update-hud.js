@@ -43,7 +43,7 @@
       const old = Math.ceil(countdown); countdown -= dt;
       $('countdown').textContent = countdown > 0 ? String(Math.ceil(countdown)) : 'GO!';
       if (Math.ceil(countdown) !== old && countdown > 0) soundEffect(440, .13);
-      if (countdown <= 0) { mode = 'racing'; launchGoTime = .8; soundEffect(880, .35); calibrateTilt(); const n = rivals.filter(r => r.nemesis); if (n.length) rivalRadio(n[Math.floor(Math.random() * n.length)], 'start', true); }
+      if (countdown <= 0) { mode = 'racing'; launchGoTime = .8; soundEffect(880, .35); calibrateTilt(); const n = rivals.filter(r => r.nemesis), feud = n.find(r => r.feud); if (feud) { rivalRadio(feud, 'feud', true); showCallout(`⚔ FEUD: BEAT ${feud.nemesis.name}`, feud.nemesis.color); } else if (n.length) rivalRadio(n[Math.floor(Math.random() * n.length)], 'start', true); }
       updateHUD(); return;
     }
     if (mode === 'respawning') {
@@ -199,7 +199,7 @@
       }
       const gate = roadSegment.stargate;
       if (gate && !hitGates.has(id) && Math.abs(playerX - gate.lane * track.width) < .3 * track.width * magnetReach()) { hitGates.add(id); activateHyper(); }
-      collectTubeOrb(roadSegment, id, track);
+      collectTubeOrb(roadSegment, id, track); collectDataChip(roadSegment, track);
       const pickup = roadSegment.powerup;
       if (pickup && !hitPowerups.has(id) && Math.abs(playerX - pickup.lane * track.width) < .26 * track.width * magnetReach()) { hitPowerups.add(id); collectPowerup(pickup.type); }
       const trampoline = roadSegment.trampoline;
