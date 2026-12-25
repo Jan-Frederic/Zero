@@ -46,6 +46,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `19-mirror.js` | Mirror circuits: the mirrored twin of every circuit with its own lap record and a mirror medal by finishing rank |
 | `19-epochs.js` | Epochs mutator: every lap another era (1985 vector world with pixel walls, 2097 neon, 3000 crystal shards) |
 | `19-sponsors.js` | Sponsor contracts: three races with a condition each, bonus credits, a paint, wing decals (data in 02-profile) |
+| `19-escape.js` | Black hole escape mode: a black hole eats the track behind the ship, curves warp wilder every 1.2 km, score is distance |
 | `19-data-chips.js` | Data chips: three hidden per story circuit (barrier edge, above a trampoline), lore in the data log, chip paints |
 | `19-feuds.js` | Rival feuds: a nemesis who beats you calls a rematch; beat them to settle it and win their trophy |
 | `19-galaxy-tour.js` | Galaxy tour: a roguelike star-map run of six sectors (races, elite races, repair, black-market perks, events) where hull and lives carry over |

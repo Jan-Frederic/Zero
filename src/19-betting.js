@@ -4,7 +4,7 @@
   // and knock-outs take bets; the bet waits in the garage until one starts.
   const BET_BASE = { top10: 1.4, podium: 2, win: 3, duel: 2.2 }, BET_STAKES = [50, 100, 250, 500];
   let betPick = { type: 'podium', nem: '' }, betStake = 100;
-  const betEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const betEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun && !escapeRun;
   const nemesesOn = t => (grandFinale ? [0, 1, 2, 3] : [0, 1, 2, 3].filter(i => i !== t % 4)).map(i => NEMESES[i]);
   function betOdds(type, t = trackIndex) {
     const d = { easy: .8, normal: 1, hard: 1.3 }[settings.difficulty] || 1;

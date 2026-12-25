@@ -2,7 +2,7 @@
   // condition (podium, a clean first lap, takedowns, style); each one met pays a bonus, all three pay the signing bonus
   // and unlock the sponsor's exclusive paint. One miss, a wreck or quitting ends the contract. The logo rides on the wings.
   const SPONSOR_RACES = 3, SPONSOR_PER_RACE = 150, SPONSOR_BONUS = 600, SPONSOR_LEVEL = 4;
-  const sponsorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun;
+  const sponsorEligible = () => !trialRun && !licTest && !tourRun && !customRun && !survival && !cpRun && !escapeRun;
   const sponsorOf = id => SPONSORS.find(s => s.id === id);
   const activeSponsor = () => profile.contract ? sponsorOf(profile.contract.id) : null;
   function sponsorMet(id, rank) {
