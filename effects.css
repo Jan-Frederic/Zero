@@ -744,3 +744,15 @@ body.license-result #result-position+span{visibility:hidden}
 /* Focus: slow-motion button and a cooler, calmer HUD while it runs */
 .touch-controls .focus-button{border-color:#7dc8ff;color:#a8dcff;text-shadow:0 0 10px #7dc8ff}
 body.focus .hud{filter:saturate(.6) hue-rotate(-12deg)}
+/* Betting office */
+.result-bet{color:#7dffb0!important}
+.dialog-card.bet-card{width:min(760px,94vw)}
+.bet-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.bet-option{display:grid;gap:4px;padding:10px;background:#121226;border:1px solid #ffffff1f;color:#e4dcf6;font-family:var(--mono);text-align:left;cursor:pointer}
+.bet-option b{font-size:11px;letter-spacing:1px}.bet-option em{font-style:normal;font-size:20px;font-weight:800;color:#ddff46}
+.bet-option.selected{border-color:#ddff46;background:#ddff4614}
+.bet-stakes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.bet-stake{flex:1;min-width:70px;padding:10px;background:#121226;border:1px solid #ffffff2a;color:#e4dcf6;font:700 12px var(--mono);cursor:pointer}
+.bet-stake.selected{border-color:#ff4eb8;color:#ff9bd6}.bet-stake:disabled{opacity:.4;cursor:default}
+.bet-current{font:12px var(--mono);color:#7dffb0;min-height:1em;margin:4px 0}
+@media (max-width:600px){.bet-options{grid-template-columns:1fr 1fr}}
