@@ -68,6 +68,7 @@
     { id: '3', name: 'HARD LEFT', icon: '⤺', curve: -1 }, { id: '4', name: 'HARD RIGHT', icon: '⤻', curve: 1 }, { id: '5', name: 'S-BEND', icon: '∿', wave: .8 },
     { id: '6', name: 'HILLS', icon: '⛰', hills: true }, { id: '7', name: 'TUBE', icon: '◎', special: 1 }, { id: '8', name: 'CORKSCREW', icon: '🌀', special: 1 },
     { id: '9', name: 'LOOPING', icon: '➰', special: 2, once: true }, { id: 'a', name: 'FORK', icon: 'Y', special: 2 },
+    { id: 'b', name: 'BRIDGE', icon: '🌉', special: 1 }, { id: 'c', name: 'ZERO-G', icon: '🪐', special: 1 }, { id: 'd', name: 'PORTALS', icon: '🔮', special: 1 }, { id: 'e', name: 'MECH', icon: '🤖', special: 1 },
   ];
   const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : `chroma-best-${trackIndex}`;
   const pieceById = id => PIECES.find(p => p.id === id) || PIECES[0];
@@ -88,18 +89,23 @@
   }
   const encodeTrack = c => `${c.theme}${c.slots}`;
   function decodeTrack(code) {
-    const m = /^([0-9])([0-9a-]{12})$/.exec(String(code || '').trim().toLowerCase());
+    const m = /^([0-9])([0-9a-e-]{12})$/.exec(String(code || '').trim().toLowerCase());
     if (!m || Number(m[1]) >= tracks.length) return null;
     return { theme: Number(m[1]), slots: normaliseSlots(m[2]) };
   }
   // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
   function trackZones() {
-    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG] };
-    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [] };
+    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG], mechs: [] };
+    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [], mechs: [] };
     [...customTrack.slots].forEach((id, i) => {
       const at = i * SLOT_LEN;
       if (id === '7' || id === '8') z.tubes.push({ start: at, len: SLOT_LEN, loop: id === '8' });
       if (id === '9') z.loopStart = at;
+      // One-slot event pieces: a run-up of 25 segments (warning) and the event in the rest of the slot.
+      if (id === 'b') z.collapses.push({ start: at + 25, len: SLOT_LEN - 25 });
+      if (id === 'c') z.zerog.push({ start: at + 25, len: SLOT_LEN - 33 });
+      if (id === 'd') z.teleports.push(at + 50);
+      if (id === 'e') z.mechs.push(at + 10);
       if (id === 'a') { z.forks.push(z.tubes.length); z.tubes.push({ start: at + FORK_LEAD, len: 2 * SLOT_LEN - FORK_LEAD - FORK_MERGE, loop: true }); }
     });
     return z;
@@ -180,6 +186,7 @@
       if (k >= -4) { s.pad = false; s.clear = true; }
     }
     // Teleporters: two portals side by side; one warps you ahead, the other one is a trap.
+    for (const index of zones.mechs) for (let k = 0; k < 4; k++) segments[mod(index + k, COUNT)].mechCall = true; // a few segments, so a fast ship cannot skip it
     for (const index of zones.teleports) for (let k = -4; k <= 4; k++) { const s = segments[mod(index + k, COUNT)]; s.teleport = { k, index }; s.pad = false; s.clear = true; }
     // Banked curves: the sharpest bends of every circuit tilt. The picture leans with them and they push the ship outwards less.
     const maxCurve = Math.max(...segments.map(s => Math.abs(s.curve))) || 1;

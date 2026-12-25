@@ -156,6 +156,7 @@
     { id: 'podium', icon: '🥉', name: 'PODIUM PILOT', info: 'Finish in the top 3.' },
     { id: 'win', icon: '🏆', name: 'PURE OVERDRIVE', info: 'Win a race.' },
     { id: 'flawless', icon: '💎', name: 'NOT A SCRATCH', info: 'Win a race without losing a life.' },
+    { id: 'weekly', icon: '📅', name: 'TRACK OF THE WEEK', info: 'Win the weekly track.' },
     { id: 'storm', icon: '⚡', name: 'LIGHTNING ROD', info: 'Get charged by lightning three times in one race.' },
     { id: 'zerog', icon: '🪐', name: 'SPACE WALKER', info: 'Float through a zero-g zone without touching an asteroid.' },
     { id: 'mech', icon: '🦾', name: 'SCRAP METAL', info: 'Bring down the giant mech.' },
@@ -396,6 +397,7 @@
     'SKY JUMP!  FLY THROUGH THE RINGS': 'SCHANZE!  FLIEG DURCH DIE RINGE', 'ALL RINGS!  +20 BOOST': 'ALLE RINGE!  +20 BOOST', 'CORKSCREW': 'KORKENZIEHER', 'SKY JUMP': 'SCHANZE',
     "UNSTABLE BRIDGE  /  DON'T SLOW DOWN!": 'BRÜCKE INSTABIL  /  NICHT LANGSAMER WERDEN!', 'GIANT MECH!  DODGE ITS FIST  /  SHOOT THE RAISED ARM': 'RIESEN-MECH!  WEICH DER FAUST AUS  /  SCHIESS AUF DEN ERHOBENEN ARM',
     'THE MECH STOMPS OFF': 'DER MECH STAMPFT DAVON',
+    'BRIDGE': 'BRÜCKE', 'ZERO-G': 'SCHWERELOS', 'PORTALS': 'PORTALE', 'MECH': 'MECH', 'WEEKLY TRACK WON!': 'WOCHENSTRECKE GEWONNEN!', 'WEEKLY WIN': 'WOCHENSIEG', 'TRACK OF THE WEEK': 'STRECKE DER WOCHE', 'Win the weekly track.': 'Gewinne die Wochenstrecke.',
     'THE VIPER QUEEN': 'DIE VIPERNKÖNIGIN', 'THE IRON TITAN': 'DER EISERNE TITAN', 'THE ROGUE AI': 'DIE ABTRÜNNIGE KI', 'THE SHOW-OFF': 'DER ANGEBER',
     '⚡ NEON STORM': '⚡ NEON-STURM', 'LIGHTNING!  GRAZE THE GLOW, AVOID THE CORE': 'BLITZE!  STREIF DAS LEUCHTEN, MEIDE DEN KERN', 'CHARGED!  +25 BOOST  +1 LASER': 'AUFGELADEN!  +25 BOOST  +1 LASER',
     'Get charged by lightning three times in one race.': 'Lass dich in einem Rennen dreimal vom Blitz aufladen.',
@@ -568,7 +570,7 @@
     [/^EMP  \/  (\d+) RIVALS STALLED$/, 'EMP  /  $1 RIVALEN LAHMGELEGT'], [/^MISSILE GOT (.+)!$/, 'RAKETE ERWISCHT $1!'],
     [/^4 RACES · F1 POINTS · (.+)$/, '4 RENNEN · F1-PUNKTE · $1'], [/^CHAMPIONSHIP · RACE (\d+)\/(\d+)$/, 'MEISTERSCHAFT · RENNEN $1/$2'], [/^NEXT: (.+)$/, 'NÄCHSTES: $1'],
     [/^CUP P(\d+)\.$/, 'CUP PLATZ $1.'], [/^(\d+)\. (.+)$/, (m, n, name) => `${n}. ${tr(name)}`], [/^(\d+) PTS$/, '$1 PKT'],
-    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^THE BRIDGE COLLAPSED!  (.+)$/, (m, a) => `DIE BRÜCKE IST EINGESTÜRZT!  ${tr(a)}`], [/^LIGHTNING STRIKE!  (.+)$/, (m, a) => `BLITZEINSCHLAG!  ${tr(a)}`], [/^☠ (.+)  ·  (.+)$/, (m, a, b) => `☠ ${a}  ·  ${tr(b)}`], [/^ASTEROID!  (.+)$/, (m, a) => `ASTEROID!  ${tr(a)}`], [/^CRATER!  (.+)$/, (m, a) => `KRATER!  ${tr(a)}`], [/^MECH ARM HIT  (▮*)$/, 'MECH-ARM GETROFFEN  $1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
+    [/^TUNNEL WARP  \/  \+([\d.]+) KM AHEAD$/, 'TUNNEL-SPRUNG  /  +$1 KM VORAUS'], [/^TUNNEL WALL!  SHIELD -(\d+)$/, 'TUNNELWAND!  SCHILD -$1'], [/^RING (\d+)\/(\d+)  \+8 BOOST$/, 'RING $1/$2  +8 BOOST'], [/^TOUCHDOWN  \/  (\d+)\/(\d+) RINGS$/, 'LANDUNG  /  $1/$2 RINGE'], [/^CUSTOM · (.+)$/, (m, a) => `EIGENE · ${tr(a)}`], [/^THE BRIDGE COLLAPSED!  (.+)$/, (m, a) => `DIE BRÜCKE IST EINGESTÜRZT!  ${tr(a)}`], [/^LIGHTNING STRIKE!  (.+)$/, (m, a) => `BLITZEINSCHLAG!  ${tr(a)}`], [/^☠ (.+)  ·  (.+)$/, (m, a, b) => `☠ ${a}  ·  ${tr(b)}`], [/^📅 WEEKLY TRACK · WEEK (\d+)(.*)$/, '📅 WOCHENSTRECKE · KW $1$2'], [/^WEEKLY · WEEK (\d+) · (.+)$/, (m, w, t) => `WOCHE · KW ${w} · ${tr(t)}`], [/^ASTEROID!  (.+)$/, (m, a) => `ASTEROID!  ${tr(a)}`], [/^CRATER!  (.+)$/, (m, a) => `KRATER!  ${tr(a)}`], [/^MECH ARM HIT  (▮*)$/, 'MECH-ARM GETROFFEN  $1'], [/^NEXT TRACK: (.+)$/, (m, a) => `NÄCHSTE STRECKE: ${tr(a)}`], [/^WORM BITE!  (.+)$/, (m, a) => `WURMBISS!  ${tr(a)}`], [/^WON BY ([\d.]+) S$/, 'GEWONNEN MIT $1 S VORSPRUNG'], [/^BEHIND BY ([\d.]+) S$/, '$1 S ZURÜCK'], [/^TOO SLOW  \/  FELL THROUGH THE GAP  \/  (.+)$/, (m, a) => `ZU LANGSAM  /  DURCH DIE LÜCKE GEFALLEN  /  ${tr(a)}`],
     [/^\+(\d+)% CREDITS$/, '+$1 % CREDITS'],
     [/^🔒 UNLOCK WITH THE TROPHY (.+)$/, '🔒 FREISCHALTEN MIT DER TROPHÄE $1'], [/^BLINK RECHARGING  \/  ([\d.]+) S$/, 'BLINK LÄDT  /  $1 S'],
     [/^CHAPTER (\d+) \/ (\d+)  ·  (.+)$/, 'KAPITEL $1 / $2  ·  $3'], [/^🔒 (\d+) MORE CHAPTERS — UNLOCK CIRCUITS TO READ ON$/, '🔒 NOCH $1 KAPITEL — SCHALTE STRECKEN FREI, UM WEITERZULESEN'],
@@ -710,6 +712,7 @@
     { id: '3', name: 'HARD LEFT', icon: '⤺', curve: -1 }, { id: '4', name: 'HARD RIGHT', icon: '⤻', curve: 1 }, { id: '5', name: 'S-BEND', icon: '∿', wave: .8 },
     { id: '6', name: 'HILLS', icon: '⛰', hills: true }, { id: '7', name: 'TUBE', icon: '◎', special: 1 }, { id: '8', name: 'CORKSCREW', icon: '🌀', special: 1 },
     { id: '9', name: 'LOOPING', icon: '➰', special: 2, once: true }, { id: 'a', name: 'FORK', icon: 'Y', special: 2 },
+    { id: 'b', name: 'BRIDGE', icon: '🌉', special: 1 }, { id: 'c', name: 'ZERO-G', icon: '🪐', special: 1 }, { id: 'd', name: 'PORTALS', icon: '🔮', special: 1 }, { id: 'e', name: 'MECH', icon: '🤖', special: 1 },
   ];
   const bestKey = () => customRun && customTrack ? `chroma-best-custom-${encodeTrack(customTrack)}` : `chroma-best-${trackIndex}`;
   const pieceById = id => PIECES.find(p => p.id === id) || PIECES[0];
@@ -730,18 +733,23 @@
   }
   const encodeTrack = c => `${c.theme}${c.slots}`;
   function decodeTrack(code) {
-    const m = /^([0-9])([0-9a-]{12})$/.exec(String(code || '').trim().toLowerCase());
+    const m = /^([0-9])([0-9a-e-]{12})$/.exec(String(code || '').trim().toLowerCase());
     if (!m || Number(m[1]) >= tracks.length) return null;
     return { theme: Number(m[1]), slots: normaliseSlots(m[2]) };
   }
   // Where the tubes, the looping and the forks are: the fixed plan of the circuits, or the builder's layout.
   function trackZones() {
-    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG] };
-    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [] };
+    if (!(customRun && customTrack)) return { tubes: TUBE_ZONES.map(z => ({ start: Math.floor(z.at * COUNT), len: z.len, loop: z.loop })), loopStart: Math.floor(LOOP_AT * COUNT), forks: [1], collapses: [{ start: Math.floor(COLLAPSE_AT * COUNT), len: COLLAPSE_LEN }], zerog: [{ start: ZEROG_START, len: ZEROG_LEN }], teleports: [TELEPORT_SEG], mechs: [] };
+    const z = { tubes: [], loopStart: -1, forks: [], collapses: [], zerog: [], teleports: [], mechs: [] };
     [...customTrack.slots].forEach((id, i) => {
       const at = i * SLOT_LEN;
       if (id === '7' || id === '8') z.tubes.push({ start: at, len: SLOT_LEN, loop: id === '8' });
       if (id === '9') z.loopStart = at;
+      // One-slot event pieces: a run-up of 25 segments (warning) and the event in the rest of the slot.
+      if (id === 'b') z.collapses.push({ start: at + 25, len: SLOT_LEN - 25 });
+      if (id === 'c') z.zerog.push({ start: at + 25, len: SLOT_LEN - 33 });
+      if (id === 'd') z.teleports.push(at + 50);
+      if (id === 'e') z.mechs.push(at + 10);
       if (id === 'a') { z.forks.push(z.tubes.length); z.tubes.push({ start: at + FORK_LEAD, len: 2 * SLOT_LEN - FORK_LEAD - FORK_MERGE, loop: true }); }
     });
     return z;
@@ -822,6 +830,7 @@
       if (k >= -4) { s.pad = false; s.clear = true; }
     }
     // Teleporters: two portals side by side; one warps you ahead, the other one is a trap.
+    for (const index of zones.mechs) for (let k = 0; k < 4; k++) segments[mod(index + k, COUNT)].mechCall = true; // a few segments, so a fast ship cannot skip it
     for (const index of zones.teleports) for (let k = -4; k <= 4; k++) { const s = segments[mod(index + k, COUNT)]; s.teleport = { k, index }; s.pad = false; s.clear = true; }
     // Banked curves: the sharpest bends of every circuit tilt. The picture leans with them and they push the ship outwards less.
     const maxCurve = Math.max(...segments.map(s => Math.abs(s.curve))) || 1;
@@ -2213,7 +2222,7 @@
     crashingUfos = []; ufoRespawns = []; smoke = []; megaBlasts = []; confetti = []; callout = null; hyperTime = 0; hitGates = new Set(); power = {}; bubbleHits = 0; hitPowerups = new Set(); hitShortcuts = new Set(); blinkReadyAt = 0; rivalMissiles = []; missiles = []; mines = []; slip = 0; slipShown = false; drift = 0; driftTime = 0; ufoKills = 0; boss = null; bossAttacks = [];
     musicHold = 0; raceEarned = 0; raceXp = 0; lostLifeThisRace = false; raceStats = { ufos: 0, rivals: 0, cats: 0, boost: 0, lives: 0 }; weather = null; nextWeatherAt = time + 22 + Math.random() * 10; lives = startLives(); raceRespawnAt = 0; raceInvulnUntil = 0; clearFinale(); keys.clear(); resetGesture(); $('menu').classList.add('hidden'); $('results').classList.add('hidden'); $('pause-screen').classList.add('hidden');
     $('hud').classList.remove('hidden'); document.body.classList.add('racing'); document.body.classList.remove('paused', 'destroyed');
-    $('hud-track').textContent = customRun ? `CUSTOM · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
+    $('hud-track').textContent = customRun ? `${customTrack && customTrack.weekly ? `WEEKLY · WEEK ${customTrack.week}` : 'CUSTOM'} · ${tracks[trackIndex].name}` : tracks[trackIndex].name; $('best-label').textContent = bestLap ? `BEST ${formatTime(bestLap)}` : 'BEST — —:—';
     $('result-eyebrow').textContent = 'NEON GRAND PRIX / RACE COMPLETE'; $('cup-standings').classList.add('hidden'); $('story-new').classList.add('hidden'); cancelClip(); advanceTrack = false; if ($('again').firstElementChild) $('again').firstElementChild.textContent = 'RACE AGAIN';
     $('race-message').classList.remove('visible'); messageTime = 0;
     if (settings.steering === 'gyro' && !gyroListening) enableGyro();
@@ -2230,6 +2239,7 @@
     }
   }
   function garage() {
+    renderWeekly();
     if (customRun) { customRun = false; buildTrack(); selectTrack(0); }
     if (tutorial) { tutorial = null; $('tutorial').classList.remove('visible'); }
     tubeInside = false; tubeBlend = 0; tubeRoll = 0; bankRoll = 0; flipRoll = 0; loopInside = false; loopGap = null; worm = null; photoFinish = null; finishPan = 0; forkSide = 0; skyAlt = 0; sky = null; collapse = null; mech = null; craters = []; mechNextAt = 0; zeroAlt = 0; zeroV = 0; zeroG = null; teleportsUsed = new Set(); warpFx = null; hideRadio(); radioAt = -99; strikes = []; stormCharges = 0;
@@ -2433,7 +2443,7 @@
     recordRaceStats(true);
     if (trialRun) { finishTrial(); return; }
     addCredits(Math.max(0, (PILOT_COUNT + 1 - rank) * 10) + (rank <= 3 ? 100 : 0) + (rank === 1 ? 150 : 0), `P${rank} FINISH`);
-    unlockAchievement('first-race'); if (rank <= 3) { unlockAchievement('podium'); mission('podium'); } if (rank === 1) { unlockAchievement('win'); if (!lostLifeThisRace) unlockAchievement('flawless'); }
+    weeklyFinished(rank); unlockAchievement('first-race'); if (rank <= 3) { unlockAchievement('podium'); mission('podium'); } if (rank === 1) { unlockAchievement('win'); if (!lostLifeThisRace) unlockAchievement('flawless'); }
     let unlockedNow = '';
     if (!customRun && rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
     if ((profile.unlocked || 1) >= tracks.length) unlockAchievement('unlock-all');
@@ -2680,7 +2690,8 @@
     craters = craters.filter(c => p - c.distance < 3000);
     if (!mech) {
       if (!mechNextAt) mechNextAt = time + 45 + Math.random() * 25;
-      if (time > mechNextAt && !mechBlocked(seg) && laps.length >= 1 && !survival) startMech();
+      if (seg.mechCall && !boss) startMech(); // the builder's MECH piece calls it in
+      else if (time > mechNextAt && !mechBlocked(seg) && laps.length >= 1 && !survival && !customRun) startMech();
       return false;
     }
     const m = mech; m.t += dt;
@@ -2822,7 +2833,10 @@
     if (side < 0) return false;
     teleportsUsed.add(id);
     const trap = side === trapSide(tp.index, lapId);
-    distance += (trap ? -TRAP_BACK : WARP_AHEAD) * SEG; position = mod(distance, LENGTH);
+    distance += (trap ? -TRAP_BACK : WARP_AHEAD) * SEG;
+    // Never land inside a tube, looping, fork, zero-g zone or on a bridge (custom tracks can put one anywhere).
+    for (let n = 0; n < COUNT; n++) { const s = segments[Math.floor(mod(distance + 1050, LENGTH) / SEG)]; if (!(s.tube || s.loop || s.fork || s.zerog || s.collapse || s.teleport)) break; distance += SEG; }
+    position = mod(distance, LENGTH);
     playerX = 0; raceInvulnUntil = Math.max(raceInvulnUntil, time + .8); warpFx = { at: time, trap };
     screenFlash = 1; buzz(trap ? [60, 40, 60] : 40);
     if (trap) { speed *= .5; showMessage('TRAP PORTAL!  THROWN BACK', 1.3); playToneSweep(900, 80, .7, 'sawtooth', .08); }
@@ -5537,7 +5551,7 @@
     return c.slots !== before;
   }
   function randomTrack() {
-    const pool = '11223344556677889a', chars = ['0'];
+    const pool = '11223344556677889abcde', chars = ['0'];
     for (let i = 1; i < BUILDER_SLOTS; i++) chars.push(pool[Math.floor(Math.random() * pool.length)]);
     builderTrack().slots = normaliseSlots(chars.join('')); saveBuilder(); renderBuilder(); builderNote('');
   }
@@ -5565,8 +5579,8 @@
     g.clearRect(0, 0, w, h); g.lineCap = 'round'; g.lineJoin = 'round';
     for (let i = 1; i < pts.length; i++) {
       const id = pts[i][2] === '-' ? c.slots[Math.floor(pts[i][3] / SLOT_LEN) - 1] : pts[i][2], [x0, y0] = P(pts[i - 1]), [x1, y1] = P(pts[i]);
-      const tube = id === '7' || id === '8', fork = id === 'a', loop = id === '9';
-      g.strokeStyle = tube ? (id === '8' ? '#ff4eb8' : '#4df8ff') : fork ? '#ffd23f' : loop ? '#ddff46' : '#e6e0f5'; g.lineWidth = tube ? 9 : 5;
+      const tube = id === '7' || id === '8', fork = id === 'a', loop = id === '9', event = { b: '#ff7a2a', c: '#b9a7d8', d: '#7dfcff', e: '#ff2a6d' }[id];
+      g.strokeStyle = tube ? (id === '8' ? '#ff4eb8' : '#4df8ff') : fork ? '#ffd23f' : loop ? '#ddff46' : event || '#e6e0f5'; g.lineWidth = tube ? 9 : event ? 7 : 5;
       g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
     }
     const at = i => P(pts[Math.floor(i / 3)]);
@@ -5576,7 +5590,7 @@
     });
     const [sx, sy] = P(pts[0]); g.fillStyle = '#ffffff'; g.fillRect(sx - 8, sy - 3, 16, 6); g.fillStyle = '#16131f'; g.fillRect(sx - 8, sy - 3, 4, 3); g.fillRect(sx, sy - 3, 4, 3); g.fillRect(sx - 4, sy, 4, 3); g.fillRect(sx + 4, sy, 4, 3);
   }
-  function openBuilder(note) { builderTrack(); renderBuilder(); builderNote(note || ''); openDialog('builder-screen'); }
+  function openBuilder(note) { if (customTrack && customTrack.weekly) customTrack = null; builderTrack(); renderBuilder(); builderNote(note || ''); openDialog('builder-screen'); }
   function raceCustom() {
     const c = builderTrack(); closeDialogs();
     customRun = true; trackIndex = c.theme; selectTrack(0); startRace();
@@ -5592,6 +5606,40 @@
       await navigator.clipboard.writeText(url); builderNote('LINK COPIED — SEND IT TO A FRIEND');
     } catch { builderNote(url); }
   }
+  // ---- Weekly track: every week the same generated layout for everybody (from the ISO week number, no server needed).
+  function isoWeek(d = new Date()) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    const y = t.getUTCFullYear();
+    return { y, w: Math.ceil(((t.getTime() - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7) };
+  }
+  function weeklyTrack(d) {
+    const { y, w } = isoWeek(d);
+    let seed = (y * 53 + w) * 2654435761 % 2147483647 || 1;
+    const rnd = () => { seed = seed * 48271 % 2147483647; return seed / 2147483647; };
+    const pool = '1122334455667789abcde', chars = ['0'];
+    for (let i = 1; i < BUILDER_SLOTS; i++) chars.push(pool[Math.floor(rnd() * pool.length)]);
+    const slots = normaliseSlots(chars.join(''));
+    return { theme: Math.floor(rnd() * tracks.length), slots, weekly: `${y}-${w}`, week: w };
+  }
+  const weeklyBest = () => { try { return Number(localStorage.getItem(`chroma-best-custom-${encodeTrack(weeklyTrack())}`)) || 0; } catch { return 0; } };
+  function renderWeekly() {
+    const b = $('open-weekly'); if (!b) return;
+    const best = weeklyBest(), won = (() => { try { return localStorage.getItem('morbid-weekly-won') === weeklyTrack().weekly; } catch { return false; } })();
+    b.textContent = `📅 WEEKLY TRACK · WEEK ${weeklyTrack().week}${best ? ` · ★ ${formatTime(best)}` : ''}${won ? ' · 🏆' : ''}`;
+  }
+  function raceWeekly() {
+    closeDialogs(); customTrack = weeklyTrack(); customRun = true; trackIndex = customTrack.theme; selectTrack(0); startRace();
+  }
+  // Called when a custom race ends: winning this week's track is worth credits and (once) a trophy.
+  function weeklyFinished(place) {
+    if (!(customRun && customTrack && customTrack.weekly) || place !== 1) return;
+    let first = true; try { first = localStorage.getItem('morbid-weekly-won') !== customTrack.weekly; localStorage.setItem('morbid-weekly-won', customTrack.weekly); } catch { /* private mode */ }
+    if (first) { addCredits(250, 'WEEKLY WIN'); showCallout('WEEKLY TRACK WON!', '#ffd23f'); }
+    unlockAchievement('weekly');
+  }
+  $('open-weekly').addEventListener('click', raceWeekly);
+  renderWeekly();
   $('open-builder').addEventListener('click', () => openBuilder());
   $('builder-slots').addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-slot]') : null; if (b) { paintSlot(Number(b.dataset.slot), builderPick); soundEffect(520, .05); } });
   $('builder-pieces').addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-piece]') : null; if (b) { builderPick = b.dataset.piece; renderBuilder(); soundEffect(760, .04); } });
@@ -5617,7 +5665,7 @@
     try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
     return true;
   }
-  window.morbidBuilder = { code: () => encodeTrack(builderTrack()), load: code => { const t = decodeTrack(code); if (t) { customTrack = t; saveBuilder(); } return !!t; }, paint: paintSlot, race: raceCustom, open: openBuilder, link: builderLink };
+  window.morbidBuilder = { weekly: d => encodeTrack(weeklyTrack(d)), raceWeekly, code: () => encodeTrack(builderTrack()), load: code => { const t = decodeTrack(code); if (t) { customTrack = t; saveBuilder(); } return !!t; }, paint: paintSlot, race: raceCustom, open: openBuilder, link: builderLink };
   loadSharedTrack();
   // ==== Upgrade and paint shop.
   // ---- Upgrade shop in the garage.

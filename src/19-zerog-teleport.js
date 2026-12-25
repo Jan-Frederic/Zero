@@ -66,7 +66,10 @@
     if (side < 0) return false;
     teleportsUsed.add(id);
     const trap = side === trapSide(tp.index, lapId);
-    distance += (trap ? -TRAP_BACK : WARP_AHEAD) * SEG; position = mod(distance, LENGTH);
+    distance += (trap ? -TRAP_BACK : WARP_AHEAD) * SEG;
+    // Never land inside a tube, looping, fork, zero-g zone or on a bridge (custom tracks can put one anywhere).
+    for (let n = 0; n < COUNT; n++) { const s = segments[Math.floor(mod(distance + 1050, LENGTH) / SEG)]; if (!(s.tube || s.loop || s.fork || s.zerog || s.collapse || s.teleport)) break; distance += SEG; }
+    position = mod(distance, LENGTH);
     playerX = 0; raceInvulnUntil = Math.max(raceInvulnUntil, time + .8); warpFx = { at: time, trap };
     screenFlash = 1; buzz(trap ? [60, 40, 60] : 40);
     if (trap) { speed *= .5; showMessage('TRAP PORTAL!  THROWN BACK', 1.3); playToneSweep(900, 80, .7, 'sawtooth', .08); }
