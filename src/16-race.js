@@ -17,7 +17,7 @@
     const nemesisPick = grandFinale ? [0, 1, 2, 3] : [0, 1, 2, 3].filter(i => i !== trackIndex % 4).slice(0, 3);
     nemesisPick.forEach((n, k) => { const r = rivals[rivals.length - 1 - k], def = NEMESES[n]; Object.assign(r, { nemesis: def, color: def.color, dark: def.dark, hull: NEMESIS_HULL, speed: r.speed * 1.04, tauntAt: -99 }); });
     if (gameMode() === 'trial') { rivals = []; ufos = []; rank = 1; }
-    armFeud();
+    armFeud(); resetStunts(); $('result-style').classList.add('hidden');
     endlessRun = false; trialRun = gameMode() === 'trial'; survival = gameMode() === 'survival' ? { level: 1 } : null;
     knockout = gameMode() === 'knockout' && !customRun ? { out: 0 } : null; cpRun = gameMode() === 'checkpoint' && !customRun ? { left: CP_START, count: 0 } : null; document.body.classList.remove('ko-danger', 'cp-low');
     $('lap-total').textContent = survival || cpRun ? '∞' : String(LAP_COUNT).padStart(2, '0');
@@ -120,7 +120,7 @@
       if (raceStats.nemeses >= 3) unlockAchievement('nemesis');
     }
     if (stat('rivals') >= 50) unlockAchievement('rivals50');
-    if (mode === 'racing') raceStats.rivals++;
+    if (mode === 'racing') { raceStats.rivals++; stunt(rival.nemesis ? 'NEMESIS DOWN' : 'TAKEDOWN', rival.nemesis ? 300 : 150); }
     if (mode === 'racing') addCredits(15, 'RIVAL DOWN');
     rival.alive = false; rival.boosting = false; rival.dying = null;
     const start = rival.screen && time - rival.screen.at < .3 ? rival.screen : { x: W * .5, y: H * .5, size: Math.min(W, H) * .04 };
@@ -208,6 +208,7 @@
       if (!bubbleHits) power.bubble = 0;
       showMessage(bubbleHits ? `BUBBLE ABSORBED IT  /  ${bubbleHits} LEFT` : 'BUBBLE POPPED!', .9); return false;
     }
+    breakCombo();
     shield = Math.max(0, shield - amount * diff().dmg * (mutator('ngplus') ? 1.25 : 1) / hullStrength());
     if (shield <= 25) screenFlash = Math.max(screenFlash, .08 + (25 - shield) * .005);
     if (shield === 0) { destroyPlayer(); return true; }
@@ -252,6 +253,7 @@
     if (!customRun && rank <= 3 && trackIndex + 1 < tracks.length && trackLocked(trackIndex + 1)) { profile.unlocked = trackIndex + 2; saveProfile(); unlockedNow = tracks[trackIndex + 1].name; }
     if ((profile.unlocked || 1) >= tracks.length) unlockAchievement('unlock-all');
     const grandWin = recordTrackWin();
+    $('result-style').textContent = finishStyle(); $('result-style').classList.remove('hidden');
     const feudNote = settleFeuds(); $('result-feud').textContent = feudNote; $('result-feud').classList.toggle('hidden', !feudNote);
     $('result-credits').textContent = `+${raceEarned} CR EARNED  ·  ${profile.credits} CR TOTAL`; renderResultXp();
     mode = 'finished'; boosting = false; document.body.classList.remove('boosting'); document.body.classList.add('paused');
