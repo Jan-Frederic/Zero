@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.63.0](https://github.com/Jan-Frederic/Zero/compare/v1.62.0...v1.63.0) (2026-12-25)
+
+### Features
+
+* mirror circuits ([009af8b](https://github.com/Jan-Frederic/Zero/commit/009af8b70d980de3419429921ea93907169ee47e))
+
 # [1.62.0](https://github.com/Jan-Frederic/Zero/compare/v1.61.0...v1.62.0) (2026-12-25)
 
 ### Features
