@@ -37,6 +37,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `19-wingman.js` | Wingman NOVA: an AI teammate with orders (draft, guard, attack), radio lines and levels |
 | `19-workshop.js` | Workshop: wings, engine, cockpit and weapon parts that show on the ship and change its stats (table in 02-profile.js) |
 | `19-scenery-props.js` | Destructible scenery: billboards, towers and cranes the laser topples onto the road; they crush rivals and stay as debris |
+| `19-beat-sync.js` | Beat sync: a beat clock from the music's bass; neon pulses on the beat, a ring closes in on the ship, boosting on the beat gives extra thrust |
 | `19-data-chips.js` | Data chips: three hidden per story circuit (barrier edge, above a trampoline), lore in the data log, chip paints |
 | `19-feuds.js` | Rival feuds: a nemesis who beats you calls a rematch; beat them to settle it and win their trophy |
 | `19-galaxy-tour.js` | Galaxy tour: a roguelike star-map run of six sectors (races, elite races, repair, black-market perks, events) where hull and lives carry over |

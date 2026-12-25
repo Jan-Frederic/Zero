@@ -69,6 +69,10 @@
       musicSource = audioContext.createMediaElementSource(audio); musicSource.connect(analyser); analyser.connect(musicGain); musicGain.connect(audioContext.destination);
       sfxBus.connect(audioContext.destination);
       frequency = new Uint8Array(analyser.frequencyBinCount);
+      // Beat sync listens to the bass alone, unsmoothed (19-beat-sync.js); the silent gain keeps the tap running.
+      const bassOnly = audioContext.createBiquadFilter(), silent = audioContext.createGain(); bassOnly.type = 'lowpass'; bassOnly.frequency.value = 150; silent.gain.value = 0;
+      beatTap = audioContext.createAnalyser(); beatTap.fftSize = 2048; beatTap.smoothingTimeConstant = 0; beatBuf = new Float32Array(beatTap.fftSize);
+      musicSource.connect(bassOnly); bassOnly.connect(beatTap); beatTap.connect(silent); silent.connect(audioContext.destination);
       engineOsc = audioContext.createOscillator(); engineOsc.type = 'sawtooth';
       const filter = audioContext.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 220;
       engineGain = audioContext.createGain(); engineGain.gain.value = 0;
