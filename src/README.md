@@ -16,6 +16,7 @@ concatenated in file-name order rather than imported as ES modules.
 | `02-profile.js` | saved pilot profile: credits, upgrades, paint jobs, lifetime stats |
 | `03-achievements.js` | trophy cabinet and unlock pop-ups |
 | `04-settings.js` | settings, difficulty, accessibility helpers, performance mode |
+| `04-native.js` | native app (Capacitor): haptics, share sheet and back button through native plugins; inert on the web |
 | `05-device.js` | gyro steering and screen orientation |
 | `06-i18n.js` | English → German translation (DOM and canvas text) |
 | `07-track.js` | circuits, machines, track building and resizing |

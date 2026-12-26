@@ -1,0 +1,12 @@
+{
+  "appId": "io.github.janfrederic.morbidracers",
+  "appName": "Morbid Racers",
+  "webDir": "_site",
+  "backgroundColor": "#09091a",
+  "loggingBehavior": "debug",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false
+  }
+}

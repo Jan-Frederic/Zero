@@ -59,9 +59,9 @@
   window.morbidSettings = { set: setSetting, get: () => settings };
   document.querySelectorAll('[data-haptics]').forEach(button => button.addEventListener('click', () => {
     settings.haptics = button.dataset.haptics === 'on'; saveSettings(); renderSettings();
-    const canVibrate = typeof navigator !== 'undefined' && !!navigator.vibrate;
-    if (settings.haptics && canVibrate) try { navigator.vibrate([40, 40, 80]); } catch { /* ignore */ }
-    setupNote(settings.haptics ? (canVibrate ? 'VIBRATION ON' : 'THIS DEVICE CANNOT VIBRATE FROM THE WEB') : 'VIBRATION OFF');
+    const buzzes = canVibrate();
+    if (settings.haptics && buzzes) try { vibrate([40, 40, 80]); } catch { /* ignore */ }
+    setupNote(settings.haptics ? (buzzes ? 'VIBRATION ON' : 'THIS DEVICE CANNOT VIBRATE FROM THE WEB') : 'VIBRATION OFF');
   }));
   document.querySelectorAll('[data-screen]').forEach(button => button.addEventListener('click', () => {
     settings.screen = button.dataset.screen; saveSettings(); renderSettings(); applyScreenSetting(true);

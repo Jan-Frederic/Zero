@@ -17,6 +17,10 @@ Morbid Racers is a Progressive Web App: install it and it runs fullscreen from y
 
 Each deploy stamps the service worker with the commit SHA, so installed copies update automatically on the next launch.
 
+### Native apps (App Store / Google Play)
+
+The same game ships as a [Capacitor](https://capacitorjs.com) app for iOS (`ios/`) and Android (`android/`): all files inside the app, native haptics, share sheet and back button (`src/04-native.js`). `npm run app:sync` copies the current build into both projects; every release gets a test APK attached. Store setup and publishing: [APP-STORE.md](APP-STORE.md) (German).
+
 ## Play locally
 
 Run `npm start` in this folder, then open **http://localhost:3000**. No dependencies or installation required; Node.js 18+ is sufficient. You can also open `index.html` directly in a browser. Fonts use Google Fonts, with local fallbacks.

@@ -65,11 +65,12 @@
     customRun = true; trackIndex = c.theme; selectTrack(0); startRace();
   }
   function builderLink() {
-    const base = typeof location === 'object' && location ? `${location.origin}${location.pathname}` : '';
+    const base = nativeApp ? WEB_URL : typeof location === 'object' && location ? `${location.origin}${location.pathname}` : '';
     return `${base}#track=${encodeTrack(builderTrack())}`;
   }
   async function shareTrack() {
     const url = builderLink();
+    if (nativeApp) { if (await nativeShare({ title: 'Morbid Racers track', text: 'Race my track!', url })) builderNote('TRACK SHARED'); return; }
     try {
       if (navigator.share) { await navigator.share({ title: 'Morbid Racers track', text: 'Race my track!', url }); builderNote('TRACK SHARED'); return; }
       await navigator.clipboard.writeText(url); builderNote('LINK COPIED — SEND IT TO A FRIEND');
