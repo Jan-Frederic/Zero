@@ -20,7 +20,7 @@
     try { if (fullscreenElement()) await exitFullscreen(); else await enterFullscreen(); } catch { /* Fullscreen may be unavailable in embedded browsers. */ }
   });
   // No fullscreen API (iPhone Safari) or already running as an installed app: the button would do nothing.
-  if (!fullscreenAvailable() || (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) || /** @type {any} */ (navigator).standalone) $('fullscreen').classList.add('hidden');
+  if (nativeApp || !fullscreenAvailable() || (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) || /** @type {any} */ (navigator).standalone) $('fullscreen').classList.add('hidden');
   window.addEventListener('keydown', event => {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(event.code) && event.target.tagName !== 'BUTTON') event.preventDefault();
     if (!event.repeat) {

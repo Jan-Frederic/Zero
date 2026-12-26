@@ -315,12 +315,12 @@
       source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
     } catch { /* Keep gameplay running if a browser cannot synthesize noise. */ }
   }
-  // Haptics: short buzzes for hits and boosts, long rumbles for explosions (Android; iOS has no web vibration).
+  // Haptics: short buzzes for hits and boosts, long rumbles for explosions (Android browsers and the native app).
   let lastBuzz = 0;
   function buzz(pattern, minGap = .06) {
-    if (!settings.haptics || mode === 'menu' || typeof navigator === 'undefined' || !navigator.vibrate) return;
+    if (!settings.haptics || mode === 'menu' || !canVibrate()) return;
     if (time - lastBuzz < minGap) return; lastBuzz = time;
-    try { navigator.vibrate(pattern); } catch { /* unsupported */ }
+    try { vibrate(pattern); } catch { /* unsupported */ }
   }
   function playBoostSound(power = 1) {
     buzz(Math.round(25 * power));

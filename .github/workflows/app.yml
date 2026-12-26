@@ -1,0 +1,71 @@
+name: Native apps (iOS / Android)
+
+# Builds the Capacitor apps whenever a pull request touches them, to catch a broken native project before it is merged:
+# an Android debug APK (kept as an artifact for a few days, installable on any phone) and an unsigned iOS simulator
+# build. Store builds (signed AAB / IPA) are made by hand, see APP-STORE.md. Release APKs come from pages.yml.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'ios/**'
+      - 'assets/**'
+      - 'capacitor.config.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/04-native.js'
+      - 'pwa.js'
+      - 'tools/app-*.js'
+      - '.github/workflows/app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run app:sync
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - run: mv android/app/build/outputs/apk/debug/app-debug.apk morbid-racers-debug.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: morbid-racers-android-debug
+          path: morbid-racers-debug.apk
+          retention-days: 5
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run app:sync
+      - run: xcodebuild -version
+      - name: Build for the iOS simulator (unsigned)
+        run: >
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build

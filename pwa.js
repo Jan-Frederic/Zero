@@ -30,6 +30,8 @@
       requestAnimationFrame(() => { viewportMeta.setAttribute('content', base); resetting = false; });
     });
   }
+  // The App Store / Google Play builds ship their files inside the app: no service worker, updates or install button.
+  const nativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // ---- Update job: checks for a new release in the background and applies it when no race is running.
   const UPDATE_EVERY = 5 * 60 * 1000;
   const busy = () => typeof window.morbidBusy === 'function' && window.morbidBusy();
@@ -56,7 +58,7 @@
   }
   // Apply a waiting update as soon as the player is back in the garage or on the results screen.
   setInterval(() => { if (pendingWorker && !busy() && !reloading) applyUpdate(); }, 2000);
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !nativeApp) {
     window.addEventListener('load', async () => {
       let registration;
       try { registration = await navigator.serviceWorker.register('sw.js'); } catch { return; /* Offline support is optional. */ }
@@ -73,7 +75,7 @@
     });
   }
   const button = document.getElementById('install');
-  if (!button) return;
+  if (!button || nativeApp) return;
   const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let deferred = null;

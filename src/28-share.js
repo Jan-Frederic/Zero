@@ -28,6 +28,7 @@
   // Shares a file through the system share sheet, or downloads it where sharing files is not possible.
   async function shareFile(blob, name, text, url) {
     if (!blob) return false;
+    if (nativeApp) return nativeShare({ title: 'Morbid Racers', text, url, blob, name });
     const file = typeof File === 'function' ? new File([blob], name, { type: blob.type }) : null;
     const download = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return true; };
     try {
