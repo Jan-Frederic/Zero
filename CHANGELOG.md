@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.67.0](https://github.com/Jan-Frederic/Zero/compare/v1.66.0...v1.67.0) (2026-12-26)
+
+### Features
+
+* native iOS and Android apps with Capacitor ([1e53e51](https://github.com/Jan-Frederic/Zero/commit/1e53e51d9908c9c818d1426f505ca2cca5176fa6))
+
 # [1.66.0](https://github.com/Jan-Frederic/Zero/compare/v1.65.0...v1.66.0) (2026-12-25)
 
 ### Features
